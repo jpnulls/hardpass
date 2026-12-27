@@ -1,5 +1,5 @@
 diff --git a/skills/jp-proofcraft/scripts/gate.py b/skills/hardpass/scripts/gate.py
-index a6258c9..20cb55f 100644
+index a6258c9..834caa4 100644
 --- a/skills/jp-proofcraft/scripts/gate.py
 +++ b/skills/hardpass/scripts/gate.py
 @@ -1,6 +1,6 @@
@@ -26,7 +26,7 @@ index a6258c9..20cb55f 100644
 +        for cid, subject in sensitive.items():
 +            subject = strings(subject, f"{cid} inputs under test")
 +            declared = contract["command_checks"][cid]["inputs"]
-+            require(len(set(subject)) == len(subject) and set(subject) < set(declared),
++            require(set(subject) < set(declared),
 +                    f"Inputs under test for {cid} must be some, not all, of its declared inputs")
 +
 +
@@ -112,7 +112,17 @@ index a6258c9..20cb55f 100644
      if contract.get("bind_reviews"):
          for critic in report["critics"]:
              critic.update(contract_hash=report["contract_hash"], round=round_number)
-@@ -524,7 +555,7 @@ def check(root, contract, report):
+@@ -381,7 +412,8 @@ def critic_packet(contract, manifest, round_number, role, evidence):
+     packet = {k: contract[k] for k in (
+         "run_id", "brief", "working_language", "task_profile", "visual_mode",
+         "success_observations", "failure_examples", "deliverables", "deliverable_acceptance",
+-        "required_checks", "check_evidence_kinds", "time_limit_minutes", "cost_limit"
++        "required_checks", "check_evidence_kinds", "time_limit_minutes", "cost_limit",
++        "sensitivity_checks"
+     ) if k in contract}
+     packet["coverage"] = [item for item in contract["required_coverage"]
+                           if role in item["review_roles"]]
+@@ -524,7 +556,7 @@ def check(root, contract, report):
                  failures.append(f"{role}: {severity}: {finding['problem']}")
      checks = report.get("checks")
      require(isinstance(checks, list), "checks must be an array")
@@ -121,7 +131,7 @@ index a6258c9..20cb55f 100644
      for item in checks:
          require(isinstance(item, dict), "Check must be an object")
          cid = item.get("id")
-@@ -544,6 +575,14 @@ def check(root, contract, report):
+@@ -544,6 +576,14 @@ def check(root, contract, report):
                  root, contract, cid, item, evidence, files)
              blocked.extend(command_blocks)
              failures.extend(command_failures)
@@ -136,7 +146,7 @@ index a6258c9..20cb55f 100644
          if status == "unverified":
              blocked.append(f"Unverified required check: {cid}")
          elif status == "fail":
-@@ -631,7 +670,9 @@ def check(root, contract, report):
+@@ -631,7 +671,9 @@ def check(root, contract, report):
                   "and recorded time/cost limits are not enforced."] if version == 1 else [])
      if version < 3:
          warnings.append("Legacy schema: criterion meanings and captured command receipts are not enforced.")

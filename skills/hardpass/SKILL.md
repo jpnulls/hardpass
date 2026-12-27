@@ -60,7 +60,7 @@ Resolve editing, execution, research, rendering, listening, and independent revi
 - [craft.md](references/craft.md): Emil/Apple, Unslop, Humanizer, writing direction, any-language work, and contextual craft.
 - [engineering.md](references/engineering.md): Ponytail principles, diagnosis before repair, and behavioral evidence for code.
 - [code-quality.md](references/code-quality.md): what a code change leaves behind, and the silenced-check guard.
-- [integrations.md](references/integrations.md): selective Agent-Reach, render capture, design lint, code graph, security audit, Hallmark, Hairline, Anatomy, and Caveman adaptation.
+- [integrations.md](references/integrations.md): which installed specialist skills to hand a stage to, plus selective Agent-Reach, render capture, design lint, code graph, security audit, Hallmark, Hairline, Anatomy, and Caveman adaptation.
 - [visual-direction.md](references/visual-direction.md): only for new or changed visual surfaces.
 - [rubric.md](references/rubric.md): scoring and review discipline before the first review.
 

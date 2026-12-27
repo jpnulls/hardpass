@@ -17,6 +17,24 @@ Choose capabilities once from the actual brief. Reuse the current contract, cand
 
 Record each selected capability as `adapted` or `executed`; record relevant unavailable capabilities honestly. An adapted lens is original guidance informed by an upstream project. `executed` requires the actual tool/skill version, scoped invocation, and receipt. A useful manual review does not establish that an upstream linter passed.
 
+## Installed skills: use the specialist when the host has one
+
+Hardpass carries adapted lenses so it works alone. When the host lists a specialist skill for the stage in hand, load that skill and let it do the stage; the contract, the four critics and the gate stay the same. Check the host's skill list once, at contract time, and record each skill used as `executed` with its name and version. Never install a skill during a run without the user's decision, and never treat a skill's own "done" as a gate decision.
+
+| Stage | Look for a skill that does this | Examples seen in the wild | Without it |
+| --- | --- | --- | --- |
+| Build, interface | Interaction craft and motion | `emil-design`, Emil's Apple design skill | The Emil lens in [craft.md](craft.md) |
+| Build, interface | Visual direction that avoids template output | `frontend-design`, `impeccable` | [visual-direction.md](visual-direction.md) |
+| Build, code | Test-first change | `tdd` | The known-bad receipt rule in [engineering.md](engineering.md) |
+| Build, code | Diagnosis of a failure before a fix | `diagnosing-bugs`, `systematic-debugging` | Reproduce, isolate, then repair, in [code-quality.md](code-quality.md) |
+| Build, code | Where a seam or module boundary goes | `codebase-design` | Smallest complete change |
+| Review, code | Standards, spec and adversarial reading of a diff | `code-review` | The code-quality lens, split across the four critics |
+| Review, interface | Usability, accessibility, anti-patterns | `impeccable`, `accessibility-review`, `designcopilot` | Hallmark checks below |
+| Review, trust boundary | Security review of the change | `security-audit`, `secure-code-review` | Security audit section below |
+| Repair, text | Wording and microcopy | `ux-copy` | The Language critic's findings |
+
+A specialist's output is evidence for the critics, not a replacement for them. If two installed skills cover one stage, use the one the user named, otherwise the first that fits, and say which.
+
 ## Agent-Reach: retrieve evidence
 
 Source: [Panniantong/Agent-Reach](https://github.com/Panniantong/Agent-Reach), especially its [English skill](https://github.com/Panniantong/Agent-Reach/blob/main/agent_reach/skill/SKILL_en.md).

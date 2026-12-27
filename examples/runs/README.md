@@ -30,6 +30,7 @@ These changes were made after round 4 (round 2 for the site) and have not been r
 - `code-quality.md` and `CHANGELOG.md`: the diff guard's limits are stated as the code implements them (test files are recognized by name; extensionless scripts are not; the exceptions file is not covered by the contract hash).
 - `SKILL.md`: the integrations line names the code graph; one ambiguous sentence about the lessons file was split.
 - `README.md`: a Status section.
+- `integrations.md`: a table that hands a stage to a specialist skill when the host has one installed (interaction craft, test-first change, diagnosis, code review, security review). Not yet exercised in a run.
 - `docs/index.html`: regenerated with the final decisions; on touch screens the comparison uses two buttons instead of a drag, because a vertical swipe moved the slider; wording corrected where reviewers found it inaccurate.
 
 The design and writing demo outputs are exactly the files reviewed in round 4.

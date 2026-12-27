@@ -1,6 +1,6 @@
 # Visual direction
 
-Use this reference inside JP Proofcraft when the deliverable has a visual surface.
+Use this reference inside Hardpass when the deliverable has a visual surface.
 Derive its character from the subject, audience, content, and intended action.
 Distinctiveness must improve the work; it is not a substitute for usefulness.
 For nonvisual tasks, skip this reference and its exploration steps.
@@ -123,7 +123,7 @@ Stop improving visual novelty when the agreed direction, purpose, and acceptance
 
 ## Sources and scope
 
-Original JP Proofcraft synthesis; upstream instructions and assets are not reproduced.
+Original Hardpass synthesis; upstream instructions and assets are not reproduced.
 The signature and comparison thresholds are practical heuristics that require outcome testing.
 
 - [Anthropic frontend-design](https://github.com/anthropics/skills/blob/main/skills/frontend-design/SKILL.md): subject-specific direction, planning, and critique of repeated defaults.

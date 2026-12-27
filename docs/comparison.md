@@ -1,5 +1,7 @@
 # JP Proofcraft and adjacent workflows
 
+> Hardpass was named JP Proofcraft, and earlier Gauntlet Loop, when the records below were written. The names are kept as recorded.
+
 Research date: **2026-12-05 (America/Sao_Paulo; December 6 UTC)**. Proofcraft baseline: **2.0.1**; implementation at the time: **2.1.0**.
 
 ## Conclusion
@@ -34,7 +36,7 @@ The 2.0.1 standard-library verifier provides a portable record-checking layer. I
 
 ### Implemented in the 2.1.0
 
-Schema 3 requires explicit criterion meanings and a `command_checks` map. `run-check` executes authorized frozen commands and records full byte logs, exit results, elapsed capture windows and before/after input hashes. The gate binds receipts to the command specification, run identity and reviewed inputs/logs. `check` remains read-only. Capture is neither a sandbox nor authenticated attestation; undeclared dependencies and observation truth remain outside its guarantee. See the [protocol](../skills/jp-proofcraft/references/protocol.md).
+Schema 3 requires explicit criterion meanings and a `command_checks` map. `run-check` executes authorized frozen commands and records full byte logs, exit results, elapsed capture windows and before/after input hashes. The gate binds receipts to the command specification, run identity and reviewed inputs/logs. `check` remains read-only. Capture is neither a sandbox nor authenticated attestation; undeclared dependencies and observation truth remain outside its guarantee. See the [protocol](../skills/hardpass/references/protocol.md).
 
 The workflow also challenges plausible wrong results before building, establishes early timing scope and freezes the old evaluator during self-maintenance. These are implemented controls. The [current campaign](../examples/self-review-2026-12-06/README.md) records their executed evidence and review status.
 

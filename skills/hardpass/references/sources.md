@@ -1,6 +1,6 @@
 # Sources, attribution, and boundaries
 
-JP Proofcraft is an original orchestration skill authored by **Jeferson Propheta**. Sources were reviewed on **2026-12-04**; the agent-browser, Impeccable, security-audit-skill, Superpowers and Matt Pocock rows were added on **2026-12-27**. The bundled lenses are concise, newly worded adaptations; they do not install or reproduce entire upstream skills. Upstream projects may change after this date. No affiliation or endorsement is implied.
+Hardpass is an original orchestration skill authored by **Jeferson Propheta**. Sources were reviewed on **2026-12-04**; the agent-browser, Impeccable, security-audit-skill, Superpowers, Matt Pocock, Addy Osmani, andrej-karpathy-skills and Graphify rows were added on **2026-12-27**. The bundled lenses are concise, newly worded adaptations; they do not install or reproduce entire upstream skills. Upstream projects may change after this date. No affiliation or endorsement is implied.
 
 ## Specialist sources
 
@@ -9,7 +9,7 @@ JP Proofcraft is an original orchestration skill authored by **Jeferson Propheta
 | [Emil Design Engineering](https://github.com/emilkowalski/skills/blob/main/skills/emil-design-eng/SKILL.md) | Emil Kowalski; [MIT](https://github.com/emilkowalski/skills/blob/main/LICENSE) | Interaction craft and appropriate motion, summarized in `craft.md`. |
 | [Apple Design](https://github.com/emilkowalski/skills/blob/main/skills/apple-design/SKILL.md) | Emil Kowalski; MIT as above | Immediate feedback and interruptible movement. This is Emil's interpretation of Apple talks. |
 | [Designing Fluid Interfaces](https://developer.apple.com/videos/play/wwdc2018/803/) | Apple, WWDC 2018 | Primary conceptual reference, linked rather than redistributed. |
-| [Unslop](https://github.com/heydamir/unslop) | Damir Sokolovsky; [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) | Product-specific visual direction and refinement. Adapted into the Design lens; the original multi-pass workflow is replaced by the shared Proofcraft controller. |
+| [Unslop](https://github.com/heydamir/unslop) | Damir Sokolovsky; [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) | Product-specific visual direction and refinement. Adapted into the Design lens; the original multi-pass workflow is replaced by the shared Hardpass controller. |
 | [Humanizer](https://github.com/blader/humanizer) | Siqi Chen; [MIT](https://github.com/blader/humanizer/blob/main/LICENSE) | Natural editorial voice and preservation of supported meaning. Condensed into the Language lens. |
 | [Ponytail](https://github.com/DietrichGebert/ponytail) | DietrichGebert; [MIT](https://github.com/DietrichGebert/ponytail/blob/main/LICENSE) | Minimal complete implementations and meaningful checks. Adapted in `engineering.md`; no global hooks or persistent plugin state. |
 | [Agent-Reach](https://github.com/Panniantong/Agent-Reach) | Agent Eyes; [MIT](https://github.com/Panniantong/Agent-Reach/blob/main/LICENSE) | Optional read-only source retrieval. The Content critic still verifies claim support. Adapted in `integrations.md`; no automatic installation or session transfer. |
@@ -21,7 +21,10 @@ JP Proofcraft is an original orchestration skill authored by **Jeferson Propheta
 | [Impeccable](https://github.com/pbakaus/impeccable) | Paul Bakaus; Apache-2.0 | Its deterministic `detect` command as an optional captured check. No rules or source are bundled. |
 | [security-audit-skill](https://github.com/cloudflare/security-audit-skill) | Cloudflare; MIT | The lead-then-disproof discipline for changed trust boundaries. The multi-phase audit is not imported. |
 | [Superpowers](https://github.com/obra/superpowers) | Jesse Vincent; [MIT](https://github.com/obra/superpowers/blob/main/LICENSE) | `systematic-debugging` and `verification-before-completion` inform diagnosis before repair in `engineering.md`. |
-| [Matt Pocock's skills](https://github.com/mattpocock/skills) | Matt Pocock; see the repository for current terms | `diagnosing-bugs` and `tdd` inform the failing-command-first repair and known-bad receipts. |
+| [Matt Pocock's skills](https://github.com/mattpocock/skills) | Matt Pocock; MIT | `diagnosing-bugs` and `tdd` inform the failing-command-first repair and known-bad receipts. |
+| [Addy Osmani's agent-skills](https://github.com/addyosmani/agent-skills) | Addy Osmani; MIT | Behavior-preserving simplification, change sizing and silenced-check detection inform `code-quality.md`. |
+| [andrej-karpathy-skills](https://github.com/multica-ai/andrej-karpathy-skills) | multica-ai; MIT | Changes limited to the request, in `code-quality.md`. |
+| [Graphify](https://github.com/Graphify-Labs/graphify) | Graphify Labs; see the repository for current terms | Optional caller and test lookup, in `integrations.md`. Nothing is bundled. |
 | [Gauntlet Loop reference](https://github.com/robonuggets/gauntlet-loop) | Jay E at RoboNuggets; CC BY 4.0; technique credits Matt Shumer | Reference-based criticism and concern about score inflation. This package executes its own four-critic loop and adds fixed criteria, evidence verification, budgets, and state. |
 
 Retain these credits and indicate changes when redistributing adaptations. Own authorship of this controller does not transfer ownership of upstream contributions. Upstream MIT notices apply to any upstream text/code later copied substantially; this package links upstream projects and supplies original paraphrases, not their implementations.
@@ -49,11 +52,11 @@ Do not describe this skill as proven to produce a particular speedup, guaranteed
 
 ## Version 2: task fit, evaluation, and visual direction
 
-The task profiles, typed coverage protocol, and preserve/evolve/explore policy are original JP Proofcraft synthesis. Sources inform choices; they do not establish this skill's measured superiority or a guarantee of original output.
+The task profiles, typed coverage protocol, and preserve/evolve/explore policy are original Hardpass synthesis. Sources inform choices; they do not establish this skill's measured superiority or a guarantee of original output.
 
 - [Agent Skills: evaluating output quality](https://agentskills.io/skill-creation/evaluating-skills): realistic tasks, isolated runs, edge cases, and comparisons against a baseline.
 - [Anthropic frontend-design skill](https://github.com/anthropics/skills/blob/main/skills/frontend-design/SKILL.md): subject-specific visual decisions and critique before implementation. Consult its own license before redistributing upstream files; no upstream file is bundled here.
 - [Apple Human Interface Guidelines: branding](https://developer.apple.com/design/human-interface-guidelines/branding): identity with usable, familiar behavior.
 - [Emil Kowalski: You Don't Need Animations](https://emilkowal.ski/ui/you-dont-need-animations): purpose and frequency of use govern motion.
-- [Vercel: how to prompt v0](https://vercel.com/blog/how-to-prompt-v0): concrete product, context, and constraints. No v0-specific performance result is claimed for Proofcraft.
+- [Vercel: how to prompt v0](https://vercel.com/blog/how-to-prompt-v0): concrete product, context, and constraints. No v0-specific performance result is claimed for Hardpass.
 - [Wadinambiarachchi et al., CHI 2024](https://arxiv.org/abs/2403.11164): an image-ideation experiment found fixation on initial examples. Its setting does not prove universal model behavior or validate our comparison heuristic quantitatively.

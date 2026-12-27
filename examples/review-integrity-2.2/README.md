@@ -40,4 +40,4 @@ That removes 4,979 bytes (39.9%) from these four messages. The shared files and 
 
 ## What the critics caught in the release itself
 
-During the first review, a critic reproduced a passing record with the default “Not reviewed yet.” message and another with reassigned citations. The release added [regression tests](../../skills/jp-proofcraft/scripts/test_packets.py) for both. The [full suite](https://github.com/jpnulls/gauntlet-loop/actions/runs/52174980264) passed 113 tests on the released commit. The independent review produced the findings. The deterministic tests make them repeatable.
+During the first review, a critic reproduced a passing record with the default “Not reviewed yet.” message and another with reassigned citations. The release added [regression tests](../../skills/hardpass/scripts/test_packets.py) for both. The [full suite](https://github.com/jpnulls/gauntlet-loop/actions/runs/52174980264) passed 113 tests on the released commit. The independent review produced the findings. The deterministic tests make them repeatable.

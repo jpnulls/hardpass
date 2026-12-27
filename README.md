@@ -1,52 +1,52 @@
-# JP Proofcraft
+# Hardpass
 
-**By [Jeferson Propheta](https://github.com/jpnulls) · Version 2.2.0**
+**By [Jeferson Propheta](https://github.com/jpnulls) · Version 3.0.0**
 
-A multipurpose agent skill that builds, reviews, and repairs work against a concrete definition of done.
+An agent skill that says a hard pass to work that only looks finished. It builds or improves a deliverable, checks it against a definition of done fixed before the work starts, and repairs it until the evidence passes.
 
 **Design · Content · Language · Verification**
 
-Start with your goal. A short wizard resolves the essential context, selects the relevant task profile, and starts the work. Each critic must reach **9/10 by default**, with passing checks, current evidence, and no unresolved major or blocking issue. The default is **until pass**. Round and time limits are optional.
+Hand it a draft, a page, a diff or a plan and say “improve this”. It reads the audience and purpose from the artifact, works in the artifact's language, and returns the improved version with the changes that matter. Each of four critics must reach **9/10 by default**, with passing checks, current evidence and no unresolved major issue. Round, time and cost limits are optional.
 
-[Open the visual usage guide](https://jpnulls.github.io/gauntlet-loop/) · [Read the skill](skills/jp-proofcraft/SKILL.md) · [Release notes](CHANGELOG.md) · [Comparison and usage boundaries](docs/comparison.md)
+[See the demonstrations](https://jpnulls.github.io/hardpass/) · [Usage guide](https://jpnulls.github.io/hardpass/guide.html) · [Read the skill](skills/hardpass/SKILL.md) · [Release notes](CHANGELOG.md) · [Comparison and usage boundaries](docs/comparison.md)
 
-## A distinctive name, the same project
+## Where it came from
 
-**JP Proofcraft replaces the Gauntlet Loop invocation name.** Use **`jp-proofcraft`** to distinguish this skill from other gauntlet workflows. The repository remains `jpnulls/gauntlet-loop` so existing project links continue to work. The canonical package is now [skills/jp-proofcraft](skills/jp-proofcraft).
+Hardpass continues [JP Proofcraft and Gauntlet Loop](https://github.com/jpnulls/gauntlet-loop) under a new name, with the full history. Checkpoints saved as `.proofcraft/` or `.gauntlet/` remain resumable. Documents dated before 27 December 2026 keep the name in use when they were written.
 
-If your client still has a separately installed `gauntlet-loop` package, update or replace that installation using your client's skill manager. A public repository update does not automatically update every local installation.
+It is free to use and adapt. The aim of this repository is to get the method tested and improved by other people: failing cases, counterexamples and competing approaches are the most useful contributions. See [how to help](CONTRIBUTING.md).
 
 ## Install
 
 With the [Agent Skills CLI](https://github.com/vercel-labs/skills):
 
 ```bash
-npx skills add jpnulls/gauntlet-loop --skill jp-proofcraft
+npx skills add jpnulls/hardpass --skill hardpass
 ```
 
-Select your supported agent in the installer. Alternatively, copy the complete [skills/jp-proofcraft](skills/jp-proofcraft) directory into your client's skill directory. Keep its references, templates, licenses, and scripts together.
+Select your supported agent in the installer. Alternatively, copy the complete [skills/hardpass](skills/hardpass) directory into your client's skill directory. Keep its references, templates, licenses, and scripts together.
 
 Then send:
 
 ```text
-Use JP Proofcraft. Start the setup wizard.
+Use Hardpass. Start the setup wizard.
 ```
 
 Or provide a brief directly:
 
 ```text
-Use JP Proofcraft to improve this product page.
+Use Hardpass to improve this product page.
 Audience: small business owners.
 Goal: help visitors understand the offer and start a trial.
 Requirements: preserve pricing, existing features, and the brand.
 Use defaults. Ask only for missing essentials.
 ```
 
-The installed name is `jp-proofcraft`. Use `@jp-proofcraft`, `$jp-proofcraft`, or `/jp-proofcraft` only where your client supports that invocation style; a plain-language request also works. Installing a skill does not add unsupported commands to a host's interface.
+The installed name is `hardpass`. Use `@hardpass`, `$hardpass`, or `/hardpass` only where your client supports that invocation style; a plain-language request also works. Installing a skill does not add unsupported commands to a host's interface.
 
 The wizard collects the outcome and context, task-appropriate quality preferences, and optional limits or caveats. It reuses supplied information and does not ask for approval between ordinary repair rounds. Use the requested language for the conversation and keep the existing product locale unless the brief asks for a change.
 
-**New in 2.2.0.** A team can send each critic a [separate assignment](skills/jp-proofcraft/references/protocol.md#bound-reviews) and reject a response from a different contract, evidence map or round, even when the files are identical. The [Factory adapter](skills/jp-proofcraft/references/factory-adapter.md) shows how to apply this to planning, generation, repair and release without giving reviewers deployment authority.
+**Since 2.2.0.** A team can send each critic a [separate assignment](skills/hardpass/references/protocol.md#bound-reviews) and reject a response from a different contract, evidence map or round, even when the files are identical. The [Factory adapter](skills/hardpass/references/factory-adapter.md) shows how to apply this to planning, generation, repair and release without giving reviewers deployment authority.
 
 ## Seven task profiles
 
@@ -62,7 +62,7 @@ The controller selects a profile from the task. You can name one explicitly, and
 | **Documents, presentations, and operational plans** | Useful structure, complete information, feasible actions, dependencies, and a working delivered format. |
 | **Video, audio, and explanatory media** | A clear message, appropriate pacing and sound, accurate captions, playback, and honest proof status. |
 
-A backend repair does not need a cinematic treatment. A launch caption does not verify its accompanying film. Every requested deliverable has its own acceptance obligations. See [task profiles](skills/jp-proofcraft/references/task-profiles.md).
+A backend repair does not need a cinematic treatment. A launch caption does not verify its accompanying film. Every requested deliverable has its own acceptance obligations. See [task profiles](skills/hardpass/references/task-profiles.md).
 
 ## Four critics, adapted to the task
 
@@ -79,7 +79,7 @@ Before building, map material requirements to observations and ask what plausibl
 
 Independent critics run concurrently when supported, or in waves when slots are limited. A host without subagents uses four separate passes and discloses that limitation. Four headings alone are not independent review.
 
-The machine role `visual_qa` is retained for compatibility; its user-facing role is **Verification** or **Visual QA**, according to the task. The [rubric](skills/jp-proofcraft/references/rubric.md) explains the scoring anchors.
+The machine role `visual_qa` is retained for compatibility; its user-facing role is **Verification** or **Visual QA**, according to the task. The [rubric](skills/hardpass/references/rubric.md) explains the scoring anchors.
 
 ## Different visual briefs deserve different directions
 
@@ -93,7 +93,7 @@ Fresh exploratory work considers two or three concise concepts, chooses one, and
 
 The run records a compact signature of structure, narrative, imagery, type roles, density, and meaningful interaction. Explicit alternatives are compared with the supplied or accessible prior result. Changed colors alone do not establish a new direction. Available project history helps reveal repetition; absent history is reported honestly, and cross-project reuse is opt-in.
 
-A rendered review checks whether the implemented result follows the direction. Brand consistency, familiar controls, accessibility, and usefulness remain requirements. No novelty guarantee or automatic global memory is claimed. See [visual direction](skills/jp-proofcraft/references/visual-direction.md).
+A rendered review checks whether the implemented result follows the direction. Brand consistency, familiar controls, accessibility, and usefulness remain requirements. No novelty guarantee or automatic global memory is claimed. See [visual direction](skills/hardpass/references/visual-direction.md).
 
 ## How the loop works
 
@@ -140,7 +140,7 @@ New contracts use **schema 3**. They declare primary deliverables, required cove
 
 For executable checks, freeze the argument list, working directory, relevant input files and timeout before running `gate.py run-check`. It captures the attempt's exit result, complete stdout/stderr byte logs, elapsed capture window and input hashes before and after execution. Failed attempts remain available; retries use new paths. The gate validates the receipt against the frozen command and run identity, then checks the declared inputs and logs against the reviewed snapshot. Missing, failed, input-mutating or stale attempts cannot satisfy that command gate.
 
-A passing receipt does not show that a check can fail. List a check and its inputs under test in `sensitivity_checks` and the gate also requires a captured attempt where the same frozen command failed by exit code while only those inputs differed from the candidate, such as the unrepaired file. The gate cannot tell why the command failed; a reviewer reads the log. In a [small replay](examples/check-sensitivity/README.md), a test that passes on the broken module is accepted without the field and blocked with it. This is in the repository after 2.2.0 and not yet in a release.
+A passing receipt does not show that a check can fail. List a check and its inputs under test in `sensitivity_checks` and the gate also requires a captured attempt where the same frozen command failed by exit code while only those inputs differed from the candidate, such as the unrepaired file. The gate cannot tell why the command failed; a reviewer reads the log. In a [small replay](examples/check-sensitivity/README.md), a test that passes on the broken module is accepted without the field and blocked with it. New in 3.0.0.
 
 `gate.py check` is read-only. **`run-check` executes the authorized command with the host's existing permissions; it is not a sandbox or authenticated attestation.** It uses an argument list without a shell. Undeclared inputs, inherited environment and external services are not automatically fingerprinted. Include dependencies that affect the result and inspect the actual evidence. The helper cannot establish that an observer listened, a source supports a claim, or an artistic judgment is correct. Missing evidence remains **unverified**.
 
@@ -149,10 +149,10 @@ For media, technical decoding and audio levels do not establish musical fit or i
 Run the deterministic checks:
 
 ```bash
-python3 -m unittest discover -s skills/jp-proofcraft/scripts -p 'test_*.py' -v
+python3 -m unittest discover -s skills/hardpass/scripts -p 'test_*.py' -v
 ```
 
-Python 3.10+ enables the verifier and command capture. Without it, the coordinator applies the acceptance conditions explicitly and discloses the unavailable deterministic check; it must not claim that the schema-3 executable gate passed. Schema-1 and schema-2 records remain readable with explicit warnings about controls they do not enforce. See the [execution protocol](skills/jp-proofcraft/references/protocol.md) for commands, receipt inclusion and compatibility behavior.
+Python 3.10+ enables the verifier and command capture. Without it, the coordinator applies the acceptance conditions explicitly and discloses the unavailable deterministic check; it must not claim that the schema-3 executable gate passed. Schema-1 and schema-2 records remain readable with explicit warnings about controls they do not enforce. See the [execution protocol](skills/hardpass/references/protocol.md) for commands, receipt inclusion and compatibility behavior.
 
 ## What improved in 2.2.0
 
@@ -176,34 +176,29 @@ Record the earliest observable start before optional reading or research. If tim
 
 Bundled adapters apply **Emil Design Engineering**, **Emil's Apple Design interpretation**, **Unslop**, **Humanizer**, and **Ponytail** when they fit the task. **Hallmark** adds relevant usability checks; **Agent-Reach** fills necessary research-access gaps; **Hairline** adds a useful visual explanation; **Anatomy** explains a necessary mechanism; **Caveman compression** keeps internal role packets concise.
 
-These are selective tools and lenses inside one controller. Their names do not prove execution, and they do not introduce another review loop. Actual external operations require the appropriate installed capability and authorization. See [integrations](skills/jp-proofcraft/references/integrations.md) and [sources and attribution](skills/jp-proofcraft/references/sources.md). No affiliation with upstream authors or Apple is implied.
+These are selective tools and lenses inside one controller. Their names do not prove execution, and they do not introduce another review loop. Actual external operations require the appropriate installed capability and authorization. See [integrations](skills/hardpass/references/integrations.md) and [sources and attribution](skills/hardpass/references/sources.md). No affiliation with upstream authors or Apple is implied.
 
-## Watch the workflow illustration
+## The earlier film
 
-[![JP Proofcraft workflow illustration](docs/assets/jp-proofcraft-demo-poster.jpg)](https://jpnulls.github.io/gauntlet-loop/#demo)
-
-[Watch the 40-second film](https://jpnulls.github.io/gauntlet-loop/#demo) · [Download MP4](docs/assets/jp-proofcraft-demo.mp4) · [Source and credits](demo/README.md)
-
-The film uses the current **JP Proofcraft** name and installation command. It illustrates the default until-pass workflow, optional limits, four task-specific critics, and honest stop conditions with a fictional example. It is not a recording of a live run or evidence of achieved scores or speed. The existing cinematic soundtrack is preserved.
-
-The film was made with Lemo-Opuscar's production workflow, original motion design, and original music. English captions are included.
+A [40-second film](docs/assets/jp-proofcraft-demo.mp4) illustrates the until-pass workflow with a fictional example. It was made under the earlier name, JP Proofcraft, and shows that name and its install command. It is an illustration, not a recording of a run. [Source and credits](demo/README.md).
 
 ## Package and contribution
 
 | File | Purpose |
 | --- | --- |
-| [SKILL.md](skills/jp-proofcraft/SKILL.md) | Controller, wizard, acceptance rules, and delivery. |
-| [Task profiles](skills/jp-proofcraft/references/task-profiles.md) | Domain-specific criteria and evidence. |
-| [Visual direction](skills/jp-proofcraft/references/visual-direction.md) | Meaningful exploration and deliberate consistency. |
-| [Intake](skills/jp-proofcraft/references/intake.md) | Essential questions, defaults, and caveats. |
-| [Engineering](skills/jp-proofcraft/references/engineering.md) | Ponytail adapter and behavior checks. |
-| [Distribution](skills/jp-proofcraft/references/distribution.md) | Documentation and launch work when requested. |
-| [Recursive improvement](skills/jp-proofcraft/references/self-improvement.md) | Turning recurring misses into failing cases and gated edits to the skill itself. |
-| [Contract template](skills/jp-proofcraft/assets/contract.example.json) | Machine-readable starting configuration. |
-| [Verifier](skills/jp-proofcraft/scripts/gate.py) | Deterministic record validation. |
+| [SKILL.md](skills/hardpass/SKILL.md) | Controller, wizard, acceptance rules, and delivery. |
+| [Task profiles](skills/hardpass/references/task-profiles.md) | Domain-specific criteria and evidence. |
+| [Visual direction](skills/hardpass/references/visual-direction.md) | Meaningful exploration and deliberate consistency. |
+| [Intake](skills/hardpass/references/intake.md) | Essential questions, defaults, and caveats. |
+| [Engineering](skills/hardpass/references/engineering.md) | Ponytail adapter, diagnosis before repair, and behavior checks. |
+| [Code quality](skills/hardpass/references/code-quality.md) | What a change leaves behind, and the silenced-check guard. |
+| [Distribution](skills/hardpass/references/distribution.md) | Documentation and launch work when requested. |
+| [Recursive improvement](skills/hardpass/references/self-improvement.md) | Turning recurring misses into failing cases and gated edits to the skill itself. |
+| [Contract template](skills/hardpass/assets/contract.example.json) | Machine-readable starting configuration. |
+| [Verifier](skills/hardpass/scripts/gate.py) | Deterministic record validation. |
 
-Report a reproducible issue or share an evaluated result using the [contribution guide](CONTRIBUTING.md). The [quality roadmap](docs/quality-roadmap.md) and [adoption plan](docs/adoption-plan.md) identify further evidence milestones. Credit **JP Proofcraft by Jeferson Propheta** and link to this repository. Citation metadata is in [CITATION.cff](CITATION.cff).
+Report a reproducible issue or share an evaluated result using the [contribution guide](CONTRIBUTING.md). The [quality roadmap](docs/quality-roadmap.md) and [adoption plan](docs/adoption-plan.md) identify further evidence milestones. Credit **Hardpass by Jeferson Propheta** and link to this repository. Citation metadata is in [CITATION.cff](CITATION.cff).
 
 ## License
 
-Copyright © 2026 **Jeferson Propheta**. Documentation and skill instructions: **CC BY 4.0**. Original code, tests, and JSON templates: **MIT**. The original demo film, cover, and captions are **CC BY 4.0**; its included font retains the [SIL Open Font License](demo/fonts/OFL.txt). See [LICENSE](LICENSE) and [source attribution](skills/jp-proofcraft/references/sources.md). Retain upstream credits when sharing adaptations.
+Copyright © 2026 **Jeferson Propheta**. Documentation and skill instructions: **CC BY 4.0**. Original code, tests, and JSON templates: **MIT**. The original demo film, cover, and captions are **CC BY 4.0**; its included font retains the [SIL Open Font License](demo/fonts/OFL.txt). See [LICENSE](LICENSE) and [source attribution](skills/hardpass/references/sources.md). Retain upstream credits when sharing adaptations.

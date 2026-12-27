@@ -7,6 +7,7 @@ Choose capabilities once from the actual brief. Reuse the current contract, cand
 | Agent-Reach | Required source material is incomplete through available native tools. | Content evidence collection | Skip if native tools suffice. |
 | Render capture | A rendered deliverable must be inspected and the host has no browser tool of its own. | Visual QA evidence collection | Use the host's browser first. |
 | Design lint | A rendered page or its source can be scanned by a trusted deterministic detector. | Verification, as a captured command check | Run once per affected candidate. |
+| Code graph | A change touches shared code and its callers or tests are not obvious from the diff. | Builder, before editing | Use the host's index or search first. |
 | Security audit | The change touches authentication, authorization, input handling, secrets, or another trust boundary. | Content (`security`) and Verification | Skip when no trust boundary changes. |
 | Hallmark | A rendered interface needs an audit of specificity, clarity, and usability. | Design and Visual QA | Apply relevant adapted checks. |
 | Hairline | One light line illustration provides a named comprehension or identity benefit. | Design and Visual QA | Consider, then omit if it adds no value. |
@@ -36,7 +37,13 @@ A screenshot is `screenshot` evidence; an interaction log is `trace` evidence. N
 
 Source: [pbakaus/impeccable](https://github.com/pbakaus/impeccable), whose `impeccable detect <path-or-url>` command reports interface anti-patterns without a model call.
 
-When the project already trusts such a detector, declare it in `command_checks` with a pinned version, then capture it with `run-check` like any other command. Its exit result and full output become `test` evidence bound to the reviewed inputs. Decide before the run which rule classes are requirements for this brief; a detector's house preferences do not override the agreed direction, and an advisory note is not a failure. A clean result never substitutes for inspecting the render or for the Design score. Fetching a package at run time is a network operation outside the declared inputs: prefer an installed copy, record the version, and disclose the dependency.
+When the project already trusts such a detector, declare it in `command_checks` with a pinned version, then capture it with `run-check` like any other command. Its exit result and full output become `test` evidence bound to the reviewed inputs. Decide before the run which rule classes are requirements for this brief; a detector's house preferences do not override the agreed direction, and an advisory note is not a failure. A clean result never substitutes for inspecting the render or for the Design score. A rule checklist such as [web-design-guidelines](https://github.com/vercel-labs/agent-skills/tree/main/skills/web-design-guidelines) can be applied the same way when it is installed: its file-and-line findings are leads for Visual QA. Fetching a package at run time is a network operation outside the declared inputs: prefer an installed copy, record the version, and disclose the dependency.
+
+## Code graph: find what a change touches
+
+Source: [Graphify](https://github.com/Graphify-Labs/graphify), which indexes a repository as a graph of symbols, callers and tests.
+
+Engineering asks for the affected callers before an edit. Where an installed and authorized index can answer that, query it for the callers, importers and tests of each changed symbol and record the query and its result as `trace` evidence. Treat the result as a list of places to read, not as proof that nothing else is affected: dynamic dispatch, reflection, configuration and generated code can escape an index. Do not index a repository, upload its source, or connect a service as a side effect of a run.
 
 ## Security audit: only where a trust boundary moves
 
@@ -66,7 +73,7 @@ Source: [wheresryan22/anatomy](https://github.com/wheresryan22/anatomy).
 
 Use it when a mechanism, dependency, sequence, or cause-and-effect relationship is necessary to the outcome and remains unclear after a concise explanation or simpler diagram. State the question the figure answers. Verify its model and quantities before drawing; controls, motion, captions, and readouts must agree with that model.
 
-Choose the smallest representation that answers the question. The full upstream production workflow can be substantial; never import its long schedules into a short Proofcraft run. A detailed figure and its validation must fit the remaining budget. Retain applicable rendering checks if the actual toolkit is used. Optional 3D needs an explanatory purpose. Feed results into existing critics. A simplified original diagram is not a claim of completing the full Anatomy workflow.
+Choose the smallest representation that answers the question. The full upstream production workflow can be substantial; never import its long schedules into a short Hardpass run. A detailed figure and its validation must fit the remaining budget. Retain applicable rendering checks if the actual toolkit is used. Optional 3D needs an explanatory purpose. Feed results into existing critics. A simplified original diagram is not a claim of completing the full Anatomy workflow.
 
 ## Caveman: concise internal briefs, exact records
 
@@ -82,4 +89,4 @@ Do this within normal dispatch. Do not spend a separate model call compressing a
 
 ### Optional file compressor
 
-The actual upstream skill compresses an explicitly named file and sends its text to a configured model provider. Use a disposable scoped copy such as `.proofcraft/<run-id>/brief.compact.md`; preserve the canonical original. Existing provider authorization must cover that content. Follow the installed skill's backup and validation workflow, inspect protected requirements, and retain its receipt. Do not rewrite global memory, this skill, code/configuration, contracts, or evidence as a side effect of a run. If unavailable, the dispatch adapter still works; label it as an adaptation.
+The actual upstream skill compresses an explicitly named file and sends its text to a configured model provider. Use a disposable scoped copy such as `.hardpass/<run-id>/brief.compact.md`; preserve the canonical original. Existing provider authorization must cover that content. Follow the installed skill's backup and validation workflow, inspect protected requirements, and retain its receipt. Do not rewrite global memory, this skill, code/configuration, contracts, or evidence as a side effect of a run. If unavailable, the dispatch adapter still works; label it as an adaptation.

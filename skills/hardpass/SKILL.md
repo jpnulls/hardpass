@@ -1,15 +1,20 @@
 ---
-name: jp-proofcraft
-description: Create, review, and improve code, generated apps, automated repairs, interfaces, research, data, plans, documents, presentations, media, and writing with a task-specific quality loop. Invoke JP Proofcraft or jp-proofcraft to start a short wizard, then work autonomously. Four critics evaluate Design, Content, Language, and Verification, including Visual QA when relevant. Repair until every score reaches the chosen target, 9/10 by default; use round limits only when requested. For visual work, preserve, evolve, or explore a deliberate direction instead of reusing a house template.
+name: hardpass
+description: Build, review and repair any deliverable until evidence shows it meets a frozen definition of done. Covers code, interfaces, writing in any language, research, data, documents, slides and media. Use when the user says Hardpass or hardpass, asks to improve, polish, harden, review or verify work, wants a result held to a stated quality bar, or needs proof that something works instead of a claim. Skip trivial edits and quick questions.
+license: CC-BY-4.0 for instructions, MIT for scripts. See LICENSE.
+compatibility: Works without tools. Python 3.10+ enables the bundled verifier; a browser enables rendered review.
+metadata:
+  author: Jeferson Propheta
+  version: "3.0.0"
 ---
 
-# JP Proofcraft
+# Hardpass
 
-Author: **Jeferson Propheta** · Version: **2.2.0** · Invocation: **jp-proofcraft**
+Author: **Jeferson Propheta** · Version: **3.0.0** · Invocation: **hardpass**
 
 Follow the requested working language. Preserve the product locale, identifiers, approved copy and machine formats unless the brief changes them. When no language is specified, use the user’s language or the existing project convention. Produce the requested work, inspect it, repair observed defects, and finish with an honest result. AAA means exceptional fitness and craft within the agreed scope; it is not a certification. A numerical score does not establish popularity, correctness, or human preference by itself.
 
-This is the successor to Gauntlet Loop. Keep one controller and exactly four critic roles. Resolve the invocation through the host's supported mention/command syntax; a skill cannot register a native slash menu by instruction alone.
+Hardpass is the successor to JP Proofcraft and Gauntlet Loop. Keep one controller and exactly four critic roles. Resolve the invocation through the host's supported mention/command syntax; a skill cannot register a native slash menu by instruction alone.
 
 For agent teams, app factories and automated repair, read the [Factory adapter](references/factory-adapter.md). Apply it to substantive engineering, product journeys and release evidence. Skip routine polling and trivial edits unless explicitly requested. Reuse an assigned brief and existing project limits. The loop gives no new authority to spend, delegate, publish or merge.
 
@@ -23,7 +28,7 @@ Read the request, available project/materials, and any checkpoint. Prefill known
 2. **Direction and quality:** AAA craft, the requested locale, and at least 9/10 from every critic are defaults. Any reference, voice, style, or different target? For visual work, preserve an existing system, evolve it, or explore a new direction as appropriate.
 3. **Optional limits and caveats:** Continue until pass by default. Any round/time/cost limit, required format, must-keep, must-include, or must-avoid condition?
 
-Use [intake.md](references/intake.md). A bare invocation needs a goal. **“Use defaults” resolves optional preferences, not missing facts, source material, or decisions that change the outcome.** A marketing request may still need its audience, channel, and intended action; a calculation may need units or the treatment of missing values. Ask one focused question when plausible interpretations would materially change the result. Infer reversible low-impact choices and label assumptions. Do not turn a small task into an interview.
+Use [intake.md](references/intake.md). A bare invocation needs a goal; an attached artifact with “improve this” already is one, so infer the rest from the artifact and start. **“Use defaults” resolves optional preferences, not missing facts, source material, or decisions that change the outcome.** A marketing request may still need its audience, channel, and intended action; a calculation may need units or the treatment of missing values. Ask one focused question when plausible interpretations would materially change the result. Infer reversible low-impact choices and label assumptions. Do not turn a small task into an interview.
 
 Once the brief is sufficient, summarize it briefly and execute without another confirmation. Continue repairs without per-round permission. Ask again only for a material missing input, contradiction, or missing authorization. In noninteractive work, report a genuinely missing essential as BLOCKED instead of inventing it.
 
@@ -52,8 +57,9 @@ For public-facing work, separate the deliverable from the run report. The artifa
 
 Resolve editing, execution, research, rendering, listening, and independent review capabilities once. Use the existing stack. Read only relevant references:
 
-- [craft.md](references/craft.md): Emil/Apple, Unslop, Humanizer, and contextual craft.
+- [craft.md](references/craft.md): Emil/Apple, Unslop, Humanizer, writing direction, any-language work, and contextual craft.
 - [engineering.md](references/engineering.md): Ponytail principles, diagnosis before repair, and behavioral evidence for code.
+- [code-quality.md](references/code-quality.md): what a code change leaves behind, and the silenced-check guard.
 - [integrations.md](references/integrations.md): selective Agent-Reach, render capture, design lint, security audit, Hallmark, Hairline, Anatomy, and Caveman adaptation.
 - [visual-direction.md](references/visual-direction.md): only for new or changed visual surfaces.
 - [rubric.md](references/rubric.md): scoring and review discipline before the first review.
@@ -139,7 +145,7 @@ Lead with the actual deliverable. Use a compact receipt by default: status, four
 
 Separately report **PASS**, **ROUND_LIMIT**, **TIME_LIMIT**, **COST_LIMIT**, **BLOCKED**, **STALLED**, or **STOPPED**; actual rounds and elapsed time; four scores; per-deliverable completion; checks; and specific remaining gaps. Do not claim independent review, listening, real-world effectiveness, originality, or tool execution without evidence. A process pass is not an external benchmark.
 
-Keep private state in `.proofcraft/<run-id>/`: brief/contract, direction when relevant, immutable reports/evidence, best candidate, blocker, and next action. Resume older `.gauntlet/` runs when deliberately migrating; never restart intake solely because the brand changed. Revalidate affected dependencies. Keep credentials and sensitive data out of checkpoints and public examples.
+Keep private state in `.hardpass/<run-id>/`: brief/contract, direction when relevant, immutable reports/evidence, best candidate, blocker, and next action. Resume older `.proofcraft/` and `.gauntlet/` runs when deliberately migrating; never restart intake solely because the brand changed. Revalidate affected dependencies. Keep credentials and sensitive data out of checkpoints and public examples.
 
 Use [gate.py](scripts/gate.py) with Python 3.10+ when available. It checks the recorded acceptance contract, arithmetic, declared files, evidence kinds/coverage, findings, round limits, and measured budget records. Older schema-1 and schema-2 reports remain readable with explicit limitations warnings. Without Python, apply the same rule explicitly and disclose that the deterministic verifier did not run.
 

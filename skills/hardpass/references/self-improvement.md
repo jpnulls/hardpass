@@ -12,7 +12,7 @@ The third row makes the process recursive. It has no exemption: a change to how 
 
 ## 1. Record a lesson when a run exposes one
 
-Append one JSON line to `.proofcraft/lessons.jsonl` only for these outcomes:
+Append one JSON line to `.hardpass/lessons.jsonl` only for these outcomes:
 
 | `kind` | Record when |
 | --- | --- |
@@ -49,7 +49,7 @@ Stop after two rejected edits for the same lesson and report the evidence. A cyc
 
 ## Sources and scope
 
-Original JP Proofcraft procedure. It extends the existing self-maintenance rule in `SKILL.md` and has not been run end to end with a model.
+Original Hardpass procedure. It extends the existing self-maintenance rule in `SKILL.md` and has not been run end to end with a model.
 
 - [Anthropic skill-creator](https://github.com/anthropics/skills/blob/main/skills/skill-creator/SKILL.md): baseline comparisons and measured iterations on a skill.
 - [Superpowers writing-skills](https://github.com/obra/superpowers/blob/main/skills/writing-skills/SKILL.md): observe the failure without the change before writing the change.

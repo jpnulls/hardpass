@@ -1,4 +1,4 @@
-# Proofcraft evidence protocol
+# Hardpass evidence protocol
 
 ## Contents
 
@@ -10,7 +10,7 @@
 
 ## 1. Contract and checkpoint
 
-Use `.proofcraft/<run-id>/` for new runs. Resume an existing `.gauntlet/<run-id>/` checkpoint as migration compatibility; do not duplicate or relabel its history merely because the skill was renamed. Keep evidence private unless deliberately sanitized for sharing.
+Use `.hardpass/<run-id>/` for new runs. Resume an existing `.proofcraft/<run-id>/` or `.gauntlet/<run-id>/` checkpoint as migration compatibility; do not duplicate or relabel its history merely because the skill was renamed. Keep evidence private unless deliberately sanitized for sharing.
 
 Resolve the brief through the wizard, choose the relevant [task profile](task-profiles.md), and customize [the example contract](../assets/contract.example.json) before building. The example is a hypothetical rendered interface, not a universal task specification or evidence of success. Preserve `max_rounds: null` unless the user explicitly chooses a cap. Keep the configured score threshold fixed.
 
@@ -31,24 +31,24 @@ Before optional reads or research, retain the earliest observable start (or a tr
 Python **3.10+**, standard library only. Resolve `SKILL_DIR` to the installed skill and `PROJECT_DIR` to the artifact/evidence root. Manifest paths are canonical relative POSIX file paths under that root. Replace the following example paths with real files:
 
 ```bash
-python3 "$SKILL_DIR/scripts/gate.py" contract-hash "$PROJECT_DIR/.proofcraft/run/contract.json"
+python3 "$SKILL_DIR/scripts/gate.py" contract-hash "$PROJECT_DIR/.hardpass/run/contract.json"
 
 python3 "$SKILL_DIR/scripts/gate.py" snapshot \
   --root "$PROJECT_DIR" \
   --paths src/page.tsx src/theme.css package-lock.json \
-    .proofcraft/run/evidence/mobile.png .proofcraft/run/evidence/desktop.png \
-    .proofcraft/run/evidence/checks.txt \
-  --out "$PROJECT_DIR/.proofcraft/run/snapshot-1.json"
+    .hardpass/run/evidence/mobile.png .hardpass/run/evidence/desktop.png \
+    .hardpass/run/evidence/checks.txt \
+  --out "$PROJECT_DIR/.hardpass/run/snapshot-1.json"
 
 python3 "$SKILL_DIR/scripts/gate.py" new-report \
-  --contract "$PROJECT_DIR/.proofcraft/run/contract.json" \
-  --snapshot "$PROJECT_DIR/.proofcraft/run/snapshot-1.json" \
-  --round 1 --out "$PROJECT_DIR/.proofcraft/run/review-1.json"
+  --contract "$PROJECT_DIR/.hardpass/run/contract.json" \
+  --snapshot "$PROJECT_DIR/.hardpass/run/snapshot-1.json" \
+  --round 1 --out "$PROJECT_DIR/.hardpass/run/review-1.json"
 
 python3 "$SKILL_DIR/scripts/gate.py" check \
   --root "$PROJECT_DIR" \
-  --contract "$PROJECT_DIR/.proofcraft/run/contract.json" \
-  --report "$PROJECT_DIR/.proofcraft/run/review-1.json"
+  --contract "$PROJECT_DIR/.hardpass/run/contract.json" \
+  --report "$PROJECT_DIR/.hardpass/run/review-1.json"
 ```
 
 Generated reports have null scores, unverified checks, empty coverage references, and unknown time/cost. Populate them from actual reviews and measurements. The `check` command is read-only: it validates declared bytes, references, arithmetic, coverage, captured receipts, and recorded budgets. `run-check` explicitly executes a frozen command as described below. Neither command runs a review model or establishes that a semantic observation is truthful.
@@ -57,19 +57,19 @@ Hash relevant artifact inputs and evidence; exclude mutable reports and state. F
 
 ### Bound reviews
 
-For a new delegated review, use the example contract with `"bind_reviews": true` and JP Proofcraft 2.2.0 or newer on the controller. Older verifiers do not enforce this field. Leaving it out preserves the existing report format. Do not add bindings to an old verdict after the fact.
+For a new delegated review, use the example contract with `"bind_reviews": true` and Hardpass 3.0.0 or newer on the controller (JP Proofcraft 2.2.0 introduced the field). Older verifiers do not enforce this field. Leaving it out preserves the existing report format. Do not add bindings to an old verdict after the fact.
 
-After freezing the snapshot and creating the report, prepare one assignment per role. Save a JSON object mapping evidence IDs to their records in `evidence-1.json` and use the identical object for the report’s `evidence`. For example, `{"mobile":{"path":".proofcraft/run/evidence/mobile.png","kind":"screenshot"}}` describes a single entry. Include every other source, check receipt and evidence record you intend to cite. Freeze this map before dispatch. The paths below refer to the same files as the preceding example.
+After freezing the snapshot and creating the report, prepare one assignment per role. Save a JSON object mapping evidence IDs to their records in `evidence-1.json` and use the identical object for the report’s `evidence`. For example, `{"mobile":{"path":".hardpass/run/evidence/mobile.png","kind":"screenshot"}}` describes a single entry. Include every other source, check receipt and evidence record you intend to cite. Freeze this map before dispatch. The paths below refer to the same files as the preceding example.
 
 ```bash
 for role in design content language visual_qa
 do
   python3 "$SKILL_DIR/scripts/gate.py" critic-packet \
-    --contract "$PROJECT_DIR/.proofcraft/run/contract.json" \
-    --snapshot "$PROJECT_DIR/.proofcraft/run/snapshot-1.json" \
-    --evidence "$PROJECT_DIR/.proofcraft/run/evidence-1.json" \
+    --contract "$PROJECT_DIR/.hardpass/run/contract.json" \
+    --snapshot "$PROJECT_DIR/.hardpass/run/snapshot-1.json" \
+    --evidence "$PROJECT_DIR/.hardpass/run/evidence-1.json" \
     --round 1 --role "$role" \
-    --out "$PROJECT_DIR/.proofcraft/run/$role-1.json" || exit 1
+    --out "$PROJECT_DIR/.hardpass/run/$role-1.json" || exit 1
 done
 ```
 
@@ -139,8 +139,8 @@ Create the output parent directory, then capture an attempt:
 ```bash
 python3 "$SKILL_DIR/scripts/gate.py" run-check \
   --root "$PROJECT_DIR" \
-  --contract "$PROJECT_DIR/.proofcraft/run/contract.json" \
-  --check parser_behavior --out .proofcraft/run/parser-1.json
+  --contract "$PROJECT_DIR/.hardpass/run/contract.json" \
+  --check parser_behavior --out .hardpass/run/parser-1.json
 ```
 
 `--out` is relative to the root. It creates three exclusive files: the JSON receipt, `.stdout`, and `.stderr`. If any already exists, the command does not run. Retry with another path; never overwrite a failed attempt. Missing inputs or invalid paths fail before execution. A completed attempt records the frozen command/spec hash, run/check IDs, UTC start, elapsed capture window, exit code, timeout/launch error, and hashes of both complete byte logs and every declared input before/after execution. Duration includes capture setup and cleanup through post-hashing, sampled before the final receipt write; it is not total workflow time.
@@ -164,7 +164,7 @@ The field is optional and needs schema 3. Each key names a `command_checks` entr
 
 Add the red receipt to the evidence map as `test` or `trace` and snapshot it with both logs. The gate accepts it only when it carries the same run, check and frozen command specification as the passing receipt, ended as `failed` by exit code, and recorded differing bytes in at least one input under test and in no other declared input. A timeout, launch error, input mutation, passing attempt, a failure on the candidate's own inputs, or a changed test file blocks acceptance. The result adds `sensitivity: {check: {failed_on_differing_inputs, differing_inputs}}`, and a `red_receipt` on an unlisted check produces a warning.
 
-`failed_on_differing_inputs` records that such an attempt exists. It is not a verdict on the cause. The gate cannot see why a command failed: a missing import, an undeclared file or the inherited environment can fail a command regardless of the input under test. Read the red log; the reviewer decides whether the command failed for the intended reason. One known-bad case shows that the check can fail, not that it catches every wrong result. A verifier older than this field ignores it without warning, so confirm that the result contains the `sensitivity` object before relying on it.
+`failed_on_differing_inputs` records that such an attempt exists. It is not a verdict on the cause. The gate cannot see why a command failed: a missing import, an undeclared file or the inherited environment can fail a command regardless of the input under test. Read the red log; the reviewer decides whether the command failed for the intended reason. One known-bad case shows that the check can fail, not that it catches every wrong result. A verifier older than Hardpass 3.0.0 ignores this field without warning, so confirm that the result contains the `sensitivity` object before relying on it.
 
 ## 4. Freshness and reuse
 

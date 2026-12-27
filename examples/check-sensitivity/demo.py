@@ -7,7 +7,7 @@ import sys
 import tempfile
 
 REPO = Path(__file__).resolve().parents[2]
-SKILL = REPO / "skills" / "jp-proofcraft"
+SKILL = REPO / "skills" / "hardpass"
 GATE = SKILL / "scripts" / "gate.py"
 FIXED = '''def parse_delay(value):
     """Return a configured delay in seconds."""

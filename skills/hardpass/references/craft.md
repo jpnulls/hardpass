@@ -1,6 +1,6 @@
 # Contextual craft lenses
 
-Apply these lenses inside the active Proofcraft round. Reuse its brief, scope, evidence and repair queue. Do not start another intake, approval sequence or revision loop. Preserve the user's brand, factual constraints and explicit caveats.
+Apply these lenses inside the active Hardpass round. Reuse its brief, scope, evidence and repair queue. Do not start another intake, approval sequence or revision loop. Preserve the user's brand, factual constraints and explicit caveats.
 
 AAA is a demanding craft target, not a certification. Judge fitness for the intended audience and task, not the amount of decoration. Select a profile from [task-profiles.md](task-profiles.md) first. These lenses support its outcome; they do not turn every task into visual design.
 
@@ -9,8 +9,9 @@ For code, Design concerns architecture and behavior; for research it concerns re
 ## Design
 
 - Establish a product-specific visual idea: deliberate composition, a coherent type hierarchy, spacing rhythm, useful density and imagery with a reason to exist. Identify a recognizable detail that belongs to this product. Generic gradients, identical card grids and decorative badges do not establish identity. Existing good design needs targeted refinement, not automatic replacement. [Unslop]
-- Make cinematic treatment conditional on the task. Framing, pacing, lighting and transitions can create character without mandatory video, 3D or a prolonged entrance. Frequent work should stay immediate. Effects must earn their rendering cost and preserve usability. This is Proofcraft's interpretation of the requested aesthetic.
+- Make cinematic treatment conditional on the task. Framing, pacing, lighting and transitions can create character without mandatory video, 3D or a prolonged entrance. Frequent work should stay immediate. Effects must earn their rendering cost and preserve usability. This is Hardpass's interpretation of the requested aesthetic.
 - Give motion a purpose; reduce it for repeated actions. Check press feedback, anchored popovers, coherent easing and transitions that preserve context. Prefer explicit animated properties over indiscriminate transitions. [Emil]
+- Emil's interaction craft and his reading of Apple's fluid-interface principles are the default frame for how an interface should feel. They do not fix how it looks: direction still comes from the subject, and another frame can replace them when the brief or the brand calls for it.
 - Gesture-driven movement should track input, preserve momentum where appropriate and allow interruption or reversal. Avoid blocking input while an animation finishes. Offer a meaningful reduced-motion experience. [Apple design]
 
 ## Content
@@ -32,6 +33,20 @@ For code, Design concerns architecture and behavior; for research it concerns re
 - After rewriting, compare names, quantities, dates, qualifications, quotations, citations and claim strength with the source. Do not manufacture memories, emotions, firsthand experience or authority to make prose feel human. Avoid promises about AI-detector results. [Humanizer]
 - Anchor findings to exact spans and propose a replacement in the same language. Do not penalize isolated vocabulary mechanically or turn every passage into the same restrained voice. Check spelling, punctuation, units, and terminology for the specified locale.
 
+### Writing direction
+
+Removing machine phrasing makes weak text clean. It does not make it good. Before rewriting, decide what the piece is for and record a short signature in the run checkpoint: the reader, the one thing they should take away, the angle, the order of ideas, the register, and the proof the text can honestly use.
+
+Use the same three modes as visual work. **Preserve** an author's voice and repair what fails. **Evolve** a draft by keeping its claims and voice while changing structure and emphasis. **Explore** when the text is new or the user wants a different take: consider two or three angles in one planning pass, such as leading with the reader's cost, with one concrete scene from the supplied facts, or with the result, then choose one and write once.
+
+Rebuild before polishing. Put what the reader gains or risks first. Replace each general claim with the specific fact behind it, or cut it. Give one idea per paragraph and let sentence length follow the content. End on the action or the consequence, not a summary. When the supplied facts cannot support a stronger text, say which fact is missing instead of inventing one.
+
+Two requests for the same kind of text should not converge on one house voice. When earlier outputs for the project are accessible, compare the opening move, structure and rhythm, and change them when the repetition has no reason. Record `comparison: unavailable` when there is nothing to compare.
+
+### Any language
+
+Work in the artifact's language. Judge naturalness by that language's own conventions for punctuation, formality, idiom, number and date formats, and regional variant, and name the variant in the brief when it matters. Do not write English and translate, and do not import English patterns such as title case, em-dash rhythm or direct-address openers into a language that does not use them. The signs of machine text differ by language; derive them from fluent writing in the target language, not from an English list. Critics review the text in its own language and may report in the working language. Keep names, quotations, legal terms and code identifiers as supplied. If no reviewer fluent in the language is available, record that limit; a back-translation shows meaning, not naturalness.
+
 ## Visual QA
 
 - Inspect the rendered artifact at the agreed viewport sizes. Associate evidence with the candidate revision, route or page, viewport and interaction state. Source inspection alone cannot establish visual correctness.
@@ -47,7 +62,7 @@ Inspect actual playback. When speech intelligibility or musical fit matters, req
 
 ## Sources and credit
 
-Original JP Proofcraft synthesis; no upstream workflow is reproduced.
+Original Hardpass synthesis; no upstream workflow is reproduced.
 
 - [Emil / Apple design](https://github.com/emilkowalski/skills): Emil Kowalski; [MIT license](https://github.com/emilkowalski/skills/blob/main/LICENSE).
 - [Unslop](https://github.com/heydamir/unslop): Damir Sokolovsky; [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/); selectively summarized above.

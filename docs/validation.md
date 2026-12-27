@@ -1,5 +1,7 @@
 # Validation record
 
+> Hardpass was named JP Proofcraft, and earlier Gauntlet Loop, when the records below were written. The names are kept as recorded.
+
 ## JP Proofcraft 2.2.0 · 2026-12-27 (America/Sao_Paulo)
 
 The [paired comparison and reproduction steps](../examples/review-integrity-2.2/README.md) cover eight synthetic verifier cases and two assignment layouts. Both versions accepted the complete control. With bound reviews enabled, 2.2.0 caught seven of seven deliberately flawed records, up from three. Sending role-specific descriptions removed 4,979 bytes from the four assignments in this fixture. The measurements cover review integrity and dispatch size. Earlier evaluations below address other questions.
@@ -20,7 +22,7 @@ Schema 3 requires `criterion_observations` and an explicit `command_checks` map.
 
 The workflow now challenges whether a plausible wrong result could satisfy its acceptance checks, exercises a meaningful known-bad case where applicable, and keeps this work inside the existing critics. It also requires an early observable timing marker and a frozen old controller/rubric/verifier during self-maintenance. These instructions improve the stated method; their practical effect must be judged from executed trials.
 
-`check` is read-only; `run-check` executes a command with existing host authority. Capture is not a sandbox or authenticated attestation. The mechanism cannot establish completeness of declared dependencies, truth of observations, reviewer independence or aesthetic quality. Command duration is not total workflow time. The [protocol](../skills/jp-proofcraft/references/protocol.md) documents these boundaries and older-schema warnings.
+`check` is read-only; `run-check` executes a command with existing host authority. Capture is not a sandbox or authenticated attestation. The mechanism cannot establish completeness of declared dependencies, truth of observations, reviewer independence or aesthetic quality. Command duration is not total workflow time. The [protocol](../skills/hardpass/references/protocol.md) documents these boundaries and older-schema warnings.
 
 The campaign is the source for candidate backend behavior, test results and completion status. No speedup, universal quality improvement or cross-host compatibility conclusion follows from the baseline or implementation alone. Earlier records below remain unchanged.
 

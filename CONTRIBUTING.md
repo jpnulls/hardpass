@@ -4,7 +4,7 @@ Useful contributions include reproducible failures, clear examples, stronger evi
 
 ## Report a problem
 
-Use the [issue forms](https://github.com/jpnulls/gauntlet-loop/issues/new/choose). Include the skill version or commit, agent and model, available tools, chosen budget, expected behavior, and what happened. A small sanitized reproduction is more useful than an entire conversation.
+Use the [issue forms](https://github.com/jpnulls/hardpass/issues/new/choose). Include the skill version or commit, agent and model, available tools, chosen budget, expected behavior, and what happened. A small sanitized reproduction is more useful than an entire conversation.
 
 Remove credentials, private customer material, and sensitive production data. Share only files and screenshots you are allowed to publish.
 
@@ -15,8 +15,8 @@ Keep the change focused and explain the problem it solves. Preserve the four cri
 For instructions and documentation, check that examples match the current behavior and links resolve. For the visual guide, check a narrow and wide viewport, keyboard access, and every changed control. For changes to the verifier or report format, run:
 
 ```bash
-python3 skills/jp-proofcraft/scripts/test_gate.py
-python3 skills/jp-proofcraft/scripts/gate.py contract-hash skills/jp-proofcraft/assets/contract.example.json
+python3 skills/hardpass/scripts/test_gate.py
+python3 skills/hardpass/scripts/gate.py contract-hash skills/hardpass/assets/contract.example.json
 ```
 
 Add a meaningful regression test when a behavior change needs one. State what you verified and anything you could not check. A prose-only edit does not need an unrelated test suite.

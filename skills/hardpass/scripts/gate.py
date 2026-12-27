@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # Copyright (c) 2026 Jeferson Propheta. SPDX-License-Identifier: MIT
-"""Verify Proofcraft acceptance or capture a declared executable check.
+"""Verify Hardpass acceptance or capture a declared executable check.
 
 Snapshot IDs hash canonical {"files": {relative_path: sha256, ...}}. Contract
 hashes cover the complete canonical JSON object. Exit: 0 PASS, 1 nonpass,

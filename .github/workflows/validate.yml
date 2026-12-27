@@ -1,4 +1,4 @@
-name: Validate JP Proofcraft
+name: Validate Hardpass
 
 on:
   push:
@@ -18,8 +18,8 @@ jobs:
         with:
           persist-credentials: false
       - name: Test evidence and acceptance rules
-        run: python3 -m unittest discover -s skills/jp-proofcraft/scripts -p 'test_*.py' -v
+        run: python3 -m unittest discover -s skills/hardpass/scripts -p 'test_*.py' -v
       - name: Replay the check-sensitivity example
         run: python3 examples/check-sensitivity/demo.py
       - name: Validate the example contract
-        run: python3 skills/jp-proofcraft/scripts/gate.py contract-hash skills/jp-proofcraft/assets/contract.example.json
+        run: python3 skills/hardpass/scripts/gate.py contract-hash skills/hardpass/assets/contract.example.json

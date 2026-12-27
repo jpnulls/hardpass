@@ -1,6 +1,6 @@
 # Setup wizard and defaults
 
-Use one short question batch, with supplied answers already filled in. Native questions are optional; plain chat must work. A bare JP Proofcraft invocation starts the wizard, not an invented task. Start timing before reading/setup. Use the requested language for the discussion. Record the product locale separately and preserve it unless a change is requested.
+Use one short question batch, with supplied answers already filled in. Native questions are optional; plain chat must work. A bare Hardpass invocation starts the wizard, not an invented task. Start timing before reading/setup. Use the requested language for the discussion. Record the product locale separately and preserve it unless a change is requested.
 
 ## Three groups
 
@@ -11,6 +11,12 @@ Use one short question batch, with supplied answers already filled in. Native qu
 > **3. Optional limits and caveats:** Continue until all four critics pass by default. For a shorter run, choose 1, 2, or another number of rounds, or add a time/cost limit. What must be preserved, included, or avoided?
 
 Show only unresolved questions. Keep free-text answers possible. “Use defaults” accepts optional settings; it does not supply unknown facts or essential inputs. When the objective and material task inputs are sufficient, summarize and start without a separate approval. Do not ask for another round's permission.
+
+## One-line improvement
+
+“Improve this”, with an artifact attached or in the project, is a complete request. Do not ask who it is for when the artifact answers that. Read the audience, purpose, channel, language and constraints from the artifact and its surroundings, record them as assumptions, and start. Keep its facts, names, numbers, links, locale and anything the user marked to keep. Ask one question only when two readings would produce different deliverables and the artifact gives no way to choose.
+
+Deliver the improved artifact first, then at most five lines: the assumptions made, the three changes that matter most with the reason for each, and anything the work could not verify. Offer the previous version for comparison instead of pasting both.
 
 ## Material-input check
 

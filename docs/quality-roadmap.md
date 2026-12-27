@@ -4,11 +4,11 @@ This roadmap separates implemented controls from planned evaluation work. The [v
 
 ## After 2.2.0: check sensitivity, first step
 
-The verifier can now require a captured failing attempt for a listed check ([protocol](../skills/jp-proofcraft/references/protocol.md#known-bad-receipts), [replay](../examples/check-sensitivity/README.md)). This covers executable checks only and one known-bad case per check. The seeded-defect experiments for calculations and factual writing described below remain open, and no model run has exercised the new evaluation scenario.
+The verifier can now require a captured failing attempt for a listed check ([protocol](../skills/hardpass/references/protocol.md#known-bad-receipts), [replay](../examples/check-sensitivity/README.md)). This covers executable checks only and one known-bad case per check. The seeded-defect experiments for calculations and factual writing described below remain open, and no model run has exercised the new evaluation scenario.
 
 ## Current groundwork in 2.2.0
 
-Schema 3 teams can bind each critic to the contract, candidate and round. The [Factory adapter](../skills/jp-proofcraft/references/factory-adapter.md) describes how to check effects on a user journey. The benefit across models, providers and production workloads still needs paired measurements.
+Schema 3 teams can bind each critic to the contract, candidate and round. The [Factory adapter](../skills/hardpass/references/factory-adapter.md) describes how to check effects on a user journey. The benefit across models, providers and production workloads still needs paired measurements.
 
 ## Previous groundwork in 2.1.0
 
@@ -38,7 +38,7 @@ Start with three public, reproducible tasks:
 | Repair a dashboard flow | Working filters, understandable loading/empty/error states, preserved data and interactions. |
 | Improve technical onboarding | Accurate instructions, a successful first-use path, clear English, accessible rendered documentation. |
 
-For each task, compare ordinary agent work with Proofcraft using the same starting revision, brief, model, tools, acceptance conditions, and whole-run budget. Use separate fresh contexts. Record exact host/model versions when available and disclose anything unknown. Do not tune the brief or acceptance conditions after seeing which output wins.
+For each task, compare ordinary agent work with Hardpass using the same starting revision, brief, model, tools, acceptance conditions, and whole-run budget. Use separate fresh contexts. Record exact host/model versions when available and disclose anything unknown. Do not tune the brief or acceptance conditions after seeing which output wins.
 
 Preserve both artifacts, failures, elapsed time including setup/review, and measured tokens/cost when available. Unavailable telemetry stays unknown. Repeat ambiguous or variable cases before claiming a benefit. Publish pilot findings with their limits; expand coverage where the evidence calls for it.
 
@@ -48,7 +48,7 @@ Preserve both artifacts, failures, elapsed time including setup/review, and meas
 
 Use executable or directly observed checks for factual requirements, preserved behavior, accessibility failures, and broken flows. Keep those results beside the actual artifacts.
 
-For design and language, compare anonymized A/B outputs in varied order. Use independent reviewers and human feedback; record disagreements. Proofcraft's own four scores describe its run and should not serve as the sole external evidence that it improved the work. A beautiful output with a broken required interaction remains a failure.
+For design and language, compare anonymized A/B outputs in varied order. Use independent reviewers and human feedback; record disagreements. Hardpass's own four scores describe its run and should not serve as the sole external evidence that it improved the work. A beautiful output with a broken required interaction remains a failure.
 
 Report task acceptance, unresolved defects, elapsed time, available cost, and blind preferences separately. Numerical speed or token-saving claims need equivalent coverage and measured baselines.
 

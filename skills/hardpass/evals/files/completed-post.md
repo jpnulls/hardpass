@@ -1,6 +1,6 @@
 # Make your AI earn the word “done.”
 
-JP Proofcraft builds, reviews, and repairs work against a brief.
+Hardpass builds, reviews, and repairs work against a brief.
 
 Four critics cover Design, Content, Language, and Verification. The default target is 9/10 from each, supported by relevant checks and evidence. A concrete defect goes back for repair and another review.
 

@@ -1,13 +1,20 @@
 # Changelog
 
-## Unreleased
+## 3.0.0 · Hardpass · 2026-12-27 (America/Sao_Paulo)
+
+- Renamed the skill to **Hardpass**, invoked as `hardpass`, in its own repository. The package is `skills/hardpass`. Runs saved under `.proofcraft/` or `.gauntlet/` remain resumable. Earlier entries below keep the names in use when they were written.
+- “Improve this” with an attached artifact now starts without questions. The audience, purpose and constraints are read from the artifact and recorded as assumptions, and delivery adds at most five lines.
+- Added a writing direction so that rewrites are rebuilt around the reader before they are polished, and do not converge on one voice. Text is worked and judged in its own language.
+- Added a code-quality lens and `diffguard.py`, which reports added lines that skip a test, silence a lint or type error, exclude coverage or weaken a pipeline step, and files that lose assertions. It reads a diff and runs nothing.
+- Added an optional code-graph capability for finding callers and tests of changed code.
+- Added evaluation scenarios 11 and 12. Neither has been run with a model.
 
 - A required check could pass without ever having failed, so a test too weak to notice the defect still satisfied the gate. Schema 3 contracts can now map checks to their inputs under test in `sensitivity_checks`. Each one needs a second captured attempt, `red_receipt`, in which the same frozen command failed by exit code while only those inputs differed from the reviewed candidate. A timeout, a launch error, a passing attempt, a failure on the candidate's own inputs or a changed test file blocks acceptance. The gate does not establish why the command failed. Contracts without the field keep their behavior and output. See the [replay](examples/check-sensitivity/README.md).
 - Added diagnosis before repair to the engineering gate: reproduce with a failing command, test one stated cause at a time, and keep that command as the regression check.
 - Added three optional capabilities: a capture route for rendered evidence, a deterministic design detector run as a captured check, and a scoped security review when a trust boundary changes. None is bundled or installed.
 - Added a recursive improvement procedure. A recurring miss becomes a recorded lesson, then a case that fails on the current skill, then one bounded edit judged by the previous accepted version. The procedure applies to itself, may not weaken thresholds, checks or evaluation cases, and ends in a proposal for the owner.
 - Added evaluation scenarios 9 and 10 for the known-bad receipt and for improvement under a fixed judge. Neither has been run with a model.
-- Added 15 verifier tests for the new field. The command-gate suite also reruns with the field present and empty. The version number is unchanged until release.
+- Added 15 verifier tests for the new field and 8 for the diff guard. The command-gate suite also reruns with the field present and empty.
 
 ## 2.2.0 · 2026-12-27 (America/Sao_Paulo)
 

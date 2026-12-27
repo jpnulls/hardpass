@@ -31,7 +31,7 @@ Each row below contains exactly five suggested criterion IDs. Give each a concre
 
 ## 2. Code, backend, and automation
 
-**Essential inputs:** Required behavior, existing interfaces and callers, inputs/outputs, runtime, relevant invariants and failure conditions. Read [engineering.md](engineering.md). Do not add an application framework or UI to make nonvisual work reviewable.
+**Essential inputs:** Required behavior, existing interfaces and callers, inputs/outputs, runtime, relevant invariants and failure conditions. Read [engineering.md](engineering.md) and, for the quality of the change itself, [code-quality.md](code-quality.md). Do not add an application framework or UI to make nonvisual work reviewable.
 
 | Role | Five suggested criteria |
 | --- | --- |

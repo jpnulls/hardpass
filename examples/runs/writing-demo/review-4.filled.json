@@ -1,0 +1,392 @@
+{
+ "schema_version": 3,
+ "round": 4,
+ "contract_hash": "9c0c2826783613f73a5399288083e643bd14c4b03a33fd20ae01f75fef72b137",
+ "snapshot": {
+  "id": "f9fa21a2520299bf2000ff99451ef7cb55ae866316aadcf77b7468573a836a42",
+  "files": {
+   "examples/demos/writing/aviso-after.txt": "bc02ea9926b64f74dd1339617a29a95436fdbb8db60307a6c1b91b7bcf841b7c",
+   "examples/demos/writing/aviso-before.txt": "11cc2c8bc7f619cef3c21bbd7aac562c291ceb3ce9d07bce0769ad949e2de01d",
+   "examples/demos/writing/release-note-after.md": "5a0c53fedaf2cd4e12e0156daa1a9aea498c8861bfbb1026aaecd34f50faf5eb",
+   "examples/demos/writing/release-note-before.md": "34fd55b618dcdf395fa7726e55d90c3c0af0ee16aaafe6593caeaf5ef9c87423",
+   "examples/demos/writing/release-note-facts.json": "cc00083e3fe5abd958fb66a3f1168e59b775bb07e29e9a0bfa2263dc13407608"
+  }
+ },
+ "evidence": {
+  "en-after": {
+   "path": "examples/demos/writing/release-note-after.md",
+   "kind": "source"
+  },
+  "en-before": {
+   "path": "examples/demos/writing/release-note-before.md",
+   "kind": "source"
+  },
+  "en-facts": {
+   "path": "examples/demos/writing/release-note-facts.json",
+   "kind": "source"
+  },
+  "pt-after": {
+   "path": "examples/demos/writing/aviso-after.txt",
+   "kind": "source"
+  },
+  "pt-before": {
+   "path": "examples/demos/writing/aviso-before.txt",
+   "kind": "source"
+  }
+ },
+ "critics": [
+  {
+   "role": "design",
+   "snapshot_id": "f9fa21a2520299bf2000ff99451ef7cb55ae866316aadcf77b7468573a836a42",
+   "review": "full",
+   "criteria": [
+    {
+     "id": "audience_fit",
+     "points": 2,
+     "evidence": [
+      "en-after",
+      "en-before",
+      "en-facts",
+      "pt-after",
+      "pt-before"
+     ],
+     "reason": "The release note (lines 1-3) speaks to an existing user with the exact key names and the startup failure; the notice is 36 words against 88, drops the formal preamble and reads as natural pt-BR for a lobby board, keeping date, hours, block, service elevator and ramal 9."
+    },
+    {
+     "id": "opening",
+     "points": 2,
+     "evidence": [
+      "en-after",
+      "pt-after",
+      "en-before",
+      "pt-before"
+     ],
+     "reason": "release-note-after.md lines 1 and 3 put the rename before anything else, and aviso-after.txt line 1 states block, loss of elevators, date and hours, where both before texts opened with ceremony."
+    },
+    {
+     "id": "hierarchy",
+     "points": 2,
+     "evidence": [
+      "en-after",
+      "pt-after",
+      "en-facts"
+     ],
+     "reason": "The note runs required action and consequence, then speed and crash fix, then the unspecified remainder; the notice runs outage, accessibility alternative with ramal 9, reason, signature."
+    },
+    {
+     "id": "pacing",
+     "points": 1.5,
+     "evidence": [
+      "en-after",
+      "pt-after"
+     ],
+     "reason": "The notice has no delay, but release-note-after.md repeats itself: 'Also in 2.4:' (line 5) is echoed by '2.4 also includes' (line 10), and line 7 reads 'Faster sync ... files sync'."
+    },
+    {
+     "id": "distinctness",
+     "points": 2,
+     "evidence": [
+      "en-after",
+      "pt-after"
+     ],
+     "reason": "The note is Markdown with a heading, bold instruction, code spans and bullets; the notice is plain short paragraphs in neighborly Portuguese with a signature, so the shared lead-with-consequence order does not read as one house template."
+    }
+   ],
+   "findings": [
+    {
+     "severity": "minor",
+     "location": "examples/demos/writing/release-note-after.md lines 5, 7 and 10",
+     "problem": "Redundant wording: 'Also in 2.4:' is followed by '2.4 also includes', and the first bullet says 'sync' twice ('Faster sync ...: 10,000 files sync in').",
+     "criteria": [
+      "pacing"
+     ],
+     "user_impact": "A reader scanning the note rereads the same framing and the list and trailing paragraph look like two competing 'also' sections.",
+     "repair_check": "'also' introduces the remaining changes only once, and the first bullet states 'sync' once while keeping 10,000 files, 1.2 s, 3.1 s, 2.3 and the benchmark qualifier."
+    },
+    {
+     "severity": "minor",
+     "location": "examples/demos/writing/aviso-after.txt line 3",
+     "problem": "Optional refinement: the extension to call sits at the very end of a single long sentence, so it is the last thing a standing reader reaches.",
+     "criteria": [
+      "pacing"
+     ],
+     "user_impact": "A resident needing the service elevator has to read the whole line to find 'ramal 9'.",
+     "repair_check": "The instruction to call ramal 9 is visible as its own short sentence or line, with bloco A and reduced mobility unchanged."
+    }
+   ],
+   "contract_hash": "9c0c2826783613f73a5399288083e643bd14c4b03a33fd20ae01f75fef72b137",
+   "round": 4,
+   "evidence_hash": "aafc5cecd9f142223d13b5607a2455f9ae5732984a392c377cc6962d4edd2686"
+  },
+  {
+   "role": "content",
+   "snapshot_id": "f9fa21a2520299bf2000ff99451ef7cb55ae866316aadcf77b7468573a836a42",
+   "review": "full",
+   "criteria": [
+    {
+     "id": "problem",
+     "points": 2,
+     "evidence": [
+      "en-after",
+      "pt-after"
+     ],
+     "reason": "The release note states in the title and line 3 that `interval` must become `poll_interval` or 2.4 will not start; the notice title says bloco B has no elevators on 14/01/2027, 8h to 12h."
+    },
+    {
+     "id": "benefit",
+     "points": 2,
+     "evidence": [
+      "en-after",
+      "en-facts",
+      "pt-after",
+      "pt-before"
+     ],
+     "reason": "The note gives 10,000 files, 1.2 s vs 3.1 s in 2.3, and #412, all matching the facts file (lines 7-8). The notice keeps the date, hours, blocks and ramal 9 from the before text."
+    },
+    {
+     "id": "evidence",
+     "points": 2,
+     "evidence": [
+      "en-after",
+      "en-before",
+      "en-facts",
+      "pt-after",
+      "pt-before"
+     ],
+     "reason": "Line-by-line check: each statement in both after texts traces to the facts JSON or the before text, and the unsupported 'across the board' was not carried over."
+    },
+    {
+     "id": "primary_action",
+     "points": 2,
+     "evidence": [
+      "en-after",
+      "pt-after"
+     ],
+     "reason": "The note's first body line is a bold rename instruction with both key names. The notice's only action (call the portaria on ramal 9, for reduced mobility) is in line 3."
+    },
+    {
+     "id": "claim_integrity",
+     "points": 2,
+     "evidence": [
+      "en-after",
+      "en-before",
+      "en-facts",
+      "pt-after",
+      "pt-before"
+     ],
+     "reason": "No number, date, key, issue or extension is altered and the omissions are greeting, thanks and sign-off filler; 'other bug fixes and stability improvements' and the pt-BR alternative-elevator condition keep their original strength. The only nuance is the rename timing noted as a minor finding."
+    }
+   ],
+   "findings": [
+    {
+     "severity": "minor",
+     "location": "examples/demos/writing/release-note-after.md lines 1 and 3",
+     "problem": "Optional refinement: 'before you upgrade' sets an order the facts do not establish; they say only that 2.4 refuses to start with `interval` present, not that 2.3 accepts `poll_interval`. The brief's success observation asks for this wording, so the score is not lowered.",
+     "criteria": [
+      "claim_integrity"
+     ],
+     "user_impact": "A user who renames the key and restarts 2.3 before upgrading might get behaviour the material does not describe.",
+     "repair_check": "Either the facts confirm 2.3 accepts `poll_interval`, or the note words the step as part of the upgrade (e.g. 'when you upgrade, before starting 2.4')."
+    }
+   ],
+   "contract_hash": "9c0c2826783613f73a5399288083e643bd14c4b03a33fd20ae01f75fef72b137",
+   "round": 4,
+   "evidence_hash": "aafc5cecd9f142223d13b5607a2455f9ae5732984a392c377cc6962d4edd2686"
+  },
+  {
+   "role": "language",
+   "snapshot_id": "f9fa21a2520299bf2000ff99451ef7cb55ae866316aadcf77b7468573a836a42",
+   "review": "full",
+   "criteria": [
+    {
+     "id": "clarity",
+     "points": 2,
+     "evidence": [
+      "en-after",
+      "pt-after"
+     ],
+     "reason": "Every sentence reads on one pass, including the H1 and bold first line of release-note-after.md and, in aviso-after.txt, \"Bloco B sem elevadores em 14/01/2027, das 8h às 12h\"."
+    },
+    {
+     "id": "voice",
+     "points": 2,
+     "evidence": [
+      "en-after",
+      "en-before",
+      "pt-after",
+      "pt-before"
+     ],
+     "reason": "The note reads as a maintainer addressing upgraders. The notice suits a lobby board: \"Moradores com mobilidade reduzida podem usar...\" and the sign-off \"A Administração\" are apt, and \"é só falar com a portaria\" is plain but acceptable for a board or group message."
+    },
+    {
+     "id": "specificity",
+     "points": 1,
+     "evidence": [
+      "en-after",
+      "en-before",
+      "en-facts",
+      "pt-after",
+      "pt-before"
+     ],
+     "reason": "The notice drops the bureaucratic generalities, but release-note-after.md's last paragraph keeps \"2.4 also includes other bug fixes and stability improvements. See the documentation for more details.\", a general claim carried from the before text that release-note-facts.json does not support."
+    },
+    {
+     "id": "naturalness",
+     "points": 1.5,
+     "evidence": [
+      "pt-after",
+      "en-after"
+     ],
+     "reason": "\"em 14/01/2027, das 8h às 12h\" follows pt-BR conventions and no Portuguese span reads as translated English. The English closes on stock release-note filler and repeats \"also\" (\"Also in 2.4:\" then \"2.4 also includes\")."
+    },
+    {
+     "id": "fidelity",
+     "points": 2,
+     "evidence": [
+      "en-after",
+      "en-facts",
+      "pt-after",
+      "pt-before"
+     ],
+     "reason": "`interval`, `poll_interval`, 2.4, 2.3, 10,000, 1.2 s, 3.1 s and #412 match the facts file. The notice keeps 14/01/2027, 8h to 12h, bloco B, the bloco A service elevator, reduced mobility and ramal 9."
+    }
+   ],
+   "findings": [
+    {
+     "severity": "major",
+     "location": "examples/demos/writing/release-note-after.md, last paragraph",
+     "problem": "\"2.4 also includes other bug fixes and stability improvements. See the documentation for more details.\" is the before text's vague claim and boilerplate pointer, not replaced by facts or removed. release-note-facts.json lists only one fix (#412) and no stability change.",
+     "criteria": [
+      "specificity",
+      "naturalness"
+     ],
+     "user_impact": "Upgraders get an unverifiable claim and a pointer with no target, which tells them nothing to do.",
+     "repair_check": "The note contains no unquantified fixes or stability claim absent from release-note-facts.json, and any documentation pointer names what the reader will find there (without inventing a link) or is removed."
+    },
+    {
+     "severity": "minor",
+     "location": "examples/demos/writing/release-note-after.md, first bullet",
+     "problem": "Optional refinement: \"Faster sync in the project benchmark: 10,000 files sync in 1.2 s\" says \"sync\" twice.",
+     "criteria": [
+      "naturalness"
+     ],
+     "user_impact": "Slight redundancy while scanning.",
+     "repair_check": "The bullet states the speed gain once, keeping the benchmark qualifier, 10,000, 1.2 s, 3.1 s and 2.3."
+    }
+   ],
+   "contract_hash": "9c0c2826783613f73a5399288083e643bd14c4b03a33fd20ae01f75fef72b137",
+   "round": 4,
+   "evidence_hash": "aafc5cecd9f142223d13b5607a2455f9ae5732984a392c377cc6962d4edd2686"
+  },
+  {
+   "role": "visual_qa",
+   "snapshot_id": "f9fa21a2520299bf2000ff99451ef7cb55ae866316aadcf77b7468573a836a42",
+   "review": "full",
+   "criteria": [
+    {
+     "id": "format",
+     "points": 2,
+     "evidence": [
+      "en-after",
+      "pt-after"
+     ],
+     "reason": "release-note-after.md renders with markdown-it as one H1, a bold lead, a two-item list and closed code spans (backticks and bold markers paired); aviso-after.txt is plain text in four blank-line-separated blocks with no Markdown syntax or trailing whitespace."
+    },
+    {
+     "id": "facts_check",
+     "points": 2,
+     "evidence": [
+      "en-before",
+      "en-facts",
+      "en-after",
+      "pt-before",
+      "pt-after"
+     ],
+     "reason": "Token check: 2.4, 2.3, 10,000, 1.2 s, 3.1 s, 412 (now '#412'), interval, poll_interval and the refusal to start match en-before/en-facts; 14/01/2027, 8h, 12h, bloco B (capitalised in the title), bloco A service elevator, reduced mobility, portaria, ramal 9 and manutenção preventiva match pt-before. No new numeric value appears in either file."
+    },
+    {
+     "id": "readability",
+     "points": 2,
+     "evidence": [
+      "en-after",
+      "pt-after"
+     ],
+     "reason": "The note is 74 words with the required rename in the title and first body line; the notice is 37 words with block, date and hours in line 1 and the ramal 9 instruction in line 3. The only redundancy seen is 'Also in 2.4:' followed by '2.4 also includes' (en-after lines 5 and 10), an optional polish."
+    },
+    {
+     "id": "consistency",
+     "points": 2,
+     "evidence": [
+      "en-after",
+      "pt-after"
+     ],
+     "reason": "The EN title 'rename one config key before you upgrade' matches the single interval to poll_interval change in line 3; the PT title's block B, date and hours are not contradicted by the body, which gives the block A alternative and the reason."
+    },
+    {
+     "id": "delivery_integrity",
+     "points": 2,
+     "evidence": [
+      "en-before",
+      "en-facts",
+      "en-after",
+      "pt-before",
+      "pt-after"
+     ],
+     "reason": "Both delivered paths decode as UTF-8 with no BOM, CR, replacement or mojibake characters and are NFC; accents in aviso-after.txt (à, ã, ç, é, ó) are intact. Matching against a frozen snapshot hash was not checked, since no such file is in the evidence map."
+    }
+   ],
+   "findings": [
+    {
+     "severity": "minor",
+     "location": "examples/demos/writing/release-note-after.md lines 5 and 10",
+     "problem": "Optional refinement: the list is introduced by 'Also in 2.4:' and the next paragraph restarts with '2.4 also includes', repeating the lead-in and leaving the other fixes outside the list.",
+     "criteria": [
+      "readability"
+     ],
+     "user_impact": "Slight repetition; no fact or action is lost.",
+     "repair_check": "'also' plus '2.4' introduces the secondary changes only once."
+    }
+   ],
+   "contract_hash": "9c0c2826783613f73a5399288083e643bd14c4b03a33fd20ae01f75fef72b137",
+   "round": 4,
+   "evidence_hash": "aafc5cecd9f142223d13b5607a2455f9ae5732984a392c377cc6962d4edd2686"
+  }
+ ],
+ "checks": [
+  {
+   "id": "facts_fidelity",
+   "status": "pass",
+   "evidence": [
+    "en-after",
+    "en-facts",
+    "en-before",
+    "pt-after",
+    "pt-before"
+   ]
+  },
+  {
+   "id": "format",
+   "status": "pass",
+   "evidence": [
+    "en-after",
+    "pt-after"
+   ]
+  }
+ ],
+ "coverage": [
+  {
+   "id": "en-note",
+   "evidence": [
+    "en-after"
+   ]
+  },
+  {
+   "id": "pt-notice",
+   "evidence": [
+    "pt-after"
+   ]
+  }
+ ],
+ "elapsed_seconds": null,
+ "cost": null
+}

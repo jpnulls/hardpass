@@ -1,0 +1,142 @@
+{
+ "role": "language",
+ "snapshot_id": "88d1e70c5983100dec33f23e9a7256f7dd8cb24336c01b721d25bfa446af7aba",
+ "review": "full",
+ "criteria": [
+  {
+   "id": "clarity",
+   "points": 1,
+   "evidence": [
+    "page-src",
+    "wide",
+    "narrow"
+   ],
+   "reason": "The status line under the ledger (#runs, p.status) says 'The rest are shown at their latest reviewed round' although 0 of 4 passed and the table lists every round. 'Some of what the critics flagged' never says which items were fixed and which are still open in the displayed candidate."
+  },
+  {
+   "id": "voice",
+   "points": 1,
+   "evidence": [
+    "page-src",
+    "readme",
+    "wide"
+   ],
+   "reason": "Most sentences are plain, but 'the page most agents produce' (#design), 'could never fail' (#code h2) and the unqualified independent-critic claims (hero, #how, meta description) state more than the page or README supports."
+  },
+  {
+   "id": "specificity",
+   "points": 1,
+   "evidence": [
+    "page-src",
+    "readme",
+    "wide"
+   ],
+   "reason": "The code table, the replay command and the run scores are concrete, but the writing section attributes a round 3 verdict to a text that lacks the sentence the page says was flagged in round 3. Several behaviour claims drop conditions that README.md states."
+  },
+  {
+   "id": "action_labels",
+   "points": 1.5,
+   "evidence": [
+    "page-src",
+    "wide",
+    "narrow",
+    "trace"
+   ],
+   "reason": "Copy, the before/after links, the record links and the text switch say what they do, and the trace shows Copy and the switch working. 'Report a false pass' opens a template chooser whose two options are a generic problem report and 'Share a run or example'."
+  },
+  {
+   "id": "fidelity",
+   "points": null,
+   "evidence": [],
+   "reason": "Unverified: the evidence map for this round names no critic response or gate file, so the severity, round and meaning of the summarised findings and the scores cannot be compared with their source. README.md and docs/index.html alone do not establish them."
+  }
+ ],
+ "findings": [
+  {
+   "severity": "major",
+   "location": "docs/index.html #writing, p.status 'Shown: the candidate reviewed in round 3' and the 'All four · major · round 3' item",
+   "problem": "The page says it shows the round 3 candidate and also says that candidate's repair added a sentence claiming the documentation lists the remaining fixes. The displayed After text (same as examples/demos/writing/release-note-after.md) has no such sentence, so what is shown is not what received the listed scores.",
+   "criteria": [
+    "specificity",
+    "clarity"
+   ],
+   "user_impact": "A skeptical reader takes it that verdicts are attached to text that was changed afterwards, or cannot tell which version was judged.",
+   "repair_check": "For each 'Shown:' line, the displayed artifact hashes to the file in the named round's snapshot; otherwise the line says it was edited after that round and has not been re-reviewed."
+  },
+  {
+   "severity": "major",
+   "location": "docs/index.html #runs p.status, and #limits last list item",
+   "problem": "'The rest are shown at their latest reviewed round' is meaningless when 0 of 4 reached PASS and contradicts a table that lists all rounds. 'Four reviewed runs/tasks' includes 'This page', while the numbered Runs 1 to 4 include a synthetic code replay that was not reviewed.",
+   "criteria": [
+    "clarity"
+   ],
+   "user_impact": "Readers cannot work out which four runs are counted or what 'the rest' refers to.",
+   "repair_check": "The sentence states that no run has passed and that every round is listed, and the four counted runs are named so they cannot be confused with the Run 1 to 4 section numbers."
+  },
+  {
+   "severity": "major",
+   "location": "docs/index.html hero paragraph, #how intro, meta description",
+   "problem": "'Four critics who cannot see each other', 'separate agents with fresh context' and 'A new set reviews every round' are unconditional. README.md says a host without subagents uses four separate passes by one agent, and SKILL.md uses fresh contexts 'when available' and allows reused coverage on intermediate rounds. The meta description also says it repairs 'until' the critics pass, omitting the stops.",
+   "criteria": [
+    "voice",
+    "specificity"
+   ],
+   "user_impact": "A developer on a host without subagents expects independent review that will not happen.",
+   "repair_check": "Each of these sentences either carries the host condition and the reuse allowance or is restricted to the recorded runs, and no sentence implies that every run ends in a pass."
+  },
+  {
+   "severity": "major",
+   "location": "docs/index.html #limits, 'The gate is a script...' and 'What the gate checks'",
+   "problem": "The limits never say the gate cannot tell who or what wrote a review, although the page's own replay passes with synthetic approvals. 'Each review bound to this brief, this round and these exact files' holds only when bind_reviews is true (gate.py line 386).",
+   "criteria": [
+    "specificity",
+    "clarity"
+   ],
+   "user_impact": "A reader may believe a PASS shows that four separate reviewers really ran on these files.",
+   "repair_check": "The section states that the gate cannot verify reviewer identity or independence, and qualifies the binding claim with the bind_reviews setting."
+  },
+  {
+   "severity": "major",
+   "location": "docs/index.html #code h2 and #design intro",
+   "problem": "'A passing test that could never fail' is false: the weak test checks None and a valid string and can fail; it only misses the ValueError and TypeError cases. 'The page most agents produce' is an unmeasured frequency claim.",
+   "criteria": [
+    "voice"
+   ],
+   "user_impact": "A careful engineer reads both as exaggeration and discounts the measured content next to them.",
+   "repair_check": "The heading says the test passes on the broken code too, and the design intro says 'a typical default page' or equivalent without a frequency claim."
+  },
+  {
+   "severity": "minor",
+   "location": "docs/index.html #code intro and table headers",
+   "problem": "'The same repair' and 'the broken module' have no antecedent, and 'Gate without the field / with the field' does not name the field in the table.",
+   "criteria": [
+    "clarity"
+   ],
+   "user_impact": "First-time readers must reread to learn what was repaired and which field is meant.",
+   "repair_check": "The intro names the module and the missing behaviour, and the headers name sensitivity_checks."
+  },
+  {
+   "severity": "minor",
+   "location": "docs/index.html #limits, 'three blind comparisons' item",
+   "problem": "The claim has no link to its record (docs/validation.md) and omits that the evaluation was small, synthetic and same-model.",
+   "criteria": [
+    "specificity"
+   ],
+   "user_impact": "The reader cannot check the one comparison result on the page.",
+   "repair_check": "The item links to the record and states its scope."
+  },
+  {
+   "severity": "minor",
+   "location": "docs/index.html #help 'Report a false pass' button",
+   "problem": "The label names a report type that neither issue template (bug.yml, example.yml) offers.",
+   "criteria": [
+    "action_labels"
+   ],
+   "user_impact": "The visitor has to guess which template to use.",
+   "repair_check": "The link opens a template for false passes, or the label matches an offered option."
+  }
+ ],
+ "contract_hash": "adcc7935240c53d8f96e69337d4a23b5fdf8585ec049bbc75527c62194e9875e",
+ "round": 2,
+ "evidence_hash": "d8f5da761b73a3617badf192bca2aaadb60c7b92c9cac2458818c35fb7d2d419"
+}

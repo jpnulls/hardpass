@@ -1,0 +1,61 @@
+{
+  "role": "visual_qa",
+  "snapshot_id": "86c724cb411fe2854f0f03fd70b8d41a419b8c075355d22470cabe120791bc1e",
+  "review": "full",
+  "criteria": [
+    {
+      "id": "tests",
+      "points": 2,
+      "evidence": [
+        "verifier_suite",
+        "gate-src"
+      ],
+      "reason": "verifier_suite-4.json is exit 0 with matching log hashes and its stderr shows 161 tests OK; its input hashes equal the current files. My rerun in a /tmp copy also ran 161 tests, OK."
+    },
+    {
+      "id": "sensitivity",
+      "points": 2,
+      "evidence": [
+        "verifier_suite-red",
+        "gate-src",
+        "verifier_suite"
+      ],
+      "reason": "In the red receipt only gate.py differs (04149bab), matching the origin/main 2.2.0 verifier and the reverse-applied gate-change.diff; all other inputs are identical. It exited 1 with 19 failures and 3 errors, all in test_sensitivity (field ignored, missing sensitivity/red_receipt keys)."
+    },
+    {
+      "id": "reproduction",
+      "points": 2,
+      "evidence": [
+        "replay",
+        "readme"
+      ],
+      "reason": "replay-4.json passed with current input hashes; rerunning examples/check-sensitivity/demo.py in a /tmp copy exited 0 and produced stdout with the identical SHA-256 (d585b78d), matching the table (weak: PASS/BLOCKED, strong: PASS/PASS)."
+    },
+    {
+      "id": "integrity",
+      "points": 2,
+      "evidence": [
+        "links",
+        "discovery",
+        "catalog",
+        "skill-md",
+        "readme"
+      ],
+      "reason": "My own relative-link and anchor scan found no broken targets, the catalog's listed fixtures are present, and discovery.txt shows one skill, 'hardpass', matching SKILL.md frontmatter and directory. The skills CLI run itself was not repeated offline, so discoverability rests on the captured trace."
+    },
+    {
+      "id": "residue",
+      "points": 2,
+      "evidence": [
+        "no_silenced_checks",
+        "gate-src",
+        "guard-src"
+      ],
+      "reason": "no_silenced_checks-4 reports zero findings on gate-change.diff, which I confirmed is the complete gate.py change; rerun gave the same output. Reading the diff showed no skips, suppressions, debug output or dead code."
+    }
+  ],
+  "findings": [],
+  "contract_hash": "001823993b8acc492e7b01b36642623f74ddc70a008049367531c8d161e8bec1",
+  "round": 4,
+  "evidence_hash": "9c4ec42ce4a5b4d40fc3bf2590faabaf6685d1e0827aa559ead2de3816cedd7b"
+}

@@ -1,0 +1,149 @@
+{
+ "role": "content",
+ "snapshot_id": "88d1e70c5983100dec33f23e9a7256f7dd8cb24336c01b721d25bfa446af7aba",
+ "review": "full",
+ "criteria": [
+  {
+   "id": "task_support",
+   "points": 2,
+   "evidence": [
+    "page-src",
+    "wide",
+    "narrow",
+    "small",
+    "trace"
+   ],
+   "reason": "The hero states what the skill does with the README's install command, the copy button yields that exact string, and #help links to the false-pass report; slider, text switch and copy work at 1440, 390 and 320 px with no errors or overflow. At 320 px the trace reports the install command outside the first view."
+  },
+  {
+   "id": "completeness",
+   "points": 1.5,
+   "evidence": [
+    "page-src",
+    "readme",
+    "wide",
+    "trace"
+   ],
+   "reason": "Install, method, limits and contribution path are present and the trace shows 10 ledger rows, but the fourth reviewed run ('This page') has no section or records link, and the finding lists do not say which majors remain open."
+  },
+  {
+   "id": "accuracy",
+   "points": 0.5,
+   "evidence": [
+    "page-src",
+    "wide"
+   ],
+   "reason": "Design, Writing and Hardpass 3.0 ledger scores match the gate files and responses and the sensitivity table reproduces, but lines 199 and 219 attribute to the shown after page and texts gate results of a different (round 3) candidate. The 'This page' row could not be checked under the review restrictions."
+  },
+  {
+   "id": "information_order",
+   "points": 2,
+   "evidence": [
+    "page-src",
+    "wide",
+    "narrow",
+    "small"
+   ],
+   "reason": "The ledger, then 'What a pass means here, and what it does not' and the failed rounds all come before #help at every captured width."
+  },
+  {
+   "id": "consistency",
+   "points": 1,
+   "evidence": [
+    "page-src",
+    "readme",
+    "wide",
+    "trace"
+   ],
+   "reason": "Version 3.0.0, repository, install command and 'Verification' agree with the README, but 'four runs' means Run 1-4 (with the no-model replay as Run 3) in the sections and a different four (with 'This page') at line 169, whose 'The rest' sentence also contradicts the ledger."
+  }
+ ],
+ "findings": [
+  {
+   "severity": "blocker",
+   "location": "docs/index.html lines 199 and 219 ('Shown: the candidate reviewed in round 3'), with the panes at lines 197 and 210-217",
+   "problem": "The displayed candidates are not the ones reviewed in round 3. Writing gate-3 and all four round-3 critics fail the sentence 'The documentation lists the remaining bug fixes', which the shown release note does not contain ('2.4 also includes other bug fixes and stability improvements...'); the notice's reviewed line 'Os elevadores do bloco B estarão em manutenção preventiva' is now 'Motivo: manutenção preventiva.'. The design after page reads 'Made-up notes and export... Show project as Markdown', while round-3 findings quote 'Sample notes and a sample export, made up for this page'.",
+   "criteria": [
+    "accuracy"
+   ],
+   "user_impact": "A skeptical reader is told that unreviewed, post-repair work is what received these scores, which is the kind of false receipt the product claims to reject.",
+   "repair_check": "Each 'Shown' line either displays the exact round-3 files, or says the artifact was repaired after round 3 and has no gate result yet, or carries the gate result of a gated round whose snapshot hashes match the shown files."
+  },
+  {
+   "severity": "major",
+   "location": "Line 221 'Content · major · round 1: The title did not say whom to call' versus the After notice title at line 216",
+   "problem": "The shown title 'Bloco B sem elevadores em 14/01/2027, das 8h às 12h' still does not say whom to call; the portaria and ramal 9 appear only in the body. The page presents this as a caught major without saying it is unresolved or was judged not required.",
+   "criteria": [
+    "accuracy",
+    "completeness"
+   ],
+   "user_impact": "A reader comparing the list with the result concludes the flagged defect was either left in or reintroduced.",
+   "repair_check": "The shown title names the portaria, or the entry states that the shown text does not satisfy this finding and why."
+  },
+  {
+   "severity": "major",
+   "location": "Line 169, .status under the ledger",
+   "problem": "'0 of 4 reviewed runs have reached PASS. The rest are shown at their latest reviewed round' is incoherent: with zero passes there is no 'rest', and the ledger lists every round, not only the latest.",
+   "criteria": [
+    "consistency"
+   ],
+   "user_impact": "The page's headline honesty statement cannot be parsed and suggests some runs passed or rows were omitted.",
+   "repair_check": "The sentence states that none of the four reviewed runs has passed and that every gated round (plus the ungated one) is listed."
+  },
+  {
+   "severity": "major",
+   "location": "Ledger row 'This page' and line 169 versus section labels 'Run 1' to 'Run 4' (lines 194-241)",
+   "problem": "The sections count four runs including the no-model code replay as Run 3; the ledger's four reviewed runs exclude it and include 'This page', which has no section, description or records link.",
+   "criteria": [
+    "completeness",
+    "consistency"
+   ],
+   "user_impact": "The reader cannot tell which runs '0 of 4' covers or inspect the fourth.",
+   "repair_check": "The replay is not numbered as a run (or the count is explained) and 'This page' has a description and a link to its records."
+  },
+  {
+   "severity": "minor",
+   "location": "Line 201, 'Verification · major · rounds 1 and 2' and the design and writing .caught lists",
+   "problem": "The entry merges two defects and omits that clipped focus outlines were again a major in round 3; the lists mix repaired and open findings without marking them (e.g. tag buttons live in Markdown view and the clipped third tab, majors in round 3, are not mentioned).",
+   "criteria": [
+    "accuracy",
+    "completeness"
+   ],
+   "user_impact": "Readers may assume the listed defects were fixed and nothing else remained.",
+   "repair_check": "Each entry gives the correct rounds, and the open majors of the latest gated round are listed or marked."
+  },
+  {
+   "severity": "minor",
+   "location": "Line 221, 'Design · major · round 1: The notice's first line repeated its own title'",
+   "problem": "The recorded finding is about line 5, the first body sentence after the salutation, not the first line. The quoted 'Will be at your disposal' is also a translation of a Portuguese phrase, presented as a verbatim quote.",
+   "criteria": [
+    "accuracy"
+   ],
+   "user_impact": "Small mismatch for anyone checking the records.",
+   "repair_check": "Say 'first body sentence' and quote 'estará à sua disposição' with a gloss."
+  },
+  {
+   "severity": "minor",
+   "location": "Line 187, 'built by one Claude model and reviewed by another'",
+   "problem": "No gate file, critic response or docs/validation.md that was available records which models built or reviewed these runs, so this could not be verified offline.",
+   "criteria": [
+    "accuracy"
+   ],
+   "user_impact": "An unbacked provenance claim in the limits list.",
+   "repair_check": "Link a record naming the builder and reviewer models, or remove the clause."
+  },
+  {
+   "severity": "minor",
+   "location": "Hero at 320 px (trace: installVisibleInFirstView false)",
+   "problem": "Optional refinement: the install command is below the first view on the smallest phone.",
+   "criteria": [
+    "task_support"
+   ],
+   "user_impact": "Small-phone visitors must scroll to copy the command.",
+   "repair_check": "At 320 px the .cmd block is within the first viewport."
+  }
+ ],
+ "contract_hash": "adcc7935240c53d8f96e69337d4a23b5fdf8585ec049bbc75527c62194e9875e",
+ "round": 2,
+ "evidence_hash": "d8f5da761b73a3617badf192bca2aaadb60c7b92c9cac2458818c35fb7d2d419"
+}

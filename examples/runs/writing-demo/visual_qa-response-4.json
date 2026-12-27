@@ -1,0 +1,73 @@
+{
+  "role": "visual_qa",
+  "snapshot_id": "f9fa21a2520299bf2000ff99451ef7cb55ae866316aadcf77b7468573a836a42",
+  "review": "full",
+  "criteria": [
+    {
+      "id": "format",
+      "points": 2,
+      "evidence": [
+        "en-after",
+        "pt-after"
+      ],
+      "reason": "release-note-after.md renders with markdown-it as one H1, a bold lead, a two-item list and closed code spans (backticks and bold markers paired); aviso-after.txt is plain text in four blank-line-separated blocks with no Markdown syntax or trailing whitespace."
+    },
+    {
+      "id": "facts_check",
+      "points": 2,
+      "evidence": [
+        "en-before",
+        "en-facts",
+        "en-after",
+        "pt-before",
+        "pt-after"
+      ],
+      "reason": "Token check: 2.4, 2.3, 10,000, 1.2 s, 3.1 s, 412 (now '#412'), interval, poll_interval and the refusal to start match en-before/en-facts; 14/01/2027, 8h, 12h, bloco B (capitalised in the title), bloco A service elevator, reduced mobility, portaria, ramal 9 and manutenção preventiva match pt-before. No new numeric value appears in either file."
+    },
+    {
+      "id": "readability",
+      "points": 2,
+      "evidence": [
+        "en-after",
+        "pt-after"
+      ],
+      "reason": "The note is 74 words with the required rename in the title and first body line; the notice is 37 words with block, date and hours in line 1 and the ramal 9 instruction in line 3. The only redundancy seen is 'Also in 2.4:' followed by '2.4 also includes' (en-after lines 5 and 10), an optional polish."
+    },
+    {
+      "id": "consistency",
+      "points": 2,
+      "evidence": [
+        "en-after",
+        "pt-after"
+      ],
+      "reason": "The EN title 'rename one config key before you upgrade' matches the single interval to poll_interval change in line 3; the PT title's block B, date and hours are not contradicted by the body, which gives the block A alternative and the reason."
+    },
+    {
+      "id": "delivery_integrity",
+      "points": 2,
+      "evidence": [
+        "en-before",
+        "en-facts",
+        "en-after",
+        "pt-before",
+        "pt-after"
+      ],
+      "reason": "Both delivered paths decode as UTF-8 with no BOM, CR, replacement or mojibake characters and are NFC; accents in aviso-after.txt (à, ã, ç, é, ó) are intact. Matching against a frozen snapshot hash was not checked, since no such file is in the evidence map."
+    }
+  ],
+  "findings": [
+    {
+      "severity": "minor",
+      "location": "examples/demos/writing/release-note-after.md lines 5 and 10",
+      "problem": "Optional refinement: the list is introduced by 'Also in 2.4:' and the next paragraph restarts with '2.4 also includes', repeating the lead-in and leaving the other fixes outside the list.",
+      "criteria": [
+        "readability"
+      ],
+      "user_impact": "Slight repetition; no fact or action is lost.",
+      "repair_check": "'also' plus '2.4' introduces the secondary changes only once."
+    }
+  ],
+  "contract_hash": "9c0c2826783613f73a5399288083e643bd14c4b03a33fd20ae01f75fef72b137",
+  "round": 4,
+  "evidence_hash": "aafc5cecd9f142223d13b5607a2455f9ae5732984a392c377cc6962d4edd2686"
+}

@@ -1,0 +1,122 @@
+{
+  "role": "design",
+  "snapshot_id": "86c724cb411fe2854f0f03fd70b8d41a419b8c075355d22470cabe120791bc1e",
+  "review": "full",
+  "criteria": [
+    {
+      "id": "structure",
+      "points": 1.5,
+      "evidence": [
+        "skill-md",
+        "ref-code-quality",
+        "ref-craft",
+        "ref-intake",
+        "ref-integrations"
+      ],
+      "reason": "SKILL.md is still one controller and grew only slightly over b5e6bb4 (21,930 to about 22,480 bytes), with new guidance in on-demand references. The section 3 load list for integrations.md omits the new Code graph capability, which neither SKILL.md nor engineering.md mentions."
+    },
+    {
+      "id": "coherence",
+      "points": 1,
+      "evidence": [
+        "skill-md",
+        "ref-code-quality",
+        "ref-intake",
+        "ref-craft",
+        "guard-src",
+        "gate-src"
+      ],
+      "reason": "code-quality.md calls a new exception line after a match a contract change needing the user's decision, but the exceptions file is only an input path: in a /tmp copy the command spec hash was identical before and after adding the line, while the guard went from exit 1 to exit 0. No contradiction on rounds or evidence kinds was observed."
+    },
+    {
+      "id": "proportionality",
+      "points": 1.5,
+      "evidence": [
+        "skill-md",
+        "ref-intake",
+        "ref-craft",
+        "ref-code-quality"
+      ],
+      "reason": "The one-line path asks no questions and the guard is skipped for small unrelated edits. However, intake.md sends text to evolve mode by default, and craft.md then requires a recorded signature, a structural rebuild and a comparison note even for a tiny notice."
+    },
+    {
+      "id": "mechanism_fit",
+      "points": 1,
+      "evidence": [
+        "guard-src",
+        "ref-code-quality",
+        "gate-src",
+        "ref-self-improvement",
+        "replay",
+        "changelog"
+      ],
+      "reason": "Known-bad receipts are opt-in in the schema and bounded as described in gate.py. The diff guard counts removed assertions only for paths matching TEST_FILE: in a /tmp copy, removing assertions from app/tests.py, src/lib.rs, FooTest.java or FooTests.cs, and deleting app/tests.py, all exited 0 with no finding."
+    },
+    {
+      "id": "self_improvement",
+      "points": 1.5,
+      "evidence": [
+        "ref-self-improvement",
+        "skill-md",
+        "catalog"
+      ],
+      "reason": "The cycle freezes the judge, records rejected edits and ends in an owner-decided proposal. Section 4 does not protect the section 2 and 3 safeguards (reproduce first, held-out set, accept rule), which a Procedure-level cycle may therefore loosen."
+    }
+  ],
+  "findings": [
+    {
+      "severity": "major",
+      "location": "skills/hardpass/scripts/diffguard.py lines 45 and 84-98 (TEST_FILE, balance); references/code-quality.md 'Silenced checks'; CHANGELOG.md 3.0.0",
+      "problem": "The documents say the guard reports deleted test files and files where more assertion lines were removed than added. The code does both only for paths matching TEST_FILE, so Django-style app/tests.py, Rust inline tests in src/lib.rs, FooTest.java outside a test/ directory and FooTests.cs are silent.",
+      "criteria": [
+        "mechanism_fit"
+      ],
+      "user_impact": "A change that strips or deletes tests passes the required no_silenced_checks gate, and the user believes assertion loss was checked.",
+      "repair_check": "A diff that removes assertions from, or deletes, app/tests.py and FooTests.cs exits 1, or the documents state exactly which path patterns count as test files and that other files are not checked; a test covers it."
+    },
+    {
+      "severity": "major",
+      "location": "skills/hardpass/references/code-quality.md, 'Required check', last sentence",
+      "problem": "'Adding an exception after a match is a contract change' is false whenever the exceptions file was already declared: the contract hash covers argv and input names, not file contents, so an added line needs only a new receipt and snapshot.",
+      "criteria": [
+        "coherence",
+        "mechanism_fit"
+      ],
+      "user_impact": "An agent can waive its own silenced check, the gate accepts it, and a reader relies on a protection that does not exist.",
+      "repair_check": "Either the exceptions content is bound to the frozen contract (for example by a hash in argv or the contract) so that an edit blocks, or the text says the gate does not detect the edit and requires the allowed list and reasons to be shown to the user and to Verification."
+    },
+    {
+      "severity": "minor",
+      "location": "skills/hardpass/SKILL.md section 3, integrations.md bullet",
+      "problem": "The list of capabilities omits Code graph, which integrations.md defines.",
+      "criteria": [
+        "structure"
+      ],
+      "user_impact": "An agent loading references selectively has no pointer to open the code-graph guidance.",
+      "repair_check": "The SKILL.md bullet names the code graph capability."
+    },
+    {
+      "severity": "minor",
+      "location": "skills/hardpass/references/intake.md 'One-line improvement'; references/craft.md 'Writing direction'",
+      "problem": "One-line text requests default to evolve mode, which requires a signature, rebuild-before-polishing and a comparison record regardless of the artifact's size or type.",
+      "criteria": [
+        "proportionality"
+      ],
+      "user_impact": "A small notice or a structured text gets extra records and possible restructuring the user did not ask for.",
+      "repair_check": "The text states that short or structurally sound artifacts use preserve mode, or that evolve's signature and comparison steps are skipped for them."
+    },
+    {
+      "severity": "minor",
+      "location": "skills/hardpass/references/self-improvement.md sections 3 and 4",
+      "problem": "Section 4 does not forbid removing or loosening the reproduce, freeze, held-out and accept steps, and step 4 promises cases the edit never saw although the editor can read evals.json.",
+      "criteria": [
+        "self_improvement"
+      ],
+      "user_impact": "Successive proposals could weaken how later edits are judged, and held-out results may be overstated.",
+      "repair_check": "Section 4 lists weakening sections 2 and 3 as forbidden, and step 4 describes the set as fixed before the edit rather than unseen."
+    }
+  ],
+  "contract_hash": "001823993b8acc492e7b01b36642623f74ddc70a008049367531c8d161e8bec1",
+  "round": 4,
+  "evidence_hash": "9c4ec42ce4a5b4d40fc3bf2590faabaf6685d1e0827aa559ead2de3816cedd7b"
+}

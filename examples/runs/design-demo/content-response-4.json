@@ -1,0 +1,108 @@
+{
+  "role": "content",
+  "snapshot_id": "a20a522a40b3796d96ffbed0c81dae964432360c224ad062d96ce8e2ec326553",
+  "review": "full",
+  "criteria": [
+    {
+      "id": "task_support",
+      "points": 2,
+      "evidence": [
+        "after-src",
+        "trace",
+        "after-wide",
+        "after-narrow",
+        "after-small"
+      ],
+      "reason": "At 1440 and 390 the tags, export button and first note sit inside the first view (trace firstView: 352/900, 583/844), filtering and Markdown work without errors, and the header 'Trial details' link and CTA both target #trial (after.html lines 84, 106, 109). Only at 320x640 does the export button fall below the first view (725/640)."
+    },
+    {
+      "id": "completeness",
+      "points": 2,
+      "evidence": [
+        "after-src",
+        "facts",
+        "after-wide",
+        "after-narrow",
+        "before-src"
+      ],
+      "reason": "Project notes, tags, Markdown export, desktop web app (line 89), 14-day trial and $12 a month (lines 110-112) and the fictional-prototype disclosure (lines 113, 117) are all present, as is the trial link."
+    },
+    {
+      "id": "accuracy",
+      "points": 2,
+      "evidence": [
+        "after-src",
+        "facts",
+        "trace"
+      ],
+      "reason": "Headline, subhead, trial and price copy (lines 88-117), all seven sample notes (lines 120-133) and the recorded Markdown imply none of the not_confirmed items; platform, price and trial length match facts, and the notebook is labelled as made up (line 93)."
+    },
+    {
+      "id": "information_order",
+      "points": 2,
+      "evidence": [
+        "after-src",
+        "after-wide",
+        "after-narrow",
+        "after-small"
+      ],
+      "reason": "At all three widths the claim and sample notebook come before the trial and price band; on phones the CTA follows the sample while the header link stays in the first view."
+    },
+    {
+      "id": "consistency",
+      "points": 2,
+      "evidence": [
+        "after-src",
+        "trace",
+        "after-wide",
+        "after-wide-filtered"
+      ],
+      "reason": "Trace counts match the visible notes in every step at three widths, including singular '1 note tagged #type', and the recorded Harbor Café Markdown matches the three notes' titles, bodies and tags (lines 122-124, 141-144)."
+    }
+  ],
+  "findings": [
+    {
+      "severity": "minor",
+      "location": "after.html responsive layout at 320x640 (lines 21, 67-76); trace viewport 'small' firstView",
+      "problem": "The export button bottom is at 725px and the first note at 740px in a 640px viewport, so Markdown cannot be tried and filter results cannot be seen in the first view on a small phone.",
+      "criteria": [
+        "task_support"
+      ],
+      "user_impact": "Small-phone visitors must scroll before the sample visibly does anything.",
+      "repair_check": "At 320x640, exportButtonBottom and firstNoteTop are within the viewport height."
+    },
+    {
+      "severity": "minor",
+      "location": "after.html line 172, view(asMarkdown)",
+      "problem": "Showing Markdown silently clears the active tag, and 'Show notes' then returns the unfiltered list.",
+      "criteria": [
+        "consistency"
+      ],
+      "user_impact": "A visitor who filtered loses the filter just by previewing the export.",
+      "repair_check": "Filter by #print, show Markdown, show notes: #print is still pressed and two notes show (Markdown may still list all notes, labelled as such)."
+    },
+    {
+      "severity": "minor",
+      "location": "after-wide-filtered.jpg, after-narrow-filtered.jpg, after-small-filtered.jpg",
+      "problem": "The files named 'filtered' show the Markdown view with no tag pressed; no screenshot renders a tag-filtered state, which is verifiable only from the trace.",
+      "criteria": [
+        "consistency"
+      ],
+      "user_impact": "Reviewers cannot visually confirm the filtered count, pressed tag and note list.",
+      "repair_check": "A screenshot per width shows a pressed tag with its matching count and notes, and Markdown shots are named as such."
+    },
+    {
+      "severity": "minor",
+      "location": "after.html line 132, sample note 'Image widths'",
+      "problem": "Optional refinement: a note about column widths is tagged #materials, which does not describe it.",
+      "criteria": [
+        "consistency"
+      ],
+      "user_impact": "The sample makes tagging look arbitrary to a designer.",
+      "repair_check": "Each sample note's tag describes its body."
+    }
+  ],
+  "contract_hash": "37bb0ec430444c2f54cabd51921890966213b6e1329d7fd813c88cc45c5694bc",
+  "round": 4,
+  "evidence_hash": "cde78aae53b26073908ae5058dda96d6943cf61f7fa9c04d393695367748f603"
+}

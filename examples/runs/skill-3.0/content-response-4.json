@@ -1,0 +1,128 @@
+{
+ "role": "content",
+ "snapshot_id": "86c724cb411fe2854f0f03fd70b8d41a419b8c075355d22470cabe120791bc1e",
+ "review": "full",
+ "criteria": [
+  {
+   "id": "correctness",
+   "points": 1,
+   "evidence": [
+    "ref-code-quality",
+    "guard-src",
+    "gate-src",
+    "changelog",
+    "verifier_suite",
+    "replay",
+    "verifier_suite-red",
+    "ref-protocol",
+    "ref-integrations",
+    "ref-engineering",
+    "ref-self-improvement",
+    "ref-craft",
+    "ref-intake",
+    "skill-md",
+    "no_silenced_checks",
+    "catalog",
+    "readme"
+   ],
+   "reason": "Verifier statements in protocol.md and SKILL.md match gate.py, and the replay and 161 tests reproduced in a /tmp copy. code-quality.md 'Silenced checks' says the guard reports 'files where more assertion lines were removed than added', but diffguard.py counts only TEST_FILE paths: a diff removing assert_eq! from src/lib.rs returned zero findings."
+  },
+  {
+   "id": "completeness",
+   "points": 2,
+   "evidence": [
+    "changelog",
+    "skill-md",
+    "ref-intake",
+    "ref-craft",
+    "ref-code-quality",
+    "ref-integrations",
+    "ref-self-improvement",
+    "guard-src",
+    "gate-src",
+    "catalog",
+    "verifier_suite",
+    "replay",
+    "ref-engineering",
+    "ref-protocol",
+    "readme",
+    "no_silenced_checks"
+   ],
+   "reason": "Each 3.0.0 entry has a counterpart: one-line intake, writing direction, code-quality lens and diffguard.py, code-graph section, sensitivity_checks, diagnosis text, three capabilities, self-improvement.md, scenarios 9-12 and tests."
+  },
+  {
+   "id": "claim_integrity",
+   "points": 1.5,
+   "evidence": [
+    "readme",
+    "changelog",
+    "catalog",
+    "ref-self-improvement",
+    "ref-code-quality",
+    "replay"
+   ],
+   "reason": "CHANGELOG labels scenarios 9-12 as unrun and self-improvement.md says it was never run end to end. README's opening describes the new 'improve this' and artifact-language behavior as what the skill does, and nowhere says these have not been run with a model."
+  },
+  {
+   "id": "attribution",
+   "points": 2,
+   "evidence": [
+    "sources",
+    "ref-craft",
+    "ref-code-quality",
+    "ref-engineering",
+    "ref-integrations",
+    "ref-self-improvement",
+    "readme"
+   ],
+   "reason": "Adapted sources are named with licenses in sources.md and lens footers; unadapted tools are marked not bundled, and no-affiliation statements appear in sources.md and README. Upstream license correctness was not verifiable offline."
+  },
+  {
+   "id": "compatibility",
+   "points": 2,
+   "evidence": [
+    "gate-src",
+    "verifier_suite",
+    "ref-protocol",
+    "skill-md",
+    "replay"
+   ],
+   "reason": "gate.py applies sensitivity rules only when the field is present, returns no sensitivity object otherwise, and keeps schema 1/2 warnings; the captured suite (161 tests) passes. SKILL.md and protocol.md give consistent resume rules for .proofcraft/ and .gauntlet/."
+  }
+ ],
+ "findings": [
+  {
+   "severity": "major",
+   "location": "skills/hardpass/references/code-quality.md, 'Silenced checks' first paragraph; CHANGELOG.md 3.0.0 code-quality bullet ('files that lose assertions')",
+   "problem": "The documents say the guard reports any file that loses more assertion lines than it gains. diffguard.py applies the balance only to paths matching TEST_FILE; removing assert_eq! from src/lib.rs (inline Rust tests) or assert from checks/verify.py returns count 0. The skip-list paragraph on limits does not mention this.",
+   "criteria": [
+    "correctness"
+   ],
+   "user_impact": "A user relying on the guard believes removed assertions outside test-named files would be flagged; they pass silently.",
+   "repair_check": "Both documents state that the assertion balance and deleted-file rule cover only test-named paths (or the code counts all files), with a test that reproduces the stated behavior for src/lib.rs."
+  },
+  {
+   "severity": "minor",
+   "location": "skills/hardpass/references/code-quality.md, guard limits paragraph; diffguard.py SHELL filter",
+   "problem": "The text says pipeline patterns apply to shell scripts, but extensionless shell scripts such as .husky/pre-commit or bin/ci do not match SHELL: adding 'npm test || true' there returns no finding.",
+   "criteria": [
+    "correctness"
+   ],
+   "user_impact": "A weakened git hook or CI script passes the guard although the text implies it is covered.",
+   "repair_check": "Either SHELL matches .husky/ and extensionless scripts with a test, or the text says matching is by file extension/name and excludes them."
+  },
+  {
+   "severity": "minor",
+   "location": "README.md, opening paragraphs and 'Craft references'",
+   "problem": "README presents the new one-line improvement, artifact-language work and related 3.0.0 behavior without saying they have not been run with a model; only CHANGELOG says scenarios 9-12 are unrun.",
+   "criteria": [
+    "claim_integrity"
+   ],
+   "user_impact": "Adopters reading the README may assume the new behaviors were evaluated.",
+   "repair_check": "README states that evaluation scenarios 9-12 have not been run with a model, next to or linked from the new behavior claims."
+  }
+ ],
+ "contract_hash": "001823993b8acc492e7b01b36642623f74ddc70a008049367531c8d161e8bec1",
+ "round": 4,
+ "evidence_hash": "9c4ec42ce4a5b4d40fc3bf2590faabaf6685d1e0827aa559ead2de3816cedd7b"
+}

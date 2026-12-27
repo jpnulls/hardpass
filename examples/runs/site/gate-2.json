@@ -1,0 +1,36 @@
+{
+ "decision": "BLOCKED",
+ "round": 2,
+ "scores": {
+  "design": 6.0,
+  "content": 7.0,
+  "language": null,
+  "visual_qa": 7.5
+ },
+ "underlying_decision": "BLOCKED",
+ "can_build_next": true,
+ "threshold": 9,
+ "reasons": [
+  "Unverified criterion: language.fidelity",
+  "Missing evidence: language.fidelity",
+  "design below threshold",
+  "design: major: A vertical scroll gesture starting on the comparison jumps the divider to the finger position (verified with CDP touch events at 390x844: 35 to 82 while the page scrolled). The box is 614 px tall, most of the phone screen.",
+  "design: major: The two pages have unrelated layouts, so the wipe composes fragments: 'A pl' beside 'keeps'/'roject keeps', cut buttons and cards, and neither headline is readable.",
+  "design: major: The table collapses into ten blocks of label/value pairs with the roles auto-flowed (Design top right, Content and Language on one line, Verification alone); values cannot be compared down a column, and the ledger is about 1500 px tall at 390 and 1740 px at 320, ahead of the limits.",
+  "content below threshold",
+  "content: blocker: The displayed candidates are not the ones reviewed in round 3. Writing gate-3 and all four round-3 critics fail the sentence 'The documentation lists the remaining bug fixes', which the shown release note does not contain ('2.4 also includes other bug fixes and stability improvements...'); the notice's reviewed line 'Os elevadores do bloco B estar\u00e3o em manuten\u00e7\u00e3o preventiva' is now 'Motivo: manuten\u00e7\u00e3o preventiva.'. The design after page reads 'Made-up notes and export... Show project as Markdown', while round-3 findings quote 'Sample notes and a sample export, made up for this page'.",
+  "content: major: The shown title 'Bloco B sem elevadores em 14/01/2027, das 8h \u00e0s 12h' still does not say whom to call; the portaria and ramal 9 appear only in the body. The page presents this as a caught major without saying it is unresolved or was judged not required.",
+  "content: major: '0 of 4 reviewed runs have reached PASS. The rest are shown at their latest reviewed round' is incoherent: with zero passes there is no 'rest', and the ledger lists every round, not only the latest.",
+  "content: major: The sections count four runs including the no-model code replay as Run 3; the ledger's four reviewed runs exclude it and include 'This page', which has no section, description or records link.",
+  "language: major: The page says it shows the round 3 candidate and also says that candidate's repair added a sentence claiming the documentation lists the remaining fixes. The displayed After text (same as examples/demos/writing/release-note-after.md) has no such sentence, so what is shown is not what received the listed scores.",
+  "language: major: 'The rest are shown at their latest reviewed round' is meaningless when 0 of 4 reached PASS and contradicts a table that lists all rounds. 'Four reviewed runs/tasks' includes 'This page', while the numbered Runs 1 to 4 include a synthetic code replay that was not reviewed.",
+  "language: major: 'Four critics who cannot see each other', 'separate agents with fresh context' and 'A new set reviews every round' are unconditional. README.md says a host without subagents uses four separate passes by one agent, and SKILL.md uses fresh contexts 'when available' and allows reused coverage on intermediate rounds. The meta description also says it repairs 'until' the critics pass, omitting the stops.",
+  "language: major: The limits never say the gate cannot tell who or what wrote a review, although the page's own replay passes with synthetic approvals. 'Each review bound to this brief, this round and these exact files' holds only when bind_reviews is true (gate.py line 386).",
+  "language: major: 'A passing test that could never fail' is false: the weak test checks None and a valid string and can fail; it only misses the ValueError and TypeError cases. 'The page most agents produce' is an unmeasured frequency claim.",
+  "visual_qa below threshold",
+  "visual_qa: major: The invisible range input covers the whole 614 px tall phone comparison, so a vertical swipe that starts on it sets the value to the touch x position and then scrolls the page (measured with CDP touch emulation: 35 became 7-8, 82 and 97-98)."
+ ],
+ "snapshot_id": "88d1e70c5983100dec33f23e9a7256f7dd8cb24336c01b721d25bfa446af7aba",
+ "contract_hash": "adcc7935240c53d8f96e69337d4a23b5fdf8585ec049bbc75527c62194e9875e",
+ "warnings": []
+}

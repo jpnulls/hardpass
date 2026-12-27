@@ -1,0 +1,151 @@
+{
+ "role": "language",
+ "snapshot_id": "86c724cb411fe2854f0f03fd70b8d41a419b8c075355d22470cabe120791bc1e",
+ "review": "full",
+ "criteria": [
+  {
+   "id": "clarity",
+   "points": 1.5,
+   "evidence": [
+    "skill-md",
+    "ref-self-improvement",
+    "ref-code-quality",
+    "ref-intake",
+    "ref-engineering",
+    "ref-craft",
+    "readme",
+    "changelog"
+   ],
+   "reason": "Most new instructions are concrete, but a few need guessing: 'The same file' (SKILL.md line 150), 'this stops at' (engineering.md line 86), 'a small edit elsewhere' (code-quality.md line 36) and the preserve/evolve choice (intake.md line 17)."
+  },
+  {
+   "id": "precision",
+   "points": 1,
+   "evidence": [
+    "ref-code-quality",
+    "guard-src",
+    "changelog",
+    "ref-protocol",
+    "ref-self-improvement"
+   ],
+   "reason": "code-quality.md line 36 and CHANGELOG.md line 212 say 'files' that lose assertions are reported, but diffguard.py counts assertions only in paths matching TEST_FILE; removing assertions from src/pay.py or app/tests.py returned exit 0. 'Known-bad' and 'lead' are otherwise used consistently."
+  },
+  {
+   "id": "naming",
+   "points": 2,
+   "evidence": [
+    "skill-md",
+    "ref-protocol",
+    "ref-intake",
+    "ref-integrations",
+    "readme",
+    "changelog"
+   ],
+   "reason": "Active text uses Hardpass, hardpass and .hardpass; JP Proofcraft, Gauntlet Loop and the old checkpoint folders appear only in history, migration or attribution sentences (SKILL.md lines 17 and 148, protocol.md lines 13 and 60, README.md lines 15 and 183)."
+  },
+  {
+   "id": "followability",
+   "points": 1.5,
+   "evidence": [
+    "skill-md",
+    "ref-self-improvement",
+    "ref-protocol",
+    "ref-code-quality",
+    "ref-integrations",
+    "ref-engineering"
+   ],
+   "reason": "Guard, known-bad and wizard steps are ordered and executable, but self-improvement.md sections 2 and 3 rely on a lesson severity and identifier that the record in section 1 does not define, and SKILL.md line 63 omits the code-graph capability from its pointer."
+  },
+  {
+   "id": "fidelity",
+   "points": 2,
+   "evidence": [
+    "skill-md",
+    "ref-craft",
+    "ref-intake",
+    "ref-engineering",
+    "ref-integrations",
+    "ref-protocol",
+    "readme",
+    "changelog"
+   ],
+   "reason": "The renamed rules read with their meaning intact, and the changes to locale handling and checkpoint migration are deliberate and stated; no edited rule that contradicts an existing one was found in the files read."
+  }
+ ],
+ "findings": [
+  {
+   "severity": "major",
+   "location": "skills/hardpass/references/code-quality.md line 36; CHANGELOG.md line 212",
+   "problem": "Both say files where more assertion lines were removed than added are reported; diffguard.py (lines 84-90) counts only files whose path matches TEST_FILE, so src/pay.py or app/tests.py losing assertions yields count 0 and exit 0.",
+   "criteria": [
+    "precision"
+   ],
+   "user_impact": "A user relies on a clean guard result for assertion removal that was never examined.",
+   "repair_check": "The two sentences say 'test files' and state how a test file is recognized by path, or the guard reports the non-matching case, shown by a captured command."
+  },
+  {
+   "severity": "minor",
+   "location": "skills/hardpass/references/self-improvement.md lines 90, 94, 102, 105",
+   "problem": "The lesson record has no severity or identifier field, yet the threshold depends on 'major or blocking' and rejected edits must name 'the lesson' and be counted per lesson.",
+   "criteria": [
+    "followability",
+    "clarity"
+   ],
+   "user_impact": "An agent must invent the severity and the lesson reference, so two runs can decide differently.",
+   "repair_check": "Line 90 lists an id and a severity for escaped defects, and the rejected_edit fields are named."
+  },
+  {
+   "severity": "minor",
+   "location": "skills/hardpass/SKILL.md line 150",
+   "problem": "'The same file turns a recurring lesson into...' follows a sentence naming both .hardpass/lessons.jsonl and self-improvement.md.",
+   "criteria": [
+    "clarity"
+   ],
+   "user_impact": "A reader can take the lessons file to be the one that defines the procedure.",
+   "repair_check": "The sentence names self-improvement.md explicitly."
+  },
+  {
+   "severity": "minor",
+   "location": "skills/hardpass/references/code-quality.md line 36",
+   "problem": "The trigger is changes to tests, lint or type configuration or pipeline files, while 'a small edit elsewhere does not need it' leaves larger source edits undecided, although inline suppressions and 'as any' are added in ordinary source files.",
+   "criteria": [
+    "clarity"
+   ],
+   "user_impact": "An agent may skip the guard on the source edits where silencing comments appear.",
+   "repair_check": "The sentence states whether changes to ordinary source files require the guard."
+  },
+  {
+   "severity": "minor",
+   "location": "skills/hardpass/references/engineering.md line 86",
+   "problem": "'For a small reversible edit this stops at the failing command and the repair' does not say which steps 'this' drops.",
+   "criteria": [
+    "clarity"
+   ],
+   "user_impact": "An agent cannot tell whether the cause prediction or the receipt steps may be skipped.",
+   "repair_check": "The sentence names the steps omitted for a small reversible edit."
+  },
+  {
+   "severity": "minor",
+   "location": "skills/hardpass/references/intake.md line 17; references/craft.md line 167",
+   "problem": "Intake chooses between evolve and preserve by whether the author's voice should return, but craft.md says evolve also keeps the voice.",
+   "criteria": [
+    "clarity"
+   ],
+   "user_impact": "The default mode for 'improve this' on authored text is a guess.",
+   "repair_check": "Intake states the distinguishing condition as structure and emphasis, matching craft.md."
+  },
+  {
+   "severity": "minor",
+   "location": "skills/hardpass/SKILL.md line 63",
+   "problem": "The integrations.md pointer lists its capabilities but omits the new code graph.",
+   "criteria": [
+    "followability"
+   ],
+   "user_impact": "An agent selecting references may never open it for code-graph work.",
+   "repair_check": "The pointer includes the code graph."
+  }
+ ],
+ "contract_hash": "001823993b8acc492e7b01b36642623f74ddc70a008049367531c8d161e8bec1",
+ "round": 4,
+ "evidence_hash": "9c4ec42ce4a5b4d40fc3bf2590faabaf6685d1e0827aa559ead2de3816cedd7b"
+}

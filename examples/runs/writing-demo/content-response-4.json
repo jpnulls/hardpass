@@ -1,0 +1,75 @@
+{
+ "role": "content",
+ "snapshot_id": "f9fa21a2520299bf2000ff99451ef7cb55ae866316aadcf77b7468573a836a42",
+ "review": "full",
+ "criteria": [
+  {
+   "id": "problem",
+   "points": 2,
+   "evidence": [
+    "en-after",
+    "pt-after"
+   ],
+   "reason": "The release note states in the title and line 3 that `interval` must become `poll_interval` or 2.4 will not start; the notice title says bloco B has no elevators on 14/01/2027, 8h to 12h."
+  },
+  {
+   "id": "benefit",
+   "points": 2,
+   "evidence": [
+    "en-after",
+    "en-facts",
+    "pt-after",
+    "pt-before"
+   ],
+   "reason": "The note gives 10,000 files, 1.2 s vs 3.1 s in 2.3, and #412, all matching the facts file (lines 7-8). The notice keeps the date, hours, blocks and ramal 9 from the before text."
+  },
+  {
+   "id": "evidence",
+   "points": 2,
+   "evidence": [
+    "en-after",
+    "en-before",
+    "en-facts",
+    "pt-after",
+    "pt-before"
+   ],
+   "reason": "Line-by-line check: each statement in both after texts traces to the facts JSON or the before text, and the unsupported 'across the board' was not carried over."
+  },
+  {
+   "id": "primary_action",
+   "points": 2,
+   "evidence": [
+    "en-after",
+    "pt-after"
+   ],
+   "reason": "The note's first body line is a bold rename instruction with both key names. The notice's only action (call the portaria on ramal 9, for reduced mobility) is in line 3."
+  },
+  {
+   "id": "claim_integrity",
+   "points": 2,
+   "evidence": [
+    "en-after",
+    "en-before",
+    "en-facts",
+    "pt-after",
+    "pt-before"
+   ],
+   "reason": "No number, date, key, issue or extension is altered and the omissions are greeting, thanks and sign-off filler; 'other bug fixes and stability improvements' and the pt-BR alternative-elevator condition keep their original strength. The only nuance is the rename timing noted as a minor finding."
+  }
+ ],
+ "findings": [
+  {
+   "severity": "minor",
+   "location": "examples/demos/writing/release-note-after.md lines 1 and 3",
+   "problem": "Optional refinement: 'before you upgrade' sets an order the facts do not establish; they say only that 2.4 refuses to start with `interval` present, not that 2.3 accepts `poll_interval`. The brief's success observation asks for this wording, so the score is not lowered.",
+   "criteria": [
+    "claim_integrity"
+   ],
+   "user_impact": "A user who renames the key and restarts 2.3 before upgrading might get behaviour the material does not describe.",
+   "repair_check": "Either the facts confirm 2.3 accepts `poll_interval`, or the note words the step as part of the upgrade (e.g. 'when you upgrade, before starting 2.4')."
+  }
+ ],
+ "contract_hash": "9c0c2826783613f73a5399288083e643bd14c4b03a33fd20ae01f75fef72b137",
+ "round": 4,
+ "evidence_hash": "aafc5cecd9f142223d13b5607a2455f9ae5732984a392c377cc6962d4edd2686"
+}

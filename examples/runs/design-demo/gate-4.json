@@ -1,0 +1,25 @@
+{
+ "decision": "REVISE",
+ "round": 4,
+ "scores": {
+  "design": 6.0,
+  "content": 10,
+  "language": 8.5,
+  "visual_qa": 7.5
+ },
+ "underlying_decision": "REVISE",
+ "can_build_next": true,
+ "threshold": 9,
+ "reasons": [
+  "design below threshold",
+  "design: major: The small-screen overrides are dead: later base rules and the 860px block win the cascade. At 320px the computed tab is 14px with 9px padding and the tags padding is 16px, not 13px/6px/12px.",
+  "design: major: Opening Markdown clears the active tag filter and \"Show notes\" does not restore it.",
+  "design: major: Type and action order are inverted: the price is set larger than the headline and dominates the trial heading (small, --soft), and on a phone the trial button is placed after the whole sample, below the first view.",
+  "language below threshold",
+  "visual_qa below threshold",
+  "visual_qa: major: Cascade order makes every notebook override in the 360px query dead; only the .page width applies. Tabs wrap to two rows at 320 and 361px and tags wrap, pushing export below a 640px first view."
+ ],
+ "snapshot_id": "a20a522a40b3796d96ffbed0c81dae964432360c224ad062d96ce8e2ec326553",
+ "contract_hash": "37bb0ec430444c2f54cabd51921890966213b6e1329d7fd813c88cc45c5694bc",
+ "warnings": []
+}

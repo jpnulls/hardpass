@@ -52,7 +52,7 @@
   .ledger th.n { text-align: right; padding-right: 20px; }
   .v { font-weight: 700; letter-spacing: .04em; }
   .v.no { color: var(--no); } .v.yes { color: var(--yes); }
-  .low { font-weight: 700; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
+  .low { font-weight: 700; }
   .status { margin: 12px 0 0; font-size: 15px; color: var(--soft); } .status b { color: var(--ink); }
   .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
   .scroll { overflow-x: auto; }
@@ -76,6 +76,9 @@
   .cmp .tagl { transition: opacity .15s; } .cmp .tagl.off { opacity: 0; }
   .under { display: flex; justify-content: space-between; align-items: center; gap: 4px 16px; flex-wrap: wrap; margin-top: 6px; font-size: 14px; color: var(--soft); }
   .under a, footer a { display: inline-block; padding: 12px 0; }
+  .links { display: flex; flex-wrap: wrap; gap: 0 18px; }
+  .cmpseg { display: none; margin: 0 0 10px; }
+  @media (pointer: coarse) { .cmpseg { display: inline-flex; } .cmp input, .cmp .bar, .cmp .tagl { display: none; } .dragnote { display: none; } }
 
   .caught { margin: 28px 0 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 0 40px; border-top: 1px solid var(--ink); }
   .caught li { padding: 14px 0 16px; border-bottom: 1px solid var(--rule); font-size: 15.5px; }
@@ -160,13 +163,13 @@
 
   <section class="ledger" id="runs" aria-label="Recorded runs">
     <div class="scroll"><table>
-      <caption>The reviewed runs on this page, as the verifier recorded them. Scores are out of 10 and the bar is 9 for every critic; a score under the bar is underlined. Round one of the Hardpass 3.0 run has no gate decision because one of its four reviews never came back.</caption>
+      <caption>The reviewed runs on this page, as the verifier recorded them. Scores are out of 10 and the bar is 9 for every critic; a score under the bar is in bold. Round one of the Hardpass 3.0 run has no gate decision because one of its four reviews never came back. This page is the fourth reviewed run.</caption>
       <thead><tr><th>Run</th><th>Round</th><th class="n">Design</th><th class="n">Content</th><th class="n">Language</th><th class="n">Verification</th><th>Gate</th></tr></thead>
       <tbody id="ledger"></tbody>
     </table></div>
   </section>
 
-  <p class="status">As recorded: <b>0 of 4</b> reviewed runs have reached PASS. The rest are shown at their latest reviewed round, with the gate decision beside them.</p>
+  <p class="status">As recorded: <b>0 of 4</b> reviewed runs have reached PASS. Each demo below shows the candidate from its latest reviewed round, with that round’s decision beside it.</p>
 
   <section class="x" id="limits">
     <div class="x-head"><div><p class="num">Read this first</p><h2>What a pass means here, and what it does not.</h2></div>
@@ -174,15 +177,16 @@
     <div class="two">
       <div><h3>What the gate checks</h3><ul>
         <li>Every critic at or above the bar, with no open major finding.</li>
-        <li>Each review bound to this brief, this round and these exact files.</li>
+        <li>With <code>bind_reviews</code> on, each review tied to this brief, this round and these exact files.</li>
         <li>Required commands captured with their full output and input hashes.</li>
         <li>For checks you list, a captured run that failed before the fix.</li>
         <li>Optional, when the task has a diff: a scan for skipped tests and silenced lint or type errors.</li>
       </ul></div>
       <div><h3>What it does not claim</h3><ul>
         <li>The critics are language models. They can be wrong together.</li>
+        <li>The gate cannot verify who wrote a review, or that a reviewer looked.</li>
         <li>A score of 9 is not a prediction of what people will prefer.</li>
-        <li>In three blind comparisons on easy tasks, an earlier version tied with a plain prompt.</li>
+        <li>In <a href="https://github.com/jpnulls/hardpass/blob/main/docs/validation.md">three blind comparisons</a> on small tasks, an earlier version tied with a plain prompt.</li>
         <li>Four reviews cost time and tokens. Small edits do not need them.</li>
         <li>The reviewed runs are four tasks, each done once, built by one Claude model and reviewed by another.</li>
       </ul></div>
@@ -191,19 +195,20 @@
 
   <section class="x" id="design">
     <div class="x-head">
-      <div><p class="num">Run 1 · design</p><h2>A default landing page, rebuilt around the product.</h2></div>
-      <p>The input is the page most agents produce: dark gradient, pill badge, centered headline, three cards. The product, its notes and its $12 price are fictional, and those facts were fixed in advance. <span class="ask">Use Hardpass. Improve this.</span></p>
+      <div><p class="num">Reviewed run · design</p><h2>A default landing page, rebuilt around the product.</h2></div>
+      <p>The input is a common default: dark gradient, pill badge, centered headline, three cards. The product, its notes and its $12 price are fictional, and those facts were fixed in advance. <span class="ask">Use Hardpass. Improve this.</span></p>
     </div>
-    <div class="cmp" id="cmp"><picture><source media="(max-width: 880px)" srcset="assets/demos/after-phone.jpg"><img src="assets/demos/after-view.jpg" alt="After: a light page with a headline beside a working sample notebook that filters notes by tag."></picture><picture><source media="(max-width: 880px)" srcset="assets/demos/before-phone.jpg"><img class="top" src="assets/demos/before-view.jpg" alt="Before: a dark purple page with a centered headline and three feature cards."></picture><span class="bar"></span><span class="tagl a">Before</span><span class="tagl b">After</span><input type="range" min="0" max="100" value="35" aria-label="Share of the image showing the before page, in percent"></div>
-    <div class="under"><span>Drag, or focus the image and use the arrow keys.</span><span><a href="demos/design/before.html">Open the before page</a> · <a href="demos/design/after.html">Open the after page</a> · <a href="https://github.com/jpnulls/hardpass/tree/main/examples/runs/design-demo">Design run records</a></span></div>
-    <p class="status">Shown: the candidate reviewed in round 3. Gate: <b>REVISE</b> (Design 6, Content 9.5, Language 8.5, Verification 6).</p>
-    <p class="caught-h">Some of what the critics flagged, by round</p>
-    <ul class="caught"><li><b>Content · major · round 1</b>The copy said tags pull “every note”. The sample only filtered one project.</li><li><b>Design · major · round 1</b>On a phone the Markdown button sat below the first screen, against the brief’s own success test.</li><li><b>Verification · major · rounds 1 and 2</b>Focus rings were clipped on the tabs, and the page overflowed at 320 px.</li><li><b>Language · major · round 2</b>The sample export was presented as the product’s real output. The facts only confirm “Markdown export”.</li><li><b>Design · major · round 1</b>Below the hero, three feature blocks survived from the reference with new styling.</li><li><b>Verification · major · round 3</b>On a phone, keyboard focus jumped from the header to a button below the sample and back up.</li></ul>
+    <div class="seg cmpseg" role="group" aria-label="Choose which page to show"><button type="button" data-pos="100" aria-pressed="false">Before</button><button type="button" data-pos="0" aria-pressed="true">After</button></div>
+    <div class="cmp" id="cmp"><picture><source media="(max-width: 880px)" srcset="assets/demos/after-phone.jpg"><img src="assets/demos/after-view.jpg" alt="After: a light page with a headline and a working sample notebook that filters notes by tag."></picture><picture><source media="(max-width: 880px)" srcset="assets/demos/before-phone.jpg"><img class="top" src="assets/demos/before-view.jpg" alt="Before: a dark purple page with a centered headline and three feature cards."></picture><span class="bar"></span><span class="tagl a">Before</span><span class="tagl b">After</span><input type="range" min="0" max="100" value="35" aria-label="Share of the image showing the before page, in percent"></div>
+    <div class="under"><span class="dragnote">Drag, or focus the image and use the arrow keys.</span><span class="links"><a href="demos/design/before.html">Open the before page</a><a href="demos/design/after.html">Open the after page</a><a href="https://github.com/jpnulls/hardpass/tree/main/examples/runs/design-demo">Design run records</a></span></div>
+    <p class="status">Shown: the candidate reviewed in round 4. Gate: <b>REVISE</b> (Design 6, Content 10, Language 8.5, Verification 7.5).</p>
+    <p class="caught-h">Some of what the critics flagged, in round order. Fixed and open items are mixed; the run records have all of them.</p>
+    <ul class="caught"><li><b>Content · major · round 1</b>The copy said tags pull “every note”. The sample only filtered one project.</li><li><b>Design · major · round 1</b>On a phone the Markdown button sat below the first screen, against the brief’s own success test.</li><li><b>Design · major · round 1</b>Below the hero, three feature blocks survived from the reference with new styling.</li><li><b>Language · major · round 2</b>The sample export was presented as the product’s real output. The facts only confirm “Markdown export”.</li><li><b>Visual QA · major · round 3</b>On a phone, keyboard focus jumped from the header to a button below the sample and back up.</li><li><b>Design · major · round 4, open</b>The small-screen style overrides never apply, and opening Markdown drops the tag filter.</li></ul>
   </section>
 
   <section class="x" id="writing">
     <div class="x-head">
-      <div><p class="num">Run 2 · writing, two languages</p><h2>Filler out. The one thing the reader must do, first.</h2></div>
+      <div><p class="num">Reviewed run · writing, two languages</p><h2>Filler out. The one thing the reader must do, first.</h2></div>
       <p>Two weak texts written as typical input, with their facts supplied: a release note in English and a building notice in Brazilian Portuguese. Each was worked and judged in its own language. <span class="ask">Use Hardpass. Melhore este aviso.</span></p>
     </div>
     <div class="seg" role="group" aria-label="Choose a text"><button type="button" aria-pressed="true" data-show="en">Release note</button><button type="button" aria-pressed="false" data-show="pt">Aviso (pt-BR)</button></div>
@@ -216,14 +221,14 @@
       <div class="now"><h3 lang="en">After</h3><p class="t">Bloco B sem elevadores em 14/01/2027, das 8h às 12h</p><p>Moradores com mobilidade reduzida podem usar o elevador de serviço do bloco A: é só falar com a portaria pelo ramal 9.</p><p>Motivo: manutenção preventiva.</p><p>A Administração</p></div>
     </div>
     <div class="under"><span>Fictional exercises. Every date, number, key name and phone extension was checked against the source.</span><span><a href="https://github.com/jpnulls/hardpass/tree/main/examples/runs/writing-demo">Writing run records</a></span></div>
-    <p class="status">Shown: the candidate reviewed in round 3. Gate: <b>REVISE</b> (Design 8, Content 8, Language 8, Verification 9).</p>
-    <p class="caught-h">Some of what the critics flagged, by round</p>
-    <ul class="caught"><li><b>Design · major · round 1</b>The notice’s first line repeated its own title before saying anything new.</li><li><b>Content · major · round 1</b>The title did not say whom to call, which the brief required.</li><li><b>Content · minor · round 1</b>“Will be at your disposal” turned a permission in the source into a promise.</li><li><b>All four · major · round 3</b>A repair added a sentence the source never supported: that the documentation lists the remaining fixes.</li><li><b>Design · minor · round 1</b>The release note’s heading led with “faster sync” instead of the required rename.</li><li><b>Content · minor · round 2</b>“Sync is faster” generalised from a single benchmark.</li></ul>
+    <p class="status">Shown: the candidate reviewed in round 4. Gate: <b>REVISE</b> (Design 9.5, Content 10, Language 8.5, Verification 10).</p>
+    <p class="caught-h">Some of what the critics flagged, in round order. Fixed and open items are mixed; the run records have all of them.</p>
+    <ul class="caught"><li><b>Design · major · round 1</b>The notice’s opening sentence repeated its own title before saying anything new.</li><li><b>Content · major · round 1</b>The title did not say whom to call, which the brief required.</li><li><b>Content · minor · round 1</b>A phrase meaning “will be at your disposal” turned a permission in the source into a promise.</li><li><b>Content · minor · round 2</b>“Sync is faster” generalised from a single benchmark.</li><li><b>All four · major · round 3</b>A repair added a sentence the source never supported: that the documentation lists the remaining fixes.</li><li><b>Language · major · round 4, open</b>The release note keeps the source’s vague “other bug fixes and stability improvements”, which the facts do not back.</li></ul>
   </section>
 
   <section class="x" id="code">
     <div class="x-head">
-      <div><p class="num">Run 3 · code</p><h2>A passing test that could never fail.</h2></div>
+      <div><p class="num">Replay · code, no model</p><h2>A passing test that also passes on broken code.</h2></div>
       <p>The same repair, checked by a weak test and by a strong one. Both pass on the fixed code. Only one fails on the broken code. When a check is listed in <code>sensitivity_checks</code>, Hardpass asks for that failing run before it accepts the passing one.</p>
     </div>
     <div class="ledger"><div class="scroll"><table>
@@ -238,18 +243,18 @@
 
   <section class="x" id="self">
     <div class="x-head">
-      <div><p class="num">Run 4 · itself</p><h2>It reviewed its own release, and has not passed it yet.</h2></div>
+      <div><p class="num">Reviewed run · itself</p><h2>It reviewed its own release, and has not passed it yet.</h2></div>
       <p>Version 3.0 went through its own gate: a frozen contract, three captured commands, one known-bad run against the previous verifier, and four critics. Round one came back with defects in the new code and contradictions in the new rules.</p>
     </div>
-    <p class="caught-h" style="margin-top:0">Some of what the critics flagged, by round</p>
-    <ul class="caught"><li><b>Verification · major · round 1</b>The new diff guard reported nothing when a whole test file was deleted.</li><li><b>Design · major · round 1</b>A rule let a required check be dropped from the contract after it had failed.</li><li><b>Language · major · round 1</b>Two delivery rules contradicted each other: a five-line note and a full receipt.</li><li><b>Design · major · round 1</b>The self-improvement procedure let the editor pick its own regression cases.</li><li><b>Verification · major · round 1</b>Three dead links survived the rename, while the link report claimed none.</li><li><b>Design · major · rounds 2 and 3</b>The guard flagged ordinary code and prose, then counted the word “should” in a comment as an assertion.</li></ul>
+    <p class="caught-h" style="margin-top:0">Some of what the critics flagged, in round order. Fixed and open items are mixed; the run records have all of them.</p>
+    <ul class="caught"><li><b>Verification · major · round 1</b>The new diff guard reported nothing when a whole test file was deleted.</li><li><b>Design · major · round 1</b>A rule let a required check be dropped from the contract after it had failed.</li><li><b>Language · major · round 1</b>Two delivery rules contradicted each other: a five-line note and a full receipt.</li><li><b>Design · major · round 1</b>The self-improvement procedure let the editor pick its own regression cases.</li><li><b>Design · major · rounds 2 and 3</b>The guard flagged ordinary code and prose, then counted the word “should” in a comment as an assertion.</li><li><b>Design, Content, Language · major · round 4, open</b>The guard counts lost assertions only in files named as tests, while the documents said any file.</li></ul>
     <div class="under"><span></span><span><a href="https://github.com/jpnulls/hardpass/tree/main/examples/runs/skill-3.0">Self-review records</a></span></div>
-    <p class="status">Shown: the candidate reviewed in round 3. Gate: <b>REVISE</b> (Design 8, Content 9, Language 8.5, Verification 9.5).</p>
+    <p class="status">Shown: the candidate reviewed in round 4. Gate: <b>REVISE</b> (Design 6.5, Content 8.5, Language 8, Verification 10).</p>
   </section>
 
   <section class="x" id="how">
     <div class="x-head"><div><p class="num">Method</p><h2>One writer. Four critics. A gate that reads receipts.</h2></div>
-      <p>The critics are separate agents with fresh context. Each gets one role, the frozen brief and the same evidence, and never sees the others’ scores or the passing bar. A new set reviews every round.</p></div>
+      <p>In these runs the critics were separate agents with fresh context, a new set each round. Each got one role, the frozen brief and the same evidence, and was told not to read the others’ scores. On a host without subagents the skill falls back to four passes by one agent and has to say so.</p></div>
     <div class="how">
       <div><h3>Design</h3><p>Is the solution, structure or visual direction right for this task?</p></div>
       <div><h3>Content</h3><p>Is it correct, complete and supported by what was supplied?</p></div>
@@ -266,9 +271,11 @@
     </div>
   </section>
 
-  <footer><span>Hardpass 3.0.0 by Jeferson Propheta. Instructions CC BY 4.0, code MIT. Successor of JP Proofcraft and Gauntlet Loop.</span><span><a href="guide.html">Usage guide</a> · <a href="https://github.com/jpnulls/hardpass/blob/main/CHANGELOG.md">Changelog</a></span></footer>
+  <p class="status">This page was reviewed twice. Its last decision was <b>BLOCKED</b>, with one criterion left unscored. It was edited after that review (final results, wording, and buttons in place of the drag control on touch screens) and has not been reviewed again.</p>
+
+  <footer><span>Hardpass 3.0.0 by Jeferson Propheta. Instructions CC BY 4.0, code MIT. Successor of JP Proofcraft and Gauntlet Loop.</span><span class="links"><a href="guide.html">Usage guide</a><a href="https://github.com/jpnulls/hardpass/blob/main/CHANGELOG.md">Changelog</a><a href="https://github.com/jpnulls/hardpass/tree/main/examples/runs">All run records</a></span></footer>
 </div>
-<script type="application/json" id="data">[{"run": "Design", "round": 1, "scores": {"design": 5.5, "content": 6.5, "language": 8.5, "visual_qa": 6.5}, "decision": "REVISE"}, {"run": "Design", "round": 2, "scores": {"design": 6.0, "content": 8.0, "language": 7.0, "visual_qa": 7.5}, "decision": "REVISE"}, {"run": "Design", "round": 3, "scores": {"design": 6.0, "content": 9.5, "language": 8.5, "visual_qa": 6}, "decision": "REVISE"}, {"run": "Writing", "round": 1, "scores": {"design": 7.5, "content": 8.0, "language": 9.5, "visual_qa": 10}, "decision": "REVISE"}, {"run": "Writing", "round": 2, "scores": {"design": 8.5, "content": 9.5, "language": 8.5, "visual_qa": 10}, "decision": "REVISE"}, {"run": "Writing", "round": 3, "scores": {"design": 8.0, "content": 8, "language": 8, "visual_qa": 9}, "decision": "REVISE"}, {"run": "Hardpass 3.0", "round": 1, "scores": {"design": 6.5, "content": null, "language": 7.0, "visual_qa": 8.5}, "decision": "NO GATE"}, {"run": "Hardpass 3.0", "round": 2, "scores": {"design": 7.5, "content": 7.5, "language": 7.5, "visual_qa": 10}, "decision": "REVISE"}, {"run": "Hardpass 3.0", "round": 3, "scores": {"design": 8.0, "content": 9.0, "language": 8.5, "visual_qa": 9.5}, "decision": "REVISE"}, {"run": "This page", "round": 1, "scores": {"design": 4.5, "content": 4.5, "language": 5.5, "visual_qa": 4.0}, "decision": "REVISE"}]</script>
+<script type="application/json" id="data">[{"run": "Design", "round": 1, "scores": {"design": 5.5, "content": 6.5, "language": 8.5, "visual_qa": 6.5}, "decision": "REVISE"}, {"run": "Design", "round": 2, "scores": {"design": 6.0, "content": 8.0, "language": 7.0, "visual_qa": 7.5}, "decision": "REVISE"}, {"run": "Design", "round": 3, "scores": {"design": 6.0, "content": 9.5, "language": 8.5, "visual_qa": 6}, "decision": "REVISE"}, {"run": "Design", "round": 4, "scores": {"design": 6.0, "content": 10, "language": 8.5, "visual_qa": 7.5}, "decision": "REVISE"}, {"run": "Writing", "round": 1, "scores": {"design": 7.5, "content": 8.0, "language": 9.5, "visual_qa": 10}, "decision": "REVISE"}, {"run": "Writing", "round": 2, "scores": {"design": 8.5, "content": 9.5, "language": 8.5, "visual_qa": 10}, "decision": "REVISE"}, {"run": "Writing", "round": 3, "scores": {"design": 8.0, "content": 8, "language": 8, "visual_qa": 9}, "decision": "REVISE"}, {"run": "Writing", "round": 4, "scores": {"design": 9.5, "content": 10, "language": 8.5, "visual_qa": 10}, "decision": "REVISE"}, {"run": "Hardpass 3.0", "round": 1, "scores": {"design": 6.5, "content": null, "language": 7.0, "visual_qa": 8.5}, "decision": "NO GATE"}, {"run": "Hardpass 3.0", "round": 2, "scores": {"design": 7.5, "content": 7.5, "language": 7.5, "visual_qa": 10}, "decision": "REVISE"}, {"run": "Hardpass 3.0", "round": 3, "scores": {"design": 8.0, "content": 9.0, "language": 8.5, "visual_qa": 9.5}, "decision": "REVISE"}, {"run": "Hardpass 3.0", "round": 4, "scores": {"design": 6.5, "content": 8.5, "language": 8.0, "visual_qa": 10}, "decision": "REVISE"}, {"run": "This page", "round": 1, "scores": {"design": 4.5, "content": 4.5, "language": 5.5, "visual_qa": 4.0}, "decision": "REVISE"}, {"run": "This page", "round": 2, "scores": {"design": 6.0, "content": 7.0, "language": null, "visual_qa": 7.5}, "decision": "BLOCKED"}]</script>
 <script>
   const rows = JSON.parse(document.getElementById("data").textContent);
   const cell = (tag, text, cls) => { const e = document.createElement(tag); e.textContent = text; if (cls) e.className = cls; return e; };
@@ -297,8 +304,14 @@
     catch { e.target.textContent = "Copy failed"; say.textContent = "Copy failed. Select the command and copy it by hand."; }
     setTimeout(() => { e.target.textContent = "Copy"; say.textContent = ""; }, 1800);
   });
-  document.querySelectorAll(".seg button").forEach(b => b.addEventListener("click", () => {
-    document.querySelectorAll(".seg button").forEach(o => o.setAttribute("aria-pressed", String(o === b)));
+  const coarse = matchMedia("(pointer: coarse)").matches;
+  if (coarse) { range.value = 0; set(); }
+  document.querySelectorAll(".cmpseg button").forEach(b => b.addEventListener("click", () => {
+    document.querySelectorAll(".cmpseg button").forEach(o => o.setAttribute("aria-pressed", String(o === b)));
+    range.value = b.dataset.pos; set();
+  }));
+  document.querySelectorAll(".seg button[data-show]").forEach(b => b.addEventListener("click", () => {
+    document.querySelectorAll(".seg button[data-show]").forEach(o => o.setAttribute("aria-pressed", String(o === b)));
     document.querySelectorAll("[data-pane]").forEach(p => p.hidden = p.dataset.pane !== b.dataset.show);
   }));
 </script>

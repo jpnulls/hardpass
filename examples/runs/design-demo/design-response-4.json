@@ -1,0 +1,145 @@
+{
+ "role": "design",
+ "snapshot_id": "a20a522a40b3796d96ffbed0c81dae964432360c224ad062d96ce8e2ec326553",
+ "review": "full",
+ "criteria": [
+  {
+   "id": "direction",
+   "points": 1.5,
+   "evidence": [
+    "direction",
+    "after-src",
+    "after-wide",
+    "after-narrow",
+    "before-wide",
+    "before-narrow"
+   ],
+   "reason": "The recorded structure is built: claim beside a working notebook, one trial and price band, red only on the pressed tag (rendered by me), and it suits designers judging a notes app. The 'light table' premise survives only as a barely visible 28px grid on .lead, hard-cut at the column edges with the headline flush against its left edge (after-wide, x=160)."
+  },
+  {
+   "id": "hierarchy",
+   "points": 1,
+   "evidence": [
+    "after-wide",
+    "after-wide-filtered",
+    "after-narrow",
+    "after-narrow-filtered",
+    "after-small",
+    "after-small-filtered",
+    "after-src"
+   ],
+   "reason": "At 1440 the '$12 a month.' line (up to 64px) is the largest type on the page, above the h1 (62px), while the trial heading beside it is small grey text. At 390 the trial button starts near y=1025 of an 844 viewport, leaving only the small 'Trial details' link as an action in the first view."
+  },
+  {
+   "id": "identity",
+   "points": 1.5,
+   "evidence": [
+    "after-wide",
+    "after-narrow",
+    "before-wide",
+    "before-narrow",
+    "after-src",
+    "before-src"
+   ],
+   "reason": "The working notebook with project tabs, tags and export replaces the centred hero and three cards, so the structure differs in more than colour. The treatment is still largely stock (rounded white card with soft shadow, pill chips, fallback Times-like serif on cool grey), and the lower band keeps the reference's heading, price, disclosure sequence with little product character."
+  },
+  {
+   "id": "interaction",
+   "points": 1,
+   "evidence": [
+    "trace",
+    "after-src",
+    "after-wide-filtered",
+    "after-narrow-filtered"
+   ],
+   "reason": "Filtering, tabs, keyboard and reduced motion respond at once with short motion (trace), but view(true) sets tag=null, so showing Markdown and returning silently discards the chosen filter (confirmed in my render: 0 pressed tags after the round trip). Filtering also resizes the notebook by about 100-120px and moves the content below it."
+  },
+  {
+   "id": "coherence",
+   "points": 1,
+   "evidence": [
+    "after-src",
+    "after-small",
+    "after-small-filtered",
+    "after-narrow",
+    "after-wide-filtered"
+   ],
+   "reason": "The max-width:360px rules for .tab, .book-head, .tags, .book-bar and .notes are all overridden by later declarations (computed at 320: tab 14px/9px, tags padding 16px), so 'Studio site' wraps alone onto a second tab row. The dark Markdown block also sits flush to the rule on top but inset 8px on the other sides."
+  }
+ ],
+ "findings": [
+  {
+   "severity": "major",
+   "location": "after.html <style> line with @media (max-width: 360px), placed before the base .tab/.book-head/.tags/.book-bar/.notes rules",
+   "problem": "The small-screen overrides are dead: later base rules and the 860px block win the cascade. At 320px the computed tab is 14px with 9px padding and the tags padding is 16px, not 13px/6px/12px.",
+   "criteria": [
+    "coherence"
+   ],
+   "user_impact": "At 320px the project tabs break into two rows with an orphaned third tab, tags wrap too, and the notebook grows taller (after-small).",
+   "repair_check": "Move the 360px block after the base and 860px rules; at 320x640 computed .tab padding is 6px and all three tabs share one row."
+  },
+  {
+   "severity": "major",
+   "location": "after.html script, view(asMarkdown): if (asMarkdown) tag = null",
+   "problem": "Opening Markdown clears the active tag filter and \"Show notes\" does not restore it.",
+   "criteria": [
+    "interaction"
+   ],
+   "user_impact": "A visitor comparing a filtered list with the export loses their selection without being told and must press the tag again.",
+   "repair_check": "Press #print, show Markdown, show notes: #print is still pressed and the count still reads \"2 notes tagged #print\"."
+  },
+  {
+   "severity": "major",
+   "location": ".price vs h1 and .trial h2; .lead grid-template-areas at max-width 860px",
+   "problem": "Type and action order are inverted: the price is set larger than the headline and dominates the trial heading (small, --soft), and on a phone the trial button is placed after the whole sample, below the first view.",
+   "criteria": [
+    "hierarchy"
+   ],
+   "user_impact": "Desktop eyes land on the cost before the trial offer; phone visitors see no primary action until they scroll past the notebook.",
+   "repair_check": "Price computed font-size is clearly below the h1 and subordinate to or paired with the trial heading; at 390x844 a trial action is visible in the first view while filter and export stay reachable."
+  },
+  {
+   "severity": "minor",
+   "location": "#panel: .book-bar between .tags and #notes",
+   "problem": "The export button, the heaviest control in the notebook, and its status bar sit between the tag filters and the notes they filter.",
+   "criteria": [
+    "hierarchy"
+   ],
+   "user_impact": "The filter-to-result relationship is interrupted, by about 105px on phones.",
+   "repair_check": "Tags are adjacent to the note list, with export placed after the list or in the header."
+  },
+  {
+   "severity": "minor",
+   "location": ".book height on filter or project change (.lead / #trial)",
+   "problem": "The notebook has no stable height; pressing #print shrinks it about 96px on wide and 120px on narrow, moving the trial button (narrow) and the trial band.",
+   "criteria": [
+    "interaction"
+   ],
+   "user_impact": "The page jumps under the visitor while they try the sample.",
+   "repair_check": "The .cta and #trial document offsets are unchanged across filter and project switches."
+  },
+  {
+   "severity": "minor",
+   "location": ".lead background gradients",
+   "problem": "The drafting grid is nearly invisible and clipped to the 1120px column, with the headline and CTA touching its left edge.",
+   "criteria": [
+    "direction"
+   ],
+   "user_impact": "It reads as a rendering artefact instead of a light table.",
+   "repair_check": "The surface either extends full bleed or has inset padding and reads clearly as intentional, or is removed."
+  },
+  {
+   "severity": "minor",
+   "location": "#panel pre { margin: 0 8px } / #panel padding-bottom",
+   "problem": "The Markdown block is inset 8px left, right and bottom but touches the .book-bar rule on top; duplicate pre rules show a patched override.",
+   "criteria": [
+    "coherence"
+   ],
+   "user_impact": "The export view looks misfitted inside the notebook.",
+   "repair_check": "Equal inset on all four sides (or full bleed), defined in one pre rule."
+  }
+ ],
+ "contract_hash": "37bb0ec430444c2f54cabd51921890966213b6e1329d7fd813c88cc45c5694bc",
+ "round": 4,
+ "evidence_hash": "cde78aae53b26073908ae5058dda96d6943cf61f7fa9c04d393695367748f603"
+}

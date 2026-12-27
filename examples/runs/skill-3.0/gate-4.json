@@ -1,0 +1,33 @@
+{
+ "sensitivity": {
+  "verifier_suite": {
+   "failed_on_differing_inputs": true,
+   "differing_inputs": [
+    "skills/hardpass/scripts/gate.py"
+   ]
+  }
+ },
+ "decision": "REVISE",
+ "round": 4,
+ "scores": {
+  "design": 6.5,
+  "content": 8.5,
+  "language": 8.0,
+  "visual_qa": 10
+ },
+ "underlying_decision": "REVISE",
+ "can_build_next": true,
+ "threshold": 9,
+ "reasons": [
+  "design below threshold",
+  "design: major: The documents say the guard reports deleted test files and files where more assertion lines were removed than added. The code does both only for paths matching TEST_FILE, so Django-style app/tests.py, Rust inline tests in src/lib.rs, FooTest.java outside a test/ directory and FooTests.cs are silent.",
+  "design: major: 'Adding an exception after a match is a contract change' is false whenever the exceptions file was already declared: the contract hash covers argv and input names, not file contents, so an added line needs only a new receipt and snapshot.",
+  "content below threshold",
+  "content: major: The documents say the guard reports any file that loses more assertion lines than it gains. diffguard.py applies the balance only to paths matching TEST_FILE; removing assert_eq! from src/lib.rs (inline Rust tests) or assert from checks/verify.py returns count 0. The skip-list paragraph on limits does not mention this.",
+  "language below threshold",
+  "language: major: Both say files where more assertion lines were removed than added are reported; diffguard.py (lines 84-90) counts only files whose path matches TEST_FILE, so src/pay.py or app/tests.py losing assertions yields count 0 and exit 0."
+ ],
+ "snapshot_id": "86c724cb411fe2854f0f03fd70b8d41a419b8c075355d22470cabe120791bc1e",
+ "contract_hash": "001823993b8acc492e7b01b36642623f74ddc70a008049367531c8d161e8bec1",
+ "warnings": []
+}

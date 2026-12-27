@@ -1,0 +1,35 @@
+# Recorded runs for Hardpass 3.0.0
+
+Four reviewed runs and their records, made on 27 December 2026. Each folder holds the frozen contract, one snapshot and evidence map per round, the packet sent to each critic, each critic's returned response, the report the controller assembled, and the verifier's decision (`gate-N.json`).
+
+| Run | What was reviewed | Rounds | Last decision |
+| --- | --- | --- | --- |
+| [skill-3.0](skill-3.0) | The Hardpass 3.0.0 package itself | 4 | REVISE (Design 6.5, Content 8.5, Language 8, Verification 10) |
+| [design-demo](design-demo) | “Improve this” on a default landing page | 4 | REVISE (Design 6, Content 10, Language 8.5, Visual QA 7.5) |
+| [writing-demo](writing-demo) | “Improve this” on an English release note and a pt-BR notice | 4 | REVISE (Design 9.5, Content 10, Language 8.5, Verification 10) |
+| [site](site) | The public page, `docs/index.html` | 2 | BLOCKED (one criterion left unscored; Design 6, Content 7, Visual QA 7.5) |
+
+No run reached PASS. The session stopped after these rounds; that is a budget stop, not an acceptance.
+
+## How the runs were made
+
+One controller (Claude Fable 5.2) built and repaired every candidate. Each round, four new subagents (Claude Sonnet) each received one role, the bound packet and the evidence map, and wrote one response file. They were told not to read other reviews or earlier scores; one site reviewer reported that it did open records of the other runs, and says so in its response. The verifier binds each response to the contract, round, snapshot and evidence map. It cannot show who wrote a response.
+
+## What went wrong in the process
+
+- **Round 1 of skill-3.0 has no gate decision.** One reviewer stopped at a network permission prompt and never returned. See [round-1-note.md](skill-3.0/round-1-note.md).
+- **The controller edited two candidates before running the gate on the reviewed snapshot** (round 3 of skill-3.0 and design-demo). The verifier answered BLOCKED because the files no longer matched. The edits were set aside, the gate was rerun on the reviewed files, and the edits were restored. The recorded round 3 decisions are from that rerun.
+- **New critics each round did not converge.** Each round closed the findings it was given and the next reviewers raised others. In writing-demo they also disagreed across rounds: round 1 asked for the documentation pointer back, round 2 called it filler, round 3 rejected a sentence added to satisfy both, and round 4 rejected the wording round 3 had proposed.
+
+These three are recorded as lessons in [lessons.jsonl](lessons.jsonl) for the improvement procedure in `skills/hardpass/references/self-improvement.md`. None has been acted on.
+
+## Edits made after the last review
+
+These changes were made after round 4 (round 2 for the site) and have not been reviewed. The scores above do not cover them.
+
+- `code-quality.md` and `CHANGELOG.md`: the diff guard's limits are stated as the code implements them (test files are recognized by name; extensionless scripts are not; the exceptions file is not covered by the contract hash).
+- `SKILL.md`: the integrations line names the code graph; one ambiguous sentence about the lessons file was split.
+- `README.md`: a Status section.
+- `docs/index.html`: regenerated with the final decisions; on touch screens the comparison uses two buttons instead of a drag, because a vertical swipe moved the slider; wording corrected where reviewers found it inaccurate.
+
+The design and writing demo outputs are exactly the files reviewed in round 4.

@@ -1,0 +1,117 @@
+{
+ "role": "visual_qa",
+ "snapshot_id": "88d1e70c5983100dec33f23e9a7256f7dd8cb24336c01b721d25bfa446af7aba",
+ "review": "full",
+ "criteria": [
+  {
+   "id": "layout",
+   "points": 1.5,
+   "evidence": [
+    "wide",
+    "narrow",
+    "small",
+    "page-src"
+   ],
+   "reason": "No horizontal overflow or clipped text in the three renders, which match my own re-render, and widths 1440 down to 280 did not overflow. In narrow and small the 'Before'/'After' tags sit on top of 'Draftlight' and 'Trial details' inside the comparison, and at slider 0 or 100 the handle is cut in half by the frame."
+  },
+  {
+   "id": "adaptation",
+   "points": 1,
+   "evidence": [
+    "narrow",
+    "small",
+    "page-src"
+   ],
+   "reason": "The ledger, code table and text panes reflow and stay readable at 390 and 320. The comparison does not stay usable on a phone: in emulated touch at both widths, a vertical scroll swipe starting on it moved the slider from 35 to 7-8, 82 or 97-98 according to where the finger landed."
+  },
+  {
+   "id": "accessibility",
+   "points": 1.5,
+   "evidence": [
+    "page-src",
+    "trace",
+    "narrow"
+   ],
+   "reason": "Tab order is logical with a visible outline on every stop including the comparison, controls measure at least 44 px, text contrast is 5.6:1 or higher, images have alt text and reduced motion removes transitions and smooth scrolling. The 'After' alt says the headline is beside the sample, but the phone source at 880 px and below stacks it above."
+  },
+  {
+   "id": "states",
+   "points": 1.5,
+   "evidence": [
+    "trace",
+    "page-src",
+    "narrow"
+   ],
+   "reason": "Arrow keys and Home move the slider, the pt-BR and English panes swap in both directions and the copy button shows 'Copied' with the right clipboard text. At the 0 and 100 extremes half of the handle is clipped, and touch scrolling changes the position unintentionally."
+  },
+  {
+   "id": "delivery_integrity",
+   "points": 2,
+   "evidence": [
+    "trace",
+    "wide",
+    "narrow",
+    "small",
+    "page-src"
+   ],
+   "reason": "Fresh renders of docs/index.html at 1440, 390 and 320 have the same dimensions as the supplied screenshots with only JPEG-level pixel differences. The trace shows no console errors or broken images at any of the three widths, and my keyboard and state checks agreed with it; it does not cover touch."
+  }
+ ],
+ "findings": [
+  {
+   "severity": "major",
+   "location": "docs/index.html, .cmp input (full-area range, about line 90) and #cmp at 390 and 320 wide",
+   "problem": "The invisible range input covers the whole 614 px tall phone comparison, so a vertical swipe that starts on it sets the value to the touch x position and then scrolls the page (measured with CDP touch emulation: 35 became 7-8, 82 and 97-98).",
+   "criteria": [
+    "adaptation",
+    "states"
+   ],
+   "user_impact": "A phone visitor scrolling past the run changes the comparison without meaning to and can leave it showing almost only one side.",
+   "repair_check": "On a 390x844 touch context, a vertical swipe starting anywhere on #cmp scrolls the page and leaves input.value unchanged, while a horizontal drag still moves the divider."
+  },
+  {
+   "severity": "minor",
+   "location": "#cmp .tagl.a and .tagl.b at 390 and 320 (narrow and small renders, Run 1)",
+   "problem": "The 'Before' and 'After' tags are drawn over the 'Draftlight' wordmark and the 'Trial details' link of the compared pages.",
+   "criteria": [
+    "layout"
+   ],
+   "user_impact": "Two words in the demo are unreadable and the top of the comparison looks broken.",
+   "repair_check": "At 390 and 320 the tags do not intersect any text in the images, for example by placing them outside the frame or at the bottom."
+  },
+  {
+   "severity": "minor",
+   "location": "#cmp .bar::after with .cmp overflow: clip, slider values 0 and 100",
+   "problem": "The round handle is centred on the edge and cut in half, showing only one chevron; on the all-dark side its black pill is also about 1.07:1 against the image.",
+   "criteria": [
+    "layout",
+    "states"
+   ],
+   "user_impact": "At the ends the drag handle looks clipped and is harder to find.",
+   "repair_check": "At values 0 and 100 the whole handle is inside the frame and its outline is distinguishable on the dark image."
+  },
+  {
+   "severity": "minor",
+   "location": "img alt for after-view.jpg / after-phone.jpg in #cmp",
+   "problem": "The alt text says 'a headline beside a working sample notebook', which is false for the phone source where the headline is above the sample.",
+   "criteria": [
+    "accessibility"
+   ],
+   "user_impact": "Screen reader users on phones get a wrong description of the layout.",
+   "repair_check": "The alt text holds for both picture sources."
+  },
+  {
+   "severity": "minor",
+   "location": ".under link row below #cmp at 390 and 320",
+   "problem": "The link group wraps leaving a dangling '·' separator at a line end and uneven gaps between the three links.",
+   "criteria": [
+    "layout"
+   ],
+   "user_impact": "The links read as a broken list.",
+   "repair_check": "At 390 and 320 no line ends or starts with a separator and link spacing is even."
+  }
+ ],
+ "contract_hash": "adcc7935240c53d8f96e69337d4a23b5fdf8585ec049bbc75527c62194e9875e",
+ "round": 2,
+ "evidence_hash": "d8f5da761b73a3617badf192bca2aaadb60c7b92c9cac2458818c35fb7d2d419"
+}

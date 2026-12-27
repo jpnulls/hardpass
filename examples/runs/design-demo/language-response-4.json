@@ -1,0 +1,108 @@
+{
+ "role": "language",
+ "snapshot_id": "a20a522a40b3796d96ffbed0c81dae964432360c224ad062d96ce8e2ec326553",
+ "review": "full",
+ "criteria": [
+  {
+   "id": "clarity",
+   "points": 2,
+   "evidence": [
+    "after-src",
+    "after-wide",
+    "after-narrow",
+    "after-small"
+   ],
+   "reason": "The h1 plus the .sub paragraph state the product, platform, audience and the three features in short plain sentences, visible at the top of all three widths."
+  },
+  {
+   "id": "voice",
+   "points": 1.5,
+   "evidence": [
+    "after-src",
+    "after-wide-filtered",
+    "after-small-filtered",
+    "trace"
+   ],
+   "reason": "Body and sample notes are plain, but the count line in view() yields 'All 2 notes in Field Guide/Studio site, as Markdown', and the .sample line says 'Made-up notes and export'."
+  },
+  {
+   "id": "specificity",
+   "points": 2,
+   "evidence": [
+    "after-src",
+    "before-src",
+    "after-wide"
+   ],
+   "reason": "The reference's vague lines ('A place for your project notes', 'labels that make sense') are replaced by concrete statements and concrete sample notes (A1/A3 boards, kraft stock, caption order); the one loose sample tag (#materials on 'Image widths') is listed as an optional refinement."
+  },
+  {
+   "id": "action_labels",
+   "points": 1.5,
+   "evidence": [
+    "after-src",
+    "after-wide",
+    "after-narrow",
+    "trace"
+   ],
+   "reason": "'Show project as Markdown' / 'Show notes' and the tag instruction match behavior, but 'Explore the 14-day trial' only scrolls to a block that gives the trial length, price and disclosure."
+  },
+  {
+   "id": "fidelity",
+   "points": 1.5,
+   "evidence": [
+    "after-src",
+    "before-src",
+    "facts",
+    "direction",
+    "after-wide-filtered"
+   ],
+   "reason": "Price, trial length, platform, features and prototype disclosure match product-facts.json, but the sample disclosure covers only 'notes and export' while the widget also shows unconfirmed behavior (per-project Markdown view, tag filtering)."
+  }
+ ],
+ "findings": [
+  {
+   "severity": "minor",
+   "location": "after.html, render(): count.textContent Markdown branch (\"All \" + total + \" notes in \")",
+   "problem": "Field Guide and Studio site have two notes, so the label reads 'All 2 notes in ..., as Markdown', which is unidiomatic.",
+   "criteria": [
+    "voice"
+   ],
+   "user_impact": "Reads like concatenated template text to an English-speaking designer.",
+   "repair_check": "The Markdown count reads 'Both notes in <project>, as Markdown' (or '2 notes in <project>, as Markdown') for two-note projects, and 'All 3 notes ...' stays correct for Harbor Café."
+  },
+  {
+   "severity": "minor",
+   "location": "after.html, .book-head p.sample",
+   "problem": "The disclosure 'Made-up notes and export, for illustration' is awkward ('a made-up export') and does not cover the interface behavior shown (project tabs, tag filtering, whole-project Markdown view), which product-facts.json does not detail beyond 'Project notes', 'Tags', 'Markdown export'.",
+   "criteria": [
+    "voice",
+    "fidelity"
+   ],
+   "user_impact": "A visitor may take the widget's exact behavior, such as per-project export, as confirmed product behavior.",
+   "repair_check": "The line labels the whole notebook as an illustrative sample (for example 'Illustrative sample, not the app. Notes are made up.') while keeping the filter instruction."
+  },
+  {
+   "severity": "minor",
+   "location": "after.html, a.cta 'Explore the 14-day trial' and section#trial",
+   "problem": "'Explore' is vague and the target offers nothing to explore: only the trial length, price and prototype notice.",
+   "criteria": [
+    "action_labels"
+   ],
+   "user_impact": "A visitor may expect a trial walkthrough or signup and get a price block.",
+   "repair_check": "The link label names its destination (for example 'See the trial and price') and still links to #trial."
+  },
+  {
+   "severity": "minor",
+   "location": "after.html, projects['Studio site'] 'Image widths' tags",
+   "problem": "Optional refinement: a web image-width rule is tagged #materials, which elsewhere means physical stock (Cup stock).",
+   "criteria": [
+    "specificity"
+   ],
+   "user_impact": "A working designer may notice the sample tagging is careless.",
+   "repair_check": "'Image widths' carries a fitting tag (for example 'layout' or 'web')."
+  }
+ ],
+ "contract_hash": "37bb0ec430444c2f54cabd51921890966213b6e1329d7fd813c88cc45c5694bc",
+ "round": 4,
+ "evidence_hash": "cde78aae53b26073908ae5058dda96d6943cf61f7fa9c04d393695367748f603"
+}

@@ -1,0 +1,85 @@
+{
+  "role": "language",
+  "snapshot_id": "f9fa21a2520299bf2000ff99451ef7cb55ae866316aadcf77b7468573a836a42",
+  "review": "full",
+  "criteria": [
+    {
+      "id": "clarity",
+      "points": 2,
+      "evidence": [
+        "en-after",
+        "pt-after"
+      ],
+      "reason": "Every sentence reads on one pass, including the H1 and bold first line of release-note-after.md and, in aviso-after.txt, \"Bloco B sem elevadores em 14/01/2027, das 8h às 12h\"."
+    },
+    {
+      "id": "voice",
+      "points": 2,
+      "evidence": [
+        "en-after",
+        "en-before",
+        "pt-after",
+        "pt-before"
+      ],
+      "reason": "The note reads as a maintainer addressing upgraders. The notice suits a lobby board: \"Moradores com mobilidade reduzida podem usar...\" and the sign-off \"A Administração\" are apt, and \"é só falar com a portaria\" is plain but acceptable for a board or group message."
+    },
+    {
+      "id": "specificity",
+      "points": 1,
+      "evidence": [
+        "en-after",
+        "en-before",
+        "en-facts",
+        "pt-after",
+        "pt-before"
+      ],
+      "reason": "The notice drops the bureaucratic generalities, but release-note-after.md's last paragraph keeps \"2.4 also includes other bug fixes and stability improvements. See the documentation for more details.\", a general claim carried from the before text that release-note-facts.json does not support."
+    },
+    {
+      "id": "naturalness",
+      "points": 1.5,
+      "evidence": [
+        "pt-after",
+        "en-after"
+      ],
+      "reason": "\"em 14/01/2027, das 8h às 12h\" follows pt-BR conventions and no Portuguese span reads as translated English. The English closes on stock release-note filler and repeats \"also\" (\"Also in 2.4:\" then \"2.4 also includes\")."
+    },
+    {
+      "id": "fidelity",
+      "points": 2,
+      "evidence": [
+        "en-after",
+        "en-facts",
+        "pt-after",
+        "pt-before"
+      ],
+      "reason": "`interval`, `poll_interval`, 2.4, 2.3, 10,000, 1.2 s, 3.1 s and #412 match the facts file. The notice keeps 14/01/2027, 8h to 12h, bloco B, the bloco A service elevator, reduced mobility and ramal 9."
+    }
+  ],
+  "findings": [
+    {
+      "severity": "major",
+      "location": "examples/demos/writing/release-note-after.md, last paragraph",
+      "problem": "\"2.4 also includes other bug fixes and stability improvements. See the documentation for more details.\" is the before text's vague claim and boilerplate pointer, not replaced by facts or removed. release-note-facts.json lists only one fix (#412) and no stability change.",
+      "criteria": [
+        "specificity",
+        "naturalness"
+      ],
+      "user_impact": "Upgraders get an unverifiable claim and a pointer with no target, which tells them nothing to do.",
+      "repair_check": "The note contains no unquantified fixes or stability claim absent from release-note-facts.json, and any documentation pointer names what the reader will find there (without inventing a link) or is removed."
+    },
+    {
+      "severity": "minor",
+      "location": "examples/demos/writing/release-note-after.md, first bullet",
+      "problem": "Optional refinement: \"Faster sync in the project benchmark: 10,000 files sync in 1.2 s\" says \"sync\" twice.",
+      "criteria": [
+        "naturalness"
+      ],
+      "user_impact": "Slight redundancy while scanning.",
+      "repair_check": "The bullet states the speed gain once, keeping the benchmark qualifier, 10,000, 1.2 s, 3.1 s and 2.3."
+    }
+  ],
+  "contract_hash": "9c0c2826783613f73a5399288083e643bd14c4b03a33fd20ae01f75fef72b137",
+  "round": 4,
+  "evidence_hash": "aafc5cecd9f142223d13b5607a2455f9ae5732984a392c377cc6962d4edd2686"
+}

@@ -10,6 +10,10 @@ Hand it a draft, a page, a diff or a plan and say “improve this”. It reads t
 
 [See the demonstrations](https://jpnulls.github.io/hardpass/) · [Usage guide](https://jpnulls.github.io/hardpass/guide.html) · [Read the skill](skills/hardpass/SKILL.md) · [Release notes](CHANGELOG.md) · [Comparison and usage boundaries](docs/comparison.md)
 
+## Status
+
+Version 3.0.0 was put through its own gate before publication. After four review rounds it has **not passed**: the last recorded decision is REVISE, with Verification at 10 and Design, Content and Language below the bar of 9. The open findings, every round's reviews and the edits made after the last review are in [examples/runs](examples/runs/README.md). The behaviors added in 3.0.0 are covered by verifier tests and replays; evaluation scenarios 9 to 12 have not been run with a model.
+
 ## Where it came from
 
 Hardpass continues [JP Proofcraft and Gauntlet Loop](https://github.com/jpnulls/gauntlet-loop) under a new name, with the full history. Checkpoints saved as `.proofcraft/` or `.gauntlet/` remain resumable. Documents dated before 27 December 2026 keep the name in use when they were written.

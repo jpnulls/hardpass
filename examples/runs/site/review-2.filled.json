@@ -1,0 +1,651 @@
+{
+ "schema_version": 3,
+ "round": 2,
+ "contract_hash": "adcc7935240c53d8f96e69337d4a23b5fdf8585ec049bbc75527c62194e9875e",
+ "snapshot": {
+  "id": "88d1e70c5983100dec33f23e9a7256f7dd8cb24336c01b721d25bfa446af7aba",
+  "files": {
+   "README.md": "e466d808460a28feb773949610b3a6f0400763ca180590fb3e3f6a3c19ccf35a",
+   "docs/index.html": "e99da17fd743dcdf805991272cde6c96e7f53397606266f45d2da2c3670c3156",
+   "examples/runs/site/page-narrow.jpg": "e79414c85cb8216f4c0c8e1ca4016a74f0836e9cf5c34ba9427dce940671b98b",
+   "examples/runs/site/page-small.jpg": "f49bf2c243c5b22ce1adf09716a3e7624956995ad5606756cf3dcd6668f6455b",
+   "examples/runs/site/page-trace.json": "a817a7d09c04f6d2ccad317b1d4cf4e56dab056d0003aed13fc61dd8846a9a6e",
+   "examples/runs/site/page-wide.jpg": "5734b7737c98fec1dc34b49a765d93f90cfc3429f31bf3a27c06e02cd440788a"
+  }
+ },
+ "evidence": {
+  "page-src": {
+   "path": "docs/index.html",
+   "kind": "source"
+  },
+  "readme": {
+   "path": "README.md",
+   "kind": "source"
+  },
+  "wide": {
+   "path": "examples/runs/site/page-wide.jpg",
+   "kind": "screenshot"
+  },
+  "narrow": {
+   "path": "examples/runs/site/page-narrow.jpg",
+   "kind": "screenshot"
+  },
+  "small": {
+   "path": "examples/runs/site/page-small.jpg",
+   "kind": "screenshot"
+  },
+  "trace": {
+   "path": "examples/runs/site/page-trace.json",
+   "kind": "trace"
+  }
+ },
+ "critics": [
+  {
+   "role": "design",
+   "snapshot_id": "88d1e70c5983100dec33f23e9a7256f7dd8cb24336c01b721d25bfa446af7aba",
+   "review": "full",
+   "criteria": [
+    {
+     "id": "direction",
+     "points": 1.5,
+     "evidence": [
+      "wide",
+      "page-src"
+     ],
+     "reason": "The black-and-white ledger with red verdicts is a clear idea for a verifier and dominates the area under the hero (wide, ledger). The hero and the sections below fall back to a stock oversized headline, two-column section head and bullet list pattern that does not carry the ledger idea."
+    },
+    {
+     "id": "hierarchy",
+     "points": 1,
+     "evidence": [
+      "wide",
+      "narrow",
+      "small",
+      "page-src",
+      "trace"
+     ],
+     "reason": "At 1440 and 390 the order what, install, proof holds, but on phones ten stacked score blocks (about 1500-1740 px tall) sit before the limits, and the main visual proof opens as two clipped, colliding headlines. At 320x568 the install command is below the first screen (trace installVisibleInFirstView false)."
+    },
+    {
+     "id": "identity",
+     "points": 1.5,
+     "evidence": [
+      "wide",
+      "narrow",
+      "page-src"
+     ],
+     "reason": "Mono ledger, system sans and red reserved for gate cells are consistent with a verification tool (wide, ledger). Under-bar scores are marked with the same underline that marks links, so most of the table looks clickable and is not."
+    },
+    {
+     "id": "interaction",
+     "points": 1,
+     "evidence": [
+      "trace",
+      "page-src",
+      "narrow",
+      "small"
+     ],
+     "reason": "Keyboard, switch and copy work in the trace, but in an emulated 390x844 touch run a purely vertical swipe starting on the comparison scrolled the page and also moved the divider from 35 to 82; a swipe outside it left 35."
+    },
+    {
+     "id": "coherence",
+     "points": 1,
+     "evidence": [
+      "wide",
+      "narrow",
+      "page-src"
+     ],
+     "reason": "Rules and type scale are largely shared, but the run numbering contradicts the ledger (sections Run 1-4 include an unreviewed replay, while the '4 reviewed runs' include 'This page'), and the findings lists headed 'by round' are not in round order."
+    }
+   ],
+   "findings": [
+    {
+     "severity": "major",
+     "location": "docs/index.html .cmp input (range covering the whole comparison, CSS around .cmp input)",
+     "problem": "A vertical scroll gesture starting on the comparison jumps the divider to the finger position (verified with CDP touch events at 390x844: 35 to 82 while the page scrolled). The box is 614 px tall, most of the phone screen.",
+     "criteria": [
+      "interaction"
+     ],
+     "user_impact": "Phone visitors change the comparison by accident just by scrolling, and the before/after state they then see is arbitrary.",
+     "repair_check": "With touch emulation, a vertical swipe starting on the comparison scrolls the page and leaves the range value unchanged; a horizontal drag or handle drag still moves it."
+    },
+    {
+     "severity": "major",
+     "location": "#design .cmp at its initial position (value=35, visually the divider near the headline), 1440, 768 and 390 wide",
+     "problem": "The two pages have unrelated layouts, so the wipe composes fragments: 'A pl' beside 'keeps'/'roject keeps', cut buttons and cards, and neither headline is readable.",
+     "criteria": [
+      "hierarchy"
+     ],
+     "user_impact": "The single visual proof of improvement reads as a rendering bug at first sight and cannot be judged without operating the control.",
+     "repair_check": "At load, both the before and the after headline are fully readable at 1440, 768 and 390 (for example side by side or a before/after toggle, or a start position that shows one page whole)."
+    },
+    {
+     "severity": "major",
+     "location": "#runs .ledger at max-width 880px (ledger tr grid 1fr 1fr)",
+     "problem": "The table collapses into ten blocks of label/value pairs with the roles auto-flowed (Design top right, Content and Language on one line, Verification alone); values cannot be compared down a column, and the ledger is about 1500 px tall at 390 and 1740 px at 320, ahead of the limits.",
+     "criteria": [
+      "hierarchy"
+     ],
+     "user_impact": "Phone readers scroll two to three screens of numbers without being able to see the trend or reach the limits and examples quickly.",
+     "repair_check": "At 390 and 320, the four role scores of a run sit in a fixed aligned order, rounds are grouped by run, and the whole ledger is under one 844 px screen (or earlier rounds are collapsed with failed rounds still announced)."
+    },
+    {
+     "severity": "minor",
+     "location": "Section labels Run 1-4 (#design, #writing, #code, #self) against ledger rows and .status \"0 of 4 reviewed runs\"",
+     "problem": "The page's 'Run 3' is a no-model replay absent from the ledger, while the ledger's fourth run, 'This page', has no numbered section.",
+     "criteria": [
+      "coherence"
+     ],
+     "user_impact": "A skeptical reader counting runs finds two different sets of four.",
+     "repair_check": "Every numbered run appears in the ledger under the same name, or the replay is not numbered as a run."
+    },
+    {
+     "severity": "minor",
+     "location": "#runs .low (underline on scores below 9)",
+     "problem": "The below-bar marker is visually identical to a link underline and applies to most cells.",
+     "criteria": [
+      "identity"
+     ],
+     "user_impact": "Readers try to click scores, and the marker stops signalling an exception.",
+     "repair_check": "Below-bar scores use a mark that cannot be read as a link and is explained in the caption."
+    },
+    {
+     "severity": "minor",
+     "location": "header h1 span at 320 wide (.27em of clamp(56px,19vw,120px))",
+     "problem": "The tagline renders at about 16 px, smaller than the 17 px body text beneath it, and at 320x568 the install command falls below the first screen.",
+     "criteria": [
+      "hierarchy"
+     ],
+     "user_impact": "The headline message loses rank and small-phone visitors cannot copy without scrolling.",
+     "repair_check": "At 320 the tagline is larger than body text and the install command and Copy button are within the first 568 px."
+    },
+    {
+     "severity": "minor",
+     "location": ".caught lists under #design, #writing, #self",
+     "problem": "Headed 'by round' but ordered 1,1,1,2,1,3 (design) and 1,1,1,3,1,2 (writing).",
+     "criteria": [
+      "coherence"
+     ],
+     "user_impact": "The progression across rounds cannot be followed.",
+     "repair_check": "Items are sorted by round number in each list."
+    },
+    {
+     "severity": "minor",
+     "location": "#design .cmp between 481 and 880 wide (aspect 390/700, max-width 420px)",
+     "problem": "At 768 the comparison switches to the phone captures at 420 px, left aligned, leaving about 300 px empty beside it.",
+     "criteria": [
+      "coherence"
+     ],
+     "user_impact": "Tablet layout looks unfinished and the desktop design work is not shown.",
+     "repair_check": "At 768 the comparison spans the content width or is centered."
+    }
+   ],
+   "contract_hash": "adcc7935240c53d8f96e69337d4a23b5fdf8585ec049bbc75527c62194e9875e",
+   "round": 2,
+   "evidence_hash": "d8f5da761b73a3617badf192bca2aaadb60c7b92c9cac2458818c35fb7d2d419"
+  },
+  {
+   "role": "content",
+   "snapshot_id": "88d1e70c5983100dec33f23e9a7256f7dd8cb24336c01b721d25bfa446af7aba",
+   "review": "full",
+   "criteria": [
+    {
+     "id": "task_support",
+     "points": 2,
+     "evidence": [
+      "page-src",
+      "wide",
+      "narrow",
+      "small",
+      "trace"
+     ],
+     "reason": "The hero states what the skill does with the README's install command, the copy button yields that exact string, and #help links to the false-pass report; slider, text switch and copy work at 1440, 390 and 320 px with no errors or overflow. At 320 px the trace reports the install command outside the first view."
+    },
+    {
+     "id": "completeness",
+     "points": 1.5,
+     "evidence": [
+      "page-src",
+      "readme",
+      "wide",
+      "trace"
+     ],
+     "reason": "Install, method, limits and contribution path are present and the trace shows 10 ledger rows, but the fourth reviewed run ('This page') has no section or records link, and the finding lists do not say which majors remain open."
+    },
+    {
+     "id": "accuracy",
+     "points": 0.5,
+     "evidence": [
+      "page-src",
+      "wide"
+     ],
+     "reason": "Design, Writing and Hardpass 3.0 ledger scores match the gate files and responses and the sensitivity table reproduces, but lines 199 and 219 attribute to the shown after page and texts gate results of a different (round 3) candidate. The 'This page' row could not be checked under the review restrictions."
+    },
+    {
+     "id": "information_order",
+     "points": 2,
+     "evidence": [
+      "page-src",
+      "wide",
+      "narrow",
+      "small"
+     ],
+     "reason": "The ledger, then 'What a pass means here, and what it does not' and the failed rounds all come before #help at every captured width."
+    },
+    {
+     "id": "consistency",
+     "points": 1,
+     "evidence": [
+      "page-src",
+      "readme",
+      "wide",
+      "trace"
+     ],
+     "reason": "Version 3.0.0, repository, install command and 'Verification' agree with the README, but 'four runs' means Run 1-4 (with the no-model replay as Run 3) in the sections and a different four (with 'This page') at line 169, whose 'The rest' sentence also contradicts the ledger."
+    }
+   ],
+   "findings": [
+    {
+     "severity": "blocker",
+     "location": "docs/index.html lines 199 and 219 ('Shown: the candidate reviewed in round 3'), with the panes at lines 197 and 210-217",
+     "problem": "The displayed candidates are not the ones reviewed in round 3. Writing gate-3 and all four round-3 critics fail the sentence 'The documentation lists the remaining bug fixes', which the shown release note does not contain ('2.4 also includes other bug fixes and stability improvements...'); the notice's reviewed line 'Os elevadores do bloco B estarão em manutenção preventiva' is now 'Motivo: manutenção preventiva.'. The design after page reads 'Made-up notes and export... Show project as Markdown', while round-3 findings quote 'Sample notes and a sample export, made up for this page'.",
+     "criteria": [
+      "accuracy"
+     ],
+     "user_impact": "A skeptical reader is told that unreviewed, post-repair work is what received these scores, which is the kind of false receipt the product claims to reject.",
+     "repair_check": "Each 'Shown' line either displays the exact round-3 files, or says the artifact was repaired after round 3 and has no gate result yet, or carries the gate result of a gated round whose snapshot hashes match the shown files."
+    },
+    {
+     "severity": "major",
+     "location": "Line 221 'Content · major · round 1: The title did not say whom to call' versus the After notice title at line 216",
+     "problem": "The shown title 'Bloco B sem elevadores em 14/01/2027, das 8h às 12h' still does not say whom to call; the portaria and ramal 9 appear only in the body. The page presents this as a caught major without saying it is unresolved or was judged not required.",
+     "criteria": [
+      "accuracy",
+      "completeness"
+     ],
+     "user_impact": "A reader comparing the list with the result concludes the flagged defect was either left in or reintroduced.",
+     "repair_check": "The shown title names the portaria, or the entry states that the shown text does not satisfy this finding and why."
+    },
+    {
+     "severity": "major",
+     "location": "Line 169, .status under the ledger",
+     "problem": "'0 of 4 reviewed runs have reached PASS. The rest are shown at their latest reviewed round' is incoherent: with zero passes there is no 'rest', and the ledger lists every round, not only the latest.",
+     "criteria": [
+      "consistency"
+     ],
+     "user_impact": "The page's headline honesty statement cannot be parsed and suggests some runs passed or rows were omitted.",
+     "repair_check": "The sentence states that none of the four reviewed runs has passed and that every gated round (plus the ungated one) is listed."
+    },
+    {
+     "severity": "major",
+     "location": "Ledger row 'This page' and line 169 versus section labels 'Run 1' to 'Run 4' (lines 194-241)",
+     "problem": "The sections count four runs including the no-model code replay as Run 3; the ledger's four reviewed runs exclude it and include 'This page', which has no section, description or records link.",
+     "criteria": [
+      "completeness",
+      "consistency"
+     ],
+     "user_impact": "The reader cannot tell which runs '0 of 4' covers or inspect the fourth.",
+     "repair_check": "The replay is not numbered as a run (or the count is explained) and 'This page' has a description and a link to its records."
+    },
+    {
+     "severity": "minor",
+     "location": "Line 201, 'Verification · major · rounds 1 and 2' and the design and writing .caught lists",
+     "problem": "The entry merges two defects and omits that clipped focus outlines were again a major in round 3; the lists mix repaired and open findings without marking them (e.g. tag buttons live in Markdown view and the clipped third tab, majors in round 3, are not mentioned).",
+     "criteria": [
+      "accuracy",
+      "completeness"
+     ],
+     "user_impact": "Readers may assume the listed defects were fixed and nothing else remained.",
+     "repair_check": "Each entry gives the correct rounds, and the open majors of the latest gated round are listed or marked."
+    },
+    {
+     "severity": "minor",
+     "location": "Line 221, 'Design · major · round 1: The notice's first line repeated its own title'",
+     "problem": "The recorded finding is about line 5, the first body sentence after the salutation, not the first line. The quoted 'Will be at your disposal' is also a translation of a Portuguese phrase, presented as a verbatim quote.",
+     "criteria": [
+      "accuracy"
+     ],
+     "user_impact": "Small mismatch for anyone checking the records.",
+     "repair_check": "Say 'first body sentence' and quote 'estará à sua disposição' with a gloss."
+    },
+    {
+     "severity": "minor",
+     "location": "Line 187, 'built by one Claude model and reviewed by another'",
+     "problem": "No gate file, critic response or docs/validation.md that was available records which models built or reviewed these runs, so this could not be verified offline.",
+     "criteria": [
+      "accuracy"
+     ],
+     "user_impact": "An unbacked provenance claim in the limits list.",
+     "repair_check": "Link a record naming the builder and reviewer models, or remove the clause."
+    },
+    {
+     "severity": "minor",
+     "location": "Hero at 320 px (trace: installVisibleInFirstView false)",
+     "problem": "Optional refinement: the install command is below the first view on the smallest phone.",
+     "criteria": [
+      "task_support"
+     ],
+     "user_impact": "Small-phone visitors must scroll to copy the command.",
+     "repair_check": "At 320 px the .cmd block is within the first viewport."
+    }
+   ],
+   "contract_hash": "adcc7935240c53d8f96e69337d4a23b5fdf8585ec049bbc75527c62194e9875e",
+   "round": 2,
+   "evidence_hash": "d8f5da761b73a3617badf192bca2aaadb60c7b92c9cac2458818c35fb7d2d419"
+  },
+  {
+   "role": "language",
+   "snapshot_id": "88d1e70c5983100dec33f23e9a7256f7dd8cb24336c01b721d25bfa446af7aba",
+   "review": "full",
+   "criteria": [
+    {
+     "id": "clarity",
+     "points": 1,
+     "evidence": [
+      "page-src",
+      "wide",
+      "narrow"
+     ],
+     "reason": "The status line under the ledger (#runs, p.status) says 'The rest are shown at their latest reviewed round' although 0 of 4 passed and the table lists every round. 'Some of what the critics flagged' never says which items were fixed and which are still open in the displayed candidate."
+    },
+    {
+     "id": "voice",
+     "points": 1,
+     "evidence": [
+      "page-src",
+      "readme",
+      "wide"
+     ],
+     "reason": "Most sentences are plain, but 'the page most agents produce' (#design), 'could never fail' (#code h2) and the unqualified independent-critic claims (hero, #how, meta description) state more than the page or README supports."
+    },
+    {
+     "id": "specificity",
+     "points": 1,
+     "evidence": [
+      "page-src",
+      "readme",
+      "wide"
+     ],
+     "reason": "The code table, the replay command and the run scores are concrete, but the writing section attributes a round 3 verdict to a text that lacks the sentence the page says was flagged in round 3. Several behaviour claims drop conditions that README.md states."
+    },
+    {
+     "id": "action_labels",
+     "points": 1.5,
+     "evidence": [
+      "page-src",
+      "wide",
+      "narrow",
+      "trace"
+     ],
+     "reason": "Copy, the before/after links, the record links and the text switch say what they do, and the trace shows Copy and the switch working. 'Report a false pass' opens a template chooser whose two options are a generic problem report and 'Share a run or example'."
+    },
+    {
+     "id": "fidelity",
+     "points": null,
+     "evidence": [],
+     "reason": "Unverified: the evidence map for this round names no critic response or gate file, so the severity, round and meaning of the summarised findings and the scores cannot be compared with their source. README.md and docs/index.html alone do not establish them."
+    }
+   ],
+   "findings": [
+    {
+     "severity": "major",
+     "location": "docs/index.html #writing, p.status 'Shown: the candidate reviewed in round 3' and the 'All four · major · round 3' item",
+     "problem": "The page says it shows the round 3 candidate and also says that candidate's repair added a sentence claiming the documentation lists the remaining fixes. The displayed After text (same as examples/demos/writing/release-note-after.md) has no such sentence, so what is shown is not what received the listed scores.",
+     "criteria": [
+      "specificity",
+      "clarity"
+     ],
+     "user_impact": "A skeptical reader takes it that verdicts are attached to text that was changed afterwards, or cannot tell which version was judged.",
+     "repair_check": "For each 'Shown:' line, the displayed artifact hashes to the file in the named round's snapshot; otherwise the line says it was edited after that round and has not been re-reviewed."
+    },
+    {
+     "severity": "major",
+     "location": "docs/index.html #runs p.status, and #limits last list item",
+     "problem": "'The rest are shown at their latest reviewed round' is meaningless when 0 of 4 reached PASS and contradicts a table that lists all rounds. 'Four reviewed runs/tasks' includes 'This page', while the numbered Runs 1 to 4 include a synthetic code replay that was not reviewed.",
+     "criteria": [
+      "clarity"
+     ],
+     "user_impact": "Readers cannot work out which four runs are counted or what 'the rest' refers to.",
+     "repair_check": "The sentence states that no run has passed and that every round is listed, and the four counted runs are named so they cannot be confused with the Run 1 to 4 section numbers."
+    },
+    {
+     "severity": "major",
+     "location": "docs/index.html hero paragraph, #how intro, meta description",
+     "problem": "'Four critics who cannot see each other', 'separate agents with fresh context' and 'A new set reviews every round' are unconditional. README.md says a host without subagents uses four separate passes by one agent, and SKILL.md uses fresh contexts 'when available' and allows reused coverage on intermediate rounds. The meta description also says it repairs 'until' the critics pass, omitting the stops.",
+     "criteria": [
+      "voice",
+      "specificity"
+     ],
+     "user_impact": "A developer on a host without subagents expects independent review that will not happen.",
+     "repair_check": "Each of these sentences either carries the host condition and the reuse allowance or is restricted to the recorded runs, and no sentence implies that every run ends in a pass."
+    },
+    {
+     "severity": "major",
+     "location": "docs/index.html #limits, 'The gate is a script...' and 'What the gate checks'",
+     "problem": "The limits never say the gate cannot tell who or what wrote a review, although the page's own replay passes with synthetic approvals. 'Each review bound to this brief, this round and these exact files' holds only when bind_reviews is true (gate.py line 386).",
+     "criteria": [
+      "specificity",
+      "clarity"
+     ],
+     "user_impact": "A reader may believe a PASS shows that four separate reviewers really ran on these files.",
+     "repair_check": "The section states that the gate cannot verify reviewer identity or independence, and qualifies the binding claim with the bind_reviews setting."
+    },
+    {
+     "severity": "major",
+     "location": "docs/index.html #code h2 and #design intro",
+     "problem": "'A passing test that could never fail' is false: the weak test checks None and a valid string and can fail; it only misses the ValueError and TypeError cases. 'The page most agents produce' is an unmeasured frequency claim.",
+     "criteria": [
+      "voice"
+     ],
+     "user_impact": "A careful engineer reads both as exaggeration and discounts the measured content next to them.",
+     "repair_check": "The heading says the test passes on the broken code too, and the design intro says 'a typical default page' or equivalent without a frequency claim."
+    },
+    {
+     "severity": "minor",
+     "location": "docs/index.html #code intro and table headers",
+     "problem": "'The same repair' and 'the broken module' have no antecedent, and 'Gate without the field / with the field' does not name the field in the table.",
+     "criteria": [
+      "clarity"
+     ],
+     "user_impact": "First-time readers must reread to learn what was repaired and which field is meant.",
+     "repair_check": "The intro names the module and the missing behaviour, and the headers name sensitivity_checks."
+    },
+    {
+     "severity": "minor",
+     "location": "docs/index.html #limits, 'three blind comparisons' item",
+     "problem": "The claim has no link to its record (docs/validation.md) and omits that the evaluation was small, synthetic and same-model.",
+     "criteria": [
+      "specificity"
+     ],
+     "user_impact": "The reader cannot check the one comparison result on the page.",
+     "repair_check": "The item links to the record and states its scope."
+    },
+    {
+     "severity": "minor",
+     "location": "docs/index.html #help 'Report a false pass' button",
+     "problem": "The label names a report type that neither issue template (bug.yml, example.yml) offers.",
+     "criteria": [
+      "action_labels"
+     ],
+     "user_impact": "The visitor has to guess which template to use.",
+     "repair_check": "The link opens a template for false passes, or the label matches an offered option."
+    }
+   ],
+   "contract_hash": "adcc7935240c53d8f96e69337d4a23b5fdf8585ec049bbc75527c62194e9875e",
+   "round": 2,
+   "evidence_hash": "d8f5da761b73a3617badf192bca2aaadb60c7b92c9cac2458818c35fb7d2d419"
+  },
+  {
+   "role": "visual_qa",
+   "snapshot_id": "88d1e70c5983100dec33f23e9a7256f7dd8cb24336c01b721d25bfa446af7aba",
+   "review": "full",
+   "criteria": [
+    {
+     "id": "layout",
+     "points": 1.5,
+     "evidence": [
+      "wide",
+      "narrow",
+      "small",
+      "page-src"
+     ],
+     "reason": "No horizontal overflow or clipped text in the three renders, which match my own re-render, and widths 1440 down to 280 did not overflow. In narrow and small the 'Before'/'After' tags sit on top of 'Draftlight' and 'Trial details' inside the comparison, and at slider 0 or 100 the handle is cut in half by the frame."
+    },
+    {
+     "id": "adaptation",
+     "points": 1,
+     "evidence": [
+      "narrow",
+      "small",
+      "page-src"
+     ],
+     "reason": "The ledger, code table and text panes reflow and stay readable at 390 and 320. The comparison does not stay usable on a phone: in emulated touch at both widths, a vertical scroll swipe starting on it moved the slider from 35 to 7-8, 82 or 97-98 according to where the finger landed."
+    },
+    {
+     "id": "accessibility",
+     "points": 1.5,
+     "evidence": [
+      "page-src",
+      "trace",
+      "narrow"
+     ],
+     "reason": "Tab order is logical with a visible outline on every stop including the comparison, controls measure at least 44 px, text contrast is 5.6:1 or higher, images have alt text and reduced motion removes transitions and smooth scrolling. The 'After' alt says the headline is beside the sample, but the phone source at 880 px and below stacks it above."
+    },
+    {
+     "id": "states",
+     "points": 1.5,
+     "evidence": [
+      "trace",
+      "page-src",
+      "narrow"
+     ],
+     "reason": "Arrow keys and Home move the slider, the pt-BR and English panes swap in both directions and the copy button shows 'Copied' with the right clipboard text. At the 0 and 100 extremes half of the handle is clipped, and touch scrolling changes the position unintentionally."
+    },
+    {
+     "id": "delivery_integrity",
+     "points": 2,
+     "evidence": [
+      "trace",
+      "wide",
+      "narrow",
+      "small",
+      "page-src"
+     ],
+     "reason": "Fresh renders of docs/index.html at 1440, 390 and 320 have the same dimensions as the supplied screenshots with only JPEG-level pixel differences. The trace shows no console errors or broken images at any of the three widths, and my keyboard and state checks agreed with it; it does not cover touch."
+    }
+   ],
+   "findings": [
+    {
+     "severity": "major",
+     "location": "docs/index.html, .cmp input (full-area range, about line 90) and #cmp at 390 and 320 wide",
+     "problem": "The invisible range input covers the whole 614 px tall phone comparison, so a vertical swipe that starts on it sets the value to the touch x position and then scrolls the page (measured with CDP touch emulation: 35 became 7-8, 82 and 97-98).",
+     "criteria": [
+      "adaptation",
+      "states"
+     ],
+     "user_impact": "A phone visitor scrolling past the run changes the comparison without meaning to and can leave it showing almost only one side.",
+     "repair_check": "On a 390x844 touch context, a vertical swipe starting anywhere on #cmp scrolls the page and leaves input.value unchanged, while a horizontal drag still moves the divider."
+    },
+    {
+     "severity": "minor",
+     "location": "#cmp .tagl.a and .tagl.b at 390 and 320 (narrow and small renders, Run 1)",
+     "problem": "The 'Before' and 'After' tags are drawn over the 'Draftlight' wordmark and the 'Trial details' link of the compared pages.",
+     "criteria": [
+      "layout"
+     ],
+     "user_impact": "Two words in the demo are unreadable and the top of the comparison looks broken.",
+     "repair_check": "At 390 and 320 the tags do not intersect any text in the images, for example by placing them outside the frame or at the bottom."
+    },
+    {
+     "severity": "minor",
+     "location": "#cmp .bar::after with .cmp overflow: clip, slider values 0 and 100",
+     "problem": "The round handle is centred on the edge and cut in half, showing only one chevron; on the all-dark side its black pill is also about 1.07:1 against the image.",
+     "criteria": [
+      "layout",
+      "states"
+     ],
+     "user_impact": "At the ends the drag handle looks clipped and is harder to find.",
+     "repair_check": "At values 0 and 100 the whole handle is inside the frame and its outline is distinguishable on the dark image."
+    },
+    {
+     "severity": "minor",
+     "location": "img alt for after-view.jpg / after-phone.jpg in #cmp",
+     "problem": "The alt text says 'a headline beside a working sample notebook', which is false for the phone source where the headline is above the sample.",
+     "criteria": [
+      "accessibility"
+     ],
+     "user_impact": "Screen reader users on phones get a wrong description of the layout.",
+     "repair_check": "The alt text holds for both picture sources."
+    },
+    {
+     "severity": "minor",
+     "location": ".under link row below #cmp at 390 and 320",
+     "problem": "The link group wraps leaving a dangling '·' separator at a line end and uneven gaps between the three links.",
+     "criteria": [
+      "layout"
+     ],
+     "user_impact": "The links read as a broken list.",
+     "repair_check": "At 390 and 320 no line ends or starts with a separator and link spacing is even."
+    }
+   ],
+   "contract_hash": "adcc7935240c53d8f96e69337d4a23b5fdf8585ec049bbc75527c62194e9875e",
+   "round": 2,
+   "evidence_hash": "d8f5da761b73a3617badf192bca2aaadb60c7b92c9cac2458818c35fb7d2d419"
+  }
+ ],
+ "checks": [
+  {
+   "id": "render_coverage",
+   "status": "pass",
+   "evidence": [
+    "wide",
+    "narrow",
+    "small"
+   ]
+  },
+  {
+   "id": "behavior",
+   "status": "pass",
+   "evidence": [
+    "trace"
+   ]
+  },
+  {
+   "id": "claims",
+   "status": "pass",
+   "evidence": [
+    "page-src",
+    "readme"
+   ]
+  }
+ ],
+ "coverage": [
+  {
+   "id": "page-wide",
+   "evidence": [
+    "wide"
+   ]
+  },
+  {
+   "id": "page-narrow",
+   "evidence": [
+    "narrow",
+    "small"
+   ]
+  },
+  {
+   "id": "copy",
+   "evidence": [
+    "page-src"
+   ]
+  },
+  {
+   "id": "behavior",
+   "evidence": [
+    "trace"
+   ]
+  }
+ ],
+ "elapsed_seconds": null,
+ "cost": null
+}

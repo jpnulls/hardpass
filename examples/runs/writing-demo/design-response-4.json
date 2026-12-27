@@ -1,0 +1,83 @@
+{
+  "role": "design",
+  "snapshot_id": "f9fa21a2520299bf2000ff99451ef7cb55ae866316aadcf77b7468573a836a42",
+  "review": "full",
+  "criteria": [
+    {
+      "id": "audience_fit",
+      "points": 2,
+      "evidence": [
+        "en-after",
+        "en-before",
+        "en-facts",
+        "pt-after",
+        "pt-before"
+      ],
+      "reason": "The release note (lines 1-3) speaks to an existing user with the exact key names and the startup failure; the notice is 36 words against 88, drops the formal preamble and reads as natural pt-BR for a lobby board, keeping date, hours, block, service elevator and ramal 9."
+    },
+    {
+      "id": "opening",
+      "points": 2,
+      "evidence": [
+        "en-after",
+        "pt-after",
+        "en-before",
+        "pt-before"
+      ],
+      "reason": "release-note-after.md lines 1 and 3 put the rename before anything else, and aviso-after.txt line 1 states block, loss of elevators, date and hours, where both before texts opened with ceremony."
+    },
+    {
+      "id": "hierarchy",
+      "points": 2,
+      "evidence": [
+        "en-after",
+        "pt-after",
+        "en-facts"
+      ],
+      "reason": "The note runs required action and consequence, then speed and crash fix, then the unspecified remainder; the notice runs outage, accessibility alternative with ramal 9, reason, signature."
+    },
+    {
+      "id": "pacing",
+      "points": 1.5,
+      "evidence": [
+        "en-after",
+        "pt-after"
+      ],
+      "reason": "The notice has no delay, but release-note-after.md repeats itself: 'Also in 2.4:' (line 5) is echoed by '2.4 also includes' (line 10), and line 7 reads 'Faster sync ... files sync'."
+    },
+    {
+      "id": "distinctness",
+      "points": 2,
+      "evidence": [
+        "en-after",
+        "pt-after"
+      ],
+      "reason": "The note is Markdown with a heading, bold instruction, code spans and bullets; the notice is plain short paragraphs in neighborly Portuguese with a signature, so the shared lead-with-consequence order does not read as one house template."
+    }
+  ],
+  "findings": [
+    {
+      "severity": "minor",
+      "location": "examples/demos/writing/release-note-after.md lines 5, 7 and 10",
+      "problem": "Redundant wording: 'Also in 2.4:' is followed by '2.4 also includes', and the first bullet says 'sync' twice ('Faster sync ...: 10,000 files sync in').",
+      "criteria": [
+        "pacing"
+      ],
+      "user_impact": "A reader scanning the note rereads the same framing and the list and trailing paragraph look like two competing 'also' sections.",
+      "repair_check": "'also' introduces the remaining changes only once, and the first bullet states 'sync' once while keeping 10,000 files, 1.2 s, 3.1 s, 2.3 and the benchmark qualifier."
+    },
+    {
+      "severity": "minor",
+      "location": "examples/demos/writing/aviso-after.txt line 3",
+      "problem": "Optional refinement: the extension to call sits at the very end of a single long sentence, so it is the last thing a standing reader reaches.",
+      "criteria": [
+        "pacing"
+      ],
+      "user_impact": "A resident needing the service elevator has to read the whole line to find 'ramal 9'.",
+      "repair_check": "The instruction to call ramal 9 is visible as its own short sentence or line, with bloco A and reduced mobility unchanged."
+    }
+  ],
+  "contract_hash": "9c0c2826783613f73a5399288083e643bd14c4b03a33fd20ae01f75fef72b137",
+  "round": 4,
+  "evidence_hash": "aafc5cecd9f142223d13b5607a2455f9ae5732984a392c377cc6962d4edd2686"
+}

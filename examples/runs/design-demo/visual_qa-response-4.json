@@ -1,0 +1,134 @@
+{
+ "role": "visual_qa",
+ "snapshot_id": "a20a522a40b3796d96ffbed0c81dae964432360c224ad062d96ce8e2ec326553",
+ "review": "full",
+ "criteria": [
+  {
+   "id": "layout",
+   "points": 1.5,
+   "evidence": [
+    "after-wide",
+    "after-wide-filtered",
+    "after-narrow",
+    "after-small",
+    "after-src"
+   ],
+   "reason": "No clipping, overlap or horizontal overflow in the 1440 and 390 renders or in my renders at 280-1440. But after-small shows 'Studio site' orphaned on a second tab row and '#materials' on a second tag row, and the Markdown block touches the toolbar rule with 0px top gap against 8px on the other sides."
+  },
+  {
+   "id": "adaptation",
+   "points": 1,
+   "evidence": [
+    "after-narrow",
+    "after-narrow-filtered",
+    "after-small",
+    "after-small-filtered",
+    "after-src",
+    "trace"
+   ],
+   "reason": "390px works, but the max-width:360px rules for .tab, .book-head, .tags, .book-bar and .notes are overridden by later rules; at 320 computed tab padding is still 9px at 14px and box padding 16px. Tabs wrap at 320 and 361, and the export button ends at y=725 in a 640px-high first view (trace, small/initial)."
+  },
+  {
+   "id": "accessibility",
+   "points": 1.5,
+   "evidence": [
+    "trace",
+    "after-src",
+    "after-wide"
+   ],
+   "reason": "Measured text contrast is at least 6.8:1 (white on #b3122d 6.91), focus outlines are visible, targets are at least 44px and reduced motion removes the note animation. On desktop, however, tab order visits the whole notebook before the CTA that sits visually first, and aria-label is put on a roleless <pre>."
+  },
+  {
+   "id": "states",
+   "points": 2,
+   "evidence": [
+    "trace",
+    "after-wide",
+    "after-wide-filtered",
+    "after-narrow-filtered",
+    "after-src"
+   ],
+   "reason": "Trace shows default, tag-filtered, Markdown-open and release steps behaving at three widths, and my render of pressed #print shows the red tag, 2 notes and matching count. Opening Markdown clears the filter and the count says 'All 3 notes', which is disclosed."
+  },
+  {
+   "id": "delivery_integrity",
+   "points": 1.5,
+   "evidence": [
+    "after-wide",
+    "after-wide-filtered",
+    "after-narrow-filtered",
+    "after-small-filtered",
+    "trace",
+    "after-src",
+    "detector-after"
+   ],
+   "reason": "My re-render matches after-wide.jpg and produced no console errors, and the trace agrees with the source. The four '*-filtered' renders show Markdown with no tag pressed, so no supplied screenshot shows the tag-filtered state or its red pressed style."
+  }
+ ],
+ "findings": [
+  {
+   "severity": "major",
+   "location": "after.html style: @media (max-width:360px) block, placed before the base .book-head/.tab/.tags/.book-bar/.notes rules and the 860px query",
+   "problem": "Cascade order makes every notebook override in the 360px query dead; only the .page width applies. Tabs wrap to two rows at 320 and 361px and tags wrap, pushing export below a 640px first view.",
+   "criteria": [
+    "adaptation",
+    "layout"
+   ],
+   "user_impact": "Small-phone visitors see a broken-looking tab strip with 'Studio site' stranded and must scroll to reach export.",
+   "repair_check": "Move the narrow overrides after the rules they override and cover widths up to about 375px; at 320, 360 and 361 the three tabs share one row."
+  },
+  {
+   "severity": "minor",
+   "location": "after.html: DOM order .say, .book, .go with desktop grid-template-areas placing .go under .say",
+   "problem": "Keyboard order (link, tabs, tags, export, then CTA) differs from the visual order at widths above 860px.",
+   "criteria": [
+    "accessibility"
+   ],
+   "user_impact": "Keyboard users reach the primary trial action only after every notebook control.",
+   "repair_check": "At 1440, Tab order reaches 'Explore the 14-day trial' before the notebook, or the layout matches DOM order."
+  },
+  {
+   "severity": "minor",
+   "location": "after.html: #panel pre { margin: 0 8px }",
+   "problem": "The Markdown block has 8px side and bottom insets but no top inset, so it butts against the toolbar border; its text also sits 8px right of the note text edge.",
+   "criteria": [
+    "layout"
+   ],
+   "user_impact": "The export view looks jammed and misaligned.",
+   "repair_check": "Top gap equals side gap (8px) and pre text x equals note title x."
+  },
+  {
+   "severity": "minor",
+   "location": "after.html: <pre id=md aria-label=...>",
+   "problem": "aria-label is on an element with generic role, where naming is prohibited and may be ignored.",
+   "criteria": [
+    "accessibility"
+   ],
+   "user_impact": "Screen reader users may land on an unnamed focusable block.",
+   "repair_check": "pre has role=region (or the label moves to a named wrapper) and the accessibility tree exposes the name."
+  },
+  {
+   "severity": "minor",
+   "location": "evidence set: after-{wide,narrow,small}-filtered.jpg",
+   "problem": "Files named 'filtered' capture the Markdown view after the filter was cleared; no screenshot shows a pressed tag.",
+   "criteria": [
+    "delivery_integrity"
+   ],
+   "user_impact": "Reviewers cannot verify the filtered state visually from the evidence.",
+   "repair_check": "Add renders with a tag pressed at each width, and name the Markdown renders accordingly."
+  },
+  {
+   "severity": "minor",
+   "location": "after.html: view(asMarkdown) sets tag = null (optional refinement)",
+   "problem": "Showing Markdown discards the chosen filter and 'Show notes' does not restore it.",
+   "criteria": [
+    "states"
+   ],
+   "user_impact": "Visitor has to re-apply the filter.",
+   "repair_check": "Filter a tag, open and close Markdown: the same tag is still pressed."
+  }
+ ],
+ "contract_hash": "37bb0ec430444c2f54cabd51921890966213b6e1329d7fd813c88cc45c5694bc",
+ "round": 4,
+ "evidence_hash": "cde78aae53b26073908ae5058dda96d6943cf61f7fa9c04d393695367748f603"
+}

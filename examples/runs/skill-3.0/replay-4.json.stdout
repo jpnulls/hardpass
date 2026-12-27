@@ -1,0 +1,4 @@
+| Test | On the unrepaired module | On the repair | Gate | Gate with sensitivity_checks |
+| --- | --- | --- | --- | --- |
+| weak | passed | passed | PASS | BLOCKED |
+| strong | failed | passed | PASS | PASS |

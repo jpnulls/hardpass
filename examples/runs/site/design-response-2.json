@@ -1,0 +1,144 @@
+{
+ "role": "design",
+ "snapshot_id": "88d1e70c5983100dec33f23e9a7256f7dd8cb24336c01b721d25bfa446af7aba",
+ "review": "full",
+ "criteria": [
+  {
+   "id": "direction",
+   "points": 1.5,
+   "evidence": [
+    "wide",
+    "page-src"
+   ],
+   "reason": "The black-and-white ledger with red verdicts is a clear idea for a verifier and dominates the area under the hero (wide, ledger). The hero and the sections below fall back to a stock oversized headline, two-column section head and bullet list pattern that does not carry the ledger idea."
+  },
+  {
+   "id": "hierarchy",
+   "points": 1,
+   "evidence": [
+    "wide",
+    "narrow",
+    "small",
+    "page-src",
+    "trace"
+   ],
+   "reason": "At 1440 and 390 the order what, install, proof holds, but on phones ten stacked score blocks (about 1500-1740 px tall) sit before the limits, and the main visual proof opens as two clipped, colliding headlines. At 320x568 the install command is below the first screen (trace installVisibleInFirstView false)."
+  },
+  {
+   "id": "identity",
+   "points": 1.5,
+   "evidence": [
+    "wide",
+    "narrow",
+    "page-src"
+   ],
+   "reason": "Mono ledger, system sans and red reserved for gate cells are consistent with a verification tool (wide, ledger). Under-bar scores are marked with the same underline that marks links, so most of the table looks clickable and is not."
+  },
+  {
+   "id": "interaction",
+   "points": 1,
+   "evidence": [
+    "trace",
+    "page-src",
+    "narrow",
+    "small"
+   ],
+   "reason": "Keyboard, switch and copy work in the trace, but in an emulated 390x844 touch run a purely vertical swipe starting on the comparison scrolled the page and also moved the divider from 35 to 82; a swipe outside it left 35."
+  },
+  {
+   "id": "coherence",
+   "points": 1,
+   "evidence": [
+    "wide",
+    "narrow",
+    "page-src"
+   ],
+   "reason": "Rules and type scale are largely shared, but the run numbering contradicts the ledger (sections Run 1-4 include an unreviewed replay, while the '4 reviewed runs' include 'This page'), and the findings lists headed 'by round' are not in round order."
+  }
+ ],
+ "findings": [
+  {
+   "severity": "major",
+   "location": "docs/index.html .cmp input (range covering the whole comparison, CSS around .cmp input)",
+   "problem": "A vertical scroll gesture starting on the comparison jumps the divider to the finger position (verified with CDP touch events at 390x844: 35 to 82 while the page scrolled). The box is 614 px tall, most of the phone screen.",
+   "criteria": [
+    "interaction"
+   ],
+   "user_impact": "Phone visitors change the comparison by accident just by scrolling, and the before/after state they then see is arbitrary.",
+   "repair_check": "With touch emulation, a vertical swipe starting on the comparison scrolls the page and leaves the range value unchanged; a horizontal drag or handle drag still moves it."
+  },
+  {
+   "severity": "major",
+   "location": "#design .cmp at its initial position (value=35, visually the divider near the headline), 1440, 768 and 390 wide",
+   "problem": "The two pages have unrelated layouts, so the wipe composes fragments: 'A pl' beside 'keeps'/'roject keeps', cut buttons and cards, and neither headline is readable.",
+   "criteria": [
+    "hierarchy"
+   ],
+   "user_impact": "The single visual proof of improvement reads as a rendering bug at first sight and cannot be judged without operating the control.",
+   "repair_check": "At load, both the before and the after headline are fully readable at 1440, 768 and 390 (for example side by side or a before/after toggle, or a start position that shows one page whole)."
+  },
+  {
+   "severity": "major",
+   "location": "#runs .ledger at max-width 880px (ledger tr grid 1fr 1fr)",
+   "problem": "The table collapses into ten blocks of label/value pairs with the roles auto-flowed (Design top right, Content and Language on one line, Verification alone); values cannot be compared down a column, and the ledger is about 1500 px tall at 390 and 1740 px at 320, ahead of the limits.",
+   "criteria": [
+    "hierarchy"
+   ],
+   "user_impact": "Phone readers scroll two to three screens of numbers without being able to see the trend or reach the limits and examples quickly.",
+   "repair_check": "At 390 and 320, the four role scores of a run sit in a fixed aligned order, rounds are grouped by run, and the whole ledger is under one 844 px screen (or earlier rounds are collapsed with failed rounds still announced)."
+  },
+  {
+   "severity": "minor",
+   "location": "Section labels Run 1-4 (#design, #writing, #code, #self) against ledger rows and .status \"0 of 4 reviewed runs\"",
+   "problem": "The page's 'Run 3' is a no-model replay absent from the ledger, while the ledger's fourth run, 'This page', has no numbered section.",
+   "criteria": [
+    "coherence"
+   ],
+   "user_impact": "A skeptical reader counting runs finds two different sets of four.",
+   "repair_check": "Every numbered run appears in the ledger under the same name, or the replay is not numbered as a run."
+  },
+  {
+   "severity": "minor",
+   "location": "#runs .low (underline on scores below 9)",
+   "problem": "The below-bar marker is visually identical to a link underline and applies to most cells.",
+   "criteria": [
+    "identity"
+   ],
+   "user_impact": "Readers try to click scores, and the marker stops signalling an exception.",
+   "repair_check": "Below-bar scores use a mark that cannot be read as a link and is explained in the caption."
+  },
+  {
+   "severity": "minor",
+   "location": "header h1 span at 320 wide (.27em of clamp(56px,19vw,120px))",
+   "problem": "The tagline renders at about 16 px, smaller than the 17 px body text beneath it, and at 320x568 the install command falls below the first screen.",
+   "criteria": [
+    "hierarchy"
+   ],
+   "user_impact": "The headline message loses rank and small-phone visitors cannot copy without scrolling.",
+   "repair_check": "At 320 the tagline is larger than body text and the install command and Copy button are within the first 568 px."
+  },
+  {
+   "severity": "minor",
+   "location": ".caught lists under #design, #writing, #self",
+   "problem": "Headed 'by round' but ordered 1,1,1,2,1,3 (design) and 1,1,1,3,1,2 (writing).",
+   "criteria": [
+    "coherence"
+   ],
+   "user_impact": "The progression across rounds cannot be followed.",
+   "repair_check": "Items are sorted by round number in each list."
+  },
+  {
+   "severity": "minor",
+   "location": "#design .cmp between 481 and 880 wide (aspect 390/700, max-width 420px)",
+   "problem": "At 768 the comparison switches to the phone captures at 420 px, left aligned, leaving about 300 px empty beside it.",
+   "criteria": [
+    "coherence"
+   ],
+   "user_impact": "Tablet layout looks unfinished and the desktop design work is not shown.",
+   "repair_check": "At 768 the comparison spans the content width or is centered."
+  }
+ ],
+ "contract_hash": "adcc7935240c53d8f96e69337d4a23b5fdf8585ec049bbc75527c62194e9875e",
+ "round": 2,
+ "evidence_hash": "d8f5da761b73a3617badf192bca2aaadb60c7b92c9cac2458818c35fb7d2d419"
+}

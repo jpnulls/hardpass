@@ -1,0 +1,20 @@
+{
+ "decision": "REVISE",
+ "round": 4,
+ "scores": {
+  "design": 9.5,
+  "content": 10,
+  "language": 8.5,
+  "visual_qa": 10
+ },
+ "underlying_decision": "REVISE",
+ "can_build_next": true,
+ "threshold": 9,
+ "reasons": [
+  "language below threshold",
+  "language: major: \"2.4 also includes other bug fixes and stability improvements. See the documentation for more details.\" is the before text's vague claim and boilerplate pointer, not replaced by facts or removed. release-note-facts.json lists only one fix (#412) and no stability change."
+ ],
+ "snapshot_id": "f9fa21a2520299bf2000ff99451ef7cb55ae866316aadcf77b7468573a836a42",
+ "contract_hash": "9c0c2826783613f73a5399288083e643bd14c4b03a33fd20ae01f75fef72b137",
+ "warnings": []
+}

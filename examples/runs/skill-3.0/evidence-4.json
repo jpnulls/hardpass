@@ -1,0 +1,90 @@
+{
+  "skill-md": {
+    "path": "skills/hardpass/SKILL.md",
+    "kind": "source"
+  },
+  "ref-code-quality": {
+    "path": "skills/hardpass/references/code-quality.md",
+    "kind": "source"
+  },
+  "ref-self-improvement": {
+    "path": "skills/hardpass/references/self-improvement.md",
+    "kind": "source"
+  },
+  "ref-craft": {
+    "path": "skills/hardpass/references/craft.md",
+    "kind": "source"
+  },
+  "ref-intake": {
+    "path": "skills/hardpass/references/intake.md",
+    "kind": "source"
+  },
+  "ref-engineering": {
+    "path": "skills/hardpass/references/engineering.md",
+    "kind": "source"
+  },
+  "ref-integrations": {
+    "path": "skills/hardpass/references/integrations.md",
+    "kind": "source"
+  },
+  "ref-protocol": {
+    "path": "skills/hardpass/references/protocol.md",
+    "kind": "source"
+  },
+  "catalog": {
+    "path": "skills/hardpass/evals/evals.json",
+    "kind": "source"
+  },
+  "readme": {
+    "path": "README.md",
+    "kind": "source"
+  },
+  "changelog": {
+    "path": "CHANGELOG.md",
+    "kind": "source"
+  },
+  "gate-src": {
+    "path": "skills/hardpass/scripts/gate.py",
+    "kind": "source"
+  },
+  "guard-src": {
+    "path": "skills/hardpass/scripts/diffguard.py",
+    "kind": "source"
+  },
+  "sources": {
+    "path": "skills/hardpass/references/sources.md",
+    "kind": "source"
+  },
+  "profiles": {
+    "path": "skills/hardpass/references/task-profiles.md",
+    "kind": "source"
+  },
+  "rubric": {
+    "path": "skills/hardpass/references/rubric.md",
+    "kind": "source"
+  },
+  "links": {
+    "path": "examples/runs/skill-3.0/links.txt",
+    "kind": "inspection"
+  },
+  "discovery": {
+    "path": "examples/runs/skill-3.0/discovery.txt",
+    "kind": "trace"
+  },
+  "verifier_suite": {
+    "path": "examples/runs/skill-3.0/verifier_suite-4.json",
+    "kind": "test"
+  },
+  "replay": {
+    "path": "examples/runs/skill-3.0/replay-4.json",
+    "kind": "test"
+  },
+  "no_silenced_checks": {
+    "path": "examples/runs/skill-3.0/no_silenced_checks-4.json",
+    "kind": "test"
+  },
+  "verifier_suite-red": {
+    "path": "examples/runs/skill-3.0/verifier_suite-red-4.json",
+    "kind": "test"
+  }
+}

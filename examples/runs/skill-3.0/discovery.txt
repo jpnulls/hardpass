@@ -1,0 +1,20 @@
+
+|
+•   claude-code_2-1-358_agent  Agent detected — installing non-interactively
+[?25l|
+o  Source: <repo>
+[?25h[?25l|
+o  Local path validated
+[?25h[?25l|
+o  Found 1 skill
+[?25h
+|
+o  Available Skills
+|
+|    hardpass
+|
+|      Build, review and repair any deliverable until evidence shows it meets a frozen definition of done. Covers code, interfaces, writing in any language, research, data, documents, slides and media. Use when the user says Hardpass or hardpass, asks to improve, polish, harden, review or verify work, wants a result held to a stated quality bar, or needs proof that something works instead of a claim. Skip trivial edits and quick questions.
+
+|
+—  Use --skill <name> to install specific skills
+

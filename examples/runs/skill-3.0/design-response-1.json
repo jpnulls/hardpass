@@ -1,0 +1,149 @@
+{
+  "role": "design",
+  "snapshot_id": "96e304491c886f21c0215d4e73f3cb373eb553a9b2802d5725d6c2b69d2df055",
+  "review": "full",
+  "criteria": [
+    {
+      "id": "structure",
+      "points": 2,
+      "evidence": [
+        "skill-md",
+        "ref-code-quality",
+        "ref-self-improvement",
+        "ref-craft",
+        "ref-intake"
+      ],
+      "reason": "SKILL.md stays the single controller (sections 1-7) and section 3 and the maintenance paragraph link the new guidance as on-demand references; code-quality.md and self-improvement.md each state their load condition and add no critic."
+    },
+    {
+      "id": "coherence",
+      "points": 1,
+      "evidence": [
+        "skill-md",
+        "ref-intake",
+        "ref-code-quality",
+        "ref-self-improvement"
+      ],
+      "reason": "intake.md's five-line delivery conflicts with SKILL.md section 7's required status, scores, rounds, time and checks. code-quality.md's handling of a justified guard match requires dropping a required check from a frozen contract."
+    },
+    {
+      "id": "proportionality",
+      "points": 1.5,
+      "evidence": [
+        "ref-craft",
+        "ref-intake",
+        "ref-code-quality",
+        "skill-md"
+      ],
+      "reason": "The one-line path removes questions and the code lens adds only observations, but craft.md 'Writing direction' makes every rewrite, however small, record a six-field signature and a comparison note."
+    },
+    {
+      "id": "mechanism_fit",
+      "points": 1,
+      "evidence": [
+        "guard-src",
+        "ref-code-quality",
+        "gate-src",
+        "ref-protocol"
+      ],
+      "reason": "The red-receipt path in gate.py is opt-in and bounded, but diffguard.py run on a diff that deletes a whole test file with its assertions returned count 0, exit 0, and it flagged model.fit(x) as a focused test."
+    },
+    {
+      "id": "self_improvement",
+      "points": 1,
+      "evidence": [
+        "ref-self-improvement",
+        "skill-md",
+        "catalog"
+      ],
+      "reason": "The cycle freezes the old judge and ends in an owner proposal (sections 3-4), but the regression scenarios are whichever are 'chosen for this cycle' with no rule fixing them before the edit, and ordinary runs are never told to record the lessons that feed it."
+    }
+  ],
+  "findings": [
+    {
+      "severity": "major",
+      "location": "skills/hardpass/scripts/diffguard.py scan(), '+++ ' branch (target /dev/null sets path None)",
+      "problem": "Removed assertions in a deleted file are never counted: a diff deleting a test file with two asserts yields count 0, exit 0, although code-quality.md says files losing more assertions than they gain are reported.",
+      "criteria": [
+        "mechanism_fit"
+      ],
+      "user_impact": "Deleting the whole test file, the bluntest way to silence a check, passes the guard.",
+      "repair_check": "A deleted-file diff containing assertions reports removed_assertions under the old path and exits 1, covered by a test."
+    },
+    {
+      "severity": "major",
+      "location": "references/intake.md 'One-line improvement' vs SKILL.md section 7",
+      "problem": "intake.md caps delivery after the artifact at five lines (assumptions, three changes, unverified items); section 7 requires status, four scores, rounds, elapsed time, per-deliverable completion and checks. Neither says which wins.",
+      "criteria": [
+        "coherence"
+      ],
+      "user_impact": "An agent on the one-line path either omits the verdict and scores or breaks the five-line rule (eval 11 asserts it).",
+      "repair_check": "One stated rule says what the one-line delivery contains, including whether status and scores appear, and section 7 references that exception."
+    },
+    {
+      "severity": "major",
+      "location": "references/code-quality.md 'Silenced checks', sentence starting 'A match is a lead'",
+      "problem": "For a justified match it says to record the finding 'instead of listing the command as a required check'. Matches are known only after the contract is frozen, so this removes a required check to let work pass, which SKILL.md section 2 and self-improvement.md section 4 disallow.",
+      "criteria": [
+        "coherence",
+        "mechanism_fit"
+      ],
+      "user_impact": "An agent can drop the failing guard after the fact, or must treat a legitimate skip as permanently blocking.",
+      "repair_check": "The text gives a route decided before freezing (for example a reviewed allowlist input, or a non-required lead-only check) that never removes a frozen required check."
+    },
+    {
+      "severity": "major",
+      "location": "references/self-improvement.md section 3 step 4",
+      "problem": "The held-out set is 'the remaining catalog scenarios chosen for this cycle': chosen by the editor, at no fixed time, with no minimum. The freeze in step 1 covers the catalog, not the selection.",
+      "criteria": [
+        "self_improvement"
+      ],
+      "user_impact": "A regression can be missed or avoided by picking scenarios the edit does not affect, so the change passes its own judge.",
+      "repair_check": "The regression set (all scenarios, or a stated selection rule with a nonzero minimum) is recorded in the step 1 snapshot before the edit, and unrun scenarios are listed in the proposal."
+    },
+    {
+      "severity": "major",
+      "location": "references/self-improvement.md header and section 1; SKILL.md maintenance paragraph",
+      "problem": "The file says to read it only for maintenance, yet states that ordinary tasks record at most one lesson. SKILL.md gives ordinary runs no instruction to record one and points to the file only for skill maintenance.",
+      "criteria": [
+        "self_improvement",
+        "coherence"
+      ],
+      "user_impact": "Ordinary runs never write lessons.jsonl, so the recurring misses the loop depends on are not collected.",
+      "repair_check": "Either SKILL.md carries a short lesson-recording trigger for ordinary runs, or the file drops the ordinary-task claim and states where lessons come from."
+    },
+    {
+      "severity": "minor",
+      "location": "references/craft.md 'Writing direction'",
+      "problem": "Recording a six-field signature before rewriting, plus 'comparison: unavailable', is unconditional for any rewrite. 'Rebuild before polishing' also has no exception for the Preserve mode defined just above.",
+      "criteria": [
+        "proportionality"
+      ],
+      "user_impact": "One-paragraph fixes carry extra record work and risk unwanted restructuring of an author's draft.",
+      "repair_check": "The signature and comparison are scoped to substantial or new text, and rebuild-first is limited to Evolve and Explore."
+    },
+    {
+      "severity": "minor",
+      "location": "diffguard.py RULES focused_test pattern \\bf(?:it|describe)\\(",
+      "problem": "The pattern matches any fit( call, including model.fit(x) in Python or JavaScript.",
+      "criteria": [
+        "mechanism_fit"
+      ],
+      "user_impact": "Ordinary ML or layout code fails a required guard.",
+      "repair_check": "model.fit(x) produces no finding while a bare fit('name', ...) in a JS test file still does."
+    },
+    {
+      "severity": "minor",
+      "location": "references/code-quality.md 'Silenced checks' command_checks example",
+      "problem": "The only reviewed input is a hand-written change.diff; nothing ties it to the candidate files, and an empty diff exits 0. No guidance on including untracked new files.",
+      "criteria": [
+        "mechanism_fit"
+      ],
+      "user_impact": "A stale, empty or partial diff produces a clean receipt for a candidate that silences checks.",
+      "repair_check": "The guidance requires regenerating the diff from the frozen candidate including new files, and an empty diff is not accepted as a clean result for a changed candidate."
+    }
+  ],
+  "contract_hash": "001823993b8acc492e7b01b36642623f74ddc70a008049367531c8d161e8bec1",
+  "round": 1,
+  "evidence_hash": "fba41b2240d45bebf1e7c35ab2a72a1dfee07d700ac9c7c4165f327d25ab0701"
+}

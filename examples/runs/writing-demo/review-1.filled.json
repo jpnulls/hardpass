@@ -1,0 +1,424 @@
+{
+ "schema_version": 3,
+ "round": 1,
+ "contract_hash": "9c0c2826783613f73a5399288083e643bd14c4b03a33fd20ae01f75fef72b137",
+ "snapshot": {
+  "id": "3d60bba2a441d50a0c530dd2c6c341ef67c3a3754e88cfa9a0d7239cfbda4836",
+  "files": {
+   "examples/demos/writing/aviso-after.txt": "0aeec43f89e34076e442fa37f05046f091393f73fe5e2144d68a08c32d3131a2",
+   "examples/demos/writing/aviso-before.txt": "11cc2c8bc7f619cef3c21bbd7aac562c291ceb3ce9d07bce0769ad949e2de01d",
+   "examples/demos/writing/release-note-after.md": "43583998839ed3f42ffd93a4439cedeb8951788c2e4efce3711dd2aaf14eab27",
+   "examples/demos/writing/release-note-before.md": "34fd55b618dcdf395fa7726e55d90c3c0af0ee16aaafe6593caeaf5ef9c87423",
+   "examples/demos/writing/release-note-facts.json": "cc00083e3fe5abd958fb66a3f1168e59b775bb07e29e9a0bfa2263dc13407608"
+  }
+ },
+ "evidence": {
+  "en-after": {
+   "path": "examples/demos/writing/release-note-after.md",
+   "kind": "source"
+  },
+  "en-before": {
+   "path": "examples/demos/writing/release-note-before.md",
+   "kind": "source"
+  },
+  "en-facts": {
+   "path": "examples/demos/writing/release-note-facts.json",
+   "kind": "source"
+  },
+  "pt-after": {
+   "path": "examples/demos/writing/aviso-after.txt",
+   "kind": "source"
+  },
+  "pt-before": {
+   "path": "examples/demos/writing/aviso-before.txt",
+   "kind": "source"
+  }
+ },
+ "critics": [
+  {
+   "role": "design",
+   "snapshot_id": "3d60bba2a441d50a0c530dd2c6c341ef67c3a3754e88cfa9a0d7239cfbda4836",
+   "review": "full",
+   "criteria": [
+    {
+     "id": "audience_fit",
+     "points": 1.5,
+     "evidence": [
+      "en-after",
+      "en-before",
+      "pt-after",
+      "pt-before"
+     ],
+     "reason": "The release note serves an existing user with an upgrade block and two short bullets. The notice (aviso-after.txt, lines 3-7) keeps a letter shape and buries the assistance extension mid-paragraph, which a standing reader has to dig out."
+    },
+    {
+     "id": "opening",
+     "points": 1.5,
+     "evidence": [
+      "en-after",
+      "pt-after",
+      "en-facts"
+     ],
+     "reason": "pt-after line 1 gives block, date and hours at once, but not where to get help. en-after line 1 puts 'faster sync' ahead of the rename, although the brief says to lead with the upgrader's action; line 3 then states it clearly."
+    },
+    {
+     "id": "hierarchy",
+     "points": 1.5,
+     "evidence": [
+      "en-after",
+      "pt-after"
+     ],
+     "reason": "en-after orders the breaking change (line 3) above speed and the fix (lines 5-6). In pt-after the only action a resident may take (ramal 9, line 7) has the same weight as the restatement on line 5 and comes after it."
+    },
+    {
+     "id": "pacing",
+     "points": 1,
+     "evidence": [
+      "pt-after",
+      "en-after",
+      "pt-before"
+     ],
+     "reason": "pt-after line 5 repeats line 1 (same block, date, hours and 'desligados'), with 'Moradores,' in between, so the first new information after the title is only 'manutenção preventiva' before line 7. The English note has no such delay."
+    },
+    {
+     "id": "distinctness",
+     "points": 2,
+     "evidence": [
+      "en-after",
+      "pt-after"
+     ],
+     "reason": "The English text uses a Markdown heading, bold lead-in, code keys and bullets; the Portuguese one uses a plain title, salutation, prose and signature. They do not share a template."
+    }
+   ],
+   "findings": [
+    {
+     "severity": "major",
+     "location": "examples/demos/writing/aviso-after.txt, lines 1-5",
+     "problem": "Line 5 restates the title almost word for word (bloco B, date, 8h às 12h, 'desligados'), after a standalone 'Moradores,' salutation. The only new content is the year and 'manutenção preventiva'.",
+     "criteria": [
+      "pacing",
+      "audience_fit"
+     ],
+     "user_impact": "A resident reading standing up reads the same facts twice before reaching what to do, and may stop before the ramal 9 line.",
+     "repair_check": "The block, time window and 'desligados' are stated once; 14/01/2027 and 'manutenção preventiva' remain; no salutation or restatement separates the title from new information."
+    },
+    {
+     "severity": "minor",
+     "location": "examples/demos/writing/aviso-after.txt, line 7",
+     "problem": "'ramal 9' sits in the middle of a two-clause conditional sentence, ahead of the bloco A service elevator it leads to, with no line or label of its own; the title gives no cue that help exists.",
+     "criteria": [
+      "hierarchy",
+      "opening",
+      "audience_fit"
+     ],
+     "user_impact": "A resident with reduced mobility cannot find whom to call at a glance.",
+     "repair_check": "'Mobilidade reduzida', the bloco A service elevator and 'ramal 9' are in a short block of their own that can be found by scanning, directly after the outage statement."
+    },
+    {
+     "severity": "minor",
+     "location": "examples/demos/writing/release-note-after.md, line 1",
+     "problem": "The heading puts the benefit ('faster sync') before the required action, and the rename is not marked as required before upgrading in the heading itself.",
+     "criteria": [
+      "opening"
+     ],
+     "user_impact": "Someone skimming a release list sees a speed release first and may treat the rename as secondary.",
+     "repair_check": "The heading names the required rename before the speed gain, or the required action is the first content after the version number."
+    }
+   ],
+   "contract_hash": "9c0c2826783613f73a5399288083e643bd14c4b03a33fd20ae01f75fef72b137",
+   "round": 1,
+   "evidence_hash": "aafc5cecd9f142223d13b5607a2455f9ae5732984a392c377cc6962d4edd2686"
+  },
+  {
+   "role": "content",
+   "snapshot_id": "3d60bba2a441d50a0c530dd2c6c341ef67c3a3754e88cfa9a0d7239cfbda4836",
+   "review": "full",
+   "criteria": [
+    {
+     "id": "problem",
+     "points": 2,
+     "evidence": [
+      "en-after",
+      "en-before",
+      "pt-after",
+      "pt-before"
+     ],
+     "reason": "release-note-after.md lines 1-3 state the rename and the refusal to start; aviso-after.txt title and line 5 state which elevators stop, on what date and from when to when."
+    },
+    {
+     "id": "benefit",
+     "points": 2,
+     "evidence": [
+      "en-after",
+      "en-facts",
+      "pt-after",
+      "pt-before"
+     ],
+     "reason": "The benchmark figures (10,000 files, 1.2 s vs 3.1 s in 2.3), both key names and #412 match the facts file; 14/01/2027, 8h às 12h, bloco B, bloco A service elevator and ramal 9 match the before notice."
+    },
+    {
+     "id": "evidence",
+     "points": 1.5,
+     "evidence": [
+      "en-after",
+      "en-facts",
+      "pt-after",
+      "pt-before"
+     ],
+     "reason": "The English lines trace to release-note-facts.json. In aviso-after.txt line 7, 'estará à sua disposição' promises more than the source's 'poderá ser utilizado ... mediante contato'."
+    },
+    {
+     "id": "primary_action",
+     "points": 1,
+     "evidence": [
+      "en-after",
+      "pt-after",
+      "pt-before"
+     ],
+     "reason": "The English action is unmistakable at line 3. The notice title (line 1) gives only the outage; whom to call appears in line 7, after the greeting and the outage paragraph, although the brief expects the title to deliver both."
+    },
+    {
+     "id": "claim_integrity",
+     "points": 1.5,
+     "evidence": [
+      "en-before",
+      "en-after",
+      "en-facts",
+      "pt-before",
+      "pt-after"
+     ],
+     "reason": "Key facts survive unaltered, but the English note drops the before text's other bug fixes, stability improvements and documentation pointer (before line 1), and the notice strengthens the elevator permission into a guarantee (line 7)."
+    }
+   ],
+   "findings": [
+    {
+     "severity": "major",
+     "location": "examples/demos/writing/aviso-after.txt line 1 (title) and line 7",
+     "problem": "The title does not say whom to call for help. The portaria and ramal 9 appear only at the end of the third block, although the success observation says a resident learns this from the title and the notice is read standing up in seconds.",
+     "criteria": [
+      "primary_action"
+     ],
+     "user_impact": "A resident with reduced mobility who reads only the headline does not learn that an alternative elevator exists or how to request it.",
+     "repair_check": "The title or first line, before the greeting, states that residents with reduced mobility should call the portaria on ramal 9, and the 14/01, 8h-12h, bloco B facts remain."
+    },
+    {
+     "severity": "minor",
+     "location": "examples/demos/writing/aviso-after.txt line 7",
+     "problem": "'poderá ser utilizado por moradores com mobilidade reduzida mediante contato' became 'o elevador de serviço do bloco A estará à sua disposição', which turns a permission into a promise of availability.",
+     "criteria": [
+      "evidence",
+      "claim_integrity"
+     ],
+     "user_impact": "Residents may expect the service elevator to be guaranteed and waiting for them.",
+     "repair_check": "The sentence keeps the source's modality, e.g. says the resident 'poderá usar o elevador de serviço do bloco A' after contacting the portaria on ramal 9."
+    },
+    {
+     "severity": "minor",
+     "location": "examples/demos/writing/release-note-after.md lines 5-6 (end of note)",
+     "problem": "The before text's 'various bug fixes and stability improvements' and 'Please see the documentation for more details' were removed with no replacement, so #412 reads as the only fix and there is no pointer for more.",
+     "criteria": [
+      "claim_integrity"
+     ],
+     "user_impact": "An upgrader may conclude nothing else changed and does not know where to check the config change or other fixes.",
+     "repair_check": "The note ends with a line, using only before-text content, saying there are also other bug fixes and stability improvements and to see the documentation for details (no invented link)."
+    }
+   ],
+   "contract_hash": "9c0c2826783613f73a5399288083e643bd14c4b03a33fd20ae01f75fef72b137",
+   "round": 1,
+   "evidence_hash": "aafc5cecd9f142223d13b5607a2455f9ae5732984a392c377cc6962d4edd2686"
+  },
+  {
+   "role": "language",
+   "snapshot_id": "3d60bba2a441d50a0c530dd2c6c341ef67c3a3754e88cfa9a0d7239cfbda4836",
+   "review": "full",
+   "criteria": [
+    {
+     "id": "clarity",
+     "points": 2,
+     "evidence": [
+      "en-after",
+      "pt-after"
+     ],
+     "reason": "Each sentence in release-note-after.md lines 1-6 and aviso-after.txt lines 1-9 parses on one reading; the required action (line 3 of the note) and the time window (title of the notice) come first."
+    },
+    {
+     "id": "voice",
+     "points": 2,
+     "evidence": [
+      "en-after",
+      "en-before",
+      "pt-after",
+      "pt-before"
+     ],
+     "reason": "The note reads as a terse maintainer-to-user message. The notice drops 'Vimos por meio desta' and uses a direct 'você' register appropriate for a lobby board or group message."
+    },
+    {
+     "id": "specificity",
+     "points": 2,
+     "evidence": [
+      "en-after",
+      "en-before",
+      "en-facts",
+      "pt-after",
+      "pt-before"
+     ],
+     "reason": "The empty announcement and 'performance greatly improved' claims are replaced by the 1.2 s vs 3.1 s benchmark, #412 and the key rename; the notice's 'melhoria contínua' and 'boas práticas' filler is removed."
+    },
+    {
+     "id": "naturalness",
+     "points": 1.5,
+     "evidence": [
+      "en-after",
+      "pt-after"
+     ],
+     "reason": "The English has no filler, and '14/01/2027' and 'das 8h às 12h' follow pt-BR conventions. aviso-after.txt line 7, 'Se você tem mobilidade reduzida e precisar se deslocar', puts present indicative and future subjunctive under one 'Se', which is defensible but uneven in a written notice."
+    },
+    {
+     "id": "fidelity",
+     "points": 2,
+     "evidence": [
+      "en-after",
+      "en-facts",
+      "pt-after",
+      "pt-before"
+     ],
+     "reason": "`interval`, `poll_interval`, 2.4, 2.3, 10,000, 1.2 s, 3.1 s and #412 match the facts file; 14/01/2027, 8h às 12h, blocos A and B, the service elevator, reduced mobility and ramal 9 match aviso-before.txt."
+    }
+   ],
+   "findings": [
+    {
+     "severity": "minor",
+     "location": "examples/demos/writing/aviso-after.txt line 7",
+     "problem": "'Se você tem mobilidade reduzida e precisar se deslocar nesse horário' mixes present indicative and future subjunctive in one conditional; it is grammatical but reads uneven.",
+     "criteria": [
+      "naturalness"
+     ],
+     "user_impact": "A small stumble in the one sentence that residents needing help must act on; meaning is not lost.",
+     "repair_check": "The sentence is recast with consistent verb forms, e.g. 'Tem mobilidade reduzida e precisa sair nesse horário? Ligue para a portaria...', keeping ramal 9 and the bloco A service elevator."
+    },
+    {
+     "severity": "minor",
+     "location": "examples/demos/writing/aviso-after.txt line 7",
+     "problem": "Optional: 'estará à sua disposição' reads like service-brochure wording and is firmer than the source's 'poderá ser utilizado ... mediante contato com a portaria'.",
+     "criteria": [
+      "voice"
+     ],
+     "user_impact": "A resident may read it as a guaranteed, standing availability.",
+     "repair_check": "The phrase uses plain permissive wording such as 'você poderá usar o elevador de serviço do bloco A'."
+    }
+   ],
+   "contract_hash": "9c0c2826783613f73a5399288083e643bd14c4b03a33fd20ae01f75fef72b137",
+   "round": 1,
+   "evidence_hash": "aafc5cecd9f142223d13b5607a2455f9ae5732984a392c377cc6962d4edd2686"
+  },
+  {
+   "role": "visual_qa",
+   "snapshot_id": "3d60bba2a441d50a0c530dd2c6c341ef67c3a3754e88cfa9a0d7239cfbda4836",
+   "review": "full",
+   "criteria": [
+    {
+     "id": "format",
+     "points": 2,
+     "evidence": [
+      "en-after",
+      "pt-after"
+     ],
+     "reason": "release-note-after.md parses with pandoc (commonmark) into one h1, one paragraph and a two-item list, with 4 backticks and 6 '**' markers all paired. aviso-after.txt is plain text with a title line, blank-line separated blocks, a signature, a final newline and no trailing spaces or Markdown syntax."
+    },
+    {
+     "id": "facts_check",
+     "points": 2,
+     "evidence": [
+      "en-before",
+      "en-facts",
+      "en-after",
+      "pt-before",
+      "pt-after"
+     ],
+     "reason": "A token check found 2.4, 2.3, 10,000, 1.2 s, 3.1 s, #412, `interval`, `poll_interval` and the refusal to start in the English note, and 14/01/2027, 8h, 12h, bloco B, bloco A service elevator, reduced mobility and ramal 9 in the notice. No number appears in either after text that is absent from the before texts or the facts file."
+    },
+    {
+     "id": "readability",
+     "points": 2,
+     "evidence": [
+      "en-after",
+      "pt-after"
+     ],
+     "reason": "The English note (360 bytes) puts the required rename in line 3, directly under the title. The notice (370 bytes) gives elevators and time window in line 1 and the extension to call in line 7."
+    },
+    {
+     "id": "consistency",
+     "points": 2,
+     "evidence": [
+      "en-after",
+      "pt-after",
+      "en-facts"
+     ],
+     "reason": "The English title ('faster sync, and one config key to rename') matches line 3 and the first bullet. The notice title (bloco B, 14/01, 8h to 12h) matches line 5 (14/01/2027, 8h to 12h)."
+    },
+    {
+     "id": "delivery_integrity",
+     "points": 2,
+     "evidence": [
+      "en-after",
+      "pt-after",
+      "pt-before"
+     ],
+     "reason": "Both files at the deliverable paths decode as UTF-8, NFC, with no BOM, CRLF or U+FFFD; the accented characters in aviso-after.txt (à, á, ã, ç, ê) are intact. The snapshot file was not opened, so hash binding to the snapshot was not independently checked."
+    }
+   ],
+   "findings": [
+    {
+     "severity": "minor",
+     "location": "examples/demos/writing/aviso-after.txt, line 1 (title) versus line 7",
+     "problem": "Optional refinement: the title gives when the elevators stop but not whom to call; the portaria and ramal 9 appear only in the last body paragraph. The success observation can be read as expecting both from the title.",
+     "criteria": [
+      "readability"
+     ],
+     "user_impact": "A resident with reduced mobility who reads only the headline does not see that help is available.",
+     "repair_check": "Either the title or the first body line points to ramal 9 for residents with reduced mobility, or the author confirms that the title is only meant to carry the time window."
+    }
+   ],
+   "contract_hash": "9c0c2826783613f73a5399288083e643bd14c4b03a33fd20ae01f75fef72b137",
+   "round": 1,
+   "evidence_hash": "aafc5cecd9f142223d13b5607a2455f9ae5732984a392c377cc6962d4edd2686"
+  }
+ ],
+ "checks": [
+  {
+   "id": "facts_fidelity",
+   "status": "pass",
+   "evidence": [
+    "en-after",
+    "en-facts",
+    "en-before",
+    "pt-after",
+    "pt-before"
+   ]
+  },
+  {
+   "id": "format",
+   "status": "pass",
+   "evidence": [
+    "en-after",
+    "pt-after"
+   ]
+  }
+ ],
+ "coverage": [
+  {
+   "id": "en-note",
+   "evidence": [
+    "en-after"
+   ]
+  },
+  {
+   "id": "pt-notice",
+   "evidence": [
+    "pt-after"
+   ]
+  }
+ ],
+ "elapsed_seconds": null,
+ "cost": null
+}

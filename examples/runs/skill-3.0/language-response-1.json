@@ -1,0 +1,174 @@
+{
+  "role": "language",
+  "snapshot_id": "96e304491c886f21c0215d4e73f3cb373eb553a9b2802d5725d6c2b69d2df055",
+  "review": "full",
+  "criteria": [
+    {
+      "id": "clarity",
+      "points": 1.5,
+      "evidence": [
+        "skill-md",
+        "ref-code-quality",
+        "ref-self-improvement",
+        "ref-intake",
+        "ref-integrations"
+      ],
+      "reason": "Most new instructions are actionable, but code-quality.md line 7 'adds observations' to critics whose five criteria are already fixed without saying how, and self-improvement.md line 61 says 'under one rule' without stating it there."
+    },
+    {
+      "id": "precision",
+      "points": 1,
+      "evidence": [
+        "ref-code-quality",
+        "ref-protocol",
+        "ref-self-improvement",
+        "guard-src"
+      ],
+      "reason": "code-quality.md line 36 says the guard reports files that lose more assertion lines than they gain, yet a diff deleting a whole test file returned count 0 and exit 0. protocol.md line 160 says the 'declared inputs' hold the known-bad state although line 160 also requires all inputs not under test to be identical."
+    },
+    {
+      "id": "naming",
+      "points": 2,
+      "evidence": [
+        "readme",
+        "changelog",
+        "skill-md",
+        "ref-protocol",
+        "ref-craft",
+        "ref-intake"
+      ],
+      "reason": "Hardpass, hardpass and .hardpass are used consistently in the deliverables read; earlier names occur only in history, migration or attribution sentences (SKILL.md lines 17 and 148, README.md lines 15 and 183, protocol.md lines 13 and 60)."
+    },
+    {
+      "id": "followability",
+      "points": 1,
+      "evidence": [
+        "skill-md",
+        "ref-code-quality",
+        "ref-self-improvement",
+        "ref-intake",
+        "ref-engineering",
+        "catalog"
+      ],
+      "reason": "Three instruction paths conflict or cannot be executed: the five-line one-line-improvement delivery against SKILL.md section 7, delisting a required check after capture (code-quality.md line 49), and lesson recording in a file that ordinary runs are told not to read."
+    },
+    {
+      "id": "fidelity",
+      "points": 1.5,
+      "evidence": [
+        "ref-protocol",
+        "changelog",
+        "ref-craft",
+        "readme",
+        "skill-md"
+      ],
+      "reason": "Existing rules mostly keep their meaning, but the rename at protocol.md line 60 makes 'Older verifiers do not enforce this field' readable as covering 2.2.0, which introduced it, and craft.md line 160 applies 'Rebuild before polishing' without excluding preserve mode."
+    }
+  ],
+  "findings": [
+    {
+      "severity": "major",
+      "location": "skills/hardpass/references/intake.md line 207 vs skills/hardpass/SKILL.md lines 144-146",
+      "problem": "One-line improvement limits delivery after the artifact to at most five lines of assumptions, changes and unverified items. SKILL.md section 7 requires a receipt with status, four scores, rounds, time, checks and gaps, and states no exception.",
+      "criteria": [
+        "followability"
+      ],
+      "user_impact": "An agent must break one of the two rules: it either omits status and scores or exceeds the five lines that evals.json scenario 11 asserts.",
+      "repair_check": "SKILL.md section 7 and intake.md state one delivery format for one-line improvement, including where status and scores go, and neither contradicts the other or eval 11."
+    },
+    {
+      "severity": "major",
+      "location": "skills/hardpass/references/code-quality.md line 49",
+      "problem": "A match found by the captured guard may be handled by 'instead of listing the command as a required check'. Required checks are frozen before building, so this removes a check after it failed, against SKILL.md line 50 and self-improvement.md line 102.",
+      "criteria": [
+        "followability"
+      ],
+      "user_impact": "An agent can rewrite the finish line to pass work with a skipped test, or stall because it cannot reconcile the rules.",
+      "repair_check": "The text decides before the contract is frozen whether the guard is a required check, and gives a path for a justified match that does not delist a frozen check."
+    },
+    {
+      "severity": "major",
+      "location": "skills/hardpass/references/self-improvement.md line 3 and line 71 vs skills/hardpass/SKILL.md line 152",
+      "problem": "The file is to be read only for skill maintenance, yet it holds the only instruction that ordinary tasks record a lesson to .hardpass/lessons.jsonl. SKILL.md never tells an ordinary run to record one.",
+      "criteria": [
+        "followability"
+      ],
+      "user_impact": "Ordinary runs do not record lessons, so the two-independent-runs trigger never accumulates.",
+      "repair_check": "SKILL.md states when an ordinary run records a lesson and where, or self-improvement.md drops the claim that ordinary tasks record one."
+    },
+    {
+      "severity": "major",
+      "location": "skills/hardpass/references/code-quality.md line 36; skills/hardpass/scripts/diffguard.py lines 42-53",
+      "problem": "The guard is described as reporting files where more assertion lines were removed than added. For a deleted file (+++ /dev/null) the path becomes None and removed lines are skipped; a two-assertion deletion returned count 0, exit 0.",
+      "criteria": [
+        "precision"
+      ],
+      "user_impact": "Deleting an entire test file passes the silenced-check guard although the text says lost assertions are reported.",
+      "repair_check": "A diff deleting a test file with assertions yields a removed_assertions finding, or the text states that deleted files are not reported."
+    },
+    {
+      "severity": "minor",
+      "location": "skills/hardpass/references/protocol.md line 160",
+      "problem": "The red receipt is captured 'while the declared inputs hold a known-bad state'; only the inputs under test may differ, as the same paragraph says.",
+      "criteria": [
+        "precision"
+      ],
+      "user_impact": "A literal reader alters test code too and the gate blocks the run.",
+      "repair_check": "The sentence says 'while the inputs under test hold a known-bad state'."
+    },
+    {
+      "severity": "minor",
+      "location": "skills/hardpass/references/self-improvement.md lines 83, 87 and 95",
+      "problem": "'cause' is defined as the instruction that led to the lesson (or 'unknown'), but the two-run trigger and evals.json scenario 10 treat cause as the shared failure mechanism; the destination and fields of a rejected_edit line are not given.",
+      "criteria": [
+        "precision",
+        "clarity"
+      ],
+      "user_impact": "Agents may count two 'unknown' causes as one, or miss a shared mechanism with different cause fields.",
+      "repair_check": "The trigger says how two lessons are judged to share a cause, excludes 'unknown' as a match, and names the file and fields for rejected_edit."
+    },
+    {
+      "severity": "minor",
+      "location": "skills/hardpass/references/code-quality.md lines 3 and 7-14",
+      "problem": "It 'adds observations to the four existing critics' without saying they must be folded into the five frozen criterion meanings before building.",
+      "criteria": [
+        "clarity"
+      ],
+      "user_impact": "An agent may add extra criteria or apply unfrozen ones at review time.",
+      "repair_check": "The text says to write these observations into the meanings of existing criteria when freezing the contract."
+    },
+    {
+      "severity": "minor",
+      "location": "skills/hardpass/references/engineering.md line 25",
+      "problem": "It orders capturing the failing attempt before the repair 'and list it in sensitivity_checks', implying listing after capture, whereas SKILL.md and protocol.md require listing in the contract before building.",
+      "criteria": [
+        "followability"
+      ],
+      "user_impact": "Editing the contract afterwards changes its hash and invalidates bound reviews.",
+      "repair_check": "The sentence orders: list in the frozen contract, capture red on the unrepaired file, then repair."
+    },
+    {
+      "severity": "minor",
+      "location": "skills/hardpass/references/protocol.md line 60",
+      "problem": "'Hardpass 3.0.0 or newer on the controller (JP Proofcraft 2.2.0 introduced the field). Older verifiers do not enforce this field.' The reader cannot tell whether 2.2.0 counts as older.",
+      "criteria": [
+        "fidelity"
+      ],
+      "user_impact": "A reader may conclude that 2.2.0 verifiers ignore bind_reviews, which contradicts the changelog.",
+      "repair_check": "The sentence names 2.2.0 as the minimum enforcing version, or states that verifiers before 2.2.0 do not enforce it."
+    },
+    {
+      "severity": "minor",
+      "location": "skills/hardpass/references/craft.md lines 158-160",
+      "problem": "'Rebuild before polishing' and its reorder-and-cut rules follow the three modes without limiting them to evolve and explore, although preserve means repair what fails.",
+      "criteria": [
+        "fidelity"
+      ],
+      "user_impact": "A preserve request or approved copy may be restructured or cut.",
+      "repair_check": "The rebuild paragraph is scoped to evolve and explore, or says preserve keeps order and claims."
+    }
+  ],
+  "contract_hash": "001823993b8acc492e7b01b36642623f74ddc70a008049367531c8d161e8bec1",
+  "round": 1,
+  "evidence_hash": "fba41b2240d45bebf1e7c35ab2a72a1dfee07d700ac9c7c4165f327d25ab0701"
+}

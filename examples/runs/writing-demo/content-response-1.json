@@ -1,0 +1,98 @@
+{
+  "role": "content",
+  "snapshot_id": "3d60bba2a441d50a0c530dd2c6c341ef67c3a3754e88cfa9a0d7239cfbda4836",
+  "review": "full",
+  "criteria": [
+    {
+      "id": "problem",
+      "points": 2,
+      "evidence": [
+        "en-after",
+        "en-before",
+        "pt-after",
+        "pt-before"
+      ],
+      "reason": "release-note-after.md lines 1-3 state the rename and the refusal to start; aviso-after.txt title and line 5 state which elevators stop, on what date and from when to when."
+    },
+    {
+      "id": "benefit",
+      "points": 2,
+      "evidence": [
+        "en-after",
+        "en-facts",
+        "pt-after",
+        "pt-before"
+      ],
+      "reason": "The benchmark figures (10,000 files, 1.2 s vs 3.1 s in 2.3), both key names and #412 match the facts file; 14/01/2027, 8h às 12h, bloco B, bloco A service elevator and ramal 9 match the before notice."
+    },
+    {
+      "id": "evidence",
+      "points": 1.5,
+      "evidence": [
+        "en-after",
+        "en-facts",
+        "pt-after",
+        "pt-before"
+      ],
+      "reason": "The English lines trace to release-note-facts.json. In aviso-after.txt line 7, 'estará à sua disposição' promises more than the source's 'poderá ser utilizado ... mediante contato'."
+    },
+    {
+      "id": "primary_action",
+      "points": 1,
+      "evidence": [
+        "en-after",
+        "pt-after",
+        "pt-before"
+      ],
+      "reason": "The English action is unmistakable at line 3. The notice title (line 1) gives only the outage; whom to call appears in line 7, after the greeting and the outage paragraph, although the brief expects the title to deliver both."
+    },
+    {
+      "id": "claim_integrity",
+      "points": 1.5,
+      "evidence": [
+        "en-before",
+        "en-after",
+        "en-facts",
+        "pt-before",
+        "pt-after"
+      ],
+      "reason": "Key facts survive unaltered, but the English note drops the before text's other bug fixes, stability improvements and documentation pointer (before line 1), and the notice strengthens the elevator permission into a guarantee (line 7)."
+    }
+  ],
+  "findings": [
+    {
+      "severity": "major",
+      "location": "examples/demos/writing/aviso-after.txt line 1 (title) and line 7",
+      "problem": "The title does not say whom to call for help. The portaria and ramal 9 appear only at the end of the third block, although the success observation says a resident learns this from the title and the notice is read standing up in seconds.",
+      "criteria": [
+        "primary_action"
+      ],
+      "user_impact": "A resident with reduced mobility who reads only the headline does not learn that an alternative elevator exists or how to request it.",
+      "repair_check": "The title or first line, before the greeting, states that residents with reduced mobility should call the portaria on ramal 9, and the 14/01, 8h-12h, bloco B facts remain."
+    },
+    {
+      "severity": "minor",
+      "location": "examples/demos/writing/aviso-after.txt line 7",
+      "problem": "'poderá ser utilizado por moradores com mobilidade reduzida mediante contato' became 'o elevador de serviço do bloco A estará à sua disposição', which turns a permission into a promise of availability.",
+      "criteria": [
+        "evidence",
+        "claim_integrity"
+      ],
+      "user_impact": "Residents may expect the service elevator to be guaranteed and waiting for them.",
+      "repair_check": "The sentence keeps the source's modality, e.g. says the resident 'poderá usar o elevador de serviço do bloco A' after contacting the portaria on ramal 9."
+    },
+    {
+      "severity": "minor",
+      "location": "examples/demos/writing/release-note-after.md lines 5-6 (end of note)",
+      "problem": "The before text's 'various bug fixes and stability improvements' and 'Please see the documentation for more details' were removed with no replacement, so #412 reads as the only fix and there is no pointer for more.",
+      "criteria": [
+        "claim_integrity"
+      ],
+      "user_impact": "An upgrader may conclude nothing else changed and does not know where to check the config change or other fixes.",
+      "repair_check": "The note ends with a line, using only before-text content, saying there are also other bug fixes and stability improvements and to see the documentation for details (no invented link)."
+    }
+  ],
+  "contract_hash": "9c0c2826783613f73a5399288083e643bd14c4b03a33fd20ae01f75fef72b137",
+  "round": 1,
+  "evidence_hash": "aafc5cecd9f142223d13b5607a2455f9ae5732984a392c377cc6962d4edd2686"
+}

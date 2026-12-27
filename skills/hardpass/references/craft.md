@@ -35,11 +35,11 @@ For code, Design concerns architecture and behavior; for research it concerns re
 
 ### Writing direction
 
-Removing machine phrasing makes weak text clean. It does not make it good. Before rewriting, decide what the piece is for and record a short signature in the run checkpoint: the reader, the one thing they should take away, the angle, the order of ideas, the register, and the proof the text can honestly use.
+Removing machine phrasing makes weak text clean. It does not make it good. For a rewrite that changes structure, decide what the piece is for and record a short signature in the run checkpoint: the reader, the one thing they should take away, the angle, the order of ideas, the register, and the proof the text can honestly use.
 
-Use the same three modes as visual work. **Preserve** an author's voice and repair what fails. **Evolve** a draft by keeping its claims and voice while changing structure and emphasis. **Explore** when the text is new or the user wants a different take: consider two or three angles in one planning pass, such as leading with the reader's cost, with one concrete scene from the supplied facts, or with the result, then choose one and write once.
+Use the same three modes as visual work. **Preserve** an author's voice and structure and repair only what fails; this mode needs no signature and no rebuilding. **Evolve** a draft by keeping its voice and every claim the supplied facts support, while changing structure and emphasis. **Explore** when the text is new or the user wants a different take: consider two or three angles in one planning pass, such as leading with the reader's cost, with one concrete scene from the supplied facts, or with the result, then choose one and write once.
 
-Rebuild before polishing. Put what the reader gains or risks first. Replace each general claim with the specific fact behind it, or cut it. Give one idea per paragraph and let sentence length follow the content. End on the action or the consequence, not a summary. When the supplied facts cannot support a stronger text, say which fact is missing instead of inventing one.
+In evolve and explore modes, rebuild before polishing. Put what the reader gains or risks first. Replace each general claim with the specific fact behind it, or cut it. Give one idea per paragraph and let sentence length follow the content. End on the action or the consequence, not a summary. When the supplied facts cannot support a stronger text, say which fact is missing instead of inventing one.
 
 Two requests for the same kind of text should not converge on one house voice. When earlier outputs for the project are accessible, compare the opening move, structure and rhythm, and change them when the repetition has no reason. Record `comparison: unavailable` when there is nothing to compare.
 

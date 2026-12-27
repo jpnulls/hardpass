@@ -1,0 +1,139 @@
+{
+ "role": "visual_qa",
+ "snapshot_id": "5536b07c8a9f627819748fc96b44f20db165b2dbb6bb0767d8a3dab6504540b3",
+ "review": "full",
+ "criteria": [
+  {
+   "id": "layout",
+   "points": 1,
+   "evidence": [
+    "after-wide",
+    "after-wide-filtered",
+    "after-narrow",
+    "after-narrow-filtered",
+    "after-src"
+   ],
+   "reason": "No horizontal overflow or overlap in the four renders, but the Markdown panel cuts its last line at the bottom edge (#print #materials in after-wide-filtered; mid-note 'Ask' in after-narrow-filtered) with no scroll cue."
+  },
+  {
+   "id": "adaptation",
+   "points": 1,
+   "evidence": [
+    "after-narrow",
+    "after-narrow-filtered",
+    "after-src"
+   ],
+   "reason": "At 390x844 the tags are in the first view but 'Show as Markdown' sits at y 1039-1083 (own render, matching after-narrow), and the visible sample-notes label is removed below 860px."
+  },
+  {
+   "id": "accessibility",
+   "points": 1,
+   "evidence": [
+    "trace",
+    "after-src",
+    "after-wide"
+   ],
+   "reason": "Text contrast (6.8:1 or better), 44px notebook buttons, arrow-key tabs and reduced motion hold, but own renders show the focus ring clipped on the project tabs at 390/320 and on the Markdown panel at all widths, and the selected tab fill is 1.17:1."
+  },
+  {
+   "id": "states",
+   "points": 2,
+   "evidence": [
+    "trace",
+    "after-wide",
+    "after-wide-filtered",
+    "after-narrow-filtered",
+    "after-src"
+   ],
+   "reason": "Default, #print filtered, Markdown open, release and project switch give matching counts, notes and Markdown text in the trace at both widths and in the renders."
+  },
+  {
+   "id": "delivery_integrity",
+   "points": 1.5,
+   "evidence": [
+    "after-src",
+    "trace",
+    "after-wide",
+    "after-narrow",
+    "after-wide-filtered",
+    "after-narrow-filtered"
+   ],
+   "reason": "My re-render of after.html matches the supplied layout and raised no console or page errors, but the trace's 'smallest control height 44' omits the 23px-high 'Trial details' link."
+  }
+ ],
+ "findings": [
+  {
+   "severity": "major",
+   "location": "after.html @media (max-width:860px) .lead / notebook; after-narrow",
+   "problem": "At 390x844 the Markdown button is at y=1039-1083, outside the first view, contrary to the success observation that filtering and Markdown are both tryable there at both widths.",
+   "criteria": [
+    "adaptation"
+   ],
+   "user_impact": "Phone visitors can filter but do not see the export without scrolling about 240px past the fold.",
+   "repair_check": "At 390x844 with scrollY=0, a tag button and the #export button both have bottom <= 844."
+  },
+  {
+   "severity": "major",
+   "location": "after.html: .sample { display: none } inside @media (max-width:860px)",
+   "problem": "The only visible 'Sample notes / try the tags' label is hidden at 860px and below; only an aria-label remains.",
+   "criteria": [
+    "adaptation"
+   ],
+   "user_impact": "Narrow-screen visitors see client names and notes with no indication that they are invented samples, against the brief's labeling assumption.",
+   "repair_check": "A visible sample label is rendered in the notebook at 390px and 320px."
+  },
+  {
+   "severity": "major",
+   "location": "after.html .tabs { overflow-x:auto } (narrow) and .book { overflow:hidden } around #md; :focus-visible outline-offset:3px",
+   "problem": "Focus outlines are clipped: a focused tab at 390/320px shows only a sliver on one side, and the focused Markdown panel shows only its top edge at every width.",
+   "criteria": [
+    "accessibility"
+   ],
+   "user_impact": "Keyboard users cannot clearly tell which control has focus.",
+   "repair_check": "Tab to each project tab and to #md at 1440, 390 and 320: a complete ring is visible (e.g. negative outline-offset or container padding)."
+  },
+  {
+   "severity": "minor",
+   "location": "after.html .tab[aria-selected=\"true\"] (background #e9eef2 on #ffffff)",
+   "problem": "The selected project is marked by a 1.17:1 fill and a slight text colour shift (#14181d vs #47525e) only.",
+   "criteria": [
+    "accessibility"
+   ],
+   "user_impact": "Low-vision users may not see which project is open.",
+   "repair_check": "The selected tab has an indicator with at least 3:1 contrast against its surroundings, such as an underline or border."
+  },
+  {
+   "severity": "minor",
+   "location": "after.html pre { max-height:220px; overflow:auto }; after-wide-filtered, after-narrow-filtered",
+   "problem": "The Markdown output is sliced through a line at the panel edge with no scrollbar or fade visible in the renders.",
+   "criteria": [
+    "layout"
+   ],
+   "user_impact": "The export looks truncated or broken; the hidden notes can be missed.",
+   "repair_check": "Filtered and unfiltered panels either fit all lines or show an evident scroll affordance with no half-cut glyphs."
+  },
+  {
+   "severity": "minor",
+   "location": "interaction-trace.json \"smallest control height px\"; after.html header a",
+   "problem": "The trace reports 44px as the smallest control, but the 'Trial details' header link measures 81x23px.",
+   "criteria": [
+    "delivery_integrity"
+   ],
+   "user_impact": "The size check overstates coverage and the header link is a small touch target.",
+   "repair_check": "The trace measures links as well as buttons, and the header link is at least 44px high."
+  },
+  {
+   "severity": "minor",
+   "location": "after.html .notes { min-height:252px }; after-wide vs after-wide-filtered",
+   "problem": "Optional refinement: the reserved height is smaller than the three-note list, so filtering moves the footer button and the page below (about 72px at 1440 and 120px at 390 in the supplied renders).",
+   "criteria": [
+    "layout"
+   ],
+   "user_impact": "The export button jumps while the visitor is filtering.",
+   "repair_check": "The #export top position is unchanged when a tag is toggled at 1440 and 390."
+  }
+ ],
+ "contract_hash": "37bb0ec430444c2f54cabd51921890966213b6e1329d7fd813c88cc45c5694bc",
+ "round": 1,
+ "evidence_hash": "a82822bc8dc1e4993dc3c5b3852813ddd85b5f0f46740aa27a5c8a6797575c8e"
+}

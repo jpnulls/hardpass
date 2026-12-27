@@ -1,0 +1,8 @@
+
+examples/demos/design/before.html
+  line 36: [extreme-negative-tracking] letter-spacing: -0.13em at 16px — "A place for your project notes."
+    → Letter-spacing pulled tighter than the point where characters keep their own shapes costs legibility. Tighten display type optically, not destructively.
+  [overused-font] Primary font: arial
+    → Inter, Roboto, Fraunces, Geist, Plus Jakarta Sans, and Space Grotesk are used on so many sites they no longer feel distinctive. Each new wave of AI-generated UIs converges on the same handful of faces. Choose a face that gives your interface personality.
+
+2 anti-patterns found.

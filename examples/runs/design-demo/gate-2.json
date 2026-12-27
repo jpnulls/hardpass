@@ -1,0 +1,28 @@
+{
+ "decision": "REVISE",
+ "round": 2,
+ "scores": {
+  "design": 6.0,
+  "content": 8.0,
+  "language": 7.0,
+  "visual_qa": 7.5
+ },
+ "underlying_decision": "REVISE",
+ "can_build_next": true,
+ "threshold": 9,
+ "reasons": [
+  "design below threshold",
+  "design: major: At 320px the document is 349px wide: the grid column is forced to the min-content width of the non-wrapping tab row, so headline column, paragraph, tabs and export button run off screen. Still overflows at 340px; fits at 360px.",
+  "design: major: Show as Markdown inserts the export above the notes and keeps both, so the same content appears twice, the dark block dominates, and the notes are pushed down about 365px (more than a screen height on 390px).",
+  "design: major: The lower page is the reference structure restyled: the same three feature headings in the same order, converted from cards to ruled rows, then the same trial and price block. The rows restate the subhead and what the sample already shows.",
+  "content below threshold",
+  "content: major: 'The sample shows the text you would get.' asserts the real product's export format and, through the sample, export of a tag-filtered subset. product-facts.json confirms only 'Markdown export'.",
+  "language below threshold",
+  "language: major: Presents the invented Markdown layout ('# Project \u00b7 #tag', '##' titles, hashtag lines, export of a tag-filtered subset) as the product's real export; the sample label only says the notes are made up, and product-facts.json confirms only 'Markdown export'.",
+  "visual_qa below threshold",
+  "visual_qa: major: At a 320 px viewport the document is 349 px wide. The `1fr` track takes the min-content width of the non-wrapping tab row, so the hero column and notebook overflow while the header and lower sections stay at the page width."
+ ],
+ "snapshot_id": "8c588f682ca159d5435ef1c877f04a8f0236ac5247fc5fd9baa079c6a7e96500",
+ "contract_hash": "37bb0ec430444c2f54cabd51921890966213b6e1329d7fd813c88cc45c5694bc",
+ "warnings": []
+}

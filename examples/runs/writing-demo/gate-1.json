@@ -1,0 +1,22 @@
+{
+ "decision": "REVISE",
+ "round": 1,
+ "scores": {
+  "design": 7.5,
+  "content": 8.0,
+  "language": 9.5,
+  "visual_qa": 10
+ },
+ "underlying_decision": "REVISE",
+ "can_build_next": true,
+ "threshold": 9,
+ "reasons": [
+  "design below threshold",
+  "design: major: Line 5 restates the title almost word for word (bloco B, date, 8h \u00e0s 12h, 'desligados'), after a standalone 'Moradores,' salutation. The only new content is the year and 'manuten\u00e7\u00e3o preventiva'.",
+  "content below threshold",
+  "content: major: The title does not say whom to call for help. The portaria and ramal 9 appear only at the end of the third block, although the success observation says a resident learns this from the title and the notice is read standing up in seconds."
+ ],
+ "snapshot_id": "3d60bba2a441d50a0c530dd2c6c341ef67c3a3754e88cfa9a0d7239cfbda4836",
+ "contract_hash": "9c0c2826783613f73a5399288083e643bd14c4b03a33fd20ae01f75fef72b137",
+ "warnings": []
+}

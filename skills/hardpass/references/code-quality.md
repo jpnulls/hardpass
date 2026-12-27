@@ -1,6 +1,6 @@
 # Code quality lens
 
-Read with [engineering.md](engineering.md) when the deliverable is code. Engineering covers behavior and evidence. This lens covers what the change leaves behind for the next reader. It adds observations to the four existing critics; it is not a fifth critic, a style guide, or a reason to refactor code the brief did not touch.
+Read with [engineering.md](engineering.md) when the deliverable is code. Engineering covers behavior and evidence. This lens covers what the change leaves behind for the next reader. Use its observations to write the meanings of the code profile's five criteria per role before the contract is frozen. It adds no criteria and no critic, and it is not a style guide or a reason to refactor code the brief did not touch.
 
 The project's documented standards come first. Where the repository states a convention, follow it and review against it. The defaults below apply only where the project is silent.
 
@@ -33,7 +33,7 @@ Keep one purpose per change. Past a few hundred changed lines, or when a change 
 
 ## Silenced checks
 
-A change that passes because a test was skipped, a lint rule disabled, a type error cast away, or a pipeline step allowed to fail has not passed. `scripts/diffguard.py` reads a unified diff and reports added lines that match common forms of this, plus files where more assertion lines were removed than added. Use it as a captured check when the task has a diff:
+A change that passes because a test was skipped, a lint rule disabled, a type error cast away, or a pipeline step allowed to fail has not passed. `scripts/diffguard.py` reads a unified diff and reports added lines that match common forms of this, plus deleted test files and files where more assertion lines were removed than added. Use it as a captured check when the task has a diff:
 
 ```json
 "command_checks": {
@@ -46,7 +46,14 @@ A change that passes because a test was skipped, a lint rule disabled, a type er
 }
 ```
 
-Replace `SKILL_DIR` with the installed path, write the diff against the agreed base to `change.diff`, and snapshot it. A match is a lead: a skip with a stated, reviewed reason can stand, in which case record the finding and the reason instead of listing the command as a required check. The pattern list is finite and textual. A clean result does not show that no check was weakened.
+Replace `SKILL_DIR` with the installed path, write the diff from the agreed base to the candidate into `change.diff`, and snapshot it. Decide before the contract is frozen which of two uses applies.
+
+- **Required check.** List the command in `required_checks` and `command_checks` as above. A match fails the check until the candidate changes. A skip the user has approved goes in an exceptions file, one line per file with the kind and the reason separated by tabs, passed as `--allow exceptions.tsv` and declared among the command's inputs before the freeze; the guard reports it under `allowed` and does not fail on it. Adding an exception after a match is a contract change and needs the user's decision.
+- **Advisory.** Leave the command out of the contract, run the script directly, save its output to a file, and give that file to Verification as `inspection` evidence. A match is then a lead that needs a stated reason in the review. Do not use `run-check` for this: the verifier accepts captured commands only for required checks.
+
+Never move a required check out of the contract after it has matched.
+
+The guard reads only the diff it is given: it cannot confirm that the diff is the whole change, and it rejects an empty one. It skips prose files, applies shell and pipeline patterns only to scripts and configuration, and applies `as any` only to TypeScript. Its pattern list is finite and textual, so it can flag a string that merely contains a pattern, and a clean result does not show that no check was weakened.
 
 ## Sources and credit
 

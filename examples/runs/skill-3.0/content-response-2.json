@@ -1,0 +1,152 @@
+{
+  "role": "content",
+  "snapshot_id": "731d7604d7512e5a08caf9fff4cf15897ea2ed52b9e0f062348e180f37b68569",
+  "review": "full",
+  "criteria": [
+    {
+      "id": "correctness",
+      "points": 1.5,
+      "evidence": [
+        "gate-src",
+        "guard-src",
+        "ref-protocol",
+        "ref-code-quality",
+        "skill-md",
+        "verifier_suite",
+        "verifier_suite-red",
+        "replay",
+        "no_silenced_checks"
+      ],
+      "reason": "Gate statements match gate.py, the suite (156 OK), the red run on the 2.2.0 verifier (19 failures, 2 errors) and the replay rerun. diffguard.py drops an added line beginning '++ ' and renames the file from it, and code-quality.md's non-required use of the guard yields INVALID if its JSON command_checks entry is kept."
+    },
+    {
+      "id": "completeness",
+      "points": 1,
+      "evidence": [
+        "changelog",
+        "readme",
+        "ref-intake",
+        "skill-md",
+        "catalog",
+        "ref-craft",
+        "ref-self-improvement",
+        "ref-engineering",
+        "ref-integrations"
+      ],
+      "reason": "The changelog's features exist as files, but 'delivery adds at most five lines' is not what SKILL.md section 7 plus intake.md produce, and README.md line 11 links a demonstrations page that the package no longer contains. The diff-guard test count (8) is wrong (12), and eval 10's assertion does not match its fixture."
+    },
+    {
+      "id": "claim_integrity",
+      "points": 1.5,
+      "evidence": [
+        "readme",
+        "changelog",
+        "ref-self-improvement",
+        "catalog",
+        "ref-craft",
+        "replay"
+      ],
+      "reason": "Unrun scenarios 9-12 and the unrun improvement procedure are labeled, and no speed or quality advantage is claimed. CHANGELOG.md states that rewrites 'do not converge on one voice', an unmeasured outcome, and README.md offers 'See the demonstrations' with nothing in the package to back it."
+    },
+    {
+      "id": "attribution",
+      "points": 1.5,
+      "evidence": [
+        "sources",
+        "ref-craft",
+        "ref-code-quality",
+        "ref-engineering",
+        "ref-integrations",
+        "ref-self-improvement"
+      ],
+      "reason": "Adapted lenses are named with licenses and sources.md and README.md disclaim bundling and endorsement. Graphify has no license named (sources.md table), and the Anthropic skill-creator and three papers credited in self-improvement.md carry no license or terms."
+    },
+    {
+      "id": "compatibility",
+      "points": 2,
+      "evidence": [
+        "gate-src",
+        "ref-protocol",
+        "verifier_suite",
+        "verifier_suite-red"
+      ],
+      "reason": "gate.py adds the 'sensitivity' result key and red_receipt only when the field is present, older schemas reject the field, and the 156-test suite passes. The red run shows the 2.2.0 verifier returning PASS with no warnings when the field is present, as protocol.md says."
+    }
+  ],
+  "findings": [
+    {
+      "severity": "major",
+      "location": "README.md line 11 'See the demonstrations' (https://jpnulls.github.io/hardpass/)",
+      "problem": "The 3.0.0 commit renamed docs/index.html to docs/guide.html and no index page replaces it (only demo/index.html exists, the film source). A separately published page could not be checked offline; nothing in the package provides it.",
+      "criteria": [
+        "completeness",
+        "claim_integrity"
+      ],
+      "user_impact": "The first link a prospective adopter clicks would return 404 under Pages served from docs/, and the advertised demonstrations would be absent.",
+      "repair_check": "The repository's Pages source contains an index page showing the demonstrations, or the link is removed or repointed to an existing file."
+    },
+    {
+      "severity": "major",
+      "location": "references/intake.md 'One-line improvement'; SKILL.md section 7; CHANGELOG.md 3.0.0 second bullet; evals/evals.json eval 11",
+      "problem": "intake.md requires the full compact receipt (status, four scores, rounds, time, checks, gaps) with up to five lines inside it, while the changelog says delivery adds at most five lines and eval 11 asserts 'The delivery note has at most five lines'.",
+      "criteria": [
+        "completeness"
+      ],
+      "user_impact": "An agent following the package fails its own scenario, or drops the required receipt to satisfy it.",
+      "repair_check": "SKILL.md, intake.md, the changelog and eval 11 state one length rule for the whole one-line-improvement delivery note, naming what it contains."
+    },
+    {
+      "severity": "minor",
+      "location": "scripts/diffguard.py scan(), lines 44-55",
+      "problem": "Any line starting '+++ ' or '--- ' is read as a file header, even inside a hunk. An added line '++ i; // eslint-disable-line' is not reported and becomes the file name for later findings (reproduced).",
+      "criteria": [
+        "correctness"
+      ],
+      "user_impact": "A silenced check can be missed and later findings point at a nonexistent file.",
+      "repair_check": "Headers are recognized only outside hunks; a test with an added '++ ' line containing eslint-disable reports it under the real path."
+    },
+    {
+      "severity": "minor",
+      "location": "references/code-quality.md 'Silenced checks'",
+      "problem": "The second use says to leave the command out of required_checks and give its captured output to Verification, under a command_checks JSON example. gate.py rejects a command_checks entry that names no required check, and run-check cannot capture it.",
+      "criteria": [
+        "correctness"
+      ],
+      "user_impact": "The agent gets an INVALID contract or has no documented way to capture the output.",
+      "repair_check": "The text says to remove the command_checks entry too and how to record the output."
+    },
+    {
+      "severity": "minor",
+      "location": "CHANGELOG.md 3.0.0 last bullet",
+      "problem": "Says 8 diff-guard tests were added; scripts/test_diffguard.py defines 12.",
+      "criteria": [
+        "completeness"
+      ],
+      "user_impact": "A release record that disagrees with the package.",
+      "repair_check": "The count equals the number of test methods."
+    },
+    {
+      "severity": "minor",
+      "location": "evals/evals.json eval 10 assertions; evals/files/lessons.jsonl",
+      "problem": "The assertion requires acting on 'the cause recorded in two independent runs', but only one stall lesson records that cause; the other has cause 'unknown'. self-improvement.md section 2 needs the cause in two runs.",
+      "criteria": [
+        "completeness"
+      ],
+      "user_impact": "An agent that correctly keeps collecting is graded as failing.",
+      "repair_check": "Both stall lessons record the same cause, or the rule and assertion say matching counterexamples count."
+    },
+    {
+      "severity": "minor",
+      "location": "references/sources.md Graphify row; references/self-improvement.md 'Sources and scope'",
+      "problem": "Graphify is credited only as 'see the repository for current terms'; Anthropic skill-creator, SkillOpt, EvoSkill and Skill-infinity have no license or terms stated.",
+      "criteria": [
+        "attribution"
+      ],
+      "user_impact": "Adopters cannot tell reuse terms for credited sources.",
+      "repair_check": "Each credited source names its license or says none was found."
+    }
+  ],
+  "contract_hash": "001823993b8acc492e7b01b36642623f74ddc70a008049367531c8d161e8bec1",
+  "round": 2,
+  "evidence_hash": "70b17602ea3c1477d113b08e3b0d06096128c6324ccf8ef1bfb6d654253d9601"
+}

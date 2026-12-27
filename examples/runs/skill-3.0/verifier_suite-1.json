@@ -1,0 +1,55 @@
+{
+  "receipt_version": 1,
+  "run_id": "hardpass-3.0-skill-3.0",
+  "check_id": "verifier_suite",
+  "spec_hash": "12d4dc9b4d52a25775e07e3e5e8ab6a88a3c3f424dbb97f18ddbb109fc7bd76e",
+  "argv": [
+    "python3",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "skills/hardpass/scripts",
+    "-p",
+    "test_*.py"
+  ],
+  "cwd": ".",
+  "timeout_seconds": 180,
+  "started_at": "2026-12-27T22:25:23.518084Z",
+  "elapsed_seconds": 3.850581362000071,
+  "exit_code": 0,
+  "timed_out": false,
+  "launch_error": null,
+  "status": "passed",
+  "inputs_before": {
+    "skills/hardpass/scripts/gate.py": "4232a3599c6720987028e85585516e3eb9f08c3297d930a12b61f5a48ec1e488",
+    "skills/hardpass/scripts/checks.py": "03e1d442bdce00d7659773943ce43e45263218bfd30acd368e944a6bca2e57f1",
+    "skills/hardpass/scripts/diffguard.py": "b6fdd3a8189952d00d358b4334e760daed3b1a34f41babf147d07d64309c2e67",
+    "skills/hardpass/scripts/test_gate.py": "e9aba44129b9c707b34bd94593efaf1930fdb8573af25e523f18a6409aee32d4",
+    "skills/hardpass/scripts/test_checks.py": "46a91e188e8511f87e948396d131edcc124612eaa89607f0b51296723b23787a",
+    "skills/hardpass/scripts/test_command_gate.py": "c38177cc82e3417c674ce86d165d651dc8effb95ac67c1974accf10bc02fc593",
+    "skills/hardpass/scripts/test_packets.py": "5ccf32f22fbcb28b50a456fa03f7d1441187f6d1730105df0d4a56f1b2851033",
+    "skills/hardpass/scripts/test_sensitivity.py": "abb0415aebb9b6584662e7832d1a5c2ef437f2ed7f1d2ecbd0d00ec498ac3058",
+    "skills/hardpass/scripts/test_diffguard.py": "7d681011a32947eff566b89fd707b49a5240b3f7f37ed680874cb6a28de09868"
+  },
+  "inputs_after": {
+    "skills/hardpass/scripts/gate.py": "4232a3599c6720987028e85585516e3eb9f08c3297d930a12b61f5a48ec1e488",
+    "skills/hardpass/scripts/checks.py": "03e1d442bdce00d7659773943ce43e45263218bfd30acd368e944a6bca2e57f1",
+    "skills/hardpass/scripts/diffguard.py": "b6fdd3a8189952d00d358b4334e760daed3b1a34f41babf147d07d64309c2e67",
+    "skills/hardpass/scripts/test_gate.py": "e9aba44129b9c707b34bd94593efaf1930fdb8573af25e523f18a6409aee32d4",
+    "skills/hardpass/scripts/test_checks.py": "46a91e188e8511f87e948396d131edcc124612eaa89607f0b51296723b23787a",
+    "skills/hardpass/scripts/test_command_gate.py": "c38177cc82e3417c674ce86d165d651dc8effb95ac67c1974accf10bc02fc593",
+    "skills/hardpass/scripts/test_packets.py": "5ccf32f22fbcb28b50a456fa03f7d1441187f6d1730105df0d4a56f1b2851033",
+    "skills/hardpass/scripts/test_sensitivity.py": "abb0415aebb9b6584662e7832d1a5c2ef437f2ed7f1d2ecbd0d00ec498ac3058",
+    "skills/hardpass/scripts/test_diffguard.py": "7d681011a32947eff566b89fd707b49a5240b3f7f37ed680874cb6a28de09868"
+  },
+  "stdout": {
+    "path": "examples/runs/skill-3.0/verifier_suite-1.json.stdout",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "stderr": {
+    "path": "examples/runs/skill-3.0/verifier_suite-1.json.stderr",
+    "sha256": "80c7185ac35dc5c7ca6c89abb34807859598789759533afae9e86648854c5b75"
+  }
+}

@@ -1,0 +1,202 @@
+{
+  "schema_version": 3,
+  "round": 1,
+  "contract_hash": "9c0c2826783613f73a5399288083e643bd14c4b03a33fd20ae01f75fef72b137",
+  "snapshot": {
+    "id": "3d60bba2a441d50a0c530dd2c6c341ef67c3a3754e88cfa9a0d7239cfbda4836",
+    "files": {
+      "examples/demos/writing/aviso-after.txt": "0aeec43f89e34076e442fa37f05046f091393f73fe5e2144d68a08c32d3131a2",
+      "examples/demos/writing/aviso-before.txt": "11cc2c8bc7f619cef3c21bbd7aac562c291ceb3ce9d07bce0769ad949e2de01d",
+      "examples/demos/writing/release-note-after.md": "43583998839ed3f42ffd93a4439cedeb8951788c2e4efce3711dd2aaf14eab27",
+      "examples/demos/writing/release-note-before.md": "34fd55b618dcdf395fa7726e55d90c3c0af0ee16aaafe6593caeaf5ef9c87423",
+      "examples/demos/writing/release-note-facts.json": "cc00083e3fe5abd958fb66a3f1168e59b775bb07e29e9a0bfa2263dc13407608"
+    }
+  },
+  "evidence": {},
+  "critics": [
+    {
+      "role": "design",
+      "snapshot_id": "3d60bba2a441d50a0c530dd2c6c341ef67c3a3754e88cfa9a0d7239cfbda4836",
+      "review": "full",
+      "criteria": [
+        {
+          "id": "audience_fit",
+          "points": null,
+          "evidence": [],
+          "reason": "Not reviewed yet."
+        },
+        {
+          "id": "opening",
+          "points": null,
+          "evidence": [],
+          "reason": "Not reviewed yet."
+        },
+        {
+          "id": "hierarchy",
+          "points": null,
+          "evidence": [],
+          "reason": "Not reviewed yet."
+        },
+        {
+          "id": "pacing",
+          "points": null,
+          "evidence": [],
+          "reason": "Not reviewed yet."
+        },
+        {
+          "id": "distinctness",
+          "points": null,
+          "evidence": [],
+          "reason": "Not reviewed yet."
+        }
+      ],
+      "findings": [],
+      "contract_hash": "9c0c2826783613f73a5399288083e643bd14c4b03a33fd20ae01f75fef72b137",
+      "round": 1
+    },
+    {
+      "role": "content",
+      "snapshot_id": "3d60bba2a441d50a0c530dd2c6c341ef67c3a3754e88cfa9a0d7239cfbda4836",
+      "review": "full",
+      "criteria": [
+        {
+          "id": "problem",
+          "points": null,
+          "evidence": [],
+          "reason": "Not reviewed yet."
+        },
+        {
+          "id": "benefit",
+          "points": null,
+          "evidence": [],
+          "reason": "Not reviewed yet."
+        },
+        {
+          "id": "evidence",
+          "points": null,
+          "evidence": [],
+          "reason": "Not reviewed yet."
+        },
+        {
+          "id": "primary_action",
+          "points": null,
+          "evidence": [],
+          "reason": "Not reviewed yet."
+        },
+        {
+          "id": "claim_integrity",
+          "points": null,
+          "evidence": [],
+          "reason": "Not reviewed yet."
+        }
+      ],
+      "findings": [],
+      "contract_hash": "9c0c2826783613f73a5399288083e643bd14c4b03a33fd20ae01f75fef72b137",
+      "round": 1
+    },
+    {
+      "role": "language",
+      "snapshot_id": "3d60bba2a441d50a0c530dd2c6c341ef67c3a3754e88cfa9a0d7239cfbda4836",
+      "review": "full",
+      "criteria": [
+        {
+          "id": "clarity",
+          "points": null,
+          "evidence": [],
+          "reason": "Not reviewed yet."
+        },
+        {
+          "id": "voice",
+          "points": null,
+          "evidence": [],
+          "reason": "Not reviewed yet."
+        },
+        {
+          "id": "specificity",
+          "points": null,
+          "evidence": [],
+          "reason": "Not reviewed yet."
+        },
+        {
+          "id": "naturalness",
+          "points": null,
+          "evidence": [],
+          "reason": "Not reviewed yet."
+        },
+        {
+          "id": "fidelity",
+          "points": null,
+          "evidence": [],
+          "reason": "Not reviewed yet."
+        }
+      ],
+      "findings": [],
+      "contract_hash": "9c0c2826783613f73a5399288083e643bd14c4b03a33fd20ae01f75fef72b137",
+      "round": 1
+    },
+    {
+      "role": "visual_qa",
+      "snapshot_id": "3d60bba2a441d50a0c530dd2c6c341ef67c3a3754e88cfa9a0d7239cfbda4836",
+      "review": "full",
+      "criteria": [
+        {
+          "id": "format",
+          "points": null,
+          "evidence": [],
+          "reason": "Not reviewed yet."
+        },
+        {
+          "id": "facts_check",
+          "points": null,
+          "evidence": [],
+          "reason": "Not reviewed yet."
+        },
+        {
+          "id": "readability",
+          "points": null,
+          "evidence": [],
+          "reason": "Not reviewed yet."
+        },
+        {
+          "id": "consistency",
+          "points": null,
+          "evidence": [],
+          "reason": "Not reviewed yet."
+        },
+        {
+          "id": "delivery_integrity",
+          "points": null,
+          "evidence": [],
+          "reason": "Not reviewed yet."
+        }
+      ],
+      "findings": [],
+      "contract_hash": "9c0c2826783613f73a5399288083e643bd14c4b03a33fd20ae01f75fef72b137",
+      "round": 1
+    }
+  ],
+  "checks": [
+    {
+      "id": "facts_fidelity",
+      "status": "unverified",
+      "evidence": []
+    },
+    {
+      "id": "format",
+      "status": "unverified",
+      "evidence": []
+    }
+  ],
+  "coverage": [
+    {
+      "id": "en-note",
+      "evidence": []
+    },
+    {
+      "id": "pt-notice",
+      "evidence": []
+    }
+  ],
+  "elapsed_seconds": null,
+  "cost": null
+}

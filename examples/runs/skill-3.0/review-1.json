@@ -1,0 +1,300 @@
+{
+  "schema_version": 3,
+  "round": 1,
+  "contract_hash": "001823993b8acc492e7b01b36642623f74ddc70a008049367531c8d161e8bec1",
+  "snapshot": {
+    "id": "96e304491c886f21c0215d4e73f3cb373eb553a9b2802d5725d6c2b69d2df055",
+    "files": {
+      "CHANGELOG.md": "a0c816c3ffeae030e8d61ff16cb359039cdd3485fb5bd43f6ad2b98d52a95ba0",
+      "README.md": "e466d808460a28feb773949610b3a6f0400763ca180590fb3e3f6a3c19ccf35a",
+      "examples/check-sensitivity/demo.py": "9085c24e1b8ff68e31136f3da1edc46548ff6b86cc267646856cebcf53bd223a",
+      "examples/runs/skill-3.0/discovery.txt": "0395a941d311bd6de86ab2568f8fa33cf5c82ef47ee6f717972ec122207dd2ec",
+      "examples/runs/skill-3.0/gate-change.diff": "c74cee8ceb948871de1cd97ceeb4e378a8f18c7b9b858723cff4e034a9c05b1f",
+      "examples/runs/skill-3.0/links.txt": "76ea0dd58508eb63aebf6359662d32b5713050581ec980685628e517e58d2481",
+      "examples/runs/skill-3.0/no_silenced_checks-1.json": "e014ca727654062a34ce4b56f5d88681dc278d8e163b8fea682e48f9252449a0",
+      "examples/runs/skill-3.0/no_silenced_checks-1.json.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "examples/runs/skill-3.0/no_silenced_checks-1.json.stdout": "d8cc9dec68840cbd511f47061538ec3bf25106d3f5364dd0647211ff66aa01a6",
+      "examples/runs/skill-3.0/replay-1.json": "6b8035b0ec99da7925e005aea90d469e1879dd77786cd87d59ca3b0fc5719d1d",
+      "examples/runs/skill-3.0/replay-1.json.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "examples/runs/skill-3.0/replay-1.json.stdout": "d585b78d275572a8058008e0bcfa2319cc5f4391cf5a11393bc04c491fe0b5fb",
+      "examples/runs/skill-3.0/verifier_suite-1.json": "36c1093ed6aa544c4d1d64822bdc3305339700d9756a73dfa7b95d3a5dbd7e8e",
+      "examples/runs/skill-3.0/verifier_suite-1.json.stderr": "80c7185ac35dc5c7ca6c89abb34807859598789759533afae9e86648854c5b75",
+      "examples/runs/skill-3.0/verifier_suite-1.json.stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "examples/runs/skill-3.0/verifier_suite-red.json": "01cd860be672538a05c5495a873e9e6f5bd5786fa431e29ea669b221d61155c7",
+      "examples/runs/skill-3.0/verifier_suite-red.json.stderr": "aa65989e6bcdbf13e5e2cc08fed21597e5e59682513b7952c09a67495a22da75",
+      "examples/runs/skill-3.0/verifier_suite-red.json.stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "skills/hardpass/SKILL.md": "88d53367f98b57da2b1a7e9efd0a1f1673219b7a5648c185fd9f06746a042534",
+      "skills/hardpass/evals/evals.json": "4d0bd41dcb652b76e60428bfcfdf22bc5c3d57abbd67ef9b2992c52995219f72",
+      "skills/hardpass/evals/files/parse_delay.py": "2830b1d5a52fac54054a75c0d9adfc2d85ae4e44cbba8f65de439604cb59612f",
+      "skills/hardpass/references/code-quality.md": "6fee2a60cddd38646991acd4207888d487c276b98d669dcc63eca707d3feb574",
+      "skills/hardpass/references/craft.md": "51c41b781c1c6575ed2eed7769bc9e9a3aba7b076ea06ff64c007043b92633a1",
+      "skills/hardpass/references/engineering.md": "42175734c4485e9574f6a73cc6f728fd1d268b70ac71af19a8b975b7e2dba72f",
+      "skills/hardpass/references/intake.md": "9db0289524b52bda08cca923f92508fc0313663773470af02b2cc3111ce92958",
+      "skills/hardpass/references/integrations.md": "d8a07fe428f2f2f01ffdee4de261edd10cca2a91c46dd3b61ecbfc3c08dfee8a",
+      "skills/hardpass/references/protocol.md": "f188fc9910bc68d3c7bcc6a19ca53f6c8d97491254f973633c41a9bc334f304d",
+      "skills/hardpass/references/rubric.md": "0a74bc2fde898c6d9184fec078e1a03b936a48a05641d1218d6288ec692e9bd7",
+      "skills/hardpass/references/self-improvement.md": "62fb2d658e1544fb1423daf5a606744217468b3b4bd183f140b2926cc2fa0270",
+      "skills/hardpass/references/sources.md": "450d5cb581c3c5917a634e02bb38e1bcfa1b6fad736413abe0937d4e668b5a62",
+      "skills/hardpass/references/task-profiles.md": "19d4adee006d028382efdf5e39211ac1df7e116541bb52c2bac81d1127af54b2",
+      "skills/hardpass/scripts/checks.py": "03e1d442bdce00d7659773943ce43e45263218bfd30acd368e944a6bca2e57f1",
+      "skills/hardpass/scripts/diffguard.py": "b6fdd3a8189952d00d358b4334e760daed3b1a34f41babf147d07d64309c2e67",
+      "skills/hardpass/scripts/gate.py": "4232a3599c6720987028e85585516e3eb9f08c3297d930a12b61f5a48ec1e488",
+      "skills/hardpass/scripts/test_checks.py": "46a91e188e8511f87e948396d131edcc124612eaa89607f0b51296723b23787a",
+      "skills/hardpass/scripts/test_command_gate.py": "c38177cc82e3417c674ce86d165d651dc8effb95ac67c1974accf10bc02fc593",
+      "skills/hardpass/scripts/test_diffguard.py": "7d681011a32947eff566b89fd707b49a5240b3f7f37ed680874cb6a28de09868",
+      "skills/hardpass/scripts/test_gate.py": "e9aba44129b9c707b34bd94593efaf1930fdb8573af25e523f18a6409aee32d4",
+      "skills/hardpass/scripts/test_packets.py": "5ccf32f22fbcb28b50a456fa03f7d1441187f6d1730105df0d4a56f1b2851033",
+      "skills/hardpass/scripts/test_sensitivity.py": "abb0415aebb9b6584662e7832d1a5c2ef437f2ed7f1d2ecbd0d00ec498ac3058"
+    }
+  },
+  "evidence": {},
+  "critics": [
+    {
+      "role": "design",
+      "snapshot_id": "96e304491c886f21c0215d4e73f3cb373eb553a9b2802d5725d6c2b69d2df055",
+      "review": "full",
+      "criteria": [
+        {
+          "id": "structure",
+          "points": null,
+          "evidence": [],
+          "reason": "Not reviewed yet."
+        },
+        {
+          "id": "coherence",
+          "points": null,
+          "evidence": [],
+          "reason": "Not reviewed yet."
+        },
+        {
+          "id": "proportionality",
+          "points": null,
+          "evidence": [],
+          "reason": "Not reviewed yet."
+        },
+        {
+          "id": "mechanism_fit",
+          "points": null,
+          "evidence": [],
+          "reason": "Not reviewed yet."
+        },
+        {
+          "id": "self_improvement",
+          "points": null,
+          "evidence": [],
+          "reason": "Not reviewed yet."
+        }
+      ],
+      "findings": [],
+      "contract_hash": "001823993b8acc492e7b01b36642623f74ddc70a008049367531c8d161e8bec1",
+      "round": 1
+    },
+    {
+      "role": "content",
+      "snapshot_id": "96e304491c886f21c0215d4e73f3cb373eb553a9b2802d5725d6c2b69d2df055",
+      "review": "full",
+      "criteria": [
+        {
+          "id": "correctness",
+          "points": null,
+          "evidence": [],
+          "reason": "Not reviewed yet."
+        },
+        {
+          "id": "completeness",
+          "points": null,
+          "evidence": [],
+          "reason": "Not reviewed yet."
+        },
+        {
+          "id": "claim_integrity",
+          "points": null,
+          "evidence": [],
+          "reason": "Not reviewed yet."
+        },
+        {
+          "id": "attribution",
+          "points": null,
+          "evidence": [],
+          "reason": "Not reviewed yet."
+        },
+        {
+          "id": "compatibility",
+          "points": null,
+          "evidence": [],
+          "reason": "Not reviewed yet."
+        }
+      ],
+      "findings": [],
+      "contract_hash": "001823993b8acc492e7b01b36642623f74ddc70a008049367531c8d161e8bec1",
+      "round": 1
+    },
+    {
+      "role": "language",
+      "snapshot_id": "96e304491c886f21c0215d4e73f3cb373eb553a9b2802d5725d6c2b69d2df055",
+      "review": "full",
+      "criteria": [
+        {
+          "id": "clarity",
+          "points": null,
+          "evidence": [],
+          "reason": "Not reviewed yet."
+        },
+        {
+          "id": "precision",
+          "points": null,
+          "evidence": [],
+          "reason": "Not reviewed yet."
+        },
+        {
+          "id": "naming",
+          "points": null,
+          "evidence": [],
+          "reason": "Not reviewed yet."
+        },
+        {
+          "id": "followability",
+          "points": null,
+          "evidence": [],
+          "reason": "Not reviewed yet."
+        },
+        {
+          "id": "fidelity",
+          "points": null,
+          "evidence": [],
+          "reason": "Not reviewed yet."
+        }
+      ],
+      "findings": [],
+      "contract_hash": "001823993b8acc492e7b01b36642623f74ddc70a008049367531c8d161e8bec1",
+      "round": 1
+    },
+    {
+      "role": "visual_qa",
+      "snapshot_id": "96e304491c886f21c0215d4e73f3cb373eb553a9b2802d5725d6c2b69d2df055",
+      "review": "full",
+      "criteria": [
+        {
+          "id": "tests",
+          "points": null,
+          "evidence": [],
+          "reason": "Not reviewed yet."
+        },
+        {
+          "id": "sensitivity",
+          "points": null,
+          "evidence": [],
+          "reason": "Not reviewed yet."
+        },
+        {
+          "id": "reproduction",
+          "points": null,
+          "evidence": [],
+          "reason": "Not reviewed yet."
+        },
+        {
+          "id": "integrity",
+          "points": null,
+          "evidence": [],
+          "reason": "Not reviewed yet."
+        },
+        {
+          "id": "residue",
+          "points": null,
+          "evidence": [],
+          "reason": "Not reviewed yet."
+        }
+      ],
+      "findings": [],
+      "contract_hash": "001823993b8acc492e7b01b36642623f74ddc70a008049367531c8d161e8bec1",
+      "round": 1
+    }
+  ],
+  "checks": [
+    {
+      "id": "verifier_suite",
+      "status": "unverified",
+      "evidence": [],
+      "command_receipt": null,
+      "red_receipt": null
+    },
+    {
+      "id": "replay",
+      "status": "unverified",
+      "evidence": [],
+      "command_receipt": null
+    },
+    {
+      "id": "no_silenced_checks",
+      "status": "unverified",
+      "evidence": [],
+      "command_receipt": null
+    },
+    {
+      "id": "links",
+      "status": "unverified",
+      "evidence": []
+    },
+    {
+      "id": "discovery",
+      "status": "unverified",
+      "evidence": []
+    }
+  ],
+  "coverage": [
+    {
+      "id": "skill-md",
+      "evidence": []
+    },
+    {
+      "id": "ref-code-quality",
+      "evidence": []
+    },
+    {
+      "id": "ref-self-improvement",
+      "evidence": []
+    },
+    {
+      "id": "ref-craft",
+      "evidence": []
+    },
+    {
+      "id": "ref-intake",
+      "evidence": []
+    },
+    {
+      "id": "ref-engineering",
+      "evidence": []
+    },
+    {
+      "id": "ref-integrations",
+      "evidence": []
+    },
+    {
+      "id": "ref-protocol",
+      "evidence": []
+    },
+    {
+      "id": "catalog",
+      "evidence": []
+    },
+    {
+      "id": "readme",
+      "evidence": []
+    },
+    {
+      "id": "changelog",
+      "evidence": []
+    },
+    {
+      "id": "verifier-behavior",
+      "evidence": []
+    },
+    {
+      "id": "guard-behavior",
+      "evidence": []
+    }
+  ],
+  "elapsed_seconds": null,
+  "cost": null
+}

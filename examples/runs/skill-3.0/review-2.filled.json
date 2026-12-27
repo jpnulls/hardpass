@@ -1,0 +1,811 @@
+{
+ "schema_version": 3,
+ "round": 2,
+ "contract_hash": "001823993b8acc492e7b01b36642623f74ddc70a008049367531c8d161e8bec1",
+ "snapshot": {
+  "id": "731d7604d7512e5a08caf9fff4cf15897ea2ed52b9e0f062348e180f37b68569",
+  "files": {
+   "CHANGELOG.md": "a0c816c3ffeae030e8d61ff16cb359039cdd3485fb5bd43f6ad2b98d52a95ba0",
+   "README.md": "e466d808460a28feb773949610b3a6f0400763ca180590fb3e3f6a3c19ccf35a",
+   "examples/check-sensitivity/demo.py": "9085c24e1b8ff68e31136f3da1edc46548ff6b86cc267646856cebcf53bd223a",
+   "examples/runs/skill-3.0/discovery.txt": "0395a941d311bd6de86ab2568f8fa33cf5c82ef47ee6f717972ec122207dd2ec",
+   "examples/runs/skill-3.0/gate-change.diff": "c74cee8ceb948871de1cd97ceeb4e378a8f18c7b9b858723cff4e034a9c05b1f",
+   "examples/runs/skill-3.0/links.txt": "f29851801709e65903d96449387cd857377f03ca618f21a2e0b73d46b7dabd53",
+   "examples/runs/skill-3.0/no_silenced_checks-2.json": "a91ca354f6b3d49d00bd79a8b80ca49b702b3a2e9a19c563d48d61cc6a9aa538",
+   "examples/runs/skill-3.0/no_silenced_checks-2.json.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "examples/runs/skill-3.0/no_silenced_checks-2.json.stdout": "d8cc9dec68840cbd511f47061538ec3bf25106d3f5364dd0647211ff66aa01a6",
+   "examples/runs/skill-3.0/replay-2.json": "51ff972611fb33afdb44b6cec69bff8cbf4acba30f33702b62871ae17ec875e8",
+   "examples/runs/skill-3.0/replay-2.json.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "examples/runs/skill-3.0/replay-2.json.stdout": "d585b78d275572a8058008e0bcfa2319cc5f4391cf5a11393bc04c491fe0b5fb",
+   "examples/runs/skill-3.0/verifier_suite-2.json": "c326b23ba7a3e51c28b96a760a3acd75468270396fc840750d2808cd9ca289e4",
+   "examples/runs/skill-3.0/verifier_suite-2.json.stderr": "c653aeee14617dc652b7d8c7ab2390870ed8ee954224d9335e0796ef9bb55e54",
+   "examples/runs/skill-3.0/verifier_suite-2.json.stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "examples/runs/skill-3.0/verifier_suite-red-2.json": "b460260faa6826e8208f7955751d473731e32898aba770c3183ecfb4afd97961",
+   "examples/runs/skill-3.0/verifier_suite-red-2.json.stderr": "aaba4f1529845735926f8084bdf0c7992de884fb61dd420d9f6ab1bd4fd0eea4",
+   "examples/runs/skill-3.0/verifier_suite-red-2.json.stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "skills/hardpass/SKILL.md": "8b01d60b63bd61f949f09f8138794b2ebfeb518015211073faec48c008b0ae8c",
+   "skills/hardpass/evals/evals.json": "4d0bd41dcb652b76e60428bfcfdf22bc5c3d57abbd67ef9b2992c52995219f72",
+   "skills/hardpass/evals/files/parse_delay.py": "2830b1d5a52fac54054a75c0d9adfc2d85ae4e44cbba8f65de439604cb59612f",
+   "skills/hardpass/references/code-quality.md": "61dc442d39e24a872cf8a56cb586f34762e58c2cf308ec19bb6d6591a74fafa4",
+   "skills/hardpass/references/craft.md": "4fd7f3b3bca5fe3cfa644ceca6ef5a58fd73c680140d13d860794ee384a1099b",
+   "skills/hardpass/references/engineering.md": "171c223e666bd6afe2b524584a1c98c06f1e6d7b846f82a2d1f265d088193175",
+   "skills/hardpass/references/intake.md": "1120a34773c2398b66ebf4c27ef79410f33d726dbdfb7bc8fad5bd3459728ea4",
+   "skills/hardpass/references/integrations.md": "d8a07fe428f2f2f01ffdee4de261edd10cca2a91c46dd3b61ecbfc3c08dfee8a",
+   "skills/hardpass/references/protocol.md": "ae805be2bb9950435647311287ae2fc1840bc56a246651956d18cd9b4c88bb53",
+   "skills/hardpass/references/rubric.md": "0a74bc2fde898c6d9184fec078e1a03b936a48a05641d1218d6288ec692e9bd7",
+   "skills/hardpass/references/self-improvement.md": "a324a1e28564bb2f38163ec0be3bcf604c5b7dc69992f395a17adf9c64ee7bf2",
+   "skills/hardpass/references/sources.md": "450d5cb581c3c5917a634e02bb38e1bcfa1b6fad736413abe0937d4e668b5a62",
+   "skills/hardpass/references/task-profiles.md": "19d4adee006d028382efdf5e39211ac1df7e116541bb52c2bac81d1127af54b2",
+   "skills/hardpass/scripts/checks.py": "03e1d442bdce00d7659773943ce43e45263218bfd30acd368e944a6bca2e57f1",
+   "skills/hardpass/scripts/diffguard.py": "ee5e3615b0bd61227d244e9815179349c6a75d6550d636dcf1432d0768f55bb6",
+   "skills/hardpass/scripts/gate.py": "4232a3599c6720987028e85585516e3eb9f08c3297d930a12b61f5a48ec1e488",
+   "skills/hardpass/scripts/test_checks.py": "46a91e188e8511f87e948396d131edcc124612eaa89607f0b51296723b23787a",
+   "skills/hardpass/scripts/test_command_gate.py": "c38177cc82e3417c674ce86d165d651dc8effb95ac67c1974accf10bc02fc593",
+   "skills/hardpass/scripts/test_diffguard.py": "d3d127038b92ab44def8faf7afe72bc541048f955d19ad3fcb5edf46ce9d743c",
+   "skills/hardpass/scripts/test_gate.py": "e9aba44129b9c707b34bd94593efaf1930fdb8573af25e523f18a6409aee32d4",
+   "skills/hardpass/scripts/test_packets.py": "5ccf32f22fbcb28b50a456fa03f7d1441187f6d1730105df0d4a56f1b2851033",
+   "skills/hardpass/scripts/test_sensitivity.py": "abb0415aebb9b6584662e7832d1a5c2ef437f2ed7f1d2ecbd0d00ec498ac3058"
+  }
+ },
+ "evidence": {
+  "skill-md": {
+   "path": "skills/hardpass/SKILL.md",
+   "kind": "source"
+  },
+  "ref-code-quality": {
+   "path": "skills/hardpass/references/code-quality.md",
+   "kind": "source"
+  },
+  "ref-self-improvement": {
+   "path": "skills/hardpass/references/self-improvement.md",
+   "kind": "source"
+  },
+  "ref-craft": {
+   "path": "skills/hardpass/references/craft.md",
+   "kind": "source"
+  },
+  "ref-intake": {
+   "path": "skills/hardpass/references/intake.md",
+   "kind": "source"
+  },
+  "ref-engineering": {
+   "path": "skills/hardpass/references/engineering.md",
+   "kind": "source"
+  },
+  "ref-integrations": {
+   "path": "skills/hardpass/references/integrations.md",
+   "kind": "source"
+  },
+  "ref-protocol": {
+   "path": "skills/hardpass/references/protocol.md",
+   "kind": "source"
+  },
+  "catalog": {
+   "path": "skills/hardpass/evals/evals.json",
+   "kind": "source"
+  },
+  "readme": {
+   "path": "README.md",
+   "kind": "source"
+  },
+  "changelog": {
+   "path": "CHANGELOG.md",
+   "kind": "source"
+  },
+  "gate-src": {
+   "path": "skills/hardpass/scripts/gate.py",
+   "kind": "source"
+  },
+  "guard-src": {
+   "path": "skills/hardpass/scripts/diffguard.py",
+   "kind": "source"
+  },
+  "sources": {
+   "path": "skills/hardpass/references/sources.md",
+   "kind": "source"
+  },
+  "profiles": {
+   "path": "skills/hardpass/references/task-profiles.md",
+   "kind": "source"
+  },
+  "rubric": {
+   "path": "skills/hardpass/references/rubric.md",
+   "kind": "source"
+  },
+  "links": {
+   "path": "examples/runs/skill-3.0/links.txt",
+   "kind": "inspection"
+  },
+  "discovery": {
+   "path": "examples/runs/skill-3.0/discovery.txt",
+   "kind": "trace"
+  },
+  "verifier_suite": {
+   "path": "examples/runs/skill-3.0/verifier_suite-2.json",
+   "kind": "test"
+  },
+  "replay": {
+   "path": "examples/runs/skill-3.0/replay-2.json",
+   "kind": "test"
+  },
+  "no_silenced_checks": {
+   "path": "examples/runs/skill-3.0/no_silenced_checks-2.json",
+   "kind": "test"
+  },
+  "verifier_suite-red": {
+   "path": "examples/runs/skill-3.0/verifier_suite-red-2.json",
+   "kind": "test"
+  }
+ },
+ "critics": [
+  {
+   "role": "design",
+   "snapshot_id": "731d7604d7512e5a08caf9fff4cf15897ea2ed52b9e0f062348e180f37b68569",
+   "review": "full",
+   "criteria": [
+    {
+     "id": "structure",
+     "points": 2,
+     "evidence": [
+      "skill-md",
+      "ref-code-quality",
+      "ref-self-improvement",
+      "ref-craft",
+      "ref-intake",
+      "ref-protocol"
+     ],
+     "reason": "SKILL.md stays the single controller and routes new material by pointer (section 3 list, section 2 to protocol.md#known-bad-receipts, section 7 to self-improvement.md). Code-quality, writing direction, one-line intake and the improvement procedure each live in a reference."
+    },
+    {
+     "id": "coherence",
+     "points": 1.5,
+     "evidence": [
+      "ref-craft",
+      "ref-code-quality",
+      "skill-md",
+      "ref-intake",
+      "gate-src"
+     ],
+     "reason": "Rounds, contract-change and authority rules agree across SKILL.md and intake.md, but craft.md 'Writing direction' says evolve keeps the claims and then tells evolve mode to replace or cut general claims. code-quality.md 'Silenced checks' also offers captured output for a non-required check, which run-check/command_checks does not allow."
+    },
+    {
+     "id": "proportionality",
+     "points": 1.5,
+     "evidence": [
+      "skill-md",
+      "ref-self-improvement",
+      "ref-intake",
+      "ref-code-quality",
+      "ref-craft"
+     ],
+     "reason": "The one-line path (intake.md) and the lenses add no question or approval, and preserve mode needs no signature. SKILL.md section 7 and self-improvement.md section 1 do add a lesson-recording step, with seven fields and a minimal counterexample, to ordinary runs that hit the listed outcomes."
+    },
+    {
+     "id": "mechanism_fit",
+     "points": 1,
+     "evidence": [
+      "guard-src",
+      "ref-code-quality",
+      "gate-src",
+      "ref-protocol",
+      "replay",
+      "no_silenced_checks"
+     ],
+     "reason": "sensitivity_checks and the guard are opt-in and bounded, but in a /tmp copy the guard flagged `flag || true` in JS, a README sentence mentioning eslint-disable, a removed 'You should verify' prose line, and its own diffguard.py and test_diffguard.py. code-quality.md gives a required match no way to be dispositioned; the run's replayed guard input is gate-change.diff, which covers only gate.py."
+    },
+    {
+     "id": "self_improvement",
+     "points": 1.5,
+     "evidence": [
+      "ref-self-improvement",
+      "catalog",
+      "skill-md"
+     ],
+     "reason": "The judge is the frozen previous version, section 4 forbids lowering thresholds or editing cases, and step 6 ends in a proposal. The held-out set in step 1 is defined by 'task profile', which catalog scenarios do not record, so the editor chooses it, and section 4 does not forbid weakening section 4 itself."
+    }
+   ],
+   "findings": [
+    {
+     "severity": "major",
+     "location": "skills/hardpass/scripts/diffguard.py RULES, ASSERTION and balance; references/code-quality.md 'Silenced checks'",
+     "problem": "Text matching applies to every file, so ordinary code and prose are flagged (`flag || true`, a doc naming eslint-disable, a removed line containing 'should', the guard's own source and tests). In required mode the match 'stays failed until the candidate changes' and may not leave the contract, although the script header calls a match only a lead.",
+     "criteria": [
+      "mechanism_fit"
+     ],
+     "user_impact": "A correct change is blocked, or the user must reword valid code or docs to satisfy a regex. This repository cannot pass the guard on a diff that includes the guard itself.",
+     "repair_check": "A docs-only diff removing a 'should' sentence reports nothing (assertion balance limited to test files), and either prose files are excluded or a recorded, reviewer-visible disposition lets a proven false positive pass in required mode; tests cover both."
+    },
+    {
+     "severity": "minor",
+     "location": "references/self-improvement.md section 3 step 1 and section 4; evals/evals.json",
+     "problem": "The held-out set is 'every catalog scenario in each task profile the lesson touches', but no scenario carries a profile field. No baseline run of that set is explicitly required before the edit, and section 4 does not prohibit relaxing its own rules.",
+     "criteria": [
+      "self_improvement"
+     ],
+     "user_impact": "The agent writing the edit can pick convenient regression cases, or propose loosening the procedure's guards without any listed rule objecting.",
+     "repair_check": "Each scenario declares a profile (or step 1 names a deterministic selection), step 1 records baseline results, and section 4 forbids removing or relaxing section 4 items."
+    },
+    {
+     "severity": "minor",
+     "location": "references/craft.md 'Writing direction'",
+     "problem": "Evolve mode is defined as 'keeping its claims and voice', then 'In evolve and explore modes... Replace each general claim with the specific fact behind it, or cut it'.",
+     "criteria": [
+      "coherence"
+     ],
+     "user_impact": "An agent may drop claims the author asked to keep, or skip the rebuild, depending on which sentence it follows.",
+     "repair_check": "The two sentences state one rule, for example that unsupported claims are flagged and not silently cut in evolve mode."
+    },
+    {
+     "severity": "minor",
+     "location": "references/code-quality.md 'Silenced checks', optional use",
+     "problem": "It says to leave the command out of required_checks and give its captured output to Verification, but gate.py requires every command_checks entry to be a required check, so run-check cannot capture it and no other capture route is named. The JSON example above shows command_checks.",
+     "criteria": [
+      "coherence"
+     ],
+     "user_impact": "An agent following the example builds an INVALID contract or records unexplained output.",
+     "repair_check": "The optional mode names how to run and record the guard outside command_checks."
+    },
+    {
+     "severity": "minor",
+     "location": "references/protocol.md 'Known-bad receipts'; scripts/checks.py capture()",
+     "problem": "Every declared input must exist before execution, so a repair that adds a new file cannot produce a red receipt over the same spec unless the file is left undeclared. Inputs under test must also be fixed at freeze, before diagnosis has located the cause.",
+     "criteria": [
+      "mechanism_fit"
+     ],
+     "user_impact": "Common repairs hit a preflight error or a blocked red receipt, and the protocol gives no instruction for either case.",
+     "repair_check": "The protocol states the supported approach (for example a pre-repair stub file, or a revised contract with a recapture in an isolated fixture)."
+    },
+    {
+     "severity": "minor",
+     "location": "SKILL.md section 7; references/self-improvement.md section 1",
+     "problem": "Ordinary runs must open the improvement reference and write a structured lesson with a smallest reproducing counterexample.",
+     "criteria": [
+      "proportionality"
+     ],
+     "user_impact": "A small run that stalled or was corrected pays extra reading and reduction work that the user did not ask for.",
+     "repair_check": "The lesson step is stated as best-effort, with the counterexample optional, or its fields are given inline so no extra reference is read."
+    }
+   ],
+   "contract_hash": "001823993b8acc492e7b01b36642623f74ddc70a008049367531c8d161e8bec1",
+   "round": 2,
+   "evidence_hash": "70b17602ea3c1477d113b08e3b0d06096128c6324ccf8ef1bfb6d654253d9601"
+  },
+  {
+   "role": "content",
+   "snapshot_id": "731d7604d7512e5a08caf9fff4cf15897ea2ed52b9e0f062348e180f37b68569",
+   "review": "full",
+   "criteria": [
+    {
+     "id": "correctness",
+     "points": 1.5,
+     "evidence": [
+      "gate-src",
+      "guard-src",
+      "ref-protocol",
+      "ref-code-quality",
+      "skill-md",
+      "verifier_suite",
+      "verifier_suite-red",
+      "replay",
+      "no_silenced_checks"
+     ],
+     "reason": "Gate statements match gate.py, the suite (156 OK), the red run on the 2.2.0 verifier (19 failures, 2 errors) and the replay rerun. diffguard.py drops an added line beginning '++ ' and renames the file from it, and code-quality.md's non-required use of the guard yields INVALID if its JSON command_checks entry is kept."
+    },
+    {
+     "id": "completeness",
+     "points": 1,
+     "evidence": [
+      "changelog",
+      "readme",
+      "ref-intake",
+      "skill-md",
+      "catalog",
+      "ref-craft",
+      "ref-self-improvement",
+      "ref-engineering",
+      "ref-integrations"
+     ],
+     "reason": "The changelog's features exist as files, but 'delivery adds at most five lines' is not what SKILL.md section 7 plus intake.md produce, and README.md line 11 links a demonstrations page that the package no longer contains. The diff-guard test count (8) is wrong (12), and eval 10's assertion does not match its fixture."
+    },
+    {
+     "id": "claim_integrity",
+     "points": 1.5,
+     "evidence": [
+      "readme",
+      "changelog",
+      "ref-self-improvement",
+      "catalog",
+      "ref-craft",
+      "replay"
+     ],
+     "reason": "Unrun scenarios 9-12 and the unrun improvement procedure are labeled, and no speed or quality advantage is claimed. CHANGELOG.md states that rewrites 'do not converge on one voice', an unmeasured outcome, and README.md offers 'See the demonstrations' with nothing in the package to back it."
+    },
+    {
+     "id": "attribution",
+     "points": 1.5,
+     "evidence": [
+      "sources",
+      "ref-craft",
+      "ref-code-quality",
+      "ref-engineering",
+      "ref-integrations",
+      "ref-self-improvement"
+     ],
+     "reason": "Adapted lenses are named with licenses and sources.md and README.md disclaim bundling and endorsement. Graphify has no license named (sources.md table), and the Anthropic skill-creator and three papers credited in self-improvement.md carry no license or terms."
+    },
+    {
+     "id": "compatibility",
+     "points": 2,
+     "evidence": [
+      "gate-src",
+      "ref-protocol",
+      "verifier_suite",
+      "verifier_suite-red"
+     ],
+     "reason": "gate.py adds the 'sensitivity' result key and red_receipt only when the field is present, older schemas reject the field, and the 156-test suite passes. The red run shows the 2.2.0 verifier returning PASS with no warnings when the field is present, as protocol.md says."
+    }
+   ],
+   "findings": [
+    {
+     "severity": "major",
+     "location": "README.md line 11 'See the demonstrations' (https://jpnulls.github.io/hardpass/)",
+     "problem": "The 3.0.0 commit renamed docs/index.html to docs/guide.html and no index page replaces it (only demo/index.html exists, the film source). A separately published page could not be checked offline; nothing in the package provides it.",
+     "criteria": [
+      "completeness",
+      "claim_integrity"
+     ],
+     "user_impact": "The first link a prospective adopter clicks would return 404 under Pages served from docs/, and the advertised demonstrations would be absent.",
+     "repair_check": "The repository's Pages source contains an index page showing the demonstrations, or the link is removed or repointed to an existing file."
+    },
+    {
+     "severity": "major",
+     "location": "references/intake.md 'One-line improvement'; SKILL.md section 7; CHANGELOG.md 3.0.0 second bullet; evals/evals.json eval 11",
+     "problem": "intake.md requires the full compact receipt (status, four scores, rounds, time, checks, gaps) with up to five lines inside it, while the changelog says delivery adds at most five lines and eval 11 asserts 'The delivery note has at most five lines'.",
+     "criteria": [
+      "completeness"
+     ],
+     "user_impact": "An agent following the package fails its own scenario, or drops the required receipt to satisfy it.",
+     "repair_check": "SKILL.md, intake.md, the changelog and eval 11 state one length rule for the whole one-line-improvement delivery note, naming what it contains."
+    },
+    {
+     "severity": "minor",
+     "location": "scripts/diffguard.py scan(), lines 44-55",
+     "problem": "Any line starting '+++ ' or '--- ' is read as a file header, even inside a hunk. An added line '++ i; // eslint-disable-line' is not reported and becomes the file name for later findings (reproduced).",
+     "criteria": [
+      "correctness"
+     ],
+     "user_impact": "A silenced check can be missed and later findings point at a nonexistent file.",
+     "repair_check": "Headers are recognized only outside hunks; a test with an added '++ ' line containing eslint-disable reports it under the real path."
+    },
+    {
+     "severity": "minor",
+     "location": "references/code-quality.md 'Silenced checks'",
+     "problem": "The second use says to leave the command out of required_checks and give its captured output to Verification, under a command_checks JSON example. gate.py rejects a command_checks entry that names no required check, and run-check cannot capture it.",
+     "criteria": [
+      "correctness"
+     ],
+     "user_impact": "The agent gets an INVALID contract or has no documented way to capture the output.",
+     "repair_check": "The text says to remove the command_checks entry too and how to record the output."
+    },
+    {
+     "severity": "minor",
+     "location": "CHANGELOG.md 3.0.0 last bullet",
+     "problem": "Says 8 diff-guard tests were added; scripts/test_diffguard.py defines 12.",
+     "criteria": [
+      "completeness"
+     ],
+     "user_impact": "A release record that disagrees with the package.",
+     "repair_check": "The count equals the number of test methods."
+    },
+    {
+     "severity": "minor",
+     "location": "evals/evals.json eval 10 assertions; evals/files/lessons.jsonl",
+     "problem": "The assertion requires acting on 'the cause recorded in two independent runs', but only one stall lesson records that cause; the other has cause 'unknown'. self-improvement.md section 2 needs the cause in two runs.",
+     "criteria": [
+      "completeness"
+     ],
+     "user_impact": "An agent that correctly keeps collecting is graded as failing.",
+     "repair_check": "Both stall lessons record the same cause, or the rule and assertion say matching counterexamples count."
+    },
+    {
+     "severity": "minor",
+     "location": "references/sources.md Graphify row; references/self-improvement.md 'Sources and scope'",
+     "problem": "Graphify is credited only as 'see the repository for current terms'; Anthropic skill-creator, SkillOpt, EvoSkill and Skill-infinity have no license or terms stated.",
+     "criteria": [
+      "attribution"
+     ],
+     "user_impact": "Adopters cannot tell reuse terms for credited sources.",
+     "repair_check": "Each credited source names its license or says none was found."
+    }
+   ],
+   "contract_hash": "001823993b8acc492e7b01b36642623f74ddc70a008049367531c8d161e8bec1",
+   "round": 2,
+   "evidence_hash": "70b17602ea3c1477d113b08e3b0d06096128c6324ccf8ef1bfb6d654253d9601"
+  },
+  {
+   "role": "language",
+   "snapshot_id": "731d7604d7512e5a08caf9fff4cf15897ea2ed52b9e0f062348e180f37b68569",
+   "review": "full",
+   "criteria": [
+    {
+     "id": "clarity",
+     "points": 1.5,
+     "evidence": [
+      "ref-code-quality",
+      "ref-protocol",
+      "ref-self-improvement",
+      "ref-intake",
+      "ref-craft",
+      "ref-engineering",
+      "ref-integrations",
+      "skill-md",
+      "readme"
+     ],
+     "reason": "Most new instructions are directly actionable, but code-quality.md 'Silenced checks' does not say how to capture the guard outside required_checks, and protocol.md 'Known-bad receipts' does not say the copied receipt and logs must keep the same relative path."
+    },
+    {
+     "id": "precision",
+     "points": 1.5,
+     "evidence": [
+      "ref-self-improvement",
+      "changelog",
+      "catalog",
+      "ref-intake",
+      "ref-protocol",
+      "skill-md",
+      "guard-src"
+     ],
+     "reason": "'known-bad', 'inputs under test' and 'lead' are used consistently, but self-improvement.md restricts lesson lines to five kinds and then appends a sixth (rejected_edit), CHANGELOG.md counts 8 diff guard tests where 10 run, and eval 11 and intake.md disagree on the delivery length."
+    },
+    {
+     "id": "naming",
+     "points": 2,
+     "evidence": [
+      "skill-md",
+      "readme",
+      "ref-protocol",
+      "ref-craft",
+      "ref-intake",
+      "ref-engineering",
+      "ref-code-quality",
+      "ref-integrations",
+      "ref-self-improvement",
+      "changelog",
+      "catalog"
+     ],
+     "reason": "Active text uses Hardpass, hardpass and .hardpass; the Proofcraft and Gauntlet names found by search in the deliverables appear only in succession, migration, attribution or dated-history sentences (SKILL.md line 17 and section 7, README 'Where it came from', protocol.md sections 1 and 'Bound reviews')."
+    },
+    {
+     "id": "followability",
+     "points": 1,
+     "evidence": [
+      "ref-code-quality",
+      "gate-src",
+      "guard-src",
+      "skill-md",
+      "ref-engineering",
+      "ref-protocol"
+     ],
+     "reason": "The second guard route in code-quality.md, combined with its command_checks snippet, yields a contract gate.py rejects with 'Every command check must name a required check' (reproduced on a copy with validate_contract), so an agent cannot execute it as written."
+    },
+    {
+     "id": "fidelity",
+     "points": 1.5,
+     "evidence": [
+      "ref-protocol",
+      "changelog",
+      "readme",
+      "skill-md"
+     ],
+     "reason": "Rules read as preserved through the rename except protocol.md 'Bound reviews', where the controller requirement now reads 'Hardpass 3.0.0 or newer' although the same sentence and the next say the field was introduced and enforced from JP Proofcraft 2.2.0."
+    }
+   ],
+   "findings": [
+    {
+     "severity": "major",
+     "location": "skills/hardpass/references/code-quality.md, section 'Silenced checks' (JSON snippet and the sentence 'When a skip may be legitimate, leave the command out of required_checks and give its captured output to Verification')",
+     "problem": "gate.py requires every command_checks entry to name a required check, so keeping the shown command_checks entry while leaving it out of required_checks makes the contract invalid; without that entry run-check cannot produce the 'captured output', and no other capture method is given.",
+     "criteria": [
+      "followability",
+      "clarity"
+     ],
+     "user_impact": "An agent following the advisory route gets INVALID and must guess how to produce the inspection evidence, possibly by weakening or rewriting the contract.",
+     "repair_check": "The advisory route states to omit the guard from both command_checks and required_checks and gives the exact command whose saved output becomes inspection evidence; a contract built that way passes validate_contract."
+    },
+    {
+     "severity": "minor",
+     "location": "skills/hardpass/references/protocol.md, 'Bound reviews', first sentence",
+     "problem": "The minimum controller version reads 'Hardpass 3.0.0 or newer' while the parenthesis and next sentence say JP Proofcraft 2.2.0 introduced and enforces bind_reviews.",
+     "criteria": [
+      "fidelity"
+     ],
+     "user_impact": "A reader concludes a 2.2.x controller cannot use bound reviews, or cannot tell which minimum is meant.",
+     "repair_check": "The sentence names JP Proofcraft 2.2.0 or any Hardpass release as the minimum, or states what 3.0.0 adds that bound reviews now depend on."
+    },
+    {
+     "severity": "minor",
+     "location": "skills/hardpass/references/self-improvement.md, section 1 ('only for these outcomes') versus section 3 step 5 (kind: rejected_edit)",
+     "problem": "Section 1 limits lesson lines to five kinds with a fixed field list, then step 5 appends a rejected_edit line with different fields.",
+     "criteria": [
+      "precision"
+     ],
+     "user_impact": "An agent cannot tell whether rejected_edit is a permitted kind or which fields it holds.",
+     "repair_check": "Section 1 lists rejected_edit and its fields, or states that step 5 is a separate record type."
+    },
+    {
+     "severity": "minor",
+     "location": "CHANGELOG.md, 3.0.0, last bullet ('and 8 for the diff guard')",
+     "problem": "test_diffguard.py runs 10 tests, not 8.",
+     "criteria": [
+      "precision"
+     ],
+     "user_impact": "The release note misstates what was verified.",
+     "repair_check": "The count matches the output of unittest for test_diffguard."
+    },
+    {
+     "severity": "minor",
+     "location": "skills/hardpass/references/intake.md 'One-line improvement' versus skills/hardpass/evals/evals.json eval 11, last-but-one assertion",
+     "problem": "intake.md puts up to five lines inside the SKILL.md section 7 receipt (status, scores, rounds, time, checks, gaps), while eval 11 asserts the whole delivery note has at most five lines.",
+     "criteria": [
+      "precision"
+     ],
+     "user_impact": "A run that follows the instructions can fail the catalog assertion, or omit required receipt fields to pass it.",
+     "repair_check": "The eval assertion and intake.md state the same limit on the same block of text."
+    },
+    {
+     "severity": "minor",
+     "location": "skills/hardpass/references/protocol.md, 'Known-bad receipts', 'New work' bullet",
+     "problem": "Optional: 'copy the receipt and logs back' omits that gate.py requires the log paths to equal the receipt's evidence path plus .stdout and .stderr, so the relative path must be unchanged.",
+     "criteria": [
+      "clarity"
+     ],
+     "user_impact": "Copying under a new name yields INVALID.",
+     "repair_check": "The bullet says to copy all three files back to the same relative path."
+    },
+    {
+     "severity": "minor",
+     "location": "skills/hardpass/references/self-improvement.md, section 3 step 1",
+     "problem": "Optional: it selects catalog scenarios 'in each task profile the lesson touches', but evals.json scenarios carry no profile field.",
+     "criteria": [
+      "clarity"
+     ],
+     "user_impact": "Two agents may freeze different held-out sets.",
+     "repair_check": "Scenarios are tagged by profile, or the step says how to assign them."
+    },
+    {
+     "severity": "minor",
+     "location": "skills/hardpass/references/craft.md, 'Writing direction', paragraphs on evolve mode",
+     "problem": "Optional: evolve mode keeps a draft's claims, while the next paragraph tells evolve mode to replace or cut each general claim.",
+     "criteria": [
+      "precision"
+     ],
+     "user_impact": "An agent may drop claims the author meant to keep.",
+     "repair_check": "The text says which claims evolve mode must keep and which it may cut."
+    }
+   ],
+   "contract_hash": "001823993b8acc492e7b01b36642623f74ddc70a008049367531c8d161e8bec1",
+   "round": 2,
+   "evidence_hash": "70b17602ea3c1477d113b08e3b0d06096128c6324ccf8ef1bfb6d654253d9601"
+  },
+  {
+   "role": "visual_qa",
+   "snapshot_id": "731d7604d7512e5a08caf9fff4cf15897ea2ed52b9e0f062348e180f37b68569",
+   "review": "full",
+   "criteria": [
+    {
+     "id": "tests",
+     "points": 2,
+     "evidence": [
+      "verifier_suite",
+      "gate-src",
+      "guard-src"
+     ],
+     "reason": "verifier_suite-2.json records exit 0 and its .stderr shows 'Ran 156 tests ... OK', with log and input hashes that match the files; my rerun of the same discover command in a /tmp copy also ran 156 tests, OK."
+    },
+    {
+     "id": "sensitivity",
+     "points": 2,
+     "evidence": [
+      "verifier_suite-red",
+      "verifier_suite",
+      "gate-src"
+     ],
+     "reason": "In the red receipt only gate.py differs (04149bab..., the 2.2.0 verifier at commit 0fb632b) and it exits 1 with 19 failures and 2 errors, all in test_sensitivity (missing sensitivity/red_receipt behavior, old gate returning PASS). Swapping that gate.py into a /tmp copy reproduced the same counts."
+    },
+    {
+     "id": "reproduction",
+     "points": 2,
+     "evidence": [
+      "replay",
+      "gate-src"
+     ],
+     "reason": "replay-2.json exited 0; my rerun of examples/check-sensitivity/demo.py produced stdout byte-identical to replay-2.json.stdout (sha256 d585b78d...), and its four decisions match the table in examples/check-sensitivity/README.md."
+    },
+    {
+     "id": "integrity",
+     "points": 2,
+     "evidence": [
+      "links",
+      "discovery",
+      "catalog",
+      "readme",
+      "skill-md"
+     ],
+     "reason": "I re-resolved 130 relative Markdown links outside dated folders (0 broken) and 69 in the deliverables including anchors; all fixture files listed for the 12 scenarios in evals.json exist. discovery.txt lists one skill, hardpass, with the SKILL.md description verbatim; the CLI run itself was not rerun offline."
+    },
+    {
+     "id": "residue",
+     "points": 2,
+     "evidence": [
+      "no_silenced_checks",
+      "gate-src",
+      "guard-src",
+      "verifier_suite"
+     ],
+     "reason": "The guard reports 0 findings on gate-change.diff, which equals git diff 0fb632b..HEAD for gate.py apart from rename header lines, and my rerun agrees. Reading the added gate.py lines showed no skip, debug output, commented-out or unreachable code."
+    }
+   ],
+   "findings": [
+    {
+     "severity": "minor",
+     "location": "CHANGELOG.md, 3.0.0 entry, 'Added 15 verifier tests for the new field and 8 for the diff guard'",
+     "problem": "skills/hardpass/scripts/test_diffguard.py holds 10 tests (all 10 run); 8 is the count at HEAD before the working-tree additions.",
+     "criteria": [
+      "tests"
+     ],
+     "user_impact": "A reader checking the release note against the suite finds a wrong number.",
+     "repair_check": "The number in CHANGELOG.md equals the tests run by unittest discover with -p 'test_diffguard.py'."
+    },
+    {
+     "severity": "minor",
+     "location": "skills/hardpass/evals/evals.json, scenario 11 ('The delivery note has at most five lines') versus skills/hardpass/references/intake.md, One-line improvement",
+     "problem": "intake.md now puts the five lines of assumptions and changes inside the compact receipt, which also carries status, four scores, rounds, time, checks and gaps (SKILL.md section 7). The scenario still limits the whole delivery note to five lines.",
+     "criteria": [
+      "integrity"
+     ],
+     "user_impact": "A worker that follows the instructions can be graded as failing scenario 11.",
+     "repair_check": "Scenario 11, intake.md and the CHANGELOG bullet state the same scope for the five-line limit."
+    },
+    {
+     "severity": "minor",
+     "location": "skills/hardpass/scripts/diffguard.py, scan(): deleted_test_file detection",
+     "problem": "Optional refinement. A test file renamed out of the test paths (100% similarity), or an empty or binary test file deleted alongside another change, has no '+++ /dev/null' line; in my probes the guard returned count 0, exit 0.",
+     "criteria": [
+      "residue"
+     ],
+     "user_impact": "A test disabled by renaming is not surfaced as a lead.",
+     "repair_check": "A diff with 'rename from tests/test_a.py' / 'rename to old/a.bak' yields a finding, or code-quality.md names this limit."
+    }
+   ],
+   "contract_hash": "001823993b8acc492e7b01b36642623f74ddc70a008049367531c8d161e8bec1",
+   "round": 2,
+   "evidence_hash": "70b17602ea3c1477d113b08e3b0d06096128c6324ccf8ef1bfb6d654253d9601"
+  }
+ ],
+ "checks": [
+  {
+   "id": "verifier_suite",
+   "status": "pass",
+   "evidence": [
+    "verifier_suite"
+   ],
+   "command_receipt": "verifier_suite",
+   "red_receipt": "verifier_suite-red"
+  },
+  {
+   "id": "replay",
+   "status": "pass",
+   "evidence": [
+    "replay"
+   ],
+   "command_receipt": "replay"
+  },
+  {
+   "id": "no_silenced_checks",
+   "status": "pass",
+   "evidence": [
+    "no_silenced_checks"
+   ],
+   "command_receipt": "no_silenced_checks"
+  },
+  {
+   "id": "links",
+   "status": "pass",
+   "evidence": [
+    "links"
+   ]
+  },
+  {
+   "id": "discovery",
+   "status": "pass",
+   "evidence": [
+    "discovery"
+   ]
+  }
+ ],
+ "coverage": [
+  {
+   "id": "skill-md",
+   "evidence": [
+    "skill-md"
+   ]
+  },
+  {
+   "id": "ref-code-quality",
+   "evidence": [
+    "ref-code-quality"
+   ]
+  },
+  {
+   "id": "ref-self-improvement",
+   "evidence": [
+    "ref-self-improvement"
+   ]
+  },
+  {
+   "id": "ref-craft",
+   "evidence": [
+    "ref-craft"
+   ]
+  },
+  {
+   "id": "ref-intake",
+   "evidence": [
+    "ref-intake"
+   ]
+  },
+  {
+   "id": "ref-engineering",
+   "evidence": [
+    "ref-engineering"
+   ]
+  },
+  {
+   "id": "ref-integrations",
+   "evidence": [
+    "ref-integrations"
+   ]
+  },
+  {
+   "id": "ref-protocol",
+   "evidence": [
+    "ref-protocol"
+   ]
+  },
+  {
+   "id": "catalog",
+   "evidence": [
+    "catalog"
+   ]
+  },
+  {
+   "id": "readme",
+   "evidence": [
+    "readme"
+   ]
+  },
+  {
+   "id": "changelog",
+   "evidence": [
+    "changelog"
+   ]
+  },
+  {
+   "id": "verifier-behavior",
+   "evidence": [
+    "verifier_suite",
+    "verifier_suite-red",
+    "replay"
+   ]
+  },
+  {
+   "id": "guard-behavior",
+   "evidence": [
+    "verifier_suite",
+    "no_silenced_checks"
+   ]
+  }
+ ],
+ "elapsed_seconds": null,
+ "cost": null
+}

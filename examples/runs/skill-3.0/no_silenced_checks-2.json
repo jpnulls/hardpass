@@ -1,0 +1,36 @@
+{
+  "receipt_version": 1,
+  "run_id": "hardpass-3.0-skill-3.0",
+  "check_id": "no_silenced_checks",
+  "spec_hash": "23aa451d60c3b2965558762a10ba10f590e13ff00fedefa9dcc4f907d6c84c7f",
+  "argv": [
+    "python3",
+    "-B",
+    "skills/hardpass/scripts/diffguard.py",
+    "examples/runs/skill-3.0/gate-change.diff"
+  ],
+  "cwd": ".",
+  "timeout_seconds": 30,
+  "started_at": "2026-12-27T22:31:10.625781Z",
+  "elapsed_seconds": 0.024670769000067594,
+  "exit_code": 0,
+  "timed_out": false,
+  "launch_error": null,
+  "status": "passed",
+  "inputs_before": {
+    "examples/runs/skill-3.0/gate-change.diff": "c74cee8ceb948871de1cd97ceeb4e378a8f18c7b9b858723cff4e034a9c05b1f",
+    "skills/hardpass/scripts/diffguard.py": "ee5e3615b0bd61227d244e9815179349c6a75d6550d636dcf1432d0768f55bb6"
+  },
+  "inputs_after": {
+    "examples/runs/skill-3.0/gate-change.diff": "c74cee8ceb948871de1cd97ceeb4e378a8f18c7b9b858723cff4e034a9c05b1f",
+    "skills/hardpass/scripts/diffguard.py": "ee5e3615b0bd61227d244e9815179349c6a75d6550d636dcf1432d0768f55bb6"
+  },
+  "stdout": {
+    "path": "examples/runs/skill-3.0/no_silenced_checks-2.json.stdout",
+    "sha256": "d8cc9dec68840cbd511f47061538ec3bf25106d3f5364dd0647211ff66aa01a6"
+  },
+  "stderr": {
+    "path": "examples/runs/skill-3.0/no_silenced_checks-2.json.stderr",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  }
+}

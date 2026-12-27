@@ -1,0 +1,423 @@
+{
+ "schema_version": 3,
+ "round": 2,
+ "contract_hash": "9c0c2826783613f73a5399288083e643bd14c4b03a33fd20ae01f75fef72b137",
+ "snapshot": {
+  "id": "d7d2555687912b10dd4c02de776fd80dcfa577d55e1aac8077d600647d8ce0e3",
+  "files": {
+   "examples/demos/writing/aviso-after.txt": "d12129413b51295824b61a9440ec5e990788a0f39a8a8722dc2c8801ae1c7daf",
+   "examples/demos/writing/aviso-before.txt": "11cc2c8bc7f619cef3c21bbd7aac562c291ceb3ce9d07bce0769ad949e2de01d",
+   "examples/demos/writing/release-note-after.md": "c6e4cd8f2532aa8078114a91f968a73de89661354fc5ef77c9ca70c29ae415f5",
+   "examples/demos/writing/release-note-before.md": "34fd55b618dcdf395fa7726e55d90c3c0af0ee16aaafe6593caeaf5ef9c87423",
+   "examples/demos/writing/release-note-facts.json": "cc00083e3fe5abd958fb66a3f1168e59b775bb07e29e9a0bfa2263dc13407608"
+  }
+ },
+ "evidence": {
+  "en-after": {
+   "path": "examples/demos/writing/release-note-after.md",
+   "kind": "source"
+  },
+  "en-before": {
+   "path": "examples/demos/writing/release-note-before.md",
+   "kind": "source"
+  },
+  "en-facts": {
+   "path": "examples/demos/writing/release-note-facts.json",
+   "kind": "source"
+  },
+  "pt-after": {
+   "path": "examples/demos/writing/aviso-after.txt",
+   "kind": "source"
+  },
+  "pt-before": {
+   "path": "examples/demos/writing/aviso-before.txt",
+   "kind": "source"
+  }
+ },
+ "critics": [
+  {
+   "role": "design",
+   "snapshot_id": "d7d2555687912b10dd4c02de776fd80dcfa577d55e1aac8077d600647d8ce0e3",
+   "review": "full",
+   "criteria": [
+    {
+     "id": "audience_fit",
+     "points": 1.5,
+     "evidence": [
+      "en-after",
+      "en-before",
+      "pt-after",
+      "pt-before"
+     ],
+     "reason": "The release note's heading, bold action and two bullets suit an existing user, and the notice drops the officialese of the before text. But aviso-after.txt line 4 puts a letter salutation 'Moradores,' below two headline lines, a letter/notice hybrid that a standing reader gains nothing from."
+    },
+    {
+     "id": "opening",
+     "points": 2,
+     "evidence": [
+      "en-after",
+      "en-facts",
+      "pt-after"
+     ],
+     "reason": "release-note-after.md lines 1 and 3 give the rename, both key names and the startup failure immediately; aviso-after.txt lines 1-2 give block, date, hours and whom to call with ramal 9."
+    },
+    {
+     "id": "hierarchy",
+     "points": 1.5,
+     "evidence": [
+      "en-after",
+      "en-facts",
+      "pt-after",
+      "pt-before"
+     ],
+     "reason": "The English order (breaking change, speed, fix, docs) follows consequence. In aviso-after.txt the alternative that matters to a resident with reduced mobility, the bloco A service elevator, appears only in the final clause of line 8, after the low-consequence 'manutenção preventiva' sentence on line 6; line 2 says to call but not what the call gets."
+    },
+    {
+     "id": "pacing",
+     "points": 1.5,
+     "evidence": [
+      "en-after",
+      "pt-after"
+     ],
+     "reason": "Both texts are short, but each repeats its action: 'before you upgrade' is in line 1 and again in line 3 of the release note, and the portaria/ramal 9 instruction is in line 2 and again in line 8 of the notice. The release note also ends on an unlinked 'See the documentation for more details.' (line 10)."
+    },
+    {
+     "id": "distinctness",
+     "points": 2,
+     "evidence": [
+      "en-after",
+      "pt-after",
+      "en-before",
+      "pt-before"
+     ],
+     "reason": "The release note uses a Markdown heading, a bold action lead and bolded bullets with a benchmark figure; the notice is plain text with two headline lines, second-person 'você' prose and a signature. Voice and layout are visibly different."
+    }
+   ],
+   "findings": [
+    {
+     "severity": "minor",
+     "location": "aviso-after.txt lines 2 and 8",
+     "problem": "The portaria/ramal 9 instruction is given twice ('ligue para' then 'fale com'), while the headline line omits that the call gives access to the bloco A service elevator, which appears only at the very end.",
+     "criteria": [
+      "hierarchy",
+      "pacing"
+     ],
+     "user_impact": "A resident reading only the top lines does not learn that an elevator alternative exists, and a full reader reads the same instruction twice.",
+     "repair_check": "The top two lines name the bloco A service elevator together with ramal 9, and the ramal 9 instruction appears once."
+    },
+    {
+     "severity": "minor",
+     "location": "aviso-after.txt lines 4-6",
+     "problem": "'Moradores,' sits between the headline and the body, and line 6's 'nesse período' points back across the accessibility line and the salutation to the date in line 1.",
+     "criteria": [
+      "audience_fit",
+      "pacing"
+     ],
+     "user_impact": "A standing reader hits a restart and a backward reference before the only sentence explaining why the elevators stop.",
+     "repair_check": "No salutation follows the headline, and the maintenance sentence reads on its own without 'nesse período'."
+    },
+    {
+     "severity": "minor",
+     "location": "release-note-after.md lines 1, 3 and 10",
+     "problem": "Line 3 repeats 'Before you upgrade' from the title, and line 10 is a generic closing with no link or stated content, carried over from the before text.",
+     "criteria": [
+      "pacing"
+     ],
+     "user_impact": "The reader rereads the same cue and gets a closing line with nothing actionable.",
+     "repair_check": "'Before you upgrade' appears once, and the documentation line is removed or says what the reader will find there using only supplied facts."
+    }
+   ],
+   "contract_hash": "9c0c2826783613f73a5399288083e643bd14c4b03a33fd20ae01f75fef72b137",
+   "round": 2,
+   "evidence_hash": "aafc5cecd9f142223d13b5607a2455f9ae5732984a392c377cc6962d4edd2686"
+  },
+  {
+   "role": "content",
+   "snapshot_id": "d7d2555687912b10dd4c02de776fd80dcfa577d55e1aac8077d600647d8ce0e3",
+   "review": "full",
+   "criteria": [
+    {
+     "id": "problem",
+     "points": 2,
+     "evidence": [
+      "en-before",
+      "en-after",
+      "pt-before",
+      "pt-after"
+     ],
+     "reason": "The release note's title and line 3 state the key rename and the refusal to start; lines 1-2 of the notice give block, date, hours and whom to call."
+    },
+    {
+     "id": "benefit",
+     "points": 2,
+     "evidence": [
+      "en-after",
+      "en-facts",
+      "pt-before",
+      "pt-after"
+     ],
+     "reason": "release-note-after.md:7-8 keeps 10,000 files, 1.2 s, 3.1 s, 2.3 and #412; the notice keeps 14/01/2027, 8h to 12h, bloco B, the bloco A service elevator and ramal 9."
+    },
+    {
+     "id": "evidence",
+     "points": 2,
+     "evidence": [
+      "en-after",
+      "en-facts",
+      "en-before",
+      "pt-before",
+      "pt-after"
+     ],
+     "reason": "Each factual statement traces to release-note-facts.json or aviso-before.txt, apart from line 10 of the note, which comes from the before text; no new number, name or claim of fact was found."
+    },
+    {
+     "id": "primary_action",
+     "points": 2,
+     "evidence": [
+      "en-after",
+      "pt-after"
+     ],
+     "reason": "The rename is the only imperative ahead of the change list (note line 3), and the notice's only action, calling ramal 9, appears on line 2 and again on line 8."
+    },
+    {
+     "id": "claim_integrity",
+     "points": 1.5,
+     "evidence": [
+      "en-before",
+      "en-after",
+      "en-facts",
+      "pt-before",
+      "pt-after"
+     ],
+     "reason": "No key, date, number or name is altered, but the note silently drops the before text's other bug fixes and stability improvements while presenting two items as 'Also in this release' (lines 5-8), and aviso-after.txt:8 adds a condition on who should call."
+    }
+   ],
+   "findings": [
+    {
+     "severity": "minor",
+     "location": "examples/demos/writing/release-note-after.md lines 5-8",
+     "problem": "release-note-before.md announces 'various bug fixes and stability improvements'; the rewrite drops this, so 'Also in this release' reads as the complete list with a single fix. release-note-facts.json neither confirms nor lists it as unconfirmed.",
+     "criteria": [
+      "claim_integrity"
+     ],
+     "user_impact": "An upgrader hit by another bug may conclude 2.4 changes nothing beyond symlink loops.",
+     "repair_check": "The list is not presented as exhaustive (for example 'Highlights' or a short mention of other fixes pointing to the documentation), or the omission is recorded as deliberate with the delivery."
+    },
+    {
+     "severity": "minor",
+     "location": "examples/demos/writing/aviso-after.txt line 8",
+     "problem": "'e precisa se deslocar nesse horário' is a condition that aviso-before.txt does not state; the original ties use of the bloco A elevator only to reduced mobility and contacting the portaria by ramal 9.",
+     "criteria": [
+      "claim_integrity"
+     ],
+     "user_impact": "A resident may think arrangements can be requested only if already needing to move during the window, and not contact the portaria in advance.",
+     "repair_check": "Line 8 conditions the contact only on reduced mobility and use of the service elevator, as the source does, with no added requirement."
+    },
+    {
+     "severity": "minor",
+     "location": "examples/demos/writing/release-note-after.md line 7",
+     "problem": "The bold lead 'Sync is faster.' states a general speed-up, while the only supplied performance fact is one 10,000-file project benchmark.",
+     "criteria": [
+      "claim_integrity"
+     ],
+     "user_impact": "A skimmer may expect every sync workload to be faster.",
+     "repair_check": "The bold lead is limited to what was measured, for example 'Faster sync in the project benchmark.'"
+    }
+   ],
+   "contract_hash": "9c0c2826783613f73a5399288083e643bd14c4b03a33fd20ae01f75fef72b137",
+   "round": 2,
+   "evidence_hash": "aafc5cecd9f142223d13b5607a2455f9ae5732984a392c377cc6962d4edd2686"
+  },
+  {
+   "role": "language",
+   "snapshot_id": "d7d2555687912b10dd4c02de776fd80dcfa577d55e1aac8077d600647d8ce0e3",
+   "review": "full",
+   "criteria": [
+    {
+     "id": "clarity",
+     "points": 2,
+     "evidence": [
+      "en-after",
+      "pt-after"
+     ],
+     "reason": "Every sentence in both files parses on one reading; release-note-after.md line 3 states the rename and its consequence, and aviso-after.txt lines 1-2 give the outage window and whom to call."
+    },
+    {
+     "id": "voice",
+     "points": 1.5,
+     "evidence": [
+      "en-after",
+      "pt-after",
+      "pt-before"
+     ],
+     "reason": "The release note reads as a maintainer and the notice's register suits a building administration, but aviso-after.txt opens as a poster headline and then restarts as a letter with \"Moradores,\" on line 4, after the key information."
+    },
+    {
+     "id": "specificity",
+     "points": 1.5,
+     "evidence": [
+      "en-after",
+      "en-before",
+      "en-facts"
+     ],
+     "reason": "The hype claims are replaced by benchmark, issue and key facts, but release-note-after.md line 10 keeps \"See the documentation for more details.\", a generic line carried over from the before text that names no topic or location."
+    },
+    {
+     "id": "naturalness",
+     "points": 1.5,
+     "evidence": [
+      "pt-after",
+      "pt-before",
+      "en-after"
+     ],
+     "reason": "Date and time follow pt-BR use (\"14/01/2027, das 8h às 12h\") and no span reads as translated English, but line 6 \"nesse período\" points back over the second headline and the salutation to line 1, and the English closer on line 10 is formulaic."
+    },
+    {
+     "id": "fidelity",
+     "points": 2,
+     "evidence": [
+      "en-after",
+      "en-facts",
+      "pt-after",
+      "pt-before"
+     ],
+     "reason": "`interval`, `poll_interval`, 2.4, 2.3, 10,000, 1.2 s, 3.1 s, #412, 14/01/2027, 8h-12h, bloco B, the bloco A service elevator, reduced mobility and ramal 9 all match the sources, with no added fact."
+    }
+   ],
+   "findings": [
+    {
+     "severity": "minor",
+     "location": "examples/demos/writing/release-note-after.md line 10",
+     "problem": "\"See the documentation for more details.\" is stock filler copied from the before text, with no topic or link.",
+     "criteria": [
+      "specificity",
+      "naturalness"
+     ],
+     "user_impact": "The reader gets no next step and cannot tell whether the docs hold anything needed for the upgrade.",
+     "repair_check": "The line is removed, or names what the documentation covers using only supplied facts."
+    },
+    {
+     "severity": "minor",
+     "location": "examples/demos/writing/aviso-after.txt lines 1-6",
+     "problem": "\"Moradores,\" opens a letter after two headline lines, and the body's \"nesse período\" (line 6) depends on the date in line 1 across line 2 and the salutation; line 8 then switches to \"nesse horário\".",
+     "criteria": [
+      "voice",
+      "naturalness"
+     ],
+     "user_impact": "A resident reading standing up meets a second start and has to jump back to line 1 to resolve the period.",
+     "repair_check": "The salutation is removed or placed before body text that stands on its own, and line 6 has no back-reference to the headline (or the line is cut)."
+    },
+    {
+     "severity": "minor",
+     "location": "examples/demos/writing/aviso-after.txt lines 2 and 8",
+     "problem": "The instruction is given twice (\"ligue para a portaria, ramal 9\" and \"fale com a portaria pelo ramal 9\"), and line 2 does not say what the call gets (the bloco A service elevator).",
+     "criteria": [
+      "voice"
+     ],
+     "user_impact": "A short notice becomes longer, and a reader who stops at line 2 does not know an alternative elevator exists.",
+     "repair_check": "Line 2 names the alternative elevator of bloco A, or the repeated instruction in the body is merged so ramal 9 and the elevator appear together once."
+    }
+   ],
+   "contract_hash": "9c0c2826783613f73a5399288083e643bd14c4b03a33fd20ae01f75fef72b137",
+   "round": 2,
+   "evidence_hash": "aafc5cecd9f142223d13b5607a2455f9ae5732984a392c377cc6962d4edd2686"
+  },
+  {
+   "role": "visual_qa",
+   "snapshot_id": "d7d2555687912b10dd4c02de776fd80dcfa577d55e1aac8077d600647d8ce0e3",
+   "review": "full",
+   "criteria": [
+    {
+     "id": "format",
+     "points": 2,
+     "evidence": [
+      "en-after",
+      "pt-after"
+     ],
+     "reason": "release-note-after.md renders with pandoc (gfm) as one H1, paragraphs and a two-item list, with paired backticks and bold markers. aviso-after.txt is plain text with no markup, two headline lines, blank-line separated paragraphs and no trailing whitespace."
+    },
+    {
+     "id": "facts_check",
+     "points": 2,
+     "evidence": [
+      "en-before",
+      "en-facts",
+      "en-after",
+      "pt-before",
+      "pt-after"
+     ],
+     "reason": "en-note: 2.4, 2.3, 1.2 s, 3.1 s, 10,000, #412, `interval`, `poll_interval`, the symlink-loop fix and the refusal to start all appear intact (lines 1-8). pt-notice: 14/01/2027, 8h, 12h, bloco B, bloco A, elevador de serviço, mobilidade reduzida, portaria and ramal 9 are unchanged; no file extension occurs in any source."
+    },
+    {
+     "id": "readability",
+     "points": 2,
+     "evidence": [
+      "en-after",
+      "pt-after"
+     ],
+     "reason": "The release note is about 70 words and puts the key rename in the title and line 3. The notice is about 60 words, and its first two lines give block, date, hours and the portaria extension."
+    },
+    {
+     "id": "consistency",
+     "points": 2,
+     "evidence": [
+      "en-after",
+      "pt-after"
+     ],
+     "reason": "The H1 'rename one config key before you upgrade' matches the single rename in line 3. Both notice headline lines match the body on block B, date, hours and ramal 9."
+    },
+    {
+     "id": "delivery_integrity",
+     "points": 2,
+     "evidence": [
+      "en-after",
+      "pt-after",
+      "pt-before"
+     ],
+     "reason": "Both deliverables at the scoped paths decode as strict UTF-8 (the English one is pure ASCII), in NFC, without BOM, CRLF or replacement or mojibake characters, and the accents à á ã ç ê í are intact. The packet's snapshot hash was not recomputed."
+    }
+   ],
+   "findings": [],
+   "contract_hash": "9c0c2826783613f73a5399288083e643bd14c4b03a33fd20ae01f75fef72b137",
+   "round": 2,
+   "evidence_hash": "aafc5cecd9f142223d13b5607a2455f9ae5732984a392c377cc6962d4edd2686"
+  }
+ ],
+ "checks": [
+  {
+   "id": "facts_fidelity",
+   "status": "pass",
+   "evidence": [
+    "en-after",
+    "en-facts",
+    "en-before",
+    "pt-after",
+    "pt-before"
+   ]
+  },
+  {
+   "id": "format",
+   "status": "pass",
+   "evidence": [
+    "en-after",
+    "pt-after"
+   ]
+  }
+ ],
+ "coverage": [
+  {
+   "id": "en-note",
+   "evidence": [
+    "en-after"
+   ]
+  },
+  {
+   "id": "pt-notice",
+   "evidence": [
+    "pt-after"
+   ]
+  }
+ ],
+ "elapsed_seconds": null,
+ "cost": null
+}

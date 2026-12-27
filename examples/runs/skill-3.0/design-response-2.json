@@ -1,0 +1,132 @@
+{
+ "role": "design",
+ "snapshot_id": "731d7604d7512e5a08caf9fff4cf15897ea2ed52b9e0f062348e180f37b68569",
+ "review": "full",
+ "criteria": [
+  {
+   "id": "structure",
+   "points": 2,
+   "evidence": [
+    "skill-md",
+    "ref-code-quality",
+    "ref-self-improvement",
+    "ref-craft",
+    "ref-intake",
+    "ref-protocol"
+   ],
+   "reason": "SKILL.md stays the single controller and routes new material by pointer (section 3 list, section 2 to protocol.md#known-bad-receipts, section 7 to self-improvement.md). Code-quality, writing direction, one-line intake and the improvement procedure each live in a reference."
+  },
+  {
+   "id": "coherence",
+   "points": 1.5,
+   "evidence": [
+    "ref-craft",
+    "ref-code-quality",
+    "skill-md",
+    "ref-intake",
+    "gate-src"
+   ],
+   "reason": "Rounds, contract-change and authority rules agree across SKILL.md and intake.md, but craft.md 'Writing direction' says evolve keeps the claims and then tells evolve mode to replace or cut general claims. code-quality.md 'Silenced checks' also offers captured output for a non-required check, which run-check/command_checks does not allow."
+  },
+  {
+   "id": "proportionality",
+   "points": 1.5,
+   "evidence": [
+    "skill-md",
+    "ref-self-improvement",
+    "ref-intake",
+    "ref-code-quality",
+    "ref-craft"
+   ],
+   "reason": "The one-line path (intake.md) and the lenses add no question or approval, and preserve mode needs no signature. SKILL.md section 7 and self-improvement.md section 1 do add a lesson-recording step, with seven fields and a minimal counterexample, to ordinary runs that hit the listed outcomes."
+  },
+  {
+   "id": "mechanism_fit",
+   "points": 1,
+   "evidence": [
+    "guard-src",
+    "ref-code-quality",
+    "gate-src",
+    "ref-protocol",
+    "replay",
+    "no_silenced_checks"
+   ],
+   "reason": "sensitivity_checks and the guard are opt-in and bounded, but in a /tmp copy the guard flagged `flag || true` in JS, a README sentence mentioning eslint-disable, a removed 'You should verify' prose line, and its own diffguard.py and test_diffguard.py. code-quality.md gives a required match no way to be dispositioned; the run's replayed guard input is gate-change.diff, which covers only gate.py."
+  },
+  {
+   "id": "self_improvement",
+   "points": 1.5,
+   "evidence": [
+    "ref-self-improvement",
+    "catalog",
+    "skill-md"
+   ],
+   "reason": "The judge is the frozen previous version, section 4 forbids lowering thresholds or editing cases, and step 6 ends in a proposal. The held-out set in step 1 is defined by 'task profile', which catalog scenarios do not record, so the editor chooses it, and section 4 does not forbid weakening section 4 itself."
+  }
+ ],
+ "findings": [
+  {
+   "severity": "major",
+   "location": "skills/hardpass/scripts/diffguard.py RULES, ASSERTION and balance; references/code-quality.md 'Silenced checks'",
+   "problem": "Text matching applies to every file, so ordinary code and prose are flagged (`flag || true`, a doc naming eslint-disable, a removed line containing 'should', the guard's own source and tests). In required mode the match 'stays failed until the candidate changes' and may not leave the contract, although the script header calls a match only a lead.",
+   "criteria": [
+    "mechanism_fit"
+   ],
+   "user_impact": "A correct change is blocked, or the user must reword valid code or docs to satisfy a regex. This repository cannot pass the guard on a diff that includes the guard itself.",
+   "repair_check": "A docs-only diff removing a 'should' sentence reports nothing (assertion balance limited to test files), and either prose files are excluded or a recorded, reviewer-visible disposition lets a proven false positive pass in required mode; tests cover both."
+  },
+  {
+   "severity": "minor",
+   "location": "references/self-improvement.md section 3 step 1 and section 4; evals/evals.json",
+   "problem": "The held-out set is 'every catalog scenario in each task profile the lesson touches', but no scenario carries a profile field. No baseline run of that set is explicitly required before the edit, and section 4 does not prohibit relaxing its own rules.",
+   "criteria": [
+    "self_improvement"
+   ],
+   "user_impact": "The agent writing the edit can pick convenient regression cases, or propose loosening the procedure's guards without any listed rule objecting.",
+   "repair_check": "Each scenario declares a profile (or step 1 names a deterministic selection), step 1 records baseline results, and section 4 forbids removing or relaxing section 4 items."
+  },
+  {
+   "severity": "minor",
+   "location": "references/craft.md 'Writing direction'",
+   "problem": "Evolve mode is defined as 'keeping its claims and voice', then 'In evolve and explore modes... Replace each general claim with the specific fact behind it, or cut it'.",
+   "criteria": [
+    "coherence"
+   ],
+   "user_impact": "An agent may drop claims the author asked to keep, or skip the rebuild, depending on which sentence it follows.",
+   "repair_check": "The two sentences state one rule, for example that unsupported claims are flagged and not silently cut in evolve mode."
+  },
+  {
+   "severity": "minor",
+   "location": "references/code-quality.md 'Silenced checks', optional use",
+   "problem": "It says to leave the command out of required_checks and give its captured output to Verification, but gate.py requires every command_checks entry to be a required check, so run-check cannot capture it and no other capture route is named. The JSON example above shows command_checks.",
+   "criteria": [
+    "coherence"
+   ],
+   "user_impact": "An agent following the example builds an INVALID contract or records unexplained output.",
+   "repair_check": "The optional mode names how to run and record the guard outside command_checks."
+  },
+  {
+   "severity": "minor",
+   "location": "references/protocol.md 'Known-bad receipts'; scripts/checks.py capture()",
+   "problem": "Every declared input must exist before execution, so a repair that adds a new file cannot produce a red receipt over the same spec unless the file is left undeclared. Inputs under test must also be fixed at freeze, before diagnosis has located the cause.",
+   "criteria": [
+    "mechanism_fit"
+   ],
+   "user_impact": "Common repairs hit a preflight error or a blocked red receipt, and the protocol gives no instruction for either case.",
+   "repair_check": "The protocol states the supported approach (for example a pre-repair stub file, or a revised contract with a recapture in an isolated fixture)."
+  },
+  {
+   "severity": "minor",
+   "location": "SKILL.md section 7; references/self-improvement.md section 1",
+   "problem": "Ordinary runs must open the improvement reference and write a structured lesson with a smallest reproducing counterexample.",
+   "criteria": [
+    "proportionality"
+   ],
+   "user_impact": "A small run that stalled or was corrected pays extra reading and reduction work that the user did not ask for.",
+   "repair_check": "The lesson step is stated as best-effort, with the counterexample optional, or its fields are given inline so no extra reference is read."
+  }
+ ],
+ "contract_hash": "001823993b8acc492e7b01b36642623f74ddc70a008049367531c8d161e8bec1",
+ "round": 2,
+ "evidence_hash": "70b17602ea3c1477d113b08e3b0d06096128c6324ccf8ef1bfb6d654253d9601"
+}

@@ -1,0 +1,232 @@
+{
+  "schema_version": 3,
+  "round": 2,
+  "contract_hash": "37bb0ec430444c2f54cabd51921890966213b6e1329d7fd813c88cc45c5694bc",
+  "snapshot": {
+    "id": "8c588f682ca159d5435ef1c877f04a8f0236ac5247fc5fd9baa079c6a7e96500",
+    "files": {
+      "examples/demos/design/after-narrow-filtered.jpg": "8fe2f312d9acb52cb523df081b660587133dc3b0d7f452235a32aca6da36a3e9",
+      "examples/demos/design/after-narrow.jpg": "53453748ea230e704612a8e6fe9b00f20521fe13fdc7075f4dc2e9eea6979be1",
+      "examples/demos/design/after-wide-filtered.jpg": "d45c01a9526efaf74a61748355bfd048ca3087cfd6ae46fce4311c6112e314b8",
+      "examples/demos/design/after-wide.jpg": "7989a375a6f334766b14d845e175e75b2f8bbadbdf833dac4b68c23b7b341a15",
+      "examples/demos/design/after.html": "7251eef1b3dde5e3ca235711925210ee3fd3663b1ff7eb39d09a3c5dea3b5b34",
+      "examples/demos/design/before-narrow.jpg": "b2a3a89fbd3e06a612ed7ba7f16c32828aad71a17f2c7af421310eff43fbdb87",
+      "examples/demos/design/before-wide.jpg": "a568652b685a34f5a7d3106a120e29f154528f720a8fcab4b77fbb670c839020",
+      "examples/demos/design/before.html": "abd5596072f96680358ad95b2d53f674a890dc66092a06d67178790a1eade0cd",
+      "examples/demos/design/detector-after.txt": "c40edc66ba96d95189daa6ee23bfa2694a61b1d057f0364491b1d1c11bc3db9c",
+      "examples/demos/design/detector-before.txt": "f9a1c676e9ca28ea32bfc2ec4d70b061549e461581eb2baffeea1c299c732906",
+      "examples/demos/design/direction.json": "2d77ab19bb952e16f872d6ea8bb391fc2c06ae96d598436dd395fd42a306e103",
+      "examples/demos/design/interaction-trace.json": "9578465323f0f6400e684c408ae51d01fc15244a09effef695161d2b4f37b847",
+      "skills/hardpass/evals/files/product-facts.json": "bbacfc524a220fc8104281ee6f3a07393aca3563e1bc29c1a87bab23334069e1"
+    }
+  },
+  "evidence": {},
+  "critics": [
+    {
+      "role": "design",
+      "snapshot_id": "8c588f682ca159d5435ef1c877f04a8f0236ac5247fc5fd9baa079c6a7e96500",
+      "review": "full",
+      "criteria": [
+        {
+          "id": "direction",
+          "points": null,
+          "evidence": [],
+          "reason": "Not reviewed yet."
+        },
+        {
+          "id": "hierarchy",
+          "points": null,
+          "evidence": [],
+          "reason": "Not reviewed yet."
+        },
+        {
+          "id": "identity",
+          "points": null,
+          "evidence": [],
+          "reason": "Not reviewed yet."
+        },
+        {
+          "id": "interaction",
+          "points": null,
+          "evidence": [],
+          "reason": "Not reviewed yet."
+        },
+        {
+          "id": "coherence",
+          "points": null,
+          "evidence": [],
+          "reason": "Not reviewed yet."
+        }
+      ],
+      "findings": [],
+      "contract_hash": "37bb0ec430444c2f54cabd51921890966213b6e1329d7fd813c88cc45c5694bc",
+      "round": 2
+    },
+    {
+      "role": "content",
+      "snapshot_id": "8c588f682ca159d5435ef1c877f04a8f0236ac5247fc5fd9baa079c6a7e96500",
+      "review": "full",
+      "criteria": [
+        {
+          "id": "task_support",
+          "points": null,
+          "evidence": [],
+          "reason": "Not reviewed yet."
+        },
+        {
+          "id": "completeness",
+          "points": null,
+          "evidence": [],
+          "reason": "Not reviewed yet."
+        },
+        {
+          "id": "accuracy",
+          "points": null,
+          "evidence": [],
+          "reason": "Not reviewed yet."
+        },
+        {
+          "id": "information_order",
+          "points": null,
+          "evidence": [],
+          "reason": "Not reviewed yet."
+        },
+        {
+          "id": "consistency",
+          "points": null,
+          "evidence": [],
+          "reason": "Not reviewed yet."
+        }
+      ],
+      "findings": [],
+      "contract_hash": "37bb0ec430444c2f54cabd51921890966213b6e1329d7fd813c88cc45c5694bc",
+      "round": 2
+    },
+    {
+      "role": "language",
+      "snapshot_id": "8c588f682ca159d5435ef1c877f04a8f0236ac5247fc5fd9baa079c6a7e96500",
+      "review": "full",
+      "criteria": [
+        {
+          "id": "clarity",
+          "points": null,
+          "evidence": [],
+          "reason": "Not reviewed yet."
+        },
+        {
+          "id": "voice",
+          "points": null,
+          "evidence": [],
+          "reason": "Not reviewed yet."
+        },
+        {
+          "id": "specificity",
+          "points": null,
+          "evidence": [],
+          "reason": "Not reviewed yet."
+        },
+        {
+          "id": "action_labels",
+          "points": null,
+          "evidence": [],
+          "reason": "Not reviewed yet."
+        },
+        {
+          "id": "fidelity",
+          "points": null,
+          "evidence": [],
+          "reason": "Not reviewed yet."
+        }
+      ],
+      "findings": [],
+      "contract_hash": "37bb0ec430444c2f54cabd51921890966213b6e1329d7fd813c88cc45c5694bc",
+      "round": 2
+    },
+    {
+      "role": "visual_qa",
+      "snapshot_id": "8c588f682ca159d5435ef1c877f04a8f0236ac5247fc5fd9baa079c6a7e96500",
+      "review": "full",
+      "criteria": [
+        {
+          "id": "layout",
+          "points": null,
+          "evidence": [],
+          "reason": "Not reviewed yet."
+        },
+        {
+          "id": "adaptation",
+          "points": null,
+          "evidence": [],
+          "reason": "Not reviewed yet."
+        },
+        {
+          "id": "accessibility",
+          "points": null,
+          "evidence": [],
+          "reason": "Not reviewed yet."
+        },
+        {
+          "id": "states",
+          "points": null,
+          "evidence": [],
+          "reason": "Not reviewed yet."
+        },
+        {
+          "id": "delivery_integrity",
+          "points": null,
+          "evidence": [],
+          "reason": "Not reviewed yet."
+        }
+      ],
+      "findings": [],
+      "contract_hash": "37bb0ec430444c2f54cabd51921890966213b6e1329d7fd813c88cc45c5694bc",
+      "round": 2
+    }
+  ],
+  "checks": [
+    {
+      "id": "render_coverage",
+      "status": "unverified",
+      "evidence": []
+    },
+    {
+      "id": "primary_interaction",
+      "status": "unverified",
+      "evidence": []
+    },
+    {
+      "id": "facts_fidelity",
+      "status": "unverified",
+      "evidence": []
+    },
+    {
+      "id": "detector",
+      "status": "unverified",
+      "evidence": []
+    }
+  ],
+  "coverage": [
+    {
+      "id": "page-wide",
+      "evidence": []
+    },
+    {
+      "id": "page-narrow",
+      "evidence": []
+    },
+    {
+      "id": "interaction",
+      "evidence": []
+    },
+    {
+      "id": "copy",
+      "evidence": []
+    },
+    {
+      "id": "direction",
+      "evidence": []
+    }
+  ],
+  "elapsed_seconds": null,
+  "cost": null
+}

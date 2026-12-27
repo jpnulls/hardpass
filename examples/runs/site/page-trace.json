@@ -1,0 +1,143 @@
+[
+ {
+  "viewport": "wide",
+  "step": "load",
+  "pageWidth": 1440,
+  "errors": [],
+  "ledgerRows": 5,
+  "installVisibleInFirstView": true,
+  "brokenImages": 0
+ },
+ {
+  "viewport": "wide",
+  "step": "slider: 10 x ArrowRight",
+  "pageWidth": 1440,
+  "errors": [],
+  "pos": "60%"
+ },
+ {
+  "viewport": "wide",
+  "step": "slider: Home",
+  "pageWidth": 1440,
+  "errors": [],
+  "pos": "0%"
+ },
+ {
+  "viewport": "wide",
+  "step": "switch to pt-BR",
+  "pageWidth": 1440,
+  "errors": [],
+  "enHidden": true,
+  "ptVisible": true,
+  "pressed": "Aviso (pt-BR)"
+ },
+ {
+  "viewport": "wide",
+  "step": "copy",
+  "pageWidth": 1440,
+  "errors": [],
+  "label": "Copied",
+  "clipboard": "npx skills add jpnulls/hardpass --skill hardpass"
+ },
+ {
+  "viewport": "wide",
+  "step": "smallest link or button height px",
+  "pageWidth": 1440,
+  "errors": [],
+  "value": 44
+ },
+ {
+  "viewport": "narrow",
+  "step": "load",
+  "pageWidth": 390,
+  "errors": [],
+  "ledgerRows": 5,
+  "installVisibleInFirstView": true,
+  "brokenImages": 0
+ },
+ {
+  "viewport": "narrow",
+  "step": "slider: 10 x ArrowRight",
+  "pageWidth": 390,
+  "errors": [],
+  "pos": "60%"
+ },
+ {
+  "viewport": "narrow",
+  "step": "slider: Home",
+  "pageWidth": 390,
+  "errors": [],
+  "pos": "0%"
+ },
+ {
+  "viewport": "narrow",
+  "step": "switch to pt-BR",
+  "pageWidth": 390,
+  "errors": [],
+  "enHidden": true,
+  "ptVisible": true,
+  "pressed": "Aviso (pt-BR)"
+ },
+ {
+  "viewport": "narrow",
+  "step": "copy",
+  "pageWidth": 390,
+  "errors": [],
+  "label": "Copied",
+  "clipboard": "npx skills add jpnulls/hardpass --skill hardpass"
+ },
+ {
+  "viewport": "narrow",
+  "step": "smallest link or button height px",
+  "pageWidth": 390,
+  "errors": [],
+  "value": 44
+ },
+ {
+  "viewport": "small",
+  "step": "load",
+  "pageWidth": 320,
+  "errors": [],
+  "ledgerRows": 5,
+  "installVisibleInFirstView": true,
+  "brokenImages": 0
+ },
+ {
+  "viewport": "small",
+  "step": "slider: 10 x ArrowRight",
+  "pageWidth": 320,
+  "errors": [],
+  "pos": "60%"
+ },
+ {
+  "viewport": "small",
+  "step": "slider: Home",
+  "pageWidth": 320,
+  "errors": [],
+  "pos": "0%"
+ },
+ {
+  "viewport": "small",
+  "step": "switch to pt-BR",
+  "pageWidth": 320,
+  "errors": [],
+  "enHidden": true,
+  "ptVisible": true,
+  "pressed": "Aviso (pt-BR)"
+ },
+ {
+  "viewport": "small",
+  "step": "copy",
+  "pageWidth": 320,
+  "errors": [],
+  "label": "Copied",
+  "clipboard": "npx skills add jpnulls/hardpass --skill hardpass"
+ },
+ {
+  "viewport": "small",
+  "step": "smallest link or button height px",
+  "pageWidth": 320,
+  "errors": [],
+  "value": 44
+ }
+]

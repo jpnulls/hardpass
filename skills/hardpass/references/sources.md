@@ -24,7 +24,7 @@ Hardpass is an original orchestration skill authored by **Jeferson Propheta**. S
 | [Matt Pocock's skills](https://github.com/mattpocock/skills) | Matt Pocock; MIT | `diagnosing-bugs` and `tdd` inform the failing-command-first repair and known-bad receipts. |
 | [Addy Osmani's agent-skills](https://github.com/addyosmani/agent-skills) | Addy Osmani; MIT | Behavior-preserving simplification, change sizing and silenced-check detection inform `code-quality.md`. |
 | [andrej-karpathy-skills](https://github.com/multica-ai/andrej-karpathy-skills) | multica-ai; MIT | Changes limited to the request, in `code-quality.md`. |
-| [Graphify](https://github.com/Graphify-Labs/graphify) | Graphify Labs; see the repository for current terms | Optional caller and test lookup, in `integrations.md`. Nothing is bundled. |
+| [Graphify](https://github.com/Graphify-Labs/graphify) | Graphify Labs; license not verified here, so nothing from it is adapted or bundled | Optional caller and test lookup, in `integrations.md`. Nothing is bundled. |
 | [Gauntlet Loop reference](https://github.com/robonuggets/gauntlet-loop) | Jay E at RoboNuggets; CC BY 4.0; technique credits Matt Shumer | Reference-based criticism and concern about score inflation. This package executes its own four-critic loop and adds fixed criteria, evidence verification, budgets, and state. |
 
 Retain these credits and indicate changes when redistributing adaptations. Own authorship of this controller does not transfer ownership of upstream contributions. Upstream MIT notices apply to any upstream text/code later copied substantially; this package links upstream projects and supplies original paraphrases, not their implementations.
@@ -41,7 +41,7 @@ Retain these credits and indicate changes when redistributing adaptations. Own a
 
 ## Recursive improvement
 
-The procedure in `self-improvement.md` is original. Its references to Anthropic's skill-creator, Superpowers' writing-skills, SkillOpt, EvoSkill and Skill∞ are listed in that file; none of their code, prompts or benchmarks is bundled, and their reported results do not validate this procedure.
+The procedure in `self-improvement.md` is original. Its references to Anthropic's skill-creator, Superpowers' writing-skills (MIT), SkillOpt, EvoSkill and Skill∞ are listed in that file. The skill-creator and the three arXiv papers are cited as reading only: no text, code, prompt or benchmark from them is adapted or bundled, so their licenses are not restated here, and their reported results do not validate this procedure.
 
 ## What is original here
 

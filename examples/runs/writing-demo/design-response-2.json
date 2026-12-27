@@ -1,0 +1,96 @@
+{
+  "role": "design",
+  "snapshot_id": "d7d2555687912b10dd4c02de776fd80dcfa577d55e1aac8077d600647d8ce0e3",
+  "review": "full",
+  "criteria": [
+    {
+      "id": "audience_fit",
+      "points": 1.5,
+      "evidence": [
+        "en-after",
+        "en-before",
+        "pt-after",
+        "pt-before"
+      ],
+      "reason": "The release note's heading, bold action and two bullets suit an existing user, and the notice drops the officialese of the before text. But aviso-after.txt line 4 puts a letter salutation 'Moradores,' below two headline lines, a letter/notice hybrid that a standing reader gains nothing from."
+    },
+    {
+      "id": "opening",
+      "points": 2,
+      "evidence": [
+        "en-after",
+        "en-facts",
+        "pt-after"
+      ],
+      "reason": "release-note-after.md lines 1 and 3 give the rename, both key names and the startup failure immediately; aviso-after.txt lines 1-2 give block, date, hours and whom to call with ramal 9."
+    },
+    {
+      "id": "hierarchy",
+      "points": 1.5,
+      "evidence": [
+        "en-after",
+        "en-facts",
+        "pt-after",
+        "pt-before"
+      ],
+      "reason": "The English order (breaking change, speed, fix, docs) follows consequence. In aviso-after.txt the alternative that matters to a resident with reduced mobility, the bloco A service elevator, appears only in the final clause of line 8, after the low-consequence 'manutenção preventiva' sentence on line 6; line 2 says to call but not what the call gets."
+    },
+    {
+      "id": "pacing",
+      "points": 1.5,
+      "evidence": [
+        "en-after",
+        "pt-after"
+      ],
+      "reason": "Both texts are short, but each repeats its action: 'before you upgrade' is in line 1 and again in line 3 of the release note, and the portaria/ramal 9 instruction is in line 2 and again in line 8 of the notice. The release note also ends on an unlinked 'See the documentation for more details.' (line 10)."
+    },
+    {
+      "id": "distinctness",
+      "points": 2,
+      "evidence": [
+        "en-after",
+        "pt-after",
+        "en-before",
+        "pt-before"
+      ],
+      "reason": "The release note uses a Markdown heading, a bold action lead and bolded bullets with a benchmark figure; the notice is plain text with two headline lines, second-person 'você' prose and a signature. Voice and layout are visibly different."
+    }
+  ],
+  "findings": [
+    {
+      "severity": "minor",
+      "location": "aviso-after.txt lines 2 and 8",
+      "problem": "The portaria/ramal 9 instruction is given twice ('ligue para' then 'fale com'), while the headline line omits that the call gives access to the bloco A service elevator, which appears only at the very end.",
+      "criteria": [
+        "hierarchy",
+        "pacing"
+      ],
+      "user_impact": "A resident reading only the top lines does not learn that an elevator alternative exists, and a full reader reads the same instruction twice.",
+      "repair_check": "The top two lines name the bloco A service elevator together with ramal 9, and the ramal 9 instruction appears once."
+    },
+    {
+      "severity": "minor",
+      "location": "aviso-after.txt lines 4-6",
+      "problem": "'Moradores,' sits between the headline and the body, and line 6's 'nesse período' points back across the accessibility line and the salutation to the date in line 1.",
+      "criteria": [
+        "audience_fit",
+        "pacing"
+      ],
+      "user_impact": "A standing reader hits a restart and a backward reference before the only sentence explaining why the elevators stop.",
+      "repair_check": "No salutation follows the headline, and the maintenance sentence reads on its own without 'nesse período'."
+    },
+    {
+      "severity": "minor",
+      "location": "release-note-after.md lines 1, 3 and 10",
+      "problem": "Line 3 repeats 'Before you upgrade' from the title, and line 10 is a generic closing with no link or stated content, carried over from the before text.",
+      "criteria": [
+        "pacing"
+      ],
+      "user_impact": "The reader rereads the same cue and gets a closing line with nothing actionable.",
+      "repair_check": "'Before you upgrade' appears once, and the documentation line is removed or says what the reader will find there using only supplied facts."
+    }
+  ],
+  "contract_hash": "9c0c2826783613f73a5399288083e643bd14c4b03a33fd20ae01f75fef72b137",
+  "round": 2,
+  "evidence_hash": "aafc5cecd9f142223d13b5607a2455f9ae5732984a392c377cc6962d4edd2686"
+}

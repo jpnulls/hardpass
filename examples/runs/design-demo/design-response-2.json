@@ -1,0 +1,145 @@
+{
+ "role": "design",
+ "snapshot_id": "8c588f682ca159d5435ef1c877f04a8f0236ac5247fc5fd9baa079c6a7e96500",
+ "review": "full",
+ "criteria": [
+  {
+   "id": "direction",
+   "points": 1.5,
+   "evidence": [
+    "direction",
+    "after-src",
+    "after-wide",
+    "after-narrow",
+    "before-wide",
+    "before-narrow"
+   ],
+   "reason": "The working notebook with serif, sans and mono roles and red only on the pressed tag matches direction.json and suits designers. The recorded 'glossary that points back to the sample' is only partly built: the Tags row (.does, second item) never refers to the sample, and the 'light table' premise reads as an ordinary white card."
+  },
+  {
+   "id": "hierarchy",
+   "points": 1,
+   "evidence": [
+    "after-wide",
+    "after-wide-filtered",
+    "after-narrow",
+    "after-narrow-filtered",
+    "after-src"
+   ],
+   "reason": "Headline and sample read clearly by default, but opening Markdown puts a near-black block above the notes that outweighs everything, repeats the same text, and at 390px pushes the first note from y=643 to about y=1009, below the 844 viewport. The solid CTA also leads to the trial before the sample, against 'try before read'."
+  },
+  {
+   "id": "identity",
+   "points": 1,
+   "evidence": [
+    "after-wide",
+    "after-narrow",
+    "before-wide",
+    "before-narrow",
+    "after-src",
+    "before-src"
+   ],
+   "reason": "The first view differs structurally through the working sample, but below it the page repeats the reference: the same three headings in the same order as ruled rows instead of cards, then the same trial and price block. The off-white, serif and hairline treatment is a generic editorial look with little specific to a notes product."
+  },
+  {
+   "id": "interaction",
+   "points": 1.5,
+   "evidence": [
+    "trace",
+    "after-src",
+    "after-wide-filtered",
+    "after-narrow-filtered"
+   ],
+   "reason": "Filtering and export respond at once, targets are at least 44px and reduced motion is honored. Every render replaces all notes and re-fades unchanged ones (render(), .note animation), selected-tab weight 650 shifts neighbouring tabs by about 1.5px, and switching project changes the card height by about 120px (own Chrome render)."
+  },
+  {
+   "id": "coherence",
+   "points": 1,
+   "evidence": [
+    "after-src",
+    "after-wide-filtered",
+    "after-narrow-filtered",
+    "after-narrow"
+   ],
+   "reason": "The open Markdown panel keeps bottom-card corner radii although notes follow it, leaving a rounded dark slab mid-card; the narrow count wraps to three lines beside the button. At 320px the page overflows horizontally (scrollWidth 349, own Chrome render) and text and controls are clipped."
+  }
+ ],
+ "findings": [
+  {
+   "severity": "major",
+   "location": "after.html .lead grid (line ~64), .tabs/.tab nowrap; max-width:860px block",
+   "problem": "At 320px the document is 349px wide: the grid column is forced to the min-content width of the non-wrapping tab row, so headline column, paragraph, tabs and export button run off screen. Still overflows at 340px; fits at 360px.",
+   "criteria": [
+    "coherence",
+    "hierarchy"
+   ],
+   "user_impact": "On small phones or at 400% zoom, body text is cut off and the page scrolls sideways; the sample looks broken.",
+   "repair_check": "document.documentElement.scrollWidth equals the viewport width at 320 and 340px, default and with Markdown open (e.g. minmax(0,1fr) on the single column plus wrapping or scrollable tabs)."
+  },
+  {
+   "severity": "major",
+   "location": "after.html #md placed before ul#notes (line ~118); export handler",
+   "problem": "Show as Markdown inserts the export above the notes and keeps both, so the same content appears twice, the dark block dominates, and the notes are pushed down about 365px (more than a screen height on 390px).",
+   "criteria": [
+    "hierarchy",
+    "coherence"
+   ],
+   "user_impact": "The visitor loses sight of the notes and the effect of a tag filter on them; the card nearly doubles in height.",
+   "repair_check": "Markdown replaces the note list (a Notes/Markdown view switch) or sits in a bounded area, so the card height stays roughly constant and filtering remains visible at 390x844."
+  },
+  {
+   "severity": "major",
+   "location": "after.html dl.does and section#trial; compare before.html .cards and .price",
+   "problem": "The lower page is the reference structure restyled: the same three feature headings in the same order, converted from cards to ruled rows, then the same trial and price block. The rows restate the subhead and what the sample already shows.",
+   "criteria": [
+    "identity",
+    "direction"
+   ],
+   "user_impact": "Matches the listed failure \"repeats the reference structure with new colors\" for most of the page and adds reading with no new information.",
+   "repair_check": "The three-item feature list is removed or folded into annotations on the sample itself, so no section maps one to one onto a reference card."
+  },
+  {
+   "severity": "minor",
+   "location": "after.html pre rule (border-radius: 0 0 13px 13px), line ~88",
+   "problem": "The Markdown block has rounded bottom corners while note rows follow inside the same card.",
+   "criteria": [
+    "coherence"
+   ],
+   "user_impact": "Looks like a rendering error: a detached dark slab in the middle of the card.",
+   "repair_check": "pre has square corners whenever content follows it; corners are rounded only if it is the last visible child."
+  },
+  {
+   "severity": "minor",
+   "location": "after.html .book-bar .count at 390px and below",
+   "problem": "The count wraps to two lines by default and three when filtered, breaking the project name (\"2 notes tagged / #print in Harbor / Café\").",
+   "criteria": [
+    "coherence"
+   ],
+   "user_impact": "The status line is hard to scan.",
+   "repair_check": "At 390px the status is at most two lines with the project name unbroken."
+  },
+  {
+   "severity": "minor",
+   "location": "after.html render() list.replaceChildren and .tab[aria-selected] font-weight:650",
+   "problem": "All notes re-run the fade on each filter, including ones that stay, and the weight change resizes tabs and moves the ones beside them.",
+   "criteria": [
+    "interaction"
+   ],
+   "user_impact": "Small flicker and jitter on the main interaction.",
+   "repair_check": "Only newly shown notes animate, and tab x positions and widths are identical before and after selection."
+  },
+  {
+   "severity": "minor",
+   "location": "after.html hero .cta above section.book (narrow order)",
+   "problem": "The only solid button sends the visitor to price before the sample and ends at a trial section with no action.",
+   "criteria": [
+    "hierarchy"
+   ],
+   "user_impact": "Competes with the try-first narrative recorded in direction.json.",
+   "repair_check": "The trial link is kept but styled as secondary to the sample, or placed after it at narrow widths."
+  }
+ ],
+ "contract_hash": "37bb0ec430444c2f54cabd51921890966213b6e1329d7fd813c88cc45c5694bc",
+ "round": 2,
+ "evidence_hash": "a82822bc8dc1e4993dc3c5b3852813ddd85b5f0f46740aa27a5c8a6797575c8e"
+}

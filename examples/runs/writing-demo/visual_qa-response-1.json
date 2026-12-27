@@ -1,0 +1,72 @@
+{
+  "role": "visual_qa",
+  "snapshot_id": "3d60bba2a441d50a0c530dd2c6c341ef67c3a3754e88cfa9a0d7239cfbda4836",
+  "review": "full",
+  "criteria": [
+    {
+      "id": "format",
+      "points": 2,
+      "evidence": [
+        "en-after",
+        "pt-after"
+      ],
+      "reason": "release-note-after.md parses with pandoc (commonmark) into one h1, one paragraph and a two-item list, with 4 backticks and 6 '**' markers all paired. aviso-after.txt is plain text with a title line, blank-line separated blocks, a signature, a final newline and no trailing spaces or Markdown syntax."
+    },
+    {
+      "id": "facts_check",
+      "points": 2,
+      "evidence": [
+        "en-before",
+        "en-facts",
+        "en-after",
+        "pt-before",
+        "pt-after"
+      ],
+      "reason": "A token check found 2.4, 2.3, 10,000, 1.2 s, 3.1 s, #412, `interval`, `poll_interval` and the refusal to start in the English note, and 14/01/2027, 8h, 12h, bloco B, bloco A service elevator, reduced mobility and ramal 9 in the notice. No number appears in either after text that is absent from the before texts or the facts file."
+    },
+    {
+      "id": "readability",
+      "points": 2,
+      "evidence": [
+        "en-after",
+        "pt-after"
+      ],
+      "reason": "The English note (360 bytes) puts the required rename in line 3, directly under the title. The notice (370 bytes) gives elevators and time window in line 1 and the extension to call in line 7."
+    },
+    {
+      "id": "consistency",
+      "points": 2,
+      "evidence": [
+        "en-after",
+        "pt-after",
+        "en-facts"
+      ],
+      "reason": "The English title ('faster sync, and one config key to rename') matches line 3 and the first bullet. The notice title (bloco B, 14/01, 8h to 12h) matches line 5 (14/01/2027, 8h to 12h)."
+    },
+    {
+      "id": "delivery_integrity",
+      "points": 2,
+      "evidence": [
+        "en-after",
+        "pt-after",
+        "pt-before"
+      ],
+      "reason": "Both files at the deliverable paths decode as UTF-8, NFC, with no BOM, CRLF or U+FFFD; the accented characters in aviso-after.txt (à, á, ã, ç, ê) are intact. The snapshot file was not opened, so hash binding to the snapshot was not independently checked."
+    }
+  ],
+  "findings": [
+    {
+      "severity": "minor",
+      "location": "examples/demos/writing/aviso-after.txt, line 1 (title) versus line 7",
+      "problem": "Optional refinement: the title gives when the elevators stop but not whom to call; the portaria and ramal 9 appear only in the last body paragraph. The success observation can be read as expecting both from the title.",
+      "criteria": [
+        "readability"
+      ],
+      "user_impact": "A resident with reduced mobility who reads only the headline does not see that help is available.",
+      "repair_check": "Either the title or the first body line points to ramal 9 for residents with reduced mobility, or the author confirms that the title is only meant to carry the time window."
+    }
+  ],
+  "contract_hash": "9c0c2826783613f73a5399288083e643bd14c4b03a33fd20ae01f75fef72b137",
+  "round": 1,
+  "evidence_hash": "aafc5cecd9f142223d13b5607a2455f9ae5732984a392c377cc6962d4edd2686"
+}

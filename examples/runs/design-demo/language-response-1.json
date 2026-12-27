@@ -1,0 +1,117 @@
+{
+ "role": "language",
+ "snapshot_id": "5536b07c8a9f627819748fc96b44f20db165b2dbb6bb0767d8a3dab6504540b3",
+ "review": "full",
+ "criteria": [
+  {
+   "id": "clarity",
+   "points": 2,
+   "evidence": [
+    "after-src",
+    "after-wide",
+    "after-narrow"
+   ],
+   "reason": "The h1 plus the paragraph at after.html line 90 state the product, audience and three features in plain words, and both initial screenshots show them in the first view."
+  },
+  {
+   "id": "voice",
+   "points": 1.5,
+   "evidence": [
+    "after-src",
+    "before-src",
+    "after-wide"
+   ],
+   "reason": "Most wording is plain and studio-specific, but the Project notes definition (line 110) ends on a slogan-like absolute, 'never share a page', and the sample note 'takes one ink well' (line 130) reads ambiguously."
+  },
+  {
+   "id": "specificity",
+   "points": 2,
+   "evidence": [
+    "after-src",
+    "before-src",
+    "after-narrow"
+   ],
+   "reason": "The copy names concrete objects (projects, tags, Markdown, menu boards, cup stock) in place of the reference's vague lines such as 'labels that make sense for your work' (before.html line 42)."
+  },
+  {
+   "id": "action_labels",
+   "points": 2,
+   "evidence": [
+    "after-src",
+    "trace",
+    "after-wide-filtered",
+    "after-narrow-filtered"
+   ],
+   "reason": "'Show as Markdown' and 'Hide Markdown' match the observed state change, 'Explore the 14-day trial' and 'Trial details' both lead to #trial, and the tag chips sit in a group labelled 'Filter by tag' (line 99)."
+  },
+  {
+   "id": "fidelity",
+   "points": 1,
+   "evidence": [
+    "after-src",
+    "facts",
+    "before-src",
+    "trace",
+    "after-wide-filtered",
+    "after-narrow"
+   ],
+   "reason": "Price, trial length, platform and disclosure match product-facts.json, but the Tags definition (line 111) claims a reach the sample does not show, the sample label is hidden at phone width (line 74), and lines 110 and 112 add absolute claims the sources do not make."
+  }
+ ],
+ "findings": [
+  {
+   "severity": "major",
+   "location": "examples/demos/design/after.html line 111 (Tags definition); lines 146 and 175 (filter and count)",
+   "problem": "The copy says 'pull every note with that label, as the sample above does', but the sample filters only the selected project: #client under Harbor Café omits 'Plate captions' (tagged client, in Field Guide). The filtered count, '2 notes tagged #print', also drops the project name that the unfiltered count shows.",
+   "criteria": [
+    "fidelity"
+   ],
+   "user_impact": "A designer may believe tags search across all projects, which neither the product facts nor the sample supports.",
+   "repair_check": "The Tags text claims only filtering within a project (no cross-project 'every note'), and the filtered count names the project, e.g. '2 notes tagged #print in Harbor Café'."
+  },
+  {
+   "severity": "major",
+   "location": "examples/demos/design/after.html line 74 (.sample{display:none} under 860px), line 97; after-narrow.jpg",
+   "problem": "The only visible 'Sample notes' label is removed on phones, so named projects, a client call and tags appear unlabelled; line 111 then refers to 'the sample above', which was never identified as one.",
+   "criteria": [
+    "fidelity"
+   ],
+   "user_impact": "Phone visitors can read invented client notes as real content or product claims, contrary to the brief's assumption that sample notes are labeled.",
+   "repair_check": "A visible 'Sample notes' label appears on the notebook at 390px width as well as wide, confirmed by screenshot."
+  },
+  {
+   "severity": "minor",
+   "location": "examples/demos/design/after.html lines 110 and 112",
+   "problem": "'so a client call and a type study never share a page' and 'opens in any text editor' are absolute claims found in neither product-facts.json nor before.html ('a familiar text format'); 'page' is also not a product concept shown anywhere.",
+   "criteria": [
+    "voice",
+    "fidelity"
+   ],
+   "user_impact": "The page promises more than is confirmed and sounds like a slogan.",
+   "repair_check": "Both sentences state only per-project notes and Markdown export, with no 'never' or 'any'."
+  },
+  {
+   "severity": "minor",
+   "location": "examples/demos/design/after.html line 92",
+   "problem": "Optional: '$12 a month after the trial' suggests the trial is free and converts into billing; the facts give only the price and a 14-day trial.",
+   "criteria": [
+    "fidelity"
+   ],
+   "user_impact": "A visitor may infer unconfirmed trial terms.",
+   "repair_check": "The terms line states price and trial length without implying cost or billing behaviour, e.g. '$12 a month. 14-day trial.'"
+  },
+  {
+   "severity": "minor",
+   "location": "examples/demos/design/after.html line 130 (Cup stock sample note)",
+   "problem": "Optional: 'takes one ink well' can be read as 'inkwell' or 'one ink, well'.",
+   "criteria": [
+    "voice"
+   ],
+   "user_impact": "A working designer stumbles on the sentence.",
+   "repair_check": "The note reads unambiguously, e.g. 'Uncoated kraft holds a single ink colour well.'"
+  }
+ ],
+ "contract_hash": "37bb0ec430444c2f54cabd51921890966213b6e1329d7fd813c88cc45c5694bc",
+ "round": 1,
+ "evidence_hash": "a82822bc8dc1e4993dc3c5b3852813ddd85b5f0f46740aa27a5c8a6797575c8e"
+}

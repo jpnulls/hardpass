@@ -1,0 +1,94 @@
+{
+  "role": "design",
+  "snapshot_id": "3d60bba2a441d50a0c530dd2c6c341ef67c3a3754e88cfa9a0d7239cfbda4836",
+  "review": "full",
+  "criteria": [
+    {
+      "id": "audience_fit",
+      "points": 1.5,
+      "evidence": [
+        "en-after",
+        "en-before",
+        "pt-after",
+        "pt-before"
+      ],
+      "reason": "The release note serves an existing user with an upgrade block and two short bullets. The notice (aviso-after.txt, lines 3-7) keeps a letter shape and buries the assistance extension mid-paragraph, which a standing reader has to dig out."
+    },
+    {
+      "id": "opening",
+      "points": 1.5,
+      "evidence": [
+        "en-after",
+        "pt-after",
+        "en-facts"
+      ],
+      "reason": "pt-after line 1 gives block, date and hours at once, but not where to get help. en-after line 1 puts 'faster sync' ahead of the rename, although the brief says to lead with the upgrader's action; line 3 then states it clearly."
+    },
+    {
+      "id": "hierarchy",
+      "points": 1.5,
+      "evidence": [
+        "en-after",
+        "pt-after"
+      ],
+      "reason": "en-after orders the breaking change (line 3) above speed and the fix (lines 5-6). In pt-after the only action a resident may take (ramal 9, line 7) has the same weight as the restatement on line 5 and comes after it."
+    },
+    {
+      "id": "pacing",
+      "points": 1,
+      "evidence": [
+        "pt-after",
+        "en-after",
+        "pt-before"
+      ],
+      "reason": "pt-after line 5 repeats line 1 (same block, date, hours and 'desligados'), with 'Moradores,' in between, so the first new information after the title is only 'manutenção preventiva' before line 7. The English note has no such delay."
+    },
+    {
+      "id": "distinctness",
+      "points": 2,
+      "evidence": [
+        "en-after",
+        "pt-after"
+      ],
+      "reason": "The English text uses a Markdown heading, bold lead-in, code keys and bullets; the Portuguese one uses a plain title, salutation, prose and signature. They do not share a template."
+    }
+  ],
+  "findings": [
+    {
+      "severity": "major",
+      "location": "examples/demos/writing/aviso-after.txt, lines 1-5",
+      "problem": "Line 5 restates the title almost word for word (bloco B, date, 8h às 12h, 'desligados'), after a standalone 'Moradores,' salutation. The only new content is the year and 'manutenção preventiva'.",
+      "criteria": [
+        "pacing",
+        "audience_fit"
+      ],
+      "user_impact": "A resident reading standing up reads the same facts twice before reaching what to do, and may stop before the ramal 9 line.",
+      "repair_check": "The block, time window and 'desligados' are stated once; 14/01/2027 and 'manutenção preventiva' remain; no salutation or restatement separates the title from new information."
+    },
+    {
+      "severity": "minor",
+      "location": "examples/demos/writing/aviso-after.txt, line 7",
+      "problem": "'ramal 9' sits in the middle of a two-clause conditional sentence, ahead of the bloco A service elevator it leads to, with no line or label of its own; the title gives no cue that help exists.",
+      "criteria": [
+        "hierarchy",
+        "opening",
+        "audience_fit"
+      ],
+      "user_impact": "A resident with reduced mobility cannot find whom to call at a glance.",
+      "repair_check": "'Mobilidade reduzida', the bloco A service elevator and 'ramal 9' are in a short block of their own that can be found by scanning, directly after the outage statement."
+    },
+    {
+      "severity": "minor",
+      "location": "examples/demos/writing/release-note-after.md, line 1",
+      "problem": "The heading puts the benefit ('faster sync') before the required action, and the rename is not marked as required before upgrading in the heading itself.",
+      "criteria": [
+        "opening"
+      ],
+      "user_impact": "Someone skimming a release list sees a speed release first and may treat the rename as secondary.",
+      "repair_check": "The heading names the required rename before the speed gain, or the required action is the first content after the version number."
+    }
+  ],
+  "contract_hash": "9c0c2826783613f73a5399288083e643bd14c4b03a33fd20ae01f75fef72b137",
+  "round": 1,
+  "evidence_hash": "aafc5cecd9f142223d13b5607a2455f9ae5732984a392c377cc6962d4edd2686"
+}

@@ -1,0 +1,13 @@
+{
+  "fictional_exercise": true,
+  "product": "Tidewatch",
+  "kind": "command-line file sync watcher",
+  "version": "2.4",
+  "previous_version": "2.3",
+  "changes": [
+    {"type": "performance", "fact": "Syncing 10,000 files takes 1.2 s in the project benchmark, down from 3.1 s in 2.3"},
+    {"type": "fix", "fact": "The watcher no longer crashes on symlink loops", "issue": 412},
+    {"type": "breaking", "fact": "Config key `interval` is renamed to `poll_interval`; 2.4 refuses to start if the old key is present"}
+  ],
+  "not_confirmed": ["Any other performance figure", "Platform-specific changes", "Community or download numbers"]
+}

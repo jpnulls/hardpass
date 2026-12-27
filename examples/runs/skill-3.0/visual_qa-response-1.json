@@ -1,0 +1,111 @@
+{
+ "role": "visual_qa",
+ "snapshot_id": "96e304491c886f21c0215d4e73f3cb373eb553a9b2802d5725d6c2b69d2df055",
+ "review": "full",
+ "criteria": [
+  {
+   "id": "tests",
+   "points": 2,
+   "evidence": [
+    "verifier_suite"
+   ],
+   "reason": "verifier_suite-1 receipt shows exit 0 and its stderr log 'Ran 154 tests ... OK'; input and log hashes match the files, and my rerun in a /tmp copy also ran 154 tests OK."
+  },
+  {
+   "id": "sensitivity",
+   "points": 2,
+   "evidence": [
+    "verifier_suite-red",
+    "verifier_suite"
+   ],
+   "reason": "Of the declared inputs only gate.py differs (04149bab..., the 2.2.0 verifier from git history, vs 4232a359...); the command exited 1 with 19 failures and 2 errors because the old gate returns PASS where BLOCKED or INVALID is required and lacks the sensitivity and red_receipt keys, not because of imports or fixtures."
+  },
+  {
+   "id": "reproduction",
+   "points": 1.5,
+   "evidence": [
+    "replay",
+    "no_silenced_checks",
+    "guard-src",
+    "ref-code-quality",
+    "changelog"
+   ],
+   "reason": "The replay rerun matched the captured table (weak PASS/BLOCKED, strong PASS/PASS) and the guard reported count 0 on gate-change.diff. The documented guard behavior on lost assertions does not hold for a deleted test file (diffguard.py scan(), path None is skipped)."
+  },
+  {
+   "id": "integrity",
+   "points": 1,
+   "evidence": [
+    "links",
+    "discovery",
+    "catalog",
+    "readme"
+   ],
+   "reason": "The skills CLI finds exactly one skill, hardpass, and evals.json parses with its listed fixtures present, but docs/creator-kit.md has three dead relative links into the renamed skills/jp-proofcraft package, contrary to the links receipt's 'broken: 0'."
+  },
+  {
+   "id": "residue",
+   "points": 2,
+   "evidence": [
+    "no_silenced_checks",
+    "gate-src"
+   ],
+   "reason": "gate-change.diff has the same added and removed lines as the git diff of gate.py; it removes no check, adds no skip or suppression, and I found no debug output or dead code in the changed hunks."
+  }
+ ],
+ "findings": [
+  {
+   "severity": "major",
+   "location": "docs/creator-kit.md lines 5, 77, 81 (also lines 20 and 26); examples/runs/skill-3.0/links.txt",
+   "problem": "Links to ../skills/jp-proofcraft/SKILL.md, references/sources.md and references/integrations.md are dead since the rename (that directory holds only a pointer README), and the guide still tells users to install jpnulls/gauntlet-loop --skill jp-proofcraft, a package the pointer says is no longer installable. The captured link check reports 0 broken.",
+   "criteria": [
+    "integrity"
+   ],
+   "user_impact": "Contributors following an undated, active guide (linked from docs/adoption-plan.md and examples/visual-guide/README.md) hit dead links and a stale install command.",
+   "repair_check": "A rerun of a reproducible link check over every active Markdown file, including docs/creator-kit.md, reports 0 broken, and the file installs and invokes hardpass or is marked as a dated historical record."
+  },
+  {
+   "severity": "major",
+   "location": "skills/hardpass/scripts/diffguard.py scan() (path None for +++ /dev/null); references/code-quality.md 'Silenced checks'; CHANGELOG.md 3.0.0",
+   "problem": "The documents say the guard reports files that lose assertions, but deleting a whole test file is skipped entirely: a real git diff that removes test_a.py with its assert returns count 0, exit 0.",
+   "criteria": [
+    "reproduction"
+   ],
+   "user_impact": "The most direct way to silence a failing test passes the captured no-silenced-checks gate as clean.",
+   "repair_check": "A test in test_diffguard.py deletes a file containing assertions and expects exit 1 with removed_assertions under the old path."
+  },
+  {
+   "severity": "minor",
+   "location": "skills/hardpass/scripts/diffguard.py RULES skipped_test",
+   "problem": "Python unittest's self.skipTest(...) and raise unittest.SkipTest are not matched; an added self.skipTest line returns count 0.",
+   "criteria": [
+    "reproduction"
+   ],
+   "user_impact": "A common way to skip a test in the skill's own language passes the guard.",
+   "repair_check": "Added lines with self.skipTest( and raise unittest.SkipTest are reported as skipped_test, with tests."
+  },
+  {
+   "severity": "minor",
+   "location": "skills/hardpass/SKILL.md section 7 vs references/intake.md 'One-line improvement'",
+   "problem": "Section 7 prescribes a default receipt of status, four scores, rounds, time, checks and gaps (100-200 words), while intake.md and eval 11 cap a one-line improvement at five lines of assumptions and changes; neither states which overrides.",
+   "criteria": [
+    "integrity"
+   ],
+   "user_impact": "An agent running a one-line improvement must guess which delivery format to follow.",
+   "repair_check": "SKILL.md section 7 names the one-line improvement exception, or intake.md states how status and scores fit its five lines."
+  },
+  {
+   "severity": "minor",
+   "location": "README.md Install and demonstration links",
+   "problem": "At review time https://jpnulls.github.io/hardpass/ and guide.html return 404, and skills/hardpass/SKILL.md on the main branch of jpnulls/hardpass returns 404 (the repository page returns 200). This is outside the local snapshot.",
+   "criteria": [
+    "integrity"
+   ],
+   "user_impact": "If released as is, the advertised install command and demo links fail.",
+   "repair_check": "After publishing, both Pages URLs return 200 and npx skills add jpnulls/hardpass --list shows hardpass."
+  }
+ ],
+ "contract_hash": "001823993b8acc492e7b01b36642623f74ddc70a008049367531c8d161e8bec1",
+ "round": 1,
+ "evidence_hash": "fba41b2240d45bebf1e7c35ab2a72a1dfee07d700ac9c7c4165f327d25ab0701"
+}

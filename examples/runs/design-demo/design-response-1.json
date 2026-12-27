@@ -1,0 +1,166 @@
+{
+ "role": "design",
+ "snapshot_id": "5536b07c8a9f627819748fc96b44f20db165b2dbb6bb0767d8a3dab6504540b3",
+ "review": "full",
+ "criteria": [
+  {
+   "id": "direction",
+   "points": 1,
+   "evidence": [
+    "direction",
+    "after-src",
+    "after-wide",
+    "after-wide-filtered",
+    "after-narrow",
+    "after-narrow-filtered",
+    "before-wide",
+    "before-narrow"
+   ],
+   "reason": "The working notebook replaces the cards and suits a notes app, and at 1440x900 it can be filtered and exported in the first view. At 390x844 the 'Show as Markdown' button sits at about y=1039-1083, so the recorded first view (filter and export) is not delivered on a phone."
+  },
+  {
+   "id": "hierarchy",
+   "points": 1,
+   "evidence": [
+    "after-wide",
+    "after-wide-filtered",
+    "after-narrow",
+    "after-src"
+   ],
+   "reason": "Headline, CTA and notebook read in order on wide. In the wide trial section '$12' (y~1000) sits above its own heading 'Start with a 14-day trial.' (y~1095), and on phone the export action falls below the first view."
+  },
+  {
+   "id": "identity",
+   "points": 1,
+   "evidence": [
+    "after-wide",
+    "after-narrow",
+    "before-wide",
+    "before-narrow",
+    "after-src"
+   ],
+   "reason": "The hero with live sample differs structurally from the reference. The next section is still the reference's three equal columns with the same titles in the same order, de-carded, and the serif-on-pale-paper, red-accent, hairline treatment is generic editorial styling."
+  },
+  {
+   "id": "interaction",
+   "points": 1,
+   "evidence": [
+    "trace",
+    "after-src",
+    "after-wide",
+    "after-wide-filtered",
+    "after-narrow",
+    "after-narrow-filtered"
+   ],
+   "reason": "The trace shows filtering, export and keyboard steps working without errors. Filtering moves the export button up by about 72px (wide) and 120px (phone), and the Markdown panel is cut mid-content at its 220px cap."
+  },
+  {
+   "id": "coherence",
+   "points": 1.5,
+   "evidence": [
+    "after-wide",
+    "after-wide-filtered",
+    "after-narrow",
+    "after-src",
+    "direction"
+   ],
+   "reason": "Type roles, mono metadata and red pressed state are applied consistently. The column dividers stop about 18px short of the closing rule on wide, and the phone layout drops the sample label."
+  }
+ ],
+ "findings": [
+  {
+   "severity": "major",
+   "location": "after.html .lead phone layout (@media max-width:860px); after-narrow.jpg",
+   "problem": "At 390x844 the notebook starts at about y=502 and 'Show as Markdown' is at about y=1039-1083, below the first view. Success observation 1 and direction.json first_view are not met.",
+   "criteria": [
+    "direction",
+    "hierarchy"
+   ],
+   "user_impact": "A phone visitor cannot see or try Markdown export without scrolling and may not know it exists.",
+   "repair_check": "At 390x844, unscrolled, the tag buttons and the export button are both fully visible (bottom <= 844)."
+  },
+  {
+   "severity": "major",
+   "location": "after.html line with '@media ... .sample { display: none; }'; after-narrow.jpg, after-narrow-filtered.jpg",
+   "problem": "The only 'Sample notes' label is hidden at <=860px. The visible page never says the notebook content is sample data, contrary to the packet assumption.",
+   "criteria": [
+    "coherence"
+   ],
+   "user_impact": "Phone visitors can read 'Harbor Café', 'Inês' and the notes as real customer content or a live app.",
+   "repair_check": "A visible sample label appears next to the notebook at 390px and 1440px."
+  },
+  {
+   "severity": "major",
+   "location": "after.html 'Tags' definition (dl.does) versus render()/visible()",
+   "problem": "Copy says 'pull every note with that label, as the sample above does', but the sample filters only inside the selected project; #client in Field Guide never appears when #client is pressed in Harbor Café.",
+   "criteria": [
+    "direction"
+   ],
+   "user_impact": "The page asserts cross-project tag retrieval, which is not a confirmed fact and which its own demo contradicts.",
+   "repair_check": "Tag copy describes only what the sample demonstrably does and claims nothing beyond product-facts.json."
+  },
+  {
+   "severity": "major",
+   "location": "after.html .notes{min-height:252px}; after-wide vs after-wide-filtered, after-narrow vs after-narrow-filtered",
+   "problem": "The three-note list is taller than the 252px minimum, so filtering collapses the card: the footer and export button jump up about 72px on wide and 120px on phone, and all content below shifts.",
+   "criteria": [
+    "interaction"
+   ],
+   "user_impact": "Controls and page content move under the pointer or thumb after each filter or project change.",
+   "repair_check": "The export button keeps the same y position across every project and tag state at both widths."
+  },
+  {
+   "severity": "major",
+   "location": "after.html pre{max-height:220px; overflow:auto}; after-wide-filtered.jpg, after-narrow-filtered.jpg",
+   "problem": "Even the two-note filtered export is clipped mid-line with no visible scroll cue; on phone the second note breaks off after 'Ask'. Three notes would hide more. It also creates a nested scroll area on touch.",
+   "criteria": [
+    "interaction"
+   ],
+   "user_impact": "The export looks truncated or broken, undermining the feature being demonstrated.",
+   "repair_check": "The filtered and unfiltered exports are either fully visible or show an evident scroll affordance with no half-cut line, at both widths."
+  },
+  {
+   "severity": "major",
+   "location": "after.html section.trial (align-items:end); after-wide.jpg y~1000-1140",
+   "problem": "Bottom alignment puts the large price above the heading that introduces it and leaves a void above 'Start with a 14-day trial.'; the section reads price, disclosure, heading.",
+   "criteria": [
+    "hierarchy"
+   ],
+   "user_impact": "The destination of the main CTA looks misaligned and its reading order is ambiguous.",
+   "repair_check": "On wide, the heading's top is at or above the price's top and the two columns share a top or first baseline."
+  },
+  {
+   "severity": "major",
+   "location": "after.html dl.does, the three definitions",
+   "problem": "The reference's three feature blocks (same titles, order and near-same text) survive as three ruled columns, repeating what the hero paragraph and sample already show.",
+   "criteria": [
+    "identity"
+   ],
+   "user_impact": "The middle of the page reads as the old template restyled and adds little to the judgment.",
+   "repair_check": "The section is removed, merged into the sample, or replaced by a structure that adds information and is not three equal feature columns."
+  },
+  {
+   "severity": "minor",
+   "location": "after.html dl.does (default dl margin); after-wide.jpg y~925-943",
+   "problem": "The vertical column dividers end about 17-18px above the section's closing rule because the dl keeps its default bottom margin.",
+   "criteria": [
+    "coherence"
+   ],
+   "user_impact": "Visibly unfinished ruling on an otherwise hairline-based layout.",
+   "repair_check": "Dividers meet the next horizontal rule, or are deliberately inset equally at top and bottom."
+  },
+  {
+   "severity": "minor",
+   "location": "after.html render(): tabs.replaceChildren / tagBar.replaceChildren; .tab and .tag rules",
+   "problem": "Tabs and tags are destroyed and recreated on every click, so their declared colour and transform transitions never run after selection; neither has a hover state.",
+   "criteria": [
+    "interaction"
+   ],
+   "user_impact": "Press feedback snaps and pointer users get no hover affordance.",
+   "repair_check": "Buttons persist across renders (attributes updated in place) and tabs and tags show a hover state."
+  }
+ ],
+ "contract_hash": "37bb0ec430444c2f54cabd51921890966213b6e1329d7fd813c88cc45c5694bc",
+ "round": 1,
+ "evidence_hash": "a82822bc8dc1e4993dc3c5b3852813ddd85b5f0f46740aa27a5c8a6797575c8e"
+}

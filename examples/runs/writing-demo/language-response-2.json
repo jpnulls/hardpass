@@ -1,0 +1,94 @@
+{
+  "role": "language",
+  "snapshot_id": "d7d2555687912b10dd4c02de776fd80dcfa577d55e1aac8077d600647d8ce0e3",
+  "review": "full",
+  "criteria": [
+    {
+      "id": "clarity",
+      "points": 2,
+      "evidence": [
+        "en-after",
+        "pt-after"
+      ],
+      "reason": "Every sentence in both files parses on one reading; release-note-after.md line 3 states the rename and its consequence, and aviso-after.txt lines 1-2 give the outage window and whom to call."
+    },
+    {
+      "id": "voice",
+      "points": 1.5,
+      "evidence": [
+        "en-after",
+        "pt-after",
+        "pt-before"
+      ],
+      "reason": "The release note reads as a maintainer and the notice's register suits a building administration, but aviso-after.txt opens as a poster headline and then restarts as a letter with \"Moradores,\" on line 4, after the key information."
+    },
+    {
+      "id": "specificity",
+      "points": 1.5,
+      "evidence": [
+        "en-after",
+        "en-before",
+        "en-facts"
+      ],
+      "reason": "The hype claims are replaced by benchmark, issue and key facts, but release-note-after.md line 10 keeps \"See the documentation for more details.\", a generic line carried over from the before text that names no topic or location."
+    },
+    {
+      "id": "naturalness",
+      "points": 1.5,
+      "evidence": [
+        "pt-after",
+        "pt-before",
+        "en-after"
+      ],
+      "reason": "Date and time follow pt-BR use (\"14/01/2027, das 8h às 12h\") and no span reads as translated English, but line 6 \"nesse período\" points back over the second headline and the salutation to line 1, and the English closer on line 10 is formulaic."
+    },
+    {
+      "id": "fidelity",
+      "points": 2,
+      "evidence": [
+        "en-after",
+        "en-facts",
+        "pt-after",
+        "pt-before"
+      ],
+      "reason": "`interval`, `poll_interval`, 2.4, 2.3, 10,000, 1.2 s, 3.1 s, #412, 14/01/2027, 8h-12h, bloco B, the bloco A service elevator, reduced mobility and ramal 9 all match the sources, with no added fact."
+    }
+  ],
+  "findings": [
+    {
+      "severity": "minor",
+      "location": "examples/demos/writing/release-note-after.md line 10",
+      "problem": "\"See the documentation for more details.\" is stock filler copied from the before text, with no topic or link.",
+      "criteria": [
+        "specificity",
+        "naturalness"
+      ],
+      "user_impact": "The reader gets no next step and cannot tell whether the docs hold anything needed for the upgrade.",
+      "repair_check": "The line is removed, or names what the documentation covers using only supplied facts."
+    },
+    {
+      "severity": "minor",
+      "location": "examples/demos/writing/aviso-after.txt lines 1-6",
+      "problem": "\"Moradores,\" opens a letter after two headline lines, and the body's \"nesse período\" (line 6) depends on the date in line 1 across line 2 and the salutation; line 8 then switches to \"nesse horário\".",
+      "criteria": [
+        "voice",
+        "naturalness"
+      ],
+      "user_impact": "A resident reading standing up meets a second start and has to jump back to line 1 to resolve the period.",
+      "repair_check": "The salutation is removed or placed before body text that stands on its own, and line 6 has no back-reference to the headline (or the line is cut)."
+    },
+    {
+      "severity": "minor",
+      "location": "examples/demos/writing/aviso-after.txt lines 2 and 8",
+      "problem": "The instruction is given twice (\"ligue para a portaria, ramal 9\" and \"fale com a portaria pelo ramal 9\"), and line 2 does not say what the call gets (the bloco A service elevator).",
+      "criteria": [
+        "voice"
+      ],
+      "user_impact": "A short notice becomes longer, and a reader who stops at line 2 does not know an alternative elevator exists.",
+      "repair_check": "Line 2 names the alternative elevator of bloco A, or the repeated instruction in the body is merged so ramal 9 and the elevator appear together once."
+    }
+  ],
+  "contract_hash": "9c0c2826783613f73a5399288083e643bd14c4b03a33fd20ae01f75fef72b137",
+  "round": 2,
+  "evidence_hash": "aafc5cecd9f142223d13b5607a2455f9ae5732984a392c377cc6962d4edd2686"
+}

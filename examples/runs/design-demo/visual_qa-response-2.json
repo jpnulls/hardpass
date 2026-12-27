@@ -1,0 +1,112 @@
+{
+ "role": "visual_qa",
+ "snapshot_id": "8c588f682ca159d5435ef1c877f04a8f0236ac5247fc5fd9baa079c6a7e96500",
+ "review": "full",
+ "criteria": [
+  {
+   "id": "layout",
+   "points": 1.5,
+   "evidence": [
+    "after-wide",
+    "after-wide-filtered",
+    "after-narrow",
+    "after-narrow-filtered",
+    "after-src"
+   ],
+   "reason": "No clipping or horizontal overflow in the four supplied renders, but in both filtered renders the Markdown block ends in rounded bottom corners mid-card, with the notes continuing below it (after.html `pre` rule), and at 390 the note count is squeezed into three lines beside the button."
+  },
+  {
+   "id": "adaptation",
+   "points": 1,
+   "evidence": [
+    "after-narrow",
+    "after-narrow-filtered",
+    "after-src",
+    "trace"
+   ],
+   "reason": "The 390 px render is usable, but my own render of the source at 320 px gives a document 349 px wide: the lead column, headline, paragraph and notebook run past the 24 px margin and the page scrolls sideways. The trace and screenshots test only 390 and 1440."
+  },
+  {
+   "id": "accessibility",
+   "points": 1,
+   "evidence": [
+    "trace",
+    "after-src",
+    "after-narrow"
+   ],
+   "reason": "Keyboard order, visible 2 px focus, 44 px controls, text contrast (lowest computed 5.47:1) and reduced motion held in the trace and my render, but the page fails reflow at 320 CSS px and the three role=tab buttons control no tabpanel (no aria-controls, zero tabpanel elements)."
+  },
+  {
+   "id": "states",
+   "points": 2,
+   "evidence": [
+    "trace",
+    "after-wide",
+    "after-wide-filtered",
+    "after-narrow",
+    "after-narrow-filtered"
+   ],
+   "reason": "Default, #print filtered, Markdown-open, release, ArrowRight and keyboard tag states show matching counts, notes, pressed state and Markdown text at both widths in the trace, and the screenshots agree."
+  },
+  {
+   "id": "delivery_integrity",
+   "points": 2,
+   "evidence": [
+    "trace",
+    "after-src",
+    "after-wide",
+    "after-wide-filtered",
+    "after-narrow",
+    "after-narrow-filtered",
+    "detector-after"
+   ],
+   "reason": "Re-rendering the delivered after.html reproduced the supplied page heights (1340, 1588, 1835, 2081 px) and states with no console or page errors, matching the trace's empty error lists."
+  }
+ ],
+ "findings": [
+  {
+   "severity": "major",
+   "location": "after.html @media (max-width: 860px) `.lead, .trial { grid-template-columns: 1fr }` with nowrap `.tab` in `.tabs`",
+   "problem": "At a 320 px viewport the document is 349 px wide. The `1fr` track takes the min-content width of the non-wrapping tab row, so the hero column and notebook overflow while the header and lower sections stay at the page width.",
+   "criteria": [
+    "adaptation",
+    "accessibility"
+   ],
+   "user_impact": "Users on small phones or at 400% zoom get sideways scrolling and misaligned right edges; fails WCAG 1.4.10 Reflow.",
+   "repair_check": "At 320 px, default and filtered with Markdown open, documentElement.scrollWidth equals clientWidth and .book's right edge matches the header's right edge (for example minmax(0,1fr) plus wrapping or shrinking tabs)."
+  },
+  {
+   "severity": "minor",
+   "location": "after.html `pre { border-radius: 0 0 13px 13px }`; visible in after-wide-filtered.jpg and after-narrow-filtered.jpg",
+   "problem": "The Markdown panel sits above the note list but has rounded bottom corners, as if it closed the card.",
+   "criteria": [
+    "layout"
+   ],
+   "user_impact": "The open state looks broken: white notches cut into the dark block in the middle of the notebook.",
+   "repair_check": "With Markdown open and notes below, the pre has square bottom corners; rounding applies only when it is the last visible child."
+  },
+  {
+   "severity": "minor",
+   "location": "after.html .book-bar / .count; after-narrow-filtered.jpg",
+   "problem": "On the phone the count wraps to three short lines ('2 notes tagged / #print in Harbor / Café') beside the Markdown button.",
+   "criteria": [
+    "layout"
+   ],
+   "user_impact": "The filter result, the main feedback of the demo, is cramped and hard to scan.",
+   "repair_check": "At 390 px and 320 px the count takes at most two lines, for example by stacking it above the button or shortening it."
+  },
+  {
+   "severity": "minor",
+   "location": "after.html .tabs (role=tablist) and script creating role=tab buttons",
+   "problem": "Tabs have no aria-controls and there is no role=tabpanel; Home and End keys are also not handled.",
+   "criteria": [
+    "accessibility"
+   ],
+   "user_impact": "Screen reader users are told these are tabs but get no associated panel to move to.",
+   "repair_check": "Each tab has aria-controls pointing to an element with role=tabpanel and aria-labelledby the selected tab, and Home/End select the first/last tab; or the tab roles are replaced by pressed buttons."
+  }
+ ],
+ "contract_hash": "37bb0ec430444c2f54cabd51921890966213b6e1329d7fd813c88cc45c5694bc",
+ "round": 2,
+ "evidence_hash": "a82822bc8dc1e4993dc3c5b3852813ddd85b5f0f46740aa27a5c8a6797575c8e"
+}

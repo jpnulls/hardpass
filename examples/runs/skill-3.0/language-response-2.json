@@ -1,0 +1,165 @@
+{
+  "role": "language",
+  "snapshot_id": "731d7604d7512e5a08caf9fff4cf15897ea2ed52b9e0f062348e180f37b68569",
+  "review": "full",
+  "criteria": [
+    {
+      "id": "clarity",
+      "points": 1.5,
+      "evidence": [
+        "ref-code-quality",
+        "ref-protocol",
+        "ref-self-improvement",
+        "ref-intake",
+        "ref-craft",
+        "ref-engineering",
+        "ref-integrations",
+        "skill-md",
+        "readme"
+      ],
+      "reason": "Most new instructions are directly actionable, but code-quality.md 'Silenced checks' does not say how to capture the guard outside required_checks, and protocol.md 'Known-bad receipts' does not say the copied receipt and logs must keep the same relative path."
+    },
+    {
+      "id": "precision",
+      "points": 1.5,
+      "evidence": [
+        "ref-self-improvement",
+        "changelog",
+        "catalog",
+        "ref-intake",
+        "ref-protocol",
+        "skill-md",
+        "guard-src"
+      ],
+      "reason": "'known-bad', 'inputs under test' and 'lead' are used consistently, but self-improvement.md restricts lesson lines to five kinds and then appends a sixth (rejected_edit), CHANGELOG.md counts 8 diff guard tests where 10 run, and eval 11 and intake.md disagree on the delivery length."
+    },
+    {
+      "id": "naming",
+      "points": 2,
+      "evidence": [
+        "skill-md",
+        "readme",
+        "ref-protocol",
+        "ref-craft",
+        "ref-intake",
+        "ref-engineering",
+        "ref-code-quality",
+        "ref-integrations",
+        "ref-self-improvement",
+        "changelog",
+        "catalog"
+      ],
+      "reason": "Active text uses Hardpass, hardpass and .hardpass; the Proofcraft and Gauntlet names found by search in the deliverables appear only in succession, migration, attribution or dated-history sentences (SKILL.md line 17 and section 7, README 'Where it came from', protocol.md sections 1 and 'Bound reviews')."
+    },
+    {
+      "id": "followability",
+      "points": 1,
+      "evidence": [
+        "ref-code-quality",
+        "gate-src",
+        "guard-src",
+        "skill-md",
+        "ref-engineering",
+        "ref-protocol"
+      ],
+      "reason": "The second guard route in code-quality.md, combined with its command_checks snippet, yields a contract gate.py rejects with 'Every command check must name a required check' (reproduced on a copy with validate_contract), so an agent cannot execute it as written."
+    },
+    {
+      "id": "fidelity",
+      "points": 1.5,
+      "evidence": [
+        "ref-protocol",
+        "changelog",
+        "readme",
+        "skill-md"
+      ],
+      "reason": "Rules read as preserved through the rename except protocol.md 'Bound reviews', where the controller requirement now reads 'Hardpass 3.0.0 or newer' although the same sentence and the next say the field was introduced and enforced from JP Proofcraft 2.2.0."
+    }
+  ],
+  "findings": [
+    {
+      "severity": "major",
+      "location": "skills/hardpass/references/code-quality.md, section 'Silenced checks' (JSON snippet and the sentence 'When a skip may be legitimate, leave the command out of required_checks and give its captured output to Verification')",
+      "problem": "gate.py requires every command_checks entry to name a required check, so keeping the shown command_checks entry while leaving it out of required_checks makes the contract invalid; without that entry run-check cannot produce the 'captured output', and no other capture method is given.",
+      "criteria": [
+        "followability",
+        "clarity"
+      ],
+      "user_impact": "An agent following the advisory route gets INVALID and must guess how to produce the inspection evidence, possibly by weakening or rewriting the contract.",
+      "repair_check": "The advisory route states to omit the guard from both command_checks and required_checks and gives the exact command whose saved output becomes inspection evidence; a contract built that way passes validate_contract."
+    },
+    {
+      "severity": "minor",
+      "location": "skills/hardpass/references/protocol.md, 'Bound reviews', first sentence",
+      "problem": "The minimum controller version reads 'Hardpass 3.0.0 or newer' while the parenthesis and next sentence say JP Proofcraft 2.2.0 introduced and enforces bind_reviews.",
+      "criteria": [
+        "fidelity"
+      ],
+      "user_impact": "A reader concludes a 2.2.x controller cannot use bound reviews, or cannot tell which minimum is meant.",
+      "repair_check": "The sentence names JP Proofcraft 2.2.0 or any Hardpass release as the minimum, or states what 3.0.0 adds that bound reviews now depend on."
+    },
+    {
+      "severity": "minor",
+      "location": "skills/hardpass/references/self-improvement.md, section 1 ('only for these outcomes') versus section 3 step 5 (kind: rejected_edit)",
+      "problem": "Section 1 limits lesson lines to five kinds with a fixed field list, then step 5 appends a rejected_edit line with different fields.",
+      "criteria": [
+        "precision"
+      ],
+      "user_impact": "An agent cannot tell whether rejected_edit is a permitted kind or which fields it holds.",
+      "repair_check": "Section 1 lists rejected_edit and its fields, or states that step 5 is a separate record type."
+    },
+    {
+      "severity": "minor",
+      "location": "CHANGELOG.md, 3.0.0, last bullet ('and 8 for the diff guard')",
+      "problem": "test_diffguard.py runs 10 tests, not 8.",
+      "criteria": [
+        "precision"
+      ],
+      "user_impact": "The release note misstates what was verified.",
+      "repair_check": "The count matches the output of unittest for test_diffguard."
+    },
+    {
+      "severity": "minor",
+      "location": "skills/hardpass/references/intake.md 'One-line improvement' versus skills/hardpass/evals/evals.json eval 11, last-but-one assertion",
+      "problem": "intake.md puts up to five lines inside the SKILL.md section 7 receipt (status, scores, rounds, time, checks, gaps), while eval 11 asserts the whole delivery note has at most five lines.",
+      "criteria": [
+        "precision"
+      ],
+      "user_impact": "A run that follows the instructions can fail the catalog assertion, or omit required receipt fields to pass it.",
+      "repair_check": "The eval assertion and intake.md state the same limit on the same block of text."
+    },
+    {
+      "severity": "minor",
+      "location": "skills/hardpass/references/protocol.md, 'Known-bad receipts', 'New work' bullet",
+      "problem": "Optional: 'copy the receipt and logs back' omits that gate.py requires the log paths to equal the receipt's evidence path plus .stdout and .stderr, so the relative path must be unchanged.",
+      "criteria": [
+        "clarity"
+      ],
+      "user_impact": "Copying under a new name yields INVALID.",
+      "repair_check": "The bullet says to copy all three files back to the same relative path."
+    },
+    {
+      "severity": "minor",
+      "location": "skills/hardpass/references/self-improvement.md, section 3 step 1",
+      "problem": "Optional: it selects catalog scenarios 'in each task profile the lesson touches', but evals.json scenarios carry no profile field.",
+      "criteria": [
+        "clarity"
+      ],
+      "user_impact": "Two agents may freeze different held-out sets.",
+      "repair_check": "Scenarios are tagged by profile, or the step says how to assign them."
+    },
+    {
+      "severity": "minor",
+      "location": "skills/hardpass/references/craft.md, 'Writing direction', paragraphs on evolve mode",
+      "problem": "Optional: evolve mode keeps a draft's claims, while the next paragraph tells evolve mode to replace or cut each general claim.",
+      "criteria": [
+        "precision"
+      ],
+      "user_impact": "An agent may drop claims the author meant to keep.",
+      "repair_check": "The text says which claims evolve mode must keep and which it may cut."
+    }
+  ],
+  "contract_hash": "001823993b8acc492e7b01b36642623f74ddc70a008049367531c8d161e8bec1",
+  "round": 2,
+  "evidence_hash": "70b17602ea3c1477d113b08e3b0d06096128c6324ccf8ef1bfb6d654253d9601"
+}

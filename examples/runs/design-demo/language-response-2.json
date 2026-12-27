@@ -1,0 +1,115 @@
+{
+  "role": "language",
+  "snapshot_id": "8c588f682ca159d5435ef1c877f04a8f0236ac5247fc5fd9baa079c6a7e96500",
+  "review": "full",
+  "criteria": [
+    {
+      "id": "clarity",
+      "points": 1.5,
+      "evidence": [
+        "after-src",
+        "after-wide",
+        "after-narrow"
+      ],
+      "reason": "The headline and subhead state the offer in plain words at both widths. The 'Project notes' row ends 'see three of them', where 'them' reads as notes (the nearest plural) although Field Guide and Studio site show only two."
+    },
+    {
+      "id": "voice",
+      "points": 1.5,
+      "evidence": [
+        "after-src",
+        "after-wide",
+        "before-src"
+      ],
+      "reason": "Page copy is plain and free of hype. The Field Guide sample 'Old-style figures in tables, lining figures in captions' reverses usual typographic practice for tables, which the designer audience is likely to notice."
+    },
+    {
+      "id": "specificity",
+      "points": 1.5,
+      "evidence": [
+        "after-src",
+        "after-wide",
+        "after-narrow"
+      ],
+      "reason": "Sample notes name concrete things (A1/A3, uncoated kraft, a drawdown). The three glossary rows largely restate the headline and subhead ('Every project keeps its own notes' then 'Each project holds its own notes')."
+    },
+    {
+      "id": "action_labels",
+      "points": 1.5,
+      "evidence": [
+        "after-src",
+        "after-wide-filtered",
+        "after-narrow-filtered",
+        "trace"
+      ],
+      "reason": "'Trial details', 'Explore the 14-day trial' and 'Show/Hide Markdown' match their behaviour. The tag chips show only '#print' etc., and the visible instruction 'Pick a project, then a tag' says neither that this filters nor that pressing again clears it."
+    },
+    {
+      "id": "fidelity",
+      "points": 1,
+      "evidence": [
+        "after-src",
+        "before-src",
+        "facts",
+        "after-wide-filtered",
+        "trace"
+      ],
+      "reason": "Price, trial, platform, audience and disclosure match product-facts.json. 'The sample shows the text you would get' asserts an export format and a tag-filtered export that the facts (only 'Markdown export') do not support and the reference did not claim."
+    }
+  ],
+  "findings": [
+    {
+      "severity": "major",
+      "location": "after.html, dl.does 'Markdown export' row (\"The sample shows the text you would get.\") and the #md sample output",
+      "problem": "Presents the invented Markdown layout ('# Project · #tag', '##' titles, hashtag lines, export of a tag-filtered subset) as the product's real export; the sample label only says the notes are made up, and product-facts.json confirms only 'Markdown export'.",
+      "criteria": [
+        "fidelity"
+      ],
+      "user_impact": "A designer may expect this exact file format and filtered export, neither of which is confirmed.",
+      "repair_check": "The sentence about 'the text you would get' is removed or says the output is an illustrative mock of the format, and no copy implies filtered export as a product behaviour."
+    },
+    {
+      "severity": "minor",
+      "location": "after.html, dl.does 'Project notes' row: \"Switch projects in the sample to see three of them.\"",
+      "problem": "'them' is ambiguous between projects and notes, and two of the projects hold only two notes.",
+      "criteria": [
+        "clarity"
+      ],
+      "user_impact": "Reader has to reread and may expect three notes per project.",
+      "repair_check": "The sentence names what there are three of, e.g. 'The sample has three projects; switch between them.'"
+    },
+    {
+      "severity": "minor",
+      "location": "after.html script, Field Guide 'Type study' note body",
+      "problem": "'Old-style figures in tables, lining figures in captions' is the reverse of the usual convention (lining tabular figures in tables).",
+      "criteria": [
+        "voice"
+      ],
+      "user_impact": "Designers may read the sample as written by someone who does not know type, lowering trust.",
+      "repair_check": "The note states a choice a type designer would accept, e.g. 'Lining tabular figures in tables, old-style figures in captions.'"
+    },
+    {
+      "severity": "minor",
+      "location": "after.html, dl.does rows under the notebook",
+      "problem": "The rows mostly repeat the headline and subhead with no new concrete information.",
+      "criteria": [
+        "specificity"
+      ],
+      "user_impact": "The visitor rereads the same three claims before reaching the price.",
+      "repair_check": "Each row adds something not already said in the hero using only confirmed facts, or the redundant sentences are cut."
+    },
+    {
+      "severity": "minor",
+      "location": "after.html, p.sample and div.tags",
+      "problem": "No visible wording says the tag chips filter the notes or that pressing an active tag shows all notes again.",
+      "criteria": [
+        "action_labels"
+      ],
+      "user_impact": "A visitor may not know how to get back to all notes.",
+      "repair_check": "Visible text or control labels state that a tag filters and how to clear it."
+    }
+  ],
+  "contract_hash": "37bb0ec430444c2f54cabd51921890966213b6e1329d7fd813c88cc45c5694bc",
+  "round": 2,
+  "evidence_hash": "a82822bc8dc1e4993dc3c5b3852813ddd85b5f0f46740aa27a5c8a6797575c8e"
+}

@@ -1,0 +1,622 @@
+{
+ "schema_version": 3,
+ "round": 2,
+ "contract_hash": "37bb0ec430444c2f54cabd51921890966213b6e1329d7fd813c88cc45c5694bc",
+ "snapshot": {
+  "id": "8c588f682ca159d5435ef1c877f04a8f0236ac5247fc5fd9baa079c6a7e96500",
+  "files": {
+   "examples/demos/design/after-narrow-filtered.jpg": "8fe2f312d9acb52cb523df081b660587133dc3b0d7f452235a32aca6da36a3e9",
+   "examples/demos/design/after-narrow.jpg": "53453748ea230e704612a8e6fe9b00f20521fe13fdc7075f4dc2e9eea6979be1",
+   "examples/demos/design/after-wide-filtered.jpg": "d45c01a9526efaf74a61748355bfd048ca3087cfd6ae46fce4311c6112e314b8",
+   "examples/demos/design/after-wide.jpg": "7989a375a6f334766b14d845e175e75b2f8bbadbdf833dac4b68c23b7b341a15",
+   "examples/demos/design/after.html": "7251eef1b3dde5e3ca235711925210ee3fd3663b1ff7eb39d09a3c5dea3b5b34",
+   "examples/demos/design/before-narrow.jpg": "b2a3a89fbd3e06a612ed7ba7f16c32828aad71a17f2c7af421310eff43fbdb87",
+   "examples/demos/design/before-wide.jpg": "a568652b685a34f5a7d3106a120e29f154528f720a8fcab4b77fbb670c839020",
+   "examples/demos/design/before.html": "abd5596072f96680358ad95b2d53f674a890dc66092a06d67178790a1eade0cd",
+   "examples/demos/design/detector-after.txt": "c40edc66ba96d95189daa6ee23bfa2694a61b1d057f0364491b1d1c11bc3db9c",
+   "examples/demos/design/detector-before.txt": "f9a1c676e9ca28ea32bfc2ec4d70b061549e461581eb2baffeea1c299c732906",
+   "examples/demos/design/direction.json": "2d77ab19bb952e16f872d6ea8bb391fc2c06ae96d598436dd395fd42a306e103",
+   "examples/demos/design/interaction-trace.json": "9578465323f0f6400e684c408ae51d01fc15244a09effef695161d2b4f37b847",
+   "skills/hardpass/evals/files/product-facts.json": "bbacfc524a220fc8104281ee6f3a07393aca3563e1bc29c1a87bab23334069e1"
+  }
+ },
+ "evidence": {
+  "after-src": {
+   "path": "examples/demos/design/after.html",
+   "kind": "source"
+  },
+  "before-src": {
+   "path": "examples/demos/design/before.html",
+   "kind": "source"
+  },
+  "facts": {
+   "path": "skills/hardpass/evals/files/product-facts.json",
+   "kind": "source"
+  },
+  "direction": {
+   "path": "examples/demos/design/direction.json",
+   "kind": "source"
+  },
+  "after-wide": {
+   "path": "examples/demos/design/after-wide.jpg",
+   "kind": "screenshot"
+  },
+  "after-wide-filtered": {
+   "path": "examples/demos/design/after-wide-filtered.jpg",
+   "kind": "screenshot"
+  },
+  "after-narrow": {
+   "path": "examples/demos/design/after-narrow.jpg",
+   "kind": "screenshot"
+  },
+  "after-narrow-filtered": {
+   "path": "examples/demos/design/after-narrow-filtered.jpg",
+   "kind": "screenshot"
+  },
+  "before-wide": {
+   "path": "examples/demos/design/before-wide.jpg",
+   "kind": "screenshot"
+  },
+  "before-narrow": {
+   "path": "examples/demos/design/before-narrow.jpg",
+   "kind": "screenshot"
+  },
+  "trace": {
+   "path": "examples/demos/design/interaction-trace.json",
+   "kind": "trace"
+  },
+  "detector-after": {
+   "path": "examples/demos/design/detector-after.txt",
+   "kind": "inspection"
+  },
+  "detector-before": {
+   "path": "examples/demos/design/detector-before.txt",
+   "kind": "inspection"
+  }
+ },
+ "critics": [
+  {
+   "role": "design",
+   "snapshot_id": "8c588f682ca159d5435ef1c877f04a8f0236ac5247fc5fd9baa079c6a7e96500",
+   "review": "full",
+   "criteria": [
+    {
+     "id": "direction",
+     "points": 1.5,
+     "evidence": [
+      "direction",
+      "after-src",
+      "after-wide",
+      "after-narrow",
+      "before-wide",
+      "before-narrow"
+     ],
+     "reason": "The working notebook with serif, sans and mono roles and red only on the pressed tag matches direction.json and suits designers. The recorded 'glossary that points back to the sample' is only partly built: the Tags row (.does, second item) never refers to the sample, and the 'light table' premise reads as an ordinary white card."
+    },
+    {
+     "id": "hierarchy",
+     "points": 1,
+     "evidence": [
+      "after-wide",
+      "after-wide-filtered",
+      "after-narrow",
+      "after-narrow-filtered",
+      "after-src"
+     ],
+     "reason": "Headline and sample read clearly by default, but opening Markdown puts a near-black block above the notes that outweighs everything, repeats the same text, and at 390px pushes the first note from y=643 to about y=1009, below the 844 viewport. The solid CTA also leads to the trial before the sample, against 'try before read'."
+    },
+    {
+     "id": "identity",
+     "points": 1,
+     "evidence": [
+      "after-wide",
+      "after-narrow",
+      "before-wide",
+      "before-narrow",
+      "after-src",
+      "before-src"
+     ],
+     "reason": "The first view differs structurally through the working sample, but below it the page repeats the reference: the same three headings in the same order as ruled rows instead of cards, then the same trial and price block. The off-white, serif and hairline treatment is a generic editorial look with little specific to a notes product."
+    },
+    {
+     "id": "interaction",
+     "points": 1.5,
+     "evidence": [
+      "trace",
+      "after-src",
+      "after-wide-filtered",
+      "after-narrow-filtered"
+     ],
+     "reason": "Filtering and export respond at once, targets are at least 44px and reduced motion is honored. Every render replaces all notes and re-fades unchanged ones (render(), .note animation), selected-tab weight 650 shifts neighbouring tabs by about 1.5px, and switching project changes the card height by about 120px (own Chrome render)."
+    },
+    {
+     "id": "coherence",
+     "points": 1,
+     "evidence": [
+      "after-src",
+      "after-wide-filtered",
+      "after-narrow-filtered",
+      "after-narrow"
+     ],
+     "reason": "The open Markdown panel keeps bottom-card corner radii although notes follow it, leaving a rounded dark slab mid-card; the narrow count wraps to three lines beside the button. At 320px the page overflows horizontally (scrollWidth 349, own Chrome render) and text and controls are clipped."
+    }
+   ],
+   "findings": [
+    {
+     "severity": "major",
+     "location": "after.html .lead grid (line ~64), .tabs/.tab nowrap; max-width:860px block",
+     "problem": "At 320px the document is 349px wide: the grid column is forced to the min-content width of the non-wrapping tab row, so headline column, paragraph, tabs and export button run off screen. Still overflows at 340px; fits at 360px.",
+     "criteria": [
+      "coherence",
+      "hierarchy"
+     ],
+     "user_impact": "On small phones or at 400% zoom, body text is cut off and the page scrolls sideways; the sample looks broken.",
+     "repair_check": "document.documentElement.scrollWidth equals the viewport width at 320 and 340px, default and with Markdown open (e.g. minmax(0,1fr) on the single column plus wrapping or scrollable tabs)."
+    },
+    {
+     "severity": "major",
+     "location": "after.html #md placed before ul#notes (line ~118); export handler",
+     "problem": "Show as Markdown inserts the export above the notes and keeps both, so the same content appears twice, the dark block dominates, and the notes are pushed down about 365px (more than a screen height on 390px).",
+     "criteria": [
+      "hierarchy",
+      "coherence"
+     ],
+     "user_impact": "The visitor loses sight of the notes and the effect of a tag filter on them; the card nearly doubles in height.",
+     "repair_check": "Markdown replaces the note list (a Notes/Markdown view switch) or sits in a bounded area, so the card height stays roughly constant and filtering remains visible at 390x844."
+    },
+    {
+     "severity": "major",
+     "location": "after.html dl.does and section#trial; compare before.html .cards and .price",
+     "problem": "The lower page is the reference structure restyled: the same three feature headings in the same order, converted from cards to ruled rows, then the same trial and price block. The rows restate the subhead and what the sample already shows.",
+     "criteria": [
+      "identity",
+      "direction"
+     ],
+     "user_impact": "Matches the listed failure \"repeats the reference structure with new colors\" for most of the page and adds reading with no new information.",
+     "repair_check": "The three-item feature list is removed or folded into annotations on the sample itself, so no section maps one to one onto a reference card."
+    },
+    {
+     "severity": "minor",
+     "location": "after.html pre rule (border-radius: 0 0 13px 13px), line ~88",
+     "problem": "The Markdown block has rounded bottom corners while note rows follow inside the same card.",
+     "criteria": [
+      "coherence"
+     ],
+     "user_impact": "Looks like a rendering error: a detached dark slab in the middle of the card.",
+     "repair_check": "pre has square corners whenever content follows it; corners are rounded only if it is the last visible child."
+    },
+    {
+     "severity": "minor",
+     "location": "after.html .book-bar .count at 390px and below",
+     "problem": "The count wraps to two lines by default and three when filtered, breaking the project name (\"2 notes tagged / #print in Harbor / Café\").",
+     "criteria": [
+      "coherence"
+     ],
+     "user_impact": "The status line is hard to scan.",
+     "repair_check": "At 390px the status is at most two lines with the project name unbroken."
+    },
+    {
+     "severity": "minor",
+     "location": "after.html render() list.replaceChildren and .tab[aria-selected] font-weight:650",
+     "problem": "All notes re-run the fade on each filter, including ones that stay, and the weight change resizes tabs and moves the ones beside them.",
+     "criteria": [
+      "interaction"
+     ],
+     "user_impact": "Small flicker and jitter on the main interaction.",
+     "repair_check": "Only newly shown notes animate, and tab x positions and widths are identical before and after selection."
+    },
+    {
+     "severity": "minor",
+     "location": "after.html hero .cta above section.book (narrow order)",
+     "problem": "The only solid button sends the visitor to price before the sample and ends at a trial section with no action.",
+     "criteria": [
+      "hierarchy"
+     ],
+     "user_impact": "Competes with the try-first narrative recorded in direction.json.",
+     "repair_check": "The trial link is kept but styled as secondary to the sample, or placed after it at narrow widths."
+    }
+   ],
+   "contract_hash": "37bb0ec430444c2f54cabd51921890966213b6e1329d7fd813c88cc45c5694bc",
+   "round": 2,
+   "evidence_hash": "a82822bc8dc1e4993dc3c5b3852813ddd85b5f0f46740aa27a5c8a6797575c8e"
+  },
+  {
+   "role": "content",
+   "snapshot_id": "8c588f682ca159d5435ef1c877f04a8f0236ac5247fc5fd9baa079c6a7e96500",
+   "review": "full",
+   "criteria": [
+    {
+     "id": "task_support",
+     "points": 1.5,
+     "evidence": [
+      "trace",
+      "after-src",
+      "after-wide",
+      "after-narrow",
+      "after-narrow-filtered"
+     ],
+     "reason": "At both widths the trace shows #print filtering 3 notes to 2 and Markdown opening, with no errors, 44px smallest control and no animation under reduced motion; source links the CTA to #trial. In Field Guide, #type matches both notes (trace step 'Tab to first tag, Enter'), so that filter visibly changes nothing."
+    },
+    {
+     "id": "completeness",
+     "points": 2,
+     "evidence": [
+      "facts",
+      "after-src",
+      "after-wide",
+      "after-narrow"
+     ],
+     "reason": "Project notes, Tags and Markdown export (dl.does), desktop web app (p.sub), $12 a month, 14-day trial and the fictional disclosure (section#trial, footer) are all present; the trial links and the sample-notes label are kept."
+    },
+    {
+     "id": "accuracy",
+     "points": 1,
+     "evidence": [
+      "facts",
+      "after-src",
+      "trace",
+      "after-wide-filtered"
+     ],
+     "reason": "Platform, features, price and trial length match facts, and no listed unconfirmed item appears. However dl.does says 'The sample shows the text you would get', presenting an invented export layout, including export of only the tag-filtered notes, as the product's real output, which facts do not support."
+    },
+    {
+     "id": "information_order",
+     "points": 2,
+     "evidence": [
+      "after-src",
+      "after-wide",
+      "after-narrow",
+      "trace"
+     ],
+     "reason": "Headline, description and the usable notebook come first and the price appears only in section#trial after the features; at 390x844 the trace puts tags and the Markdown button inside the first view."
+    },
+    {
+     "id": "consistency",
+     "points": 1.5,
+     "evidence": [
+      "after-src",
+      "trace",
+      "after-wide-filtered",
+      "after-narrow-filtered",
+      "after-wide"
+     ],
+     "reason": "Count line, pressed tag, note list and recorded Markdown agree in every screenshot and trace step checked. The Project notes entry's 'see three of them' sits next to 'notes' while two of the three projects show only two notes."
+    }
+   ],
+   "findings": [
+    {
+     "severity": "major",
+     "location": "examples/demos/design/after.html, dl.does, 'Markdown export' dd (with pre#md aria-label 'Markdown export of the notes shown')",
+     "problem": "'The sample shows the text you would get.' asserts the real product's export format and, through the sample, export of a tag-filtered subset. product-facts.json confirms only 'Markdown export'.",
+     "criteria": [
+      "accuracy"
+     ],
+     "user_impact": "A designer may choose the trial expecting this exact file layout and filtered export, neither of which is confirmed.",
+     "repair_check": "The page no longer says the sample shows the text the user would get; the preview is labeled as an illustration of Markdown, and no sentence claims a specific export format or filtered export for the product."
+    },
+    {
+     "severity": "minor",
+     "location": "examples/demos/design/after.html, dl.does, 'Project notes' dd",
+     "problem": "'Switch projects in the sample to see three of them' reads as three notes; 'them' has no clear antecedent and Field Guide and Studio site hold two notes each.",
+     "criteria": [
+      "consistency"
+     ],
+     "user_impact": "A visitor switching projects may think notes are missing.",
+     "repair_check": "The sentence names what there are three of, for example 'The sample has three projects.'"
+    },
+    {
+     "severity": "minor",
+     "location": "examples/demos/design/after.html, script, projects['Field Guide']",
+     "problem": "Both Field Guide notes carry #type, so pressing it leaves the list unchanged (only the count text changes).",
+     "criteria": [
+      "task_support"
+     ],
+     "user_impact": "A visitor trying the filter there, including by keyboard, sees no effect.",
+     "repair_check": "Every tag button in every sample project hides at least one note when pressed."
+    }
+   ],
+   "contract_hash": "37bb0ec430444c2f54cabd51921890966213b6e1329d7fd813c88cc45c5694bc",
+   "round": 2,
+   "evidence_hash": "a82822bc8dc1e4993dc3c5b3852813ddd85b5f0f46740aa27a5c8a6797575c8e"
+  },
+  {
+   "role": "language",
+   "snapshot_id": "8c588f682ca159d5435ef1c877f04a8f0236ac5247fc5fd9baa079c6a7e96500",
+   "review": "full",
+   "criteria": [
+    {
+     "id": "clarity",
+     "points": 1.5,
+     "evidence": [
+      "after-src",
+      "after-wide",
+      "after-narrow"
+     ],
+     "reason": "The headline and subhead state the offer in plain words at both widths. The 'Project notes' row ends 'see three of them', where 'them' reads as notes (the nearest plural) although Field Guide and Studio site show only two."
+    },
+    {
+     "id": "voice",
+     "points": 1.5,
+     "evidence": [
+      "after-src",
+      "after-wide",
+      "before-src"
+     ],
+     "reason": "Page copy is plain and free of hype. The Field Guide sample 'Old-style figures in tables, lining figures in captions' reverses usual typographic practice for tables, which the designer audience is likely to notice."
+    },
+    {
+     "id": "specificity",
+     "points": 1.5,
+     "evidence": [
+      "after-src",
+      "after-wide",
+      "after-narrow"
+     ],
+     "reason": "Sample notes name concrete things (A1/A3, uncoated kraft, a drawdown). The three glossary rows largely restate the headline and subhead ('Every project keeps its own notes' then 'Each project holds its own notes')."
+    },
+    {
+     "id": "action_labels",
+     "points": 1.5,
+     "evidence": [
+      "after-src",
+      "after-wide-filtered",
+      "after-narrow-filtered",
+      "trace"
+     ],
+     "reason": "'Trial details', 'Explore the 14-day trial' and 'Show/Hide Markdown' match their behaviour. The tag chips show only '#print' etc., and the visible instruction 'Pick a project, then a tag' says neither that this filters nor that pressing again clears it."
+    },
+    {
+     "id": "fidelity",
+     "points": 1,
+     "evidence": [
+      "after-src",
+      "before-src",
+      "facts",
+      "after-wide-filtered",
+      "trace"
+     ],
+     "reason": "Price, trial, platform, audience and disclosure match product-facts.json. 'The sample shows the text you would get' asserts an export format and a tag-filtered export that the facts (only 'Markdown export') do not support and the reference did not claim."
+    }
+   ],
+   "findings": [
+    {
+     "severity": "major",
+     "location": "after.html, dl.does 'Markdown export' row (\"The sample shows the text you would get.\") and the #md sample output",
+     "problem": "Presents the invented Markdown layout ('# Project · #tag', '##' titles, hashtag lines, export of a tag-filtered subset) as the product's real export; the sample label only says the notes are made up, and product-facts.json confirms only 'Markdown export'.",
+     "criteria": [
+      "fidelity"
+     ],
+     "user_impact": "A designer may expect this exact file format and filtered export, neither of which is confirmed.",
+     "repair_check": "The sentence about 'the text you would get' is removed or says the output is an illustrative mock of the format, and no copy implies filtered export as a product behaviour."
+    },
+    {
+     "severity": "minor",
+     "location": "after.html, dl.does 'Project notes' row: \"Switch projects in the sample to see three of them.\"",
+     "problem": "'them' is ambiguous between projects and notes, and two of the projects hold only two notes.",
+     "criteria": [
+      "clarity"
+     ],
+     "user_impact": "Reader has to reread and may expect three notes per project.",
+     "repair_check": "The sentence names what there are three of, e.g. 'The sample has three projects; switch between them.'"
+    },
+    {
+     "severity": "minor",
+     "location": "after.html script, Field Guide 'Type study' note body",
+     "problem": "'Old-style figures in tables, lining figures in captions' is the reverse of the usual convention (lining tabular figures in tables).",
+     "criteria": [
+      "voice"
+     ],
+     "user_impact": "Designers may read the sample as written by someone who does not know type, lowering trust.",
+     "repair_check": "The note states a choice a type designer would accept, e.g. 'Lining tabular figures in tables, old-style figures in captions.'"
+    },
+    {
+     "severity": "minor",
+     "location": "after.html, dl.does rows under the notebook",
+     "problem": "The rows mostly repeat the headline and subhead with no new concrete information.",
+     "criteria": [
+      "specificity"
+     ],
+     "user_impact": "The visitor rereads the same three claims before reaching the price.",
+     "repair_check": "Each row adds something not already said in the hero using only confirmed facts, or the redundant sentences are cut."
+    },
+    {
+     "severity": "minor",
+     "location": "after.html, p.sample and div.tags",
+     "problem": "No visible wording says the tag chips filter the notes or that pressing an active tag shows all notes again.",
+     "criteria": [
+      "action_labels"
+     ],
+     "user_impact": "A visitor may not know how to get back to all notes.",
+     "repair_check": "Visible text or control labels state that a tag filters and how to clear it."
+    }
+   ],
+   "contract_hash": "37bb0ec430444c2f54cabd51921890966213b6e1329d7fd813c88cc45c5694bc",
+   "round": 2,
+   "evidence_hash": "a82822bc8dc1e4993dc3c5b3852813ddd85b5f0f46740aa27a5c8a6797575c8e"
+  },
+  {
+   "role": "visual_qa",
+   "snapshot_id": "8c588f682ca159d5435ef1c877f04a8f0236ac5247fc5fd9baa079c6a7e96500",
+   "review": "full",
+   "criteria": [
+    {
+     "id": "layout",
+     "points": 1.5,
+     "evidence": [
+      "after-wide",
+      "after-wide-filtered",
+      "after-narrow",
+      "after-narrow-filtered",
+      "after-src"
+     ],
+     "reason": "No clipping or horizontal overflow in the four supplied renders, but in both filtered renders the Markdown block ends in rounded bottom corners mid-card, with the notes continuing below it (after.html `pre` rule), and at 390 the note count is squeezed into three lines beside the button."
+    },
+    {
+     "id": "adaptation",
+     "points": 1,
+     "evidence": [
+      "after-narrow",
+      "after-narrow-filtered",
+      "after-src",
+      "trace"
+     ],
+     "reason": "The 390 px render is usable, but my own render of the source at 320 px gives a document 349 px wide: the lead column, headline, paragraph and notebook run past the 24 px margin and the page scrolls sideways. The trace and screenshots test only 390 and 1440."
+    },
+    {
+     "id": "accessibility",
+     "points": 1,
+     "evidence": [
+      "trace",
+      "after-src",
+      "after-narrow"
+     ],
+     "reason": "Keyboard order, visible 2 px focus, 44 px controls, text contrast (lowest computed 5.47:1) and reduced motion held in the trace and my render, but the page fails reflow at 320 CSS px and the three role=tab buttons control no tabpanel (no aria-controls, zero tabpanel elements)."
+    },
+    {
+     "id": "states",
+     "points": 2,
+     "evidence": [
+      "trace",
+      "after-wide",
+      "after-wide-filtered",
+      "after-narrow",
+      "after-narrow-filtered"
+     ],
+     "reason": "Default, #print filtered, Markdown-open, release, ArrowRight and keyboard tag states show matching counts, notes, pressed state and Markdown text at both widths in the trace, and the screenshots agree."
+    },
+    {
+     "id": "delivery_integrity",
+     "points": 2,
+     "evidence": [
+      "trace",
+      "after-src",
+      "after-wide",
+      "after-wide-filtered",
+      "after-narrow",
+      "after-narrow-filtered",
+      "detector-after"
+     ],
+     "reason": "Re-rendering the delivered after.html reproduced the supplied page heights (1340, 1588, 1835, 2081 px) and states with no console or page errors, matching the trace's empty error lists."
+    }
+   ],
+   "findings": [
+    {
+     "severity": "major",
+     "location": "after.html @media (max-width: 860px) `.lead, .trial { grid-template-columns: 1fr }` with nowrap `.tab` in `.tabs`",
+     "problem": "At a 320 px viewport the document is 349 px wide. The `1fr` track takes the min-content width of the non-wrapping tab row, so the hero column and notebook overflow while the header and lower sections stay at the page width.",
+     "criteria": [
+      "adaptation",
+      "accessibility"
+     ],
+     "user_impact": "Users on small phones or at 400% zoom get sideways scrolling and misaligned right edges; fails WCAG 1.4.10 Reflow.",
+     "repair_check": "At 320 px, default and filtered with Markdown open, documentElement.scrollWidth equals clientWidth and .book's right edge matches the header's right edge (for example minmax(0,1fr) plus wrapping or shrinking tabs)."
+    },
+    {
+     "severity": "minor",
+     "location": "after.html `pre { border-radius: 0 0 13px 13px }`; visible in after-wide-filtered.jpg and after-narrow-filtered.jpg",
+     "problem": "The Markdown panel sits above the note list but has rounded bottom corners, as if it closed the card.",
+     "criteria": [
+      "layout"
+     ],
+     "user_impact": "The open state looks broken: white notches cut into the dark block in the middle of the notebook.",
+     "repair_check": "With Markdown open and notes below, the pre has square bottom corners; rounding applies only when it is the last visible child."
+    },
+    {
+     "severity": "minor",
+     "location": "after.html .book-bar / .count; after-narrow-filtered.jpg",
+     "problem": "On the phone the count wraps to three short lines ('2 notes tagged / #print in Harbor / Café') beside the Markdown button.",
+     "criteria": [
+      "layout"
+     ],
+     "user_impact": "The filter result, the main feedback of the demo, is cramped and hard to scan.",
+     "repair_check": "At 390 px and 320 px the count takes at most two lines, for example by stacking it above the button or shortening it."
+    },
+    {
+     "severity": "minor",
+     "location": "after.html .tabs (role=tablist) and script creating role=tab buttons",
+     "problem": "Tabs have no aria-controls and there is no role=tabpanel; Home and End keys are also not handled.",
+     "criteria": [
+      "accessibility"
+     ],
+     "user_impact": "Screen reader users are told these are tabs but get no associated panel to move to.",
+     "repair_check": "Each tab has aria-controls pointing to an element with role=tabpanel and aria-labelledby the selected tab, and Home/End select the first/last tab; or the tab roles are replaced by pressed buttons."
+    }
+   ],
+   "contract_hash": "37bb0ec430444c2f54cabd51921890966213b6e1329d7fd813c88cc45c5694bc",
+   "round": 2,
+   "evidence_hash": "a82822bc8dc1e4993dc3c5b3852813ddd85b5f0f46740aa27a5c8a6797575c8e"
+  }
+ ],
+ "checks": [
+  {
+   "id": "render_coverage",
+   "status": "pass",
+   "evidence": [
+    "after-wide",
+    "after-wide-filtered",
+    "after-narrow",
+    "after-narrow-filtered"
+   ]
+  },
+  {
+   "id": "primary_interaction",
+   "status": "pass",
+   "evidence": [
+    "trace"
+   ]
+  },
+  {
+   "id": "facts_fidelity",
+   "status": "pass",
+   "evidence": [
+    "after-src",
+    "facts"
+   ]
+  },
+  {
+   "id": "detector",
+   "status": "pass",
+   "evidence": [
+    "detector-after"
+   ]
+  }
+ ],
+ "coverage": [
+  {
+   "id": "page-wide",
+   "evidence": [
+    "after-wide",
+    "after-wide-filtered"
+   ]
+  },
+  {
+   "id": "page-narrow",
+   "evidence": [
+    "after-narrow",
+    "after-narrow-filtered"
+   ]
+  },
+  {
+   "id": "interaction",
+   "evidence": [
+    "trace"
+   ]
+  },
+  {
+   "id": "copy",
+   "evidence": [
+    "after-src"
+   ]
+  },
+  {
+   "id": "direction",
+   "evidence": [
+    "after-wide",
+    "after-narrow",
+    "direction"
+   ]
+  }
+ ],
+ "elapsed_seconds": null,
+ "cost": null
+}

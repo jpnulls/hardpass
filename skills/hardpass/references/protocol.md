@@ -57,7 +57,7 @@ Hash relevant artifact inputs and evidence; exclude mutable reports and state. F
 
 ### Bound reviews
 
-For a new delegated review, use the example contract with `"bind_reviews": true` and Hardpass 3.0.0 or newer on the controller (JP Proofcraft 2.2.0 introduced the field). Older verifiers do not enforce this field. Leaving it out preserves the existing report format. Do not add bindings to an old verdict after the fact.
+For a new delegated review, use the example contract with `"bind_reviews": true` and a controller at JP Proofcraft 2.2.0, Hardpass 3.0.0, or newer. Verifiers before JP Proofcraft 2.2.0 do not enforce this field. Leaving it out preserves the existing report format. Do not add bindings to an old verdict after the fact.
 
 After freezing the snapshot and creating the report, prepare one assignment per role. Save a JSON object mapping evidence IDs to their records in `evidence-1.json` and use the identical object for the report’s `evidence`. For example, `{"mobile":{"path":".hardpass/run/evidence/mobile.png","kind":"screenshot"}}` describes a single entry. Include every other source, check receipt and evidence record you intend to cite. Freeze this map before dispatch. The paths below refer to the same files as the preceding example.
 
@@ -157,10 +157,10 @@ A passing receipt shows that a command passed. It does not show that the command
 "sensitivity_checks": {"parser_behavior": ["parser.py"]}
 ```
 
-The field is optional and needs schema 3. Each key names a `command_checks` entry; its value lists the inputs under test, which must be some but not all of that command's declared inputs. Every other input, the test code included, has to be identical in both attempts. For each listed check the report carries a second reference, `red_receipt`, beside `command_receipt`. Capture it with the same `run-check` command and a different `--out` path while the declared inputs hold a known-bad state:
+The field is optional and needs schema 3. Each key names a `command_checks` entry; its value lists the inputs under test, which must be some but not all of the files in that command's `inputs`. Every other input, the test code included, has to be identical in both attempts. For each listed check the report carries a second reference, `red_receipt`, beside `command_receipt`. Capture it with the same `run-check` command and a different `--out` path while the declared inputs hold a known-bad state:
 
-- **Repair:** run the check against the unrepaired files first. This is the receipt a test-first repair produces anyway.
-- **New work:** copy the candidate into an isolated fixture, break one material requirement, capture there with the same contract, and copy the receipt and logs back. Never break the candidate in place.
+- **Repair:** reproduce the defect, freeze the contract once the file under test is known, then run the check against the unrepaired files before repairing. This is the receipt a test-first repair produces anyway. Every declared input must exist in both states; when the repair creates the file under test, start from a stub that the check rejects.
+- **New work:** copy the candidate into an isolated fixture, break one material requirement, capture there with the same contract and the same `--out` path, and copy the receipt and both logs back to that path in the project. Never break the candidate in place.
 
 Add the red receipt to the evidence map as `test` or `trace` and snapshot it with both logs. The gate accepts it only when it carries the same run, check and frozen command specification as the passing receipt, ended as `failed` by exit code, and recorded differing bytes in at least one input under test and in no other declared input. A timeout, launch error, input mutation, passing attempt, a failure on the candidate's own inputs, or a changed test file blocks acceptance. The result adds `sensitivity: {check: {failed_on_differing_inputs, differing_inputs}}`, and a `red_receipt` on an unlisted check produces a warning.
 

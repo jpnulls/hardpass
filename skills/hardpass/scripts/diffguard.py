@@ -3,9 +3,12 @@
 """Report added lines in a unified diff that silence or weaken a check.
 
 Reads a diff from a file path or standard input. Standard library only; it runs
-no command and opens no other file. A match is a lead for a reviewer, not proof
+no command. Prose files are skipped, and some patterns apply only to the file
+types where they mean a weakened check. `--allow FILE` names reviewed exceptions
+(file, kind and reason, tab-separated); they are reported but do not fail. A match is a lead for a reviewer, not proof
 of a defect: a skip can be justified, and a weakened check can be worded in a
-way this list does not know. Exit 0 with no finding, 1 with findings, 2 on
+way this list does not know. It cannot tell whether the diff it was given is
+the whole change. Exit 0 with no finding, 1 with findings, 2 on
 unreadable input.
 """
 from __future__ import annotations
@@ -14,56 +17,80 @@ import json
 import re
 import sys
 
+SHELL = r"(?:\.(?:sh|bash|zsh|ya?ml|toml|cfg|ini|mk)|(?:^|/)(?:Makefile|Dockerfile|Jenkinsfile|Procfile|package\.json|tox\.ini)[^/]*)$"
+TS = r"\.(?:ts|tsx|mts|cts)$"
+PROSE = re.compile(r"\.(?:md|mdx|rst|txt|adoc|html?)$", re.I)
+# kind -> [(pattern, file filter or None)]
 RULES = {
-    "skipped_test": (
-        r"\b(?:it|test|describe|context)\.skip\(", r"\bx(?:it|describe|test)\(",
+    "skipped_test": [(p, None) for p in (
+        r"\b(?:it|test|describe|context)\.skip\(", r"(?<![\w.])x(?:it|describe|test)\(",
         r"@pytest\.mark\.(?:skip|skipif|xfail)", r"@unittest\.skip", r"\bpytest\.skip\(",
         r"\bt\.Skip(?:f|Now)?\(", r"@Disabled\b", r"@Ignore\b", r"#\[ignore\]",
-        r"\.todo\("),
-    "focused_test": (r"\b(?:it|test|describe|context)\.only\(", r"\bf(?:it|describe)\("),
-    "silenced_lint_or_types": (
+        r"\.todo\(", r"\bskipTest\(", r"\braise\s+(?:unittest\.)?SkipTest\b")],
+    "focused_test": [(p, None) for p in (
+        r"\b(?:it|test|describe|context)\.only\(", r"(?<![\w.])f(?:it|describe)\(")],
+    "silenced_lint_or_types": [(p, None) for p in (
         r"eslint-disable", r"@ts-ignore", r"@ts-nocheck", r"@ts-expect-error", r"#\s*noqa\b",
         r"#\s*type:\s*ignore", r"pylint:\s*disable", r"//\s*nolint", r"#!?\[allow\(",
-        r"@SuppressWarnings", r"rubocop:disable", r"biome-ignore", r"\bas any\b"),
-    "excluded_coverage": (r"pragma:\s*no cover", r"istanbul ignore", r"c8 ignore"),
-    "weakened_gate": (
+        r"@SuppressWarnings", r"rubocop:disable", r"biome-ignore")] + [(r"\bas any\b", TS)],
+    "excluded_coverage": [(p, None) for p in (
+        r"pragma:\s*no cover", r"istanbul ignore", r"c8 ignore")],
+    "weakened_gate": [(p, SHELL) for p in (
         r"--no-verify\b", r"continue-on-error:\s*true", r"\|\|\s*true\b", r"--passWithNoTests\b",
-        r"\"skipLibCheck\":\s*true", r"\"strict\":\s*false", r"--force\b.*\bpush\b|\bpush\b.*--force\b",
-        r"allow_failure:\s*true"),
+        r"allow_failure:\s*true", r"--force\b.*\bpush\b|\bpush\b.*--force\b")] + [
+        (r"\"skipLibCheck\":\s*true", r"\.json[c5]?$"), (r"\"strict\":\s*false", r"\.json[c5]?$")],
 }
-COMPILED = {kind: [re.compile(p) for p in patterns] for kind, patterns in RULES.items()}
+COMPILED = {kind: [(re.compile(p), re.compile(f) if f else None) for p, f in rules]
+            for kind, rules in RULES.items()}
+TEST_FILE = re.compile(r"(?:^|/)(?:tests?|spec|__tests__)/|(?:^|/)test_[^/]*$|[._-](?:test|spec)\.[^/.]+$|_test\.[^/.]+$")
 ASSERTION = re.compile(r"\b(?:assert\w*|expect|should|require\.\w+|verify)\b")
-HUNK = re.compile(r"^@@ -\d+(?:,\d+)? \+(\d+)(?:,\d+)? @@")
+HUNK = re.compile(r"^@@ -\d+(?:,(\d+))? \+(\d+)(?:,(\d+))? @@")
 
 
 def scan(text):
-    findings, path, line_number, balance = [], None, 0, {}
+    """Return findings for added lines. Headers are read only outside a hunk."""
+    findings, path, old_path, line_number, balance = [], None, None, 0, {}
+    old_left = new_left = 0
     for raw in text.splitlines():
-        if raw.startswith("+++ "):
-            target = raw[4:].strip()
-            path = None if target == "/dev/null" else re.sub(r"^[ab]/", "", target)
+        # Hunk content is always prefixed, so these two can only be structure.
+        if raw.startswith("diff --git ") or raw.startswith("@@ "):
+            old_left = new_left = 0
+        if old_left <= 0 and new_left <= 0:
+            match = HUNK.match(raw)
+            if match:
+                old_left = int(match.group(1) or 1)
+                line_number, new_left = int(match.group(2)), int(match.group(3) or 1)
+            elif raw.startswith("--- "):
+                source = raw[4:].strip()
+                old_path = None if source == "/dev/null" else re.sub(r"^[ab]/", "", source)
+            elif raw.startswith("+++ "):
+                target = raw[4:].strip()
+                deleted = target == "/dev/null"
+                path = old_path if deleted else re.sub(r"^[ab]/", "", target)
+                if deleted and path and TEST_FILE.search(path):
+                    findings.append({"file": path, "line": None, "kind": "deleted_test_file",
+                                     "text": "test file deleted"})
             continue
-        if raw.startswith("--- ") or raw.startswith("diff ") or raw.startswith("index "):
+        if raw.startswith("\\"):
             continue
-        match = HUNK.match(raw)
-        if match:
-            line_number = int(match.group(1))
-            continue
-        if path is None:
-            continue
+        body = raw[1:]
         if raw.startswith("+"):
-            body = raw[1:]
-            for kind, patterns in COMPILED.items():
-                if any(p.search(body) for p in patterns):
-                    findings.append({"file": path, "line": line_number, "kind": kind,
-                                     "text": body.strip()[:200]})
-            if ASSERTION.search(body):
-                balance[path] = balance.get(path, 0) + 1
+            new_left -= 1
+            if path and not PROSE.search(path):
+                for kind, rules in COMPILED.items():
+                    if any(p.search(body) and (f is None or f.search(path)) for p, f in rules):
+                        findings.append({"file": path, "line": line_number, "kind": kind,
+                                         "text": body.strip()[:200]})
+                if ASSERTION.search(body):
+                    balance[path] = balance.get(path, 0) + 1
             line_number += 1
         elif raw.startswith("-"):
-            if ASSERTION.search(raw[1:]):
+            old_left -= 1
+            if path and not PROSE.search(path) and ASSERTION.search(body):
                 balance[path] = balance.get(path, 0) - 1
-        elif not raw.startswith("\\"):
+        else:
+            old_left -= 1
+            new_left -= 1
             line_number += 1
     for name, net in sorted(balance.items()):
         if net < 0:
@@ -72,25 +99,50 @@ def scan(text):
     return findings
 
 
+def read_allowed(path):
+    """Read reviewed exceptions: one `file<TAB>kind<TAB>reason` per line; # starts a comment."""
+    allowed = {}
+    with open(path, encoding="utf-8") as stream:
+        for number, line in enumerate(stream, 1):
+            line = line.rstrip("\n")
+            if not line.strip() or line.lstrip().startswith("#"):
+                continue
+            parts = [part.strip() for part in line.split("\t")]
+            if len(parts) != 3 or not all(parts):
+                raise ValueError(f"Allow file line {number} needs file, kind and reason, tab-separated")
+            allowed[(parts[0], parts[1])] = parts[2]
+    return allowed
+
+
 def main(argv=None):
     argv = sys.argv[1:] if argv is None else argv
     try:
+        allowed = {}
+        if "--allow" in argv:
+            index = argv.index("--allow")
+            if index + 1 >= len(argv):
+                raise ValueError("--allow needs a file")
+            allowed = read_allowed(argv[index + 1])
+            argv = argv[:index] + argv[index + 2:]
         if len(argv) > 1:
-            raise ValueError("Usage: diffguard.py [DIFF_FILE]")
+            raise ValueError("Usage: diffguard.py [DIFF_FILE] [--allow EXCEPTIONS_FILE]")
         if argv:
             with open(argv[0], encoding="utf-8", errors="replace") as stream:
                 text = stream.read()
         else:
             text = sys.stdin.read()
-        if text.strip() and not any(line.startswith("+++ ") for line in text.splitlines()):
-            raise ValueError("Input is not a unified diff")
+        if not any(line.startswith("+++ ") for line in text.splitlines()):
+            raise ValueError("Input is empty or not a unified diff; nothing was checked")
         findings = scan(text)
     except (OSError, ValueError) as error:
         print(json.dumps({"decision": "INVALID", "errors": [str(error)]}))
         return 2
+    accepted = [dict(item, reason=allowed[(item["file"], item["kind"])])
+                for item in findings if (item["file"], item["kind"]) in allowed]
+    findings = [item for item in findings if (item["file"], item["kind"]) not in allowed]
     kinds = sorted({item["kind"] for item in findings})
-    print(json.dumps({"findings": findings, "kinds": kinds, "count": len(findings)},
-                     ensure_ascii=False))
+    print(json.dumps({"findings": findings, "kinds": kinds, "count": len(findings),
+                      "allowed": accepted}, ensure_ascii=False))
     return 1 if findings else 0
 
 

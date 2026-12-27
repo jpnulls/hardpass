@@ -1,6 +1,6 @@
 # Recursive improvement
 
-Read this only when the user asks to maintain or improve the skill, or when the host has standing authorization for that work. Ordinary tasks record at most one lesson and continue. The loop improves three things under one rule: the work, the skill, and this procedure.
+Ordinary runs use only section 1: when a run ends in one of the listed outcomes, record one lesson and continue. Read the rest only when the user asks to maintain or improve the skill, or when the host has standing authorization for that work. The loop improves three things under one rule: the work, the skill, and this procedure.
 
 | Level | What changes | Who judges the change |
 | --- | --- | --- |
@@ -12,7 +12,7 @@ The third row makes the process recursive. It has no exemption: a change to how 
 
 ## 1. Record a lesson when a run exposes one
 
-Append one JSON line to `.hardpass/lessons.jsonl` only for these outcomes:
+Append one JSON line to `.hardpass/lessons.jsonl` when a run ends in one of these outcomes, and skip the step when none occurred. The only other lines in the file are the `rejected_edit` records that section 3 writes.
 
 | `kind` | Record when |
 | --- | --- |
@@ -22,7 +22,7 @@ Append one JSON line to `.hardpass/lessons.jsonl` only for these outcomes:
 | `user_correction` | The user had to restate a requirement the brief already contained. |
 | `stall` | The run ended STALLED or changed strategy without closing a finding. |
 
-Each line holds `date`, `run_id`, `skill_version`, `kind`, a one-sentence `observation`, the `evidence` path, the instruction that led there as `cause` (a file and section, or `unknown`), and the smallest `counterexample` that reproduces it. Record what was observed. Leave out credentials, private content and facts that belong to one task only. A lesson is a report, not a rule; it changes nothing by itself.
+Each line holds `date`, `run_id`, `skill_version`, `kind`, a one-sentence `observation`, the `evidence` path, the skill instruction that led to the outcome as `cause` (its file and section, or `unknown` when no instruction can be identified), and the smallest `counterexample` that reproduces it. Record what was observed. Leave out credentials, private content and facts that belong to one task only. A lesson is a report, not a rule; it changes nothing by itself.
 
 ## 2. Decide whether to act
 
@@ -30,11 +30,11 @@ Propose a change when one cause appears in two independent runs, or once when an
 
 ## 3. One improvement cycle
 
-1. **Freeze the judge.** Snapshot the current controller, rubric, verifier and evaluation catalog. Every decision in this cycle uses that snapshot.
+1. **Freeze the judge and the held-out set.** Snapshot the current controller, rubric, verifier and evaluation catalog. Record in the same snapshot which cases will measure regression: the full verifier suite, and every catalog scenario whose `profile` field matches a task profile the lesson touches, never fewer than three scenarios. Run that set on the frozen version and keep the results as the baseline. Every decision in this cycle uses that snapshot, and the set does not change after the edit is written.
 2. **Reproduce first.** Turn the lesson into a case that fails today: a verifier test for record logic, or a catalog scenario for agent behavior, run by a fresh worker that cannot see the expectation. If the current skill passes it, the lesson is not reproduced. Record that and stop.
 3. **Make one bounded edit.** Change the smallest text or code that addresses the cause. Prefer tightening or deleting to adding. State the predicted effect before measuring.
-4. **Measure against cases the edit never saw.** The new case must pass. The remaining catalog scenarios chosen for this cycle and the full verifier suite must not regress. Record instruction size and the files read at startup, so an improvement that slows every run is visible.
-5. **Accept or reject on the measurement.** Keep the edit only when the failing case now passes and nothing held out got worse. Otherwise revert it and append a `rejected_edit` line with the reason, so the same idea is not tried again unexamined.
+4. **Measure against cases the edit never saw.** The new case must pass. The held-out set recorded in step 1 must not regress. Record instruction size and the files read at startup, so an improvement that slows every run is visible.
+5. **Accept or reject on the measurement.** Keep the edit only when the failing case now passes and nothing held out got worse. Otherwise revert it and append a line with `kind: rejected_edit` to `.hardpass/lessons.jsonl`, naming the lesson, the edit and the measured reason, so the same idea is not tried again unexamined.
 6. **Deliver a proposal.** Hand over the patch, the before and after results and a changelog entry. The owner decides the release. An installed skill never rewrites its own files during a run.
 
 Stop after two rejected edits for the same lesson and report the evidence. A cycle uses the time and cost limits of the request that started it.
@@ -46,6 +46,7 @@ Stop after two rejected edits for the same lesson and report the evidence. A cyc
 - Widen authority to spend, publish, merge, install or edit files outside the proposal.
 - Let the candidate judge itself. The new controller is exercised as the thing under test, never as the referee of its own acceptance.
 - Claim an improvement beyond the measured cases, or count an unrun scenario as evidence.
+- Change this section. The limits here change only when the owner asks for that change directly, never as the outcome of a cycle.
 
 ## Sources and scope
 

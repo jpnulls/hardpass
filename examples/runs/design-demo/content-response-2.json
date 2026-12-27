@@ -1,0 +1,99 @@
+{
+ "role": "content",
+ "snapshot_id": "8c588f682ca159d5435ef1c877f04a8f0236ac5247fc5fd9baa079c6a7e96500",
+ "review": "full",
+ "criteria": [
+  {
+   "id": "task_support",
+   "points": 1.5,
+   "evidence": [
+    "trace",
+    "after-src",
+    "after-wide",
+    "after-narrow",
+    "after-narrow-filtered"
+   ],
+   "reason": "At both widths the trace shows #print filtering 3 notes to 2 and Markdown opening, with no errors, 44px smallest control and no animation under reduced motion; source links the CTA to #trial. In Field Guide, #type matches both notes (trace step 'Tab to first tag, Enter'), so that filter visibly changes nothing."
+  },
+  {
+   "id": "completeness",
+   "points": 2,
+   "evidence": [
+    "facts",
+    "after-src",
+    "after-wide",
+    "after-narrow"
+   ],
+   "reason": "Project notes, Tags and Markdown export (dl.does), desktop web app (p.sub), $12 a month, 14-day trial and the fictional disclosure (section#trial, footer) are all present; the trial links and the sample-notes label are kept."
+  },
+  {
+   "id": "accuracy",
+   "points": 1,
+   "evidence": [
+    "facts",
+    "after-src",
+    "trace",
+    "after-wide-filtered"
+   ],
+   "reason": "Platform, features, price and trial length match facts, and no listed unconfirmed item appears. However dl.does says 'The sample shows the text you would get', presenting an invented export layout, including export of only the tag-filtered notes, as the product's real output, which facts do not support."
+  },
+  {
+   "id": "information_order",
+   "points": 2,
+   "evidence": [
+    "after-src",
+    "after-wide",
+    "after-narrow",
+    "trace"
+   ],
+   "reason": "Headline, description and the usable notebook come first and the price appears only in section#trial after the features; at 390x844 the trace puts tags and the Markdown button inside the first view."
+  },
+  {
+   "id": "consistency",
+   "points": 1.5,
+   "evidence": [
+    "after-src",
+    "trace",
+    "after-wide-filtered",
+    "after-narrow-filtered",
+    "after-wide"
+   ],
+   "reason": "Count line, pressed tag, note list and recorded Markdown agree in every screenshot and trace step checked. The Project notes entry's 'see three of them' sits next to 'notes' while two of the three projects show only two notes."
+  }
+ ],
+ "findings": [
+  {
+   "severity": "major",
+   "location": "examples/demos/design/after.html, dl.does, 'Markdown export' dd (with pre#md aria-label 'Markdown export of the notes shown')",
+   "problem": "'The sample shows the text you would get.' asserts the real product's export format and, through the sample, export of a tag-filtered subset. product-facts.json confirms only 'Markdown export'.",
+   "criteria": [
+    "accuracy"
+   ],
+   "user_impact": "A designer may choose the trial expecting this exact file layout and filtered export, neither of which is confirmed.",
+   "repair_check": "The page no longer says the sample shows the text the user would get; the preview is labeled as an illustration of Markdown, and no sentence claims a specific export format or filtered export for the product."
+  },
+  {
+   "severity": "minor",
+   "location": "examples/demos/design/after.html, dl.does, 'Project notes' dd",
+   "problem": "'Switch projects in the sample to see three of them' reads as three notes; 'them' has no clear antecedent and Field Guide and Studio site hold two notes each.",
+   "criteria": [
+    "consistency"
+   ],
+   "user_impact": "A visitor switching projects may think notes are missing.",
+   "repair_check": "The sentence names what there are three of, for example 'The sample has three projects.'"
+  },
+  {
+   "severity": "minor",
+   "location": "examples/demos/design/after.html, script, projects['Field Guide']",
+   "problem": "Both Field Guide notes carry #type, so pressing it leaves the list unchanged (only the count text changes).",
+   "criteria": [
+    "task_support"
+   ],
+   "user_impact": "A visitor trying the filter there, including by keyboard, sees no effect.",
+   "repair_check": "Every tag button in every sample project hides at least one note when pressed."
+  }
+ ],
+ "contract_hash": "37bb0ec430444c2f54cabd51921890966213b6e1329d7fd813c88cc45c5694bc",
+ "round": 2,
+ "evidence_hash": "a82822bc8dc1e4993dc3c5b3852813ddd85b5f0f46740aa27a5c8a6797575c8e"
+}

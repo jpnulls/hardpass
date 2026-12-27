@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Draftlight — project notes for independent designers</title>
+<style>
+  :root {
+    --paper: #e9eef2; --sheet: #ffffff; --ink: #14181d; --soft: #47525e; --rule: #c9d2da;
+    --mark: #b3122d; --mark-ink: #8f0e24; --focus: #0b57d0;
+    --ease-out: cubic-bezier(.22, 1, .36, 1);
+    --serif: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
+    --sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--paper); color: var(--ink); font: 17px/1.55 var(--sans); -webkit-font-smoothing: antialiased; }
+  a { color: inherit; text-underline-offset: 3px; }
+  :focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; border-radius: 4px; }
+  .page { width: min(1120px, 100% - 48px); margin: 0 auto; }
+  @media (max-width: 360px) { .page { width: calc(100% - 32px); } }
+  header { display: flex; justify-content: space-between; align-items: center; padding: 16px 0 0; }
+  .brand { font: 600 19px/1 var(--serif); letter-spacing: .01em; }
+  header a { display: inline-flex; align-items: center; min-height: 44px; font-size: 15px; color: var(--soft); }
+  .lead { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); grid-template-areas: "say book" "go book"; grid-template-rows: auto 1fr; column-gap: 56px; align-items: start; padding: 72px 0 80px; }
+  .say { grid-area: say; } .go { grid-area: go; } .book { grid-area: book; }
+  h1 { font: 500 clamp(38px, 5.2vw, 62px)/1.04 var(--serif); letter-spacing: -.02em; margin: 0 0 24px; text-wrap: balance; }
+  .lead p.sub { font-size: 19px; color: var(--soft); max-width: 38ch; margin: 0 0 32px; }
+  .cta { display: inline-flex; align-items: center; min-height: 48px; padding: 0 22px; background: var(--ink); color: var(--sheet); border-radius: 8px; font-weight: 600; text-decoration: none; transition: transform .16s var(--ease-out), background-color .16s; }
+  .cta:hover { background: #2a3038; }
+  .cta:active, .tag:active, .tab:active, .export:active { transform: scale(.97); }
+
+  .book { background: var(--sheet); border: 1px solid var(--rule); border-radius: 14px; box-shadow: 0 1px 0 #fff inset, 0 18px 40px -28px rgba(20, 24, 29, .5);  }
+  .book-head { padding: 12px 16px 0; border-bottom: 1px solid var(--rule); }
+  .sample { margin: 0 0 6px; font: 12px/1.3 var(--mono); color: var(--soft); }
+  .tabs { display: flex; gap: 4px; padding: 3px 3px 0; margin: 0 -3px; overflow-x: auto; scrollbar-width: none; }
+  .tab { min-height: 44px; padding: 0 14px; white-space: nowrap; border: 0; border-bottom: 2px solid transparent; border-radius: 6px 6px 0 0; background: transparent; color: var(--soft); font: 500 15px var(--sans); cursor: pointer; transition: transform .16s var(--ease-out), background-color .16s, color .16s, border-color .16s; }
+  .tab:hover { color: var(--ink); background: var(--paper); }
+  .tab[aria-selected="true"] { color: var(--ink); border-bottom-color: var(--ink); }
+  .tags { display: flex; flex-wrap: wrap; gap: 8px; padding: 14px 16px 12px; }
+  .tag { min-height: 44px; padding: 0 14px; border: 1px solid var(--rule); border-radius: 999px; background: transparent; color: var(--ink); font: 14px var(--mono); cursor: pointer; transition: transform .16s var(--ease-out), background-color .16s, border-color .16s, color .16s; }
+  .tag:hover { border-color: var(--ink); }
+  .tag[aria-pressed="true"] { background: var(--mark); border-color: var(--mark); color: #fff; }
+  .notes { list-style: none; margin: 0; padding: 4px 16px 8px; }
+  .note { padding: 14px 0; border-top: 1px solid var(--rule); }
+  .note:first-child, .note[hidden] + .note:not([hidden]):not(.later) { border-top: 0; }
+  .notes.fresh .note { animation: settle .22s var(--ease-out) both; }
+  .note h3 { margin: 0 0 2px; font: 600 17px/1.3 var(--serif); }
+  .note p { margin: 0; color: var(--soft); font-size: 15px; }
+  .note small { display: block; margin-top: 6px; font: 12px var(--mono); color: var(--mark-ink); }
+  .empty { padding: 28px 0; color: var(--soft); font-size: 15px; }
+  @keyframes settle { from { opacity: 0; transform: translateY(4px); } }
+  .book-bar { display: flex; justify-content: space-between; align-items: center; gap: 8px 12px; padding: 10px 16px; border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule); background: var(--paper); }
+  .count { font: 13px var(--mono); color: var(--soft); }
+  .export { min-height: 44px; padding: 0 16px; white-space: nowrap; flex: none; border: 1px solid var(--ink); border-radius: 8px; background: var(--sheet); color: var(--ink); font: 600 15px var(--sans); cursor: pointer; transition: transform .16s var(--ease-out), background-color .16s; }
+  .export:hover { background: var(--paper); }
+  pre { margin: 0; padding: 16px; background: #14181d; color: #e9eef2; font: 13px/1.6 var(--mono); white-space: pre-wrap; overflow-wrap: anywhere; border-radius: 0 0 13px 13px; }
+  .panel[hidden] { display: none; }
+  pre:focus-visible { outline-offset: -4px; outline-color: #9cc2ff; }
+  pre[hidden] { display: none; }
+
+  .trial { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 56px; align-items: start; border-top: 1px solid var(--ink); padding: 56px 0 72px; }
+  .trial h2 { font: 500 clamp(28px, 3.4vw, 40px)/1.1 var(--serif); margin: 0; letter-spacing: -.01em; }
+  .price { font: 500 clamp(28px, 3.4vw, 40px)/1.1 var(--serif); letter-spacing: -.01em; }
+  .trial p { margin: 12px 0 0; color: var(--soft); max-width: 46ch; }
+  footer { border-top: 1px solid var(--rule); padding: 20px 0 36px; color: var(--soft); font-size: 14px; }
+
+  @media (max-width: 860px) {
+    .lead { grid-template-columns: minmax(0, 1fr); grid-template-areas: "say" "book" "go"; grid-template-rows: auto; row-gap: 24px; padding: 24px 0 48px; }
+    .trial { grid-template-columns: minmax(0, 1fr); gap: 16px; padding: 40px 0 56px; }
+    h1 { margin-bottom: 14px; }
+    .lead p.sub { font-size: 17px; margin-bottom: 0; }
+    .tab { padding: 0 9px; font-size: 14px; }
+    .book-bar { flex-direction: column; align-items: stretch; }
+    .export { width: 100%; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+  }
+</style>
+</head>
+<body>
+<div class="page">
+  <header><span class="brand">Draftlight</span><a href="#trial">Trial details</a></header>
+  <main>
+    <section class="lead">
+      <div class="say">
+        <h1>Every project keeps its own notes.</h1>
+        <p class="sub">Draftlight is a desktop web app for independent designers. Write notes inside the project they belong to, find them again by tag, and take them with you as Markdown.</p>
+      </div>
+      <div class="go"><a class="cta" href="#trial">Explore the 14-day trial</a></div>
+      <section class="book" aria-label="Sample notebook">
+        <div class="book-head">
+          <p class="sample">Sample notes and a sample export, made up for this page. Pick a project. Press a tag to filter; press it again to clear.</p>
+          <div class="tabs" role="tablist" aria-label="Sample projects"></div>
+        </div>
+        <div id="panel" role="tabpanel">
+          <div class="tags" role="group" aria-label="Filter this project by tag"></div>
+          <div class="book-bar">
+            <span class="count" id="count" aria-live="polite"></span>
+            <button class="export" id="export" type="button" aria-pressed="false">Show project as Markdown</button>
+          </div>
+          <ul class="notes panel" id="notes"></ul>
+          <pre class="panel" id="md" hidden tabindex="0" aria-label="Sample Markdown export of this project"></pre>
+        </div>
+      </section>
+    </section>
+
+    <section class="trial" id="trial">
+      <h2>Start with a 14-day trial.</h2>
+      <div>
+        <div class="price">$12 a month.</div>
+        <p>This page is a fictional prototype. No signup or payment service is connected.</p>
+      </div>
+    </section>
+  </main>
+  <footer>Draftlight · Fictional design exercise</footer>
+</div>
+<script>
+  const projects = {
+    "Harbor Café": [
+      { title: "Menu board sizes", body: "A1 behind the counter, A3 at the door. Owner wants prices readable from the queue.", tags: ["print", "client"] },
+      { title: "Call with Inês", body: "Keep the gull mark. Drop the script face on the takeaway cups.", tags: ["client"] },
+      { title: "Cup stock", body: "Uncoated kraft prints cleanly in one ink. Ask the printer for a drawdown.", tags: ["print", "materials"] }
+    ],
+    "Field Guide": [
+      { title: "Type study", body: "Lining figures in tables, old-style figures in running text.", tags: ["type"] },
+      { title: "Plate captions", body: "Latin name first, common name second, both on one line.", tags: ["client", "writing"] }
+    ],
+    "Studio site": [
+      { title: "Case study order", body: "Lead with the café. It has the clearest before and after.", tags: ["writing"] },
+      { title: "Image widths", body: "Two sizes only: full column and half column.", tags: ["materials"] }
+    ]
+  };
+  const tabs = document.querySelector(".tabs"), tagBar = document.querySelector(".tags");
+  const list = document.getElementById("notes"), count = document.getElementById("count");
+  const exportBtn = document.getElementById("export"), md = document.getElementById("md");
+  let project = Object.keys(projects)[0], tag = null;
+
+  const shows = n => !tag || n.tags.includes(tag);
+  function markdown() {
+    return "# " + project + "\n\n" +
+      projects[project].map(n => "## " + n.title + "\n\n" + n.body + "\n\n" + n.tags.map(t => "#" + t).join(" ")).join("\n\n") + "\n";
+  }
+  function button(cls, label, onclick) {
+    const b = document.createElement("button");
+    b.className = cls; b.type = "button"; b.textContent = label; b.onclick = onclick; return b;
+  }
+  const names = Object.keys(projects), panel = document.getElementById("panel");
+  names.forEach((name, i) => {
+    const b = button("tab", name, () => open(name));
+    b.role = "tab"; b.id = "tab-" + i; b.dataset.p = name; b.setAttribute("aria-controls", "panel"); tabs.append(b);
+  });
+  function open(name) {
+    project = name; tag = null;
+    tagBar.replaceChildren(...[...new Set(projects[project].flatMap(n => n.tags))].map(t => {
+      const b = button("tag", "#" + t, () => { tag = tag === t ? null : t; render(); });
+      b.dataset.t = t; return b;
+    }));
+    list.replaceChildren(...projects[project].map(n => {
+      const li = document.createElement("li"); li.className = "note";
+      const h = document.createElement("h3"); h.textContent = n.title;
+      const p = document.createElement("p"); p.textContent = n.body;
+      const s = document.createElement("small"); s.textContent = n.tags.map(t => "#" + t).join("  ");
+      li.append(h, p, s); return li;
+    }));
+    list.classList.remove("fresh"); void list.offsetWidth; list.classList.add("fresh");
+    md.textContent = markdown();
+    render();
+  }
+  function render() {
+    tabs.querySelectorAll(".tab").forEach(b => {
+      const on = b.dataset.p === project;
+      b.setAttribute("aria-selected", String(on)); b.tabIndex = on ? 0 : -1;
+      if (on) panel.setAttribute("aria-labelledby", b.id);
+    });
+    tagBar.querySelectorAll(".tag").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.t === tag)));
+    let shown = 0, first = true;
+    [...list.children].forEach((li, i) => {
+      const on = shows(projects[project][i]); li.hidden = !on; shown += on;
+      li.classList.toggle("later", on && !first); if (on) first = false;
+    });
+    const total = projects[project].length;
+    count.textContent = md.hidden
+      ? shown + (shown === 1 ? " note" : " notes") + (tag ? " tagged #" + tag : "") + " in " + project
+      : "All " + total + " notes in " + project + ", as Markdown";
+  }
+  tabs.addEventListener("keydown", e => {
+    const i = names.indexOf(project);
+    const to = { ArrowRight: (i + 1) % names.length, ArrowLeft: (i + names.length - 1) % names.length, Home: 0, End: names.length - 1 }[e.key];
+    if (to === undefined) return;
+    open(names[to]); tabs.querySelector('[aria-selected="true"]').focus(); e.preventDefault();
+  });
+  exportBtn.onclick = () => {
+    const show = md.hidden; md.hidden = !show; list.hidden = show;
+    exportBtn.setAttribute("aria-pressed", String(show));
+    exportBtn.textContent = show ? "Show notes" : "Show project as Markdown";
+    render();
+  };
+  open(project);
+</script>
+</body>
+</html>

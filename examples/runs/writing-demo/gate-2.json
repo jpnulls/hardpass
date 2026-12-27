@@ -1,0 +1,20 @@
+{
+ "decision": "REVISE",
+ "round": 2,
+ "scores": {
+  "design": 8.5,
+  "content": 9.5,
+  "language": 8.5,
+  "visual_qa": 10
+ },
+ "underlying_decision": "REVISE",
+ "can_build_next": true,
+ "threshold": 9,
+ "reasons": [
+  "design below threshold",
+  "language below threshold"
+ ],
+ "snapshot_id": "d7d2555687912b10dd4c02de776fd80dcfa577d55e1aac8077d600647d8ce0e3",
+ "contract_hash": "9c0c2826783613f73a5399288083e643bd14c4b03a33fd20ae01f75fef72b137",
+ "warnings": []
+}

@@ -1,0 +1,362 @@
+{
+  "schema_version": 3,
+  "bind_reviews": true,
+  "run_id": "hardpass-3.0-skill-3.0",
+  "working_language": "en",
+  "task_profile": "documents_and_code",
+  "threshold": 9,
+  "max_rounds": null,
+  "visual_mode": "text",
+  "time_limit_minutes": null,
+  "cost_limit": null,
+  "brief": {
+    "outcome": "Release Hardpass 3.0.0: the renamed skill package with known-bad receipts, a diff guard, a code-quality lens, writing direction, any-language work, one-line improvement and a gated self-improvement procedure.",
+    "audience": "Agents that load the skill, and developers deciding whether to adopt or contribute to it.",
+    "channel": "Agent Skills package in a public GitHub repository",
+    "scope": [
+      "The files listed as deliverables. Historical examples and dated records are out of scope."
+    ],
+    "locale": "en",
+    "caveats": [
+      "No claim of measured benefit beyond the cited replays and tests.",
+      "Evaluation scenarios 9 to 12 have not been run with a model.",
+      "Earlier names stay in dated records."
+    ],
+    "assumptions": [
+      "SKILL.md should not grow materially; new guidance belongs in on-demand references."
+    ]
+  },
+  "success_observations": [
+    "An agent given only the package can run a repair with a known-bad receipt and a one-line improvement without contradictory instructions.",
+    "Every behavior the documents attribute to the verifier or the guard is reproduced by a captured command."
+  ],
+  "failure_examples": [
+    "A document describes a gate behavior the code does not have.",
+    "A new rule quietly contradicts an existing one, or a renamed path leaves a dead reference."
+  ],
+  "deliverables": [
+    "skills/hardpass/SKILL.md",
+    "skills/hardpass/references/code-quality.md",
+    "skills/hardpass/references/self-improvement.md",
+    "skills/hardpass/references/craft.md",
+    "skills/hardpass/references/intake.md",
+    "skills/hardpass/references/engineering.md",
+    "skills/hardpass/references/integrations.md",
+    "skills/hardpass/references/protocol.md",
+    "skills/hardpass/evals/evals.json",
+    "README.md",
+    "CHANGELOG.md",
+    "skills/hardpass/scripts/gate.py",
+    "skills/hardpass/scripts/diffguard.py"
+  ],
+  "required_coverage": [
+    {
+      "id": "skill-md",
+      "deliverable": "skills/hardpass/SKILL.md",
+      "description": "Read skills/hardpass/SKILL.md as delivered.",
+      "evidence_kinds": [
+        "source"
+      ],
+      "review_roles": [
+        "design",
+        "content",
+        "language"
+      ]
+    },
+    {
+      "id": "ref-code-quality",
+      "deliverable": "skills/hardpass/references/code-quality.md",
+      "description": "Read skills/hardpass/references/code-quality.md as delivered.",
+      "evidence_kinds": [
+        "source"
+      ],
+      "review_roles": [
+        "design",
+        "content",
+        "language"
+      ]
+    },
+    {
+      "id": "ref-self-improvement",
+      "deliverable": "skills/hardpass/references/self-improvement.md",
+      "description": "Read skills/hardpass/references/self-improvement.md as delivered.",
+      "evidence_kinds": [
+        "source"
+      ],
+      "review_roles": [
+        "design",
+        "content",
+        "language"
+      ]
+    },
+    {
+      "id": "ref-craft",
+      "deliverable": "skills/hardpass/references/craft.md",
+      "description": "Read skills/hardpass/references/craft.md as delivered.",
+      "evidence_kinds": [
+        "source"
+      ],
+      "review_roles": [
+        "design",
+        "content",
+        "language"
+      ]
+    },
+    {
+      "id": "ref-intake",
+      "deliverable": "skills/hardpass/references/intake.md",
+      "description": "Read skills/hardpass/references/intake.md as delivered.",
+      "evidence_kinds": [
+        "source"
+      ],
+      "review_roles": [
+        "design",
+        "content",
+        "language"
+      ]
+    },
+    {
+      "id": "ref-engineering",
+      "deliverable": "skills/hardpass/references/engineering.md",
+      "description": "Read skills/hardpass/references/engineering.md as delivered.",
+      "evidence_kinds": [
+        "source"
+      ],
+      "review_roles": [
+        "content",
+        "language"
+      ]
+    },
+    {
+      "id": "ref-integrations",
+      "deliverable": "skills/hardpass/references/integrations.md",
+      "description": "Read skills/hardpass/references/integrations.md as delivered.",
+      "evidence_kinds": [
+        "source"
+      ],
+      "review_roles": [
+        "content",
+        "language"
+      ]
+    },
+    {
+      "id": "ref-protocol",
+      "deliverable": "skills/hardpass/references/protocol.md",
+      "description": "Read skills/hardpass/references/protocol.md as delivered.",
+      "evidence_kinds": [
+        "source"
+      ],
+      "review_roles": [
+        "content",
+        "language"
+      ]
+    },
+    {
+      "id": "catalog",
+      "deliverable": "skills/hardpass/evals/evals.json",
+      "description": "Read skills/hardpass/evals/evals.json as delivered.",
+      "evidence_kinds": [
+        "source"
+      ],
+      "review_roles": [
+        "content",
+        "visual_qa"
+      ]
+    },
+    {
+      "id": "readme",
+      "deliverable": "README.md",
+      "description": "Read README.md as delivered.",
+      "evidence_kinds": [
+        "source"
+      ],
+      "review_roles": [
+        "content",
+        "language"
+      ]
+    },
+    {
+      "id": "changelog",
+      "deliverable": "CHANGELOG.md",
+      "description": "Read CHANGELOG.md as delivered.",
+      "evidence_kinds": [
+        "source"
+      ],
+      "review_roles": [
+        "content",
+        "language"
+      ]
+    },
+    {
+      "id": "verifier-behavior",
+      "deliverable": "skills/hardpass/scripts/gate.py",
+      "description": "The verifier suite passes on the candidate, fails on the 2.2.0 verifier, and the weak/strong replay reproduces.",
+      "evidence_kinds": [
+        "test"
+      ],
+      "review_roles": [
+        "content",
+        "visual_qa"
+      ]
+    },
+    {
+      "id": "guard-behavior",
+      "deliverable": "skills/hardpass/scripts/diffguard.py",
+      "description": "The diff guard tests pass and the guard reports nothing on the verifier change.",
+      "evidence_kinds": [
+        "test"
+      ],
+      "review_roles": [
+        "content",
+        "visual_qa"
+      ]
+    }
+  ],
+  "required_checks": [
+    "verifier_suite",
+    "replay",
+    "no_silenced_checks",
+    "links",
+    "discovery"
+  ],
+  "check_evidence_kinds": {
+    "verifier_suite": [
+      "test"
+    ],
+    "replay": [
+      "test"
+    ],
+    "no_silenced_checks": [
+      "test"
+    ],
+    "links": [
+      "inspection"
+    ],
+    "discovery": [
+      "trace"
+    ]
+  },
+  "criteria": {
+    "design": [
+      "structure",
+      "coherence",
+      "proportionality",
+      "mechanism_fit",
+      "self_improvement"
+    ],
+    "content": [
+      "correctness",
+      "completeness",
+      "claim_integrity",
+      "attribution",
+      "compatibility"
+    ],
+    "language": [
+      "clarity",
+      "precision",
+      "naming",
+      "followability",
+      "fidelity"
+    ],
+    "visual_qa": [
+      "tests",
+      "sensitivity",
+      "reproduction",
+      "integrity",
+      "residue"
+    ]
+  },
+  "criterion_observations": {
+    "design": {
+      "structure": "SKILL.md remains one controller; new guidance sits in references that load only when relevant.",
+      "coherence": "No new rule contradicts an existing rule on rounds, contract changes, evidence or authority.",
+      "proportionality": "Small tasks are not burdened: the one-line path and the lenses add no mandatory step.",
+      "mechanism_fit": "Known-bad receipts and the diff guard are opt-in, bounded, and do what a quality gate needs without overreach.",
+      "self_improvement": "The improvement procedure cannot weaken its own judge and ends in a proposal."
+    },
+    "content": {
+      "correctness": "Each statement about verifier or guard behavior matches the code and captured results.",
+      "completeness": "Every item in the 3.0.0 changelog entry exists in the package.",
+      "claim_integrity": "No benefit is claimed beyond measured cases; unrun scenarios and unverified limits are labeled.",
+      "attribution": "Adapted upstream work is credited with a license, and nothing implies bundling or endorsement.",
+      "compatibility": "Contracts without the new fields and older checkpoints behave as documented."
+    },
+    "language": {
+      "clarity": "A reader can act on each new instruction without guessing its meaning.",
+      "precision": "Terms such as known-bad, inputs under test and lead are used consistently and exactly.",
+      "naming": "Hardpass, hardpass and .hardpass are used consistently in active files; earlier names appear only as history.",
+      "followability": "Instructions are positive and ordered so an agent can execute them in sequence.",
+      "fidelity": "Renaming and edits did not change the meaning of existing rules."
+    },
+    "visual_qa": {
+      "tests": "The full verifier suite passes in a captured run on the snapshot.",
+      "sensitivity": "The same suite fails on the previous verifier with only gate.py differing.",
+      "reproduction": "The published replay runs and matches its table.",
+      "integrity": "Relative links resolve and the package is discoverable by the skills CLI under the new name.",
+      "residue": "The verifier change silences no check and leaves no dead or debug code."
+    }
+  },
+  "execution_receipt": "examples/runs/skill-3.0/run-report.md",
+  "command_checks": {
+    "verifier_suite": {
+      "argv": [
+        "python3",
+        "-B",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "skills/hardpass/scripts",
+        "-p",
+        "test_*.py"
+      ],
+      "cwd": ".",
+      "inputs": [
+        "skills/hardpass/scripts/gate.py",
+        "skills/hardpass/scripts/checks.py",
+        "skills/hardpass/scripts/diffguard.py",
+        "skills/hardpass/scripts/test_gate.py",
+        "skills/hardpass/scripts/test_checks.py",
+        "skills/hardpass/scripts/test_command_gate.py",
+        "skills/hardpass/scripts/test_packets.py",
+        "skills/hardpass/scripts/test_sensitivity.py",
+        "skills/hardpass/scripts/test_diffguard.py"
+      ],
+      "timeout_seconds": 180
+    },
+    "replay": {
+      "argv": [
+        "python3",
+        "-B",
+        "examples/check-sensitivity/demo.py"
+      ],
+      "cwd": ".",
+      "inputs": [
+        "examples/check-sensitivity/demo.py",
+        "skills/hardpass/scripts/gate.py",
+        "skills/hardpass/scripts/checks.py",
+        "skills/hardpass/evals/files/parse_delay.py"
+      ],
+      "timeout_seconds": 120
+    },
+    "no_silenced_checks": {
+      "argv": [
+        "python3",
+        "-B",
+        "skills/hardpass/scripts/diffguard.py",
+        "examples/runs/skill-3.0/gate-change.diff"
+      ],
+      "cwd": ".",
+      "inputs": [
+        "examples/runs/skill-3.0/gate-change.diff",
+        "skills/hardpass/scripts/diffguard.py"
+      ],
+      "timeout_seconds": 30
+    }
+  },
+  "sensitivity_checks": {
+    "verifier_suite": [
+      "skills/hardpass/scripts/gate.py"
+    ]
+  }
+}

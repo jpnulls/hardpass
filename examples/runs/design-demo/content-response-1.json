@@ -1,0 +1,118 @@
+{
+  "role": "content",
+  "snapshot_id": "5536b07c8a9f627819748fc96b44f20db165b2dbb6bb0767d8a3dab6504540b3",
+  "review": "full",
+  "criteria": [
+    {
+      "id": "task_support",
+      "points": 1,
+      "evidence": [
+        "after-src",
+        "trace",
+        "after-narrow",
+        "after-wide"
+      ],
+      "reason": "Tag filter, Markdown panel and the #trial anchor work per trace and source, and the offer is clear at wide width. In after-narrow the 'Show as Markdown' button sits at about y=1040-1080 of a 390px-wide page, below a typical phone's first view, and the sample label is hidden there."
+    },
+    {
+      "id": "completeness",
+      "points": 2,
+      "evidence": [
+        "after-src",
+        "facts",
+        "after-wide",
+        "after-narrow"
+      ],
+      "reason": "Project notes, Tags and Markdown export (lines 110-112), desktop web app (line 90), $12 a month, the 14-day trial and the fictional disclosure (lines 119, 123) are all present at both widths."
+    },
+    {
+      "id": "accuracy",
+      "points": 1,
+      "evidence": [
+        "after-src",
+        "facts",
+        "trace"
+      ],
+      "reason": "Platform, price and trial length match the facts, but line 111 says a tag pulls every note with that label 'as the sample above does', while visible() (line 146) filters only the selected project, so the claim is false for the sample and implies an unshown, unconfirmed cross-project retrieval."
+    },
+    {
+      "id": "information_order",
+      "points": 1.5,
+      "evidence": [
+        "after-src",
+        "after-wide",
+        "after-narrow",
+        "direction"
+      ],
+      "reason": "Headline and description come first, but the price line (line 92) precedes the notebook on phone (y about 450 against 500), against direction.json's 'Use it first ... price last'."
+    },
+    {
+      "id": "consistency",
+      "points": 1,
+      "evidence": [
+        "after-src",
+        "trace",
+        "after-narrow",
+        "after-wide-filtered"
+      ],
+      "reason": "Counts and generated Markdown match the visible notes, but the Tags copy disagrees with the project-scoped filter and the 'Sample notes' label shown at wide width is removed at 860px and below (line 74)."
+    }
+  ],
+  "findings": [
+    {
+      "severity": "major",
+      "location": "after.html line 111 (Tags definition) against lines 146 and 175",
+      "problem": "'Label a note once and pull every note with that label, as the sample above does' is not what the sample does: it filters only within the selected project. #client in Harbor Café shows 2 notes and omits 'Plate captions' (#client, Field Guide); #materials omits 'Image widths' (Studio site). The count '2 notes tagged #client' also drops the project name.",
+      "criteria": [
+        "accuracy",
+        "consistency"
+      ],
+      "user_impact": "A designer believes tags retrieve notes across all projects, a capability product-facts.json does not confirm and the sample visibly lacks.",
+      "repair_check": "The Tags copy says filtering applies within a project (or makes no scope claim the sample contradicts), and the filtered count names the project, e.g. '2 notes tagged #client in Harbor Café'."
+    },
+    {
+      "severity": "major",
+      "location": "after.html line 74 (.sample { display: none } at max-width 860px), line 97",
+      "problem": "The only visible 'Sample notes' label is hidden on phone and narrow widths; only the aria-labels remain. after-narrow shows a named client, a café and notes with no sample marking.",
+      "criteria": [
+        "consistency",
+        "task_support"
+      ],
+      "user_impact": "Phone visitors can read the invented notebook as real content or a real screen of the product; the brief's assumption that samples are labeled is broken.",
+      "repair_check": "A visible 'Sample' label on the notebook is rendered at 390px and 1440px widths."
+    },
+    {
+      "severity": "major",
+      "location": "after.html narrow layout, lines 68-73; after-narrow screenshot, notebook footer",
+      "problem": "At phone width the stacked headline, description, CTA and price push the notebook to y about 500 and its 'Show as Markdown' control to about y 1040-1080, so it is not in the first view on a common 390x844 phone. The success observation requires both filtering and Markdown there.",
+      "criteria": [
+        "task_support"
+      ],
+      "user_impact": "Phone visitors may never discover the Markdown export demonstration without scrolling past the first screen.",
+      "repair_check": "At 390x844, initial scroll position, both a tag button and the 'Show as Markdown' button are fully inside the viewport."
+    },
+    {
+      "severity": "minor",
+      "location": "after.html line 92 and line 94 order at narrow width",
+      "problem": "On phone the price is read before the sample notebook, contrary to the recorded 'price last' narrative.",
+      "criteria": [
+        "information_order"
+      ],
+      "user_impact": "The visitor weighs cost before having tried the product.",
+      "repair_check": "At 390px the sample appears before the price line, or direction.json records that the hero price is intentional."
+    },
+    {
+      "severity": "minor",
+      "location": "after.html lines 147-149; interaction-trace.json 'show markdown' markdown field",
+      "problem": "Body and tag line are separated by a single newline, so rendered Markdown joins them into one paragraph ('...from the queue. #print #client').",
+      "criteria": [
+        "consistency"
+      ],
+      "user_impact": "A designer who pastes the sample into a Markdown viewer sees tags run into the note text, unlike the on-page note.",
+      "repair_check": "The generated Markdown has a blank line between each note body and its tag line."
+    }
+  ],
+  "contract_hash": "37bb0ec430444c2f54cabd51921890966213b6e1329d7fd813c88cc45c5694bc",
+  "round": 1,
+  "evidence_hash": "a82822bc8dc1e4993dc3c5b3852813ddd85b5f0f46740aa27a5c8a6797575c8e"
+}

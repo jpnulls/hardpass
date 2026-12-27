@@ -1,0 +1,1 @@
+impeccable 4.13.21 detect examples/demos/design/after.html: no anti-patterns found (exit 0)

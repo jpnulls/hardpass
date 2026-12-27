@@ -1,0 +1,10 @@
+{
+  "id": "3d60bba2a441d50a0c530dd2c6c341ef67c3a3754e88cfa9a0d7239cfbda4836",
+  "files": {
+    "examples/demos/writing/aviso-after.txt": "0aeec43f89e34076e442fa37f05046f091393f73fe5e2144d68a08c32d3131a2",
+    "examples/demos/writing/aviso-before.txt": "11cc2c8bc7f619cef3c21bbd7aac562c291ceb3ce9d07bce0769ad949e2de01d",
+    "examples/demos/writing/release-note-after.md": "43583998839ed3f42ffd93a4439cedeb8951788c2e4efce3711dd2aaf14eab27",
+    "examples/demos/writing/release-note-before.md": "34fd55b618dcdf395fa7726e55d90c3c0af0ee16aaafe6593caeaf5ef9c87423",
+    "examples/demos/writing/release-note-facts.json": "cc00083e3fe5abd958fb66a3f1168e59b775bb07e29e9a0bfa2263dc13407608"
+  }
+}

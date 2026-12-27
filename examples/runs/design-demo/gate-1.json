@@ -1,0 +1,37 @@
+{
+ "decision": "REVISE",
+ "round": 1,
+ "scores": {
+  "design": 5.5,
+  "content": 6.5,
+  "language": 8.5,
+  "visual_qa": 6.5
+ },
+ "underlying_decision": "REVISE",
+ "can_build_next": true,
+ "threshold": 9,
+ "reasons": [
+  "design below threshold",
+  "design: major: At 390x844 the notebook starts at about y=502 and 'Show as Markdown' is at about y=1039-1083, below the first view. Success observation 1 and direction.json first_view are not met.",
+  "design: major: The only 'Sample notes' label is hidden at <=860px. The visible page never says the notebook content is sample data, contrary to the packet assumption.",
+  "design: major: Copy says 'pull every note with that label, as the sample above does', but the sample filters only inside the selected project; #client in Field Guide never appears when #client is pressed in Harbor Caf\u00e9.",
+  "design: major: The three-note list is taller than the 252px minimum, so filtering collapses the card: the footer and export button jump up about 72px on wide and 120px on phone, and all content below shifts.",
+  "design: major: Even the two-note filtered export is clipped mid-line with no visible scroll cue; on phone the second note breaks off after 'Ask'. Three notes would hide more. It also creates a nested scroll area on touch.",
+  "design: major: Bottom alignment puts the large price above the heading that introduces it and leaves a void above 'Start with a 14-day trial.'; the section reads price, disclosure, heading.",
+  "design: major: The reference's three feature blocks (same titles, order and near-same text) survive as three ruled columns, repeating what the hero paragraph and sample already show.",
+  "content below threshold",
+  "content: major: 'Label a note once and pull every note with that label, as the sample above does' is not what the sample does: it filters only within the selected project. #client in Harbor Caf\u00e9 shows 2 notes and omits 'Plate captions' (#client, Field Guide); #materials omits 'Image widths' (Studio site). The count '2 notes tagged #client' also drops the project name.",
+  "content: major: The only visible 'Sample notes' label is hidden on phone and narrow widths; only the aria-labels remain. after-narrow shows a named client, a caf\u00e9 and notes with no sample marking.",
+  "content: major: At phone width the stacked headline, description, CTA and price push the notebook to y about 500 and its 'Show as Markdown' control to about y 1040-1080, so it is not in the first view on a common 390x844 phone. The success observation requires both filtering and Markdown there.",
+  "language below threshold",
+  "language: major: The copy says 'pull every note with that label, as the sample above does', but the sample filters only the selected project: #client under Harbor Caf\u00e9 omits 'Plate captions' (tagged client, in Field Guide). The filtered count, '2 notes tagged #print', also drops the project name that the unfiltered count shows.",
+  "language: major: The only visible 'Sample notes' label is removed on phones, so named projects, a client call and tags appear unlabelled; line 111 then refers to 'the sample above', which was never identified as one.",
+  "visual_qa below threshold",
+  "visual_qa: major: At 390x844 the Markdown button is at y=1039-1083, outside the first view, contrary to the success observation that filtering and Markdown are both tryable there at both widths.",
+  "visual_qa: major: The only visible 'Sample notes / try the tags' label is hidden at 860px and below; only an aria-label remains.",
+  "visual_qa: major: Focus outlines are clipped: a focused tab at 390/320px shows only a sliver on one side, and the focused Markdown panel shows only its top edge at every width."
+ ],
+ "snapshot_id": "5536b07c8a9f627819748fc96b44f20db165b2dbb6bb0767d8a3dab6504540b3",
+ "contract_hash": "37bb0ec430444c2f54cabd51921890966213b6e1329d7fd813c88cc45c5694bc",
+ "warnings": []
+}

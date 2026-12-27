@@ -1,0 +1,1 @@
+Checked 136 relative links in docs/index.html and in Markdown files outside dated evidence folders (examples/validation-*, self-review-*, v2-validation, visual-guide, pricing-card, wizard, runs; demo/; docs/archive); broken: 0

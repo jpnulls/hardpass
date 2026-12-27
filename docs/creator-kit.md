@@ -1,14 +1,16 @@
 # Creator kit
 
-JP Proofcraft by **Jeferson Propheta** gives an agent four focused critics and a clear stopping rule. It reviews Design, Content, Language, and Verification, including Visual QA when relevant, then repairs concrete findings until acceptance or an explicit limit or blocker.
+> The skill is now named Hardpass. The film and its cover were made under the earlier name, JP Proofcraft, and still show it.
 
-[Try the visual guide](https://jpnulls.github.io/gauntlet-loop/) · [Repository](https://github.com/jpnulls/gauntlet-loop) · [Full instructions](../skills/jp-proofcraft/SKILL.md)
+Hardpass by **Jeferson Propheta** gives an agent four focused critics and a clear stopping rule. It reviews Design, Content, Language, and Verification, including Visual QA when relevant, then repairs concrete findings until acceptance or an explicit limit or blocker.
+
+[Try the visual guide](https://jpnulls.github.io/hardpass/guide.html) · [Repository](https://github.com/jpnulls/hardpass) · [Full instructions](../skills/hardpass/SKILL.md)
 
 ## Ready-to-share walkthrough
 
-[Watch the 40-second film](https://jpnulls.github.io/gauntlet-loop/#demo) or [download the MP4](assets/jp-proofcraft-demo.mp4). The [cover](assets/jp-proofcraft-demo-cover.png), [English captions](assets/jp-proofcraft-demo-en.srt), [validation record](assets/demo-validation.json), and [rebuildable source](../demo/README.md) are included.
+[Watch the 40-second film](assets/jp-proofcraft-demo.mp4) or [download the MP4](assets/jp-proofcraft-demo.mp4). The [cover](assets/jp-proofcraft-demo-cover.png), [English captions](assets/jp-proofcraft-demo-en.srt), [validation record](assets/demo-validation.json), and [rebuildable source](../demo/README.md) are included.
 
-The film uses the current JP Proofcraft name and installation command, follows Lemo-Opuscar's production workflow, and uses original motion design and music. It explains the process; it is not a recording of an autonomous run. Keep that distinction when sharing clips. The original film and cover are available under CC BY 4.0 with credit to **Jeferson Propheta (@jpnulls)**. [Credits and dependency licenses](../demo/CREDITS.md) explain the separate terms for the production kit and font.
+The film uses the earlier JP Proofcraft name and installation command, follows Lemo-Opuscar's production workflow, and uses original motion design and music. It explains the process; it is not a recording of an autonomous run. Keep that distinction when sharing clips. The original film and cover are available under CC BY 4.0 with credit to **Jeferson Propheta (@jpnulls)**. [Credits and dependency licenses](../demo/CREDITS.md) explain the separate terms for the production kit and font.
 
 ## Record a real run
 
@@ -17,15 +19,15 @@ Use a disposable copy of this repository and its `docs/index.html` as the starti
 Install the skill in that project:
 
 ```bash
-npx skills add jpnulls/gauntlet-loop --skill jp-proofcraft
+npx skills add jpnulls/hardpass --skill hardpass
 ```
 
 Start with this request:
 
 ```text
-Use $jp-proofcraft on docs/index.html.
+Use $hardpass on docs/index.html.
 
-Audience: someone trying JP Proofcraft for the first time.
+Audience: someone trying Hardpass for the first time.
 Goal: help them install the skill, choose a run length, and copy a useful prompt.
 Design: AAA craft, simple, elegant, with purposeful motion.
 Budget: at most 2 rounds and 15 minutes for the entire run.
@@ -37,7 +39,7 @@ Use the current project. Ask only for missing essentials.
 Return the best evaluated version, actual scores, completed checks, and any gaps.
 ```
 
-Use `JP Proofcraft` in plain language, or `@jp-proofcraft`, `$jp-proofcraft`, or `/jp-proofcraft` where the client supports that syntax. The example above deliberately chooses a cap; the default remains until pass. The setup is repeatable; the exact scores and edits can vary with the agent, model, and available evidence. Two rounds allow an initial review and one evaluated repair. A first-round pass ends the run immediately.
+Use `Hardpass` in plain language, or `@hardpass`, `$hardpass`, or `/hardpass` where the client supports that syntax. The example above deliberately chooses a cap; the default remains until pass. The setup is repeatable; the exact scores and edits can vary with the agent, model, and available evidence. Two rounds allow an initial review and one evaluated repair. A first-round pass ends the run immediately.
 
 ## A 60-second recording outline
 
@@ -64,20 +66,20 @@ Claims need additional evidence before publication: a percentage speedup, token 
 
 The following is a draft for the project author to review and publish:
 
-> I built JP Proofcraft to give AI work a clear finish line. Bring a goal, your context, and any constraints. Design, Content, Language, and Verification each review the result against the same brief. The default is to repair concrete defects until every critic reaches 9/10 and the required checks pass. You can choose a round or time limit. If a limit or real blocker stops the run, you receive the best evaluated work and what remains.
+> I built Hardpass to give AI work a clear finish line. Bring a goal, your context, and any constraints. Design, Content, Language, and Verification each review the result against the same brief. The default is to repair concrete defects until every critic reaches 9/10 and the required checks pass. You can choose a round or time limit. If a limit or real blocker stops the run, you receive the best evaluated work and what remains.
 >
-> The visual guide builds a prompt you can copy. Try it on a small project and share the result: https://jpnulls.github.io/gauntlet-loop/
+> The visual guide builds a prompt you can copy. Try it on a small project and share the result: https://jpnulls.github.io/hardpass/guide.html
 >
-> Source and installation: https://github.com/jpnulls/gauntlet-loop
+> Source and installation: https://github.com/jpnulls/hardpass
 
 Optional closing line: “If it helps your work, a GitHub star helps others find it.”
 
 ## Credit and links
 
-Use **“JP Proofcraft by Jeferson Propheta (@jpnulls)”** when naming the project. The root [CITATION.cff](../CITATION.cff) provides citation metadata. Preserve the [licenses](../LICENSE) and [upstream attribution](../skills/jp-proofcraft/references/sources.md) when redistributing adaptations. No upstream author or company endorsement is implied.
+Use **“Hardpass by Jeferson Propheta (@jpnulls)”** when naming the project. The root [CITATION.cff](../CITATION.cff) provides citation metadata. Preserve the [licenses](../LICENSE) and [upstream attribution](../skills/hardpass/references/sources.md) when redistributing adaptations. No upstream author or company endorsement is implied.
 
-- [Usage guide](https://jpnulls.github.io/gauntlet-loop/)
-- [Repository](https://github.com/jpnulls/gauntlet-loop)
-- [Selective capabilities](../skills/jp-proofcraft/references/integrations.md)
-- [Report a reproducible issue or example](https://github.com/jpnulls/gauntlet-loop/issues/new/choose)
+- [Usage guide](https://jpnulls.github.io/hardpass/guide.html)
+- [Repository](https://github.com/jpnulls/hardpass)
+- [Selective capabilities](../skills/hardpass/references/integrations.md)
+- [Report a reproducible issue or example](https://github.com/jpnulls/hardpass/issues/new/choose)
 - [Adoption plan](adoption-plan.md)

@@ -1,0 +1,16 @@
+{
+  "mode": "explore",
+  "subject": "Draftlight, project notes for independent designers (fictional)",
+  "audience_job": "Decide whether the app fits how a designer keeps notes, then open the trial details",
+  "premise": "A light table: the product is shown working on the page instead of described in cards",
+  "structure": "Claim beside a usable sample notebook, then one band with the trial and the price. Features are named once, in the claim, and shown in the sample.",
+  "first_view": "Headline, trial action and a notebook the visitor can filter and export",
+  "narrative": "Read one claim, use the sample, then the price. On a phone the trial action follows the sample.",
+  "type_roles": "Serif for claims and note titles, sans for reading, mono for tags and counts",
+  "imagery": "No pictures; the notebook with plausible studio notes is the image",
+  "density": "Compact inside the notebook, open around it",
+  "geometry": "Ruled sheets and hairlines; one framed object on the page",
+  "palette_role": "Cool vellum and graphite; red pencil reserved for the pressed tag",
+  "motion_role": "Notes settle in 220 ms when the project changes, not when a tag filters; controls give press feedback; none with reduced motion",
+  "comparison": "before.html: centered hero, pill badge, three equal cards on dark purple. Changed structure (working sample replaces cards), narrative (try before read) and palette role."
+}

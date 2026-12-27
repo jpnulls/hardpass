@@ -1,0 +1,274 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hardpass — an agent skill that rejects work that only looks finished</title>
+<meta name="description" content="Hardpass is a free agent skill. It improves a draft, a page or a diff, checks it against a definition of done fixed in advance, and repairs it until four independent critics and the evidence pass.">
+<meta property="og:title" content="Hardpass">
+<meta property="og:description" content="A hard pass on work that only looks finished. Real runs, with the findings that failed round one.">
+<meta property="og:image" content="https://jpnulls.github.io/hardpass/assets/demos/after-view.jpg">
+<style>
+  :root {
+    --bg: #fff; --ink: #0b0b0c; --soft: #55585e; --rule: #dedfe2; --wash: #f4f4f5;
+    --no: #c8241a; --yes: #05603a; --focus: #1a56db;
+    --sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    --mono: ui-monospace, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
+    --out: cubic-bezier(.22, 1, .36, 1);
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 17px/1.55 var(--sans); -webkit-font-smoothing: antialiased; }
+  a { color: inherit; text-underline-offset: 3px; text-decoration-thickness: 1px; }
+  :focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; border-radius: 3px; }
+  .w { width: min(1180px, 100% - 48px); margin: 0 auto; }
+  code, .mono { font-family: var(--mono); font-size: .88em; }
+  nav { display: flex; justify-content: space-between; align-items: center; padding: 14px 0; border-bottom: 1px solid var(--ink); }
+  .mark { display: inline-flex; align-items: center; min-height: 44px; font-weight: 800; letter-spacing: -.02em; font-size: 18px; text-decoration: none; }
+  nav div { display: flex; gap: 4px; }
+  nav div a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 12px; font-size: 15px; text-decoration: none; border-radius: 6px; transition: background-color .15s; }
+  nav div a:hover { background: var(--wash); }
+
+  .hero { padding: 72px 0 56px; display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 64px; align-items: end; }
+  h1 { margin: 0; font-weight: 800; letter-spacing: -.045em; line-height: .92; font-size: clamp(64px, 11.5vw, 168px); }
+  h1 span { display: block; font-size: .27em; line-height: 1.12; letter-spacing: -.02em; font-weight: 600; margin-top: .5em; max-width: 17ch; }
+  .hero p { margin: 0 0 20px; color: var(--soft); max-width: 44ch; }
+  .hero p strong { color: var(--ink); font-weight: 600; }
+  .cmd { display: flex; align-items: stretch; border: 1px solid var(--ink); border-radius: 8px; overflow: clip; max-width: 100%; }
+  .cmd code { flex: 1; min-width: 0; padding: 13px 14px; font-size: 13.5px; overflow-wrap: anywhere; background: var(--wash); }
+  .cmd button, .seg button { font: 600 14px var(--sans); cursor: pointer; }
+  .cmd button { min-width: 76px; min-height: 46px; border: 0; border-left: 1px solid var(--ink); background: var(--ink); color: #fff; transition: transform .15s var(--out), background-color .15s; }
+  .cmd button:hover { background: #2b2c30; }
+  .cmd button:active, .seg button:active { transform: scale(.97); }
+  .then { margin-top: 12px; font-size: 15px; color: var(--soft); }
+
+  .ledger { border-top: 1px solid var(--ink); border-bottom: 1px solid var(--ink); }
+  .ledger table { width: 100%; border-collapse: collapse; font: 14px/1.4 var(--mono); }
+  .ledger caption { text-align: left; padding: 14px 0 10px; font: 15px/1.4 var(--sans); color: var(--soft); }
+  .ledger th, .ledger td { text-align: left; padding: 9px 12px 9px 0; border-top: 1px solid var(--rule); white-space: nowrap; }
+  .ledger th { font-weight: 500; color: var(--soft); }
+  .ledger td.n { text-align: right; padding-right: 20px; font-variant-numeric: tabular-nums; }
+  .ledger th.n { text-align: right; padding-right: 20px; }
+  .v { font-weight: 700; letter-spacing: .04em; }
+  .v.no { color: var(--no); } .v.yes { color: var(--yes); }
+  .low { color: var(--no); font-weight: 700; }
+  .scroll { overflow-x: auto; }
+
+  section.x { padding: 72px 0 0; }
+  .x-head { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 64px; align-items: end; margin-bottom: 28px; }
+  .num { font: 13px var(--mono); color: var(--soft); margin: 0 0 10px; }
+  h2 { margin: 0; font-weight: 750; letter-spacing: -.03em; line-height: 1.02; font-size: clamp(32px, 4.4vw, 56px); text-wrap: balance; }
+  .x-head p { margin: 0; color: var(--soft); }
+  .ask { display: inline-block; margin-top: 10px; padding: 3px 8px; border: 1px solid var(--rule); border-radius: 5px; color: var(--ink); font: 14px var(--mono); }
+
+  .cmp { position: relative; border: 1px solid var(--ink); border-radius: 10px; overflow: clip; background: var(--wash); aspect-ratio: 1440 / 900; --pos: 50%; touch-action: pan-y; }
+  .cmp img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: top; display: block; user-select: none; -webkit-user-drag: none; }
+  .cmp .top { clip-path: inset(0 calc(100% - var(--pos)) 0 0); }
+  .cmp .bar { position: absolute; top: 0; bottom: 0; left: var(--pos); width: 2px; margin-left: -1px; background: var(--ink); pointer-events: none; }
+  .cmp .bar::after { content: "‹ ›"; position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); padding: 7px 10px; border-radius: 999px; background: var(--ink); color: #fff; font: 700 14px var(--sans); letter-spacing: .1em; white-space: nowrap; }
+  .cmp input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: ew-resize; }
+  .cmp:has(input:focus-visible) { outline: 2px solid var(--focus); outline-offset: 3px; }
+  .cmp .tagl { position: absolute; top: 12px; padding: 4px 9px; border-radius: 5px; background: rgba(11, 11, 12, .86); color: #fff; font: 12px var(--mono); pointer-events: none; }
+  .cmp .tagl.a { left: 12px; } .cmp .tagl.b { right: 12px; }
+  .under { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; margin-top: 10px; font-size: 14px; color: var(--soft); }
+
+  .caught { margin: 28px 0 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 0 40px; border-top: 1px solid var(--ink); }
+  .caught li { padding: 14px 0 16px; border-bottom: 1px solid var(--rule); font-size: 15.5px; }
+  .caught b { display: block; font: 12px var(--mono); color: var(--no); margin-bottom: 4px; font-weight: 600; }
+  .caught-h { margin: 36px 0 10px; font: 13px var(--mono); color: var(--soft); }
+
+  .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 0; border: 1px solid var(--ink); border-radius: 10px; overflow: clip; }
+  .pair > div { padding: 22px 24px 26px; min-width: 0; }
+  .pair > div + div { border-left: 1px solid var(--ink); }
+  .pair .was { background: var(--wash); color: var(--soft); }
+  .pair h3 { margin: 0 0 12px; font: 12px var(--mono); font-weight: 600; color: var(--soft); }
+  .pair .now h3 { color: var(--ink); }
+  .pair p, .pair ul { margin: 0 0 12px; }
+  .pair ul { padding-left: 20px; }
+  .pair .t { font-weight: 700; font-size: 19px; line-height: 1.25; letter-spacing: -.01em; color: var(--ink); }
+  .seg { display: inline-flex; border: 1px solid var(--ink); border-radius: 8px; overflow: clip; margin-bottom: 14px; }
+  .seg button { min-height: 44px; padding: 0 16px; border: 0; background: #fff; color: var(--ink); transition: transform .15s var(--out), background-color .15s, color .15s; }
+  .seg button + button { border-left: 1px solid var(--ink); }
+  .seg button:hover { background: var(--wash); }
+  .seg button[aria-pressed="true"] { background: var(--ink); color: #fff; }
+  [hidden] { display: none !important; }
+
+  .how { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border-top: 1px solid var(--ink); margin-top: 28px; }
+  .how div { padding: 18px 24px 8px 0; }
+  .how div + div { padding-left: 24px; border-left: 1px solid var(--rule); }
+  .how h3 { margin: 0 0 6px; font-size: 18px; letter-spacing: -.01em; }
+  .how p { margin: 0; color: var(--soft); font-size: 15.5px; }
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; margin-top: 28px; }
+  .two ul { margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--ink); }
+  .two li { padding: 12px 0; border-bottom: 1px solid var(--rule); }
+  .two h3 { margin: 0 0 10px; font-size: 18px; }
+  .help { margin: 88px 0 0; padding: 56px 0 64px; border-top: 1px solid var(--ink); display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 64px; align-items: start; }
+  .help p { color: var(--soft); margin: 0 0 14px; }
+  .btn { display: inline-flex; align-items: center; min-height: 48px; padding: 0 20px; border-radius: 8px; background: var(--ink); color: #fff; font-weight: 600; text-decoration: none; transition: transform .15s var(--out), background-color .15s; }
+  .btn:hover { background: #2b2c30; } .btn:active { transform: scale(.97); }
+  .btn.ghost { background: #fff; color: var(--ink); border: 1px solid var(--ink); margin-left: 8px; }
+  .btn.ghost:hover { background: var(--wash); }
+  footer { border-top: 1px solid var(--rule); padding: 20px 0 40px; color: var(--soft); font-size: 14px; display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+
+  @media (max-width: 880px) {
+    .hero, .x-head, .help, .two { grid-template-columns: minmax(0, 1fr); gap: 24px; }
+    .cmd code { white-space: normal; overflow-wrap: anywhere; }
+    h1 { font-size: clamp(56px, 19vw, 120px); }
+    .hero { padding: 40px 0 40px; }
+    .pair { grid-template-columns: 1fr; }
+    .pair > div + div { border-left: 0; border-top: 1px solid var(--ink); }
+    .how { grid-template-columns: 1fr 1fr; }
+    .how div, .how div + div { padding: 16px 16px 16px 0; border-left: 0; border-bottom: 1px solid var(--rule); }
+    nav div a.opt { display: none; }
+    section.x { padding-top: 56px; }
+    .btn.ghost { margin: 10px 0 0; }
+    .cmp.phone { aspect-ratio: 390 / 700; max-width: 390px; }
+  }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; } }
+</style>
+</head>
+<body>
+<div class="w">
+  <nav aria-label="Main">
+    <a class="mark" href="#top">Hardpass</a>
+    <div><a class="opt" href="#runs">Runs</a><a class="opt" href="#limits">Limits</a><a href="guide.html">Guide</a><a href="https://github.com/jpnulls/hardpass">GitHub</a></div>
+  </nav>
+
+  <header class="hero" id="top">
+    <h1>Hard pass.<span>On work that only looks finished.</span></h1>
+    <div>
+      <p><strong>Hardpass is a free skill for coding agents.</strong> Hand it a draft, a page or a diff and say “improve this”. It fixes a definition of done before it starts, sends the result to four critics who cannot see each other, and repairs until the evidence passes.</p>
+      <div class="cmd"><code id="cmd">npx skills add jpnulls/hardpass --skill hardpass</code><button type="button" id="copy" aria-label="Copy the install command">Copy</button></div>
+      <p class="then">Then: <code>Use Hardpass. Improve this.</code></p>
+    </div>
+  </header>
+
+  <section class="ledger" id="runs" aria-label="Recorded runs">
+    <div class="scroll"><table>
+      <caption>Every run on this page, as the verifier recorded it. Scores are out of 10 and the bar is 9 for each critic. Nothing here was allowed to pass in round one.</caption>
+      <thead><tr><th>Run</th><th>Round</th><th class="n">Design</th><th class="n">Content</th><th class="n">Language</th><th class="n">Verification</th><th>Gate</th></tr></thead>
+      <tbody id="ledger"></tbody>
+    </table></div>
+  </section>
+
+  <section class="x" id="design">
+    <div class="x-head">
+      <div><p class="num">Run 1 · design</p><h2>A default landing page, rebuilt around the product.</h2></div>
+      <p>The input is the page most agents produce: dark gradient, pill badge, centered headline, three cards. The product is fictional and the facts were fixed in advance. <span class="ask">Use Hardpass. Improve this.</span></p>
+    </div>
+    <div class="cmp" id="cmp"><img src="assets/demos/after-view.jpg" alt="After: a light page with a headline beside a working sample notebook that filters notes by tag." width="1440" height="900"><img class="top" src="assets/demos/before-view.jpg" alt="Before: a dark purple page with a centered headline and three feature cards." width="1440" height="900"><span class="bar"></span><span class="tagl a">Before</span><span class="tagl b">After</span><input type="range" min="0" max="100" value="50" aria-label="Reveal before or after"></div>
+    <div class="under"><span>Drag, or focus the image and use the arrow keys.</span><span><a href="demos/design/before.html">Open before</a> · <a href="demos/design/after.html">Open after</a> · <a href="https://github.com/jpnulls/hardpass/tree/main/examples/runs/design-demo">Run records</a></span></div>
+    <p class="caught-h">What the critics rejected in round one</p>
+    <ul class="caught"><li><b>Content</b>The copy said tags pull “every note”. The sample only filtered one project.</li><li><b>Design</b>On a phone the Markdown button sat below the first screen, against the brief’s own success test.</li><li><b>Visual QA</b>Focus rings were clipped on the tabs, and the page overflowed at 320 px.</li><li><b>Language</b>The sample export was presented as the product’s real output. The facts only confirm “Markdown export”.</li><li><b>Design</b>Below the hero, three feature blocks survived from the reference with new styling.</li><li><b>Content</b>The “Sample notes” label was hidden on phones, leaving invented client notes unlabeled.</li></ul>
+  </section>
+
+  <section class="x" id="writing">
+    <div class="x-head">
+      <div><p class="num">Run 2 · writing, two languages</p><h2>Filler out. The one thing the reader must do, first.</h2></div>
+      <p>Two weak texts written as typical input, with their facts supplied: a release note in English and a building notice in Brazilian Portuguese. Each was worked and judged in its own language. <span class="ask">Use Hardpass. Melhore este aviso.</span></p>
+    </div>
+    <div class="seg" role="group" aria-label="Choose a text"><button type="button" aria-pressed="true" data-show="en">Release note</button><button type="button" aria-pressed="false" data-show="pt">Aviso (pt-BR)</button></div>
+    <div class="pair" data-pane="en">
+      <div class="was"><h3>Before</h3><p>We are thrilled to announce the release of version 2.4 of Tidewatch! This release represents a significant milestone in our journey and includes a number of exciting improvements and enhancements that we think you will love. Performance has been greatly improved across the board. We have also made various bug fixes and stability improvements. Additionally, there is a breaking change in the configuration which users should be aware of. As always, we would like to thank our amazing community. Please see the documentation for more details.</p></div>
+      <div class="now"><h3>After</h3><p class="t">Tidewatch 2.4: rename one config key before you upgrade</p><p>Rename <code>interval</code> to <code>poll_interval</code> in your config. Tidewatch 2.4 refuses to start while the old key is present.</p><p>Also in 2.4:</p><ul><li><strong>Faster sync in the project benchmark.</strong> 10,000 files sync in 1.2 s, down from 3.1 s in 2.3.</li><li><strong>Symlink loops no longer crash the watcher</strong> (#412).</li></ul><p>The documentation lists the remaining bug fixes.</p></div>
+    </div>
+    <div class="pair" data-pane="pt" lang="pt-BR" hidden>
+      <div class="was"><h3 lang="en">Before</h3><p>Prezados moradores,</p><p>Vimos por meio desta informar que, visando a melhoria contínua dos serviços prestados e em consonância com as melhores práticas, será realizada a manutenção preventiva dos elevadores do bloco B. É importante ressaltar que a referida manutenção ocorrerá no dia 14/01/2027, das 8h às 12h, período no qual os elevadores do bloco B ficarão indisponíveis. O elevador de serviço do bloco A poderá ser utilizado por moradores com mobilidade reduzida mediante contato com a portaria pelo ramal 9. Contamos com a compreensão de todos.</p><p>Atenciosamente,</p><p>A Administração</p></div>
+      <div class="now"><h3 lang="en">After</h3><p class="t">Bloco B sem elevadores em 14/01/2027, das 8h às 12h</p><p>Moradores com mobilidade reduzida podem usar o elevador de serviço do bloco A: é só falar com a portaria pelo ramal 9.</p><p>Os elevadores do bloco B estarão em manutenção preventiva.</p><p>A Administração</p></div>
+    </div>
+    <div class="under"><span>Fictional exercises. Every date, number, key name and extension was checked against the source.</span><span><a href="https://github.com/jpnulls/hardpass/tree/main/examples/runs/writing-demo">Run records</a></span></div>
+    <p class="caught-h">What the critics rejected in round one</p>
+    <ul class="caught"><li><b>Design</b>The notice’s first line repeated its own title before saying anything new.</li><li><b>Content</b>The title did not say whom to call, which the brief required.</li><li><b>Content</b>“Will be at your disposal” turned a permission in the source into a promise.</li><li><b>Language</b>One conditional mixed two verb moods in Portuguese: grammatical, but uneven.</li><li><b>Design</b>The release note’s heading led with “faster sync” instead of the required rename.</li><li><b>Content</b>“Sync is faster” generalised from a single benchmark.</li></ul>
+  </section>
+
+  <section class="x" id="code">
+    <div class="x-head">
+      <div><p class="num">Run 3 · code</p><h2>A passing test that could never fail.</h2></div>
+      <p>The same repair, checked by a weak test and by a strong one. Both pass on the fixed code. Only one fails on the broken code. Hardpass asks for that failing run before it accepts the passing one.</p>
+    </div>
+    <div class="ledger"><div class="scroll"><table>
+      <thead><tr><th>Test</th><th>On the broken module</th><th>On the repair</th><th>Ordinary gate</th><th>Hardpass gate</th></tr></thead>
+      <tbody>
+        <tr><td>weak</td><td>passed</td><td>passed</td><td><span class="v yes">PASS</span></td><td><span class="v no">BLOCKED</span></td></tr>
+        <tr><td>strong</td><td>failed</td><td>passed</td><td><span class="v yes">PASS</span></td><td><span class="v yes">PASS</span></td></tr>
+      </tbody>
+    </table></div></div>
+    <div class="under"><span>Reproduce it in a few seconds: <code>python3 examples/check-sensitivity/demo.py</code>. No model, no network.</span><span><a href="https://github.com/jpnulls/hardpass/tree/main/examples/check-sensitivity">Source</a></span></div>
+  </section>
+
+  <section class="x" id="self">
+    <div class="x-head">
+      <div><p class="num">Run 4 · itself</p><h2>It reviewed its own release, and failed it first.</h2></div>
+      <p>Version 3.0 went through its own gate: a frozen contract, three captured commands, one known-bad run against the previous verifier, and four critics. Round one came back with defects in the new code and contradictions in the new rules.</p>
+    </div>
+    <p class="caught-h" style="margin-top:0">What the critics rejected in round one</p>
+    <ul class="caught"><li><b>Verification</b>The new diff guard reported nothing when a whole test file was deleted.</li><li><b>Design</b>A rule let a required check be dropped from the contract after it had failed.</li><li><b>Language</b>Two delivery rules contradicted each other: a five-line note and a full receipt.</li><li><b>Design</b>The self-improvement procedure let the editor pick its own regression cases.</li><li><b>Verification</b>Three dead links survived the rename, while the link report claimed none.</li><li><b>Design</b>The guard flagged ordinary code and prose, with no way to record a reviewed exception.</li></ul>
+    <div class="under"><span>Round one has no gate line: one reviewer stopped at a network prompt and returned nothing, so the round was recorded as incomplete. Latest recorded decision: REVISE.</span><span><a href="https://github.com/jpnulls/hardpass/tree/main/examples/runs/skill-3.0">Run records</a></span></div>
+  </section>
+
+  <section class="x" id="how">
+    <div class="x-head"><div><p class="num">Method</p><h2>One writer. Four critics. A gate that reads receipts.</h2></div>
+      <p>The critics are separate agents with fresh context. Each gets one role, the frozen brief and the same evidence, and never sees the others’ scores or the passing bar.</p></div>
+    <div class="how">
+      <div><h3>Design</h3><p>Is the solution, structure or visual direction right for this task?</p></div>
+      <div><h3>Content</h3><p>Is it correct, complete and supported by what was supplied?</p></div>
+      <div><h3>Language</h3><p>Is the wording clear and faithful, in the artifact’s own language?</p></div>
+      <div><h3>Verification</h3><p>Does captured evidence show the delivered thing works?</p></div>
+    </div>
+    <div class="two" id="limits">
+      <div><h3>What the gate checks</h3><ul>
+        <li>Every critic at or above the bar, with no open major finding.</li>
+        <li>Each review bound to this brief, this round and these exact files.</li>
+        <li>Required commands captured with their full output and input hashes.</li>
+        <li>For listed checks, a captured run that failed before the fix.</li>
+        <li>A diff that skips no test and silences no lint or type error.</li>
+      </ul></div>
+      <div><h3>What it does not claim</h3><ul>
+        <li>The critics are language models. They can be wrong together.</li>
+        <li>A score of 9 is not a prediction of what people will prefer.</li>
+        <li>In three blind comparisons on easy tasks, an earlier version tied with a plain prompt.</li>
+        <li>Four reviews cost time and tokens. Small edits do not need them.</li>
+        <li>The runs above are four tasks, with one model family, once each.</li>
+      </ul></div>
+    </div>
+  </section>
+
+  <section class="help" id="help">
+    <div><p class="num">Open work</p><h2>Break it. That is the contribution it needs.</h2></div>
+    <div>
+      <p>Hardpass is free and stays free. The useful help is a task where it passes something it should have rejected, a run on another model or host, or a cheaper way to get the same catch.</p>
+      <a class="btn" href="https://github.com/jpnulls/hardpass/issues/new/choose">Report a false pass</a><a class="btn ghost" href="https://github.com/jpnulls/hardpass">Read the source</a>
+    </div>
+  </section>
+
+  <footer><span>Hardpass 3.0.0 by Jeferson Propheta. Instructions CC BY 4.0, code MIT. Successor of JP Proofcraft and Gauntlet Loop.</span><span><a href="guide.html">Usage guide</a> · <a href="https://github.com/jpnulls/hardpass/blob/main/CHANGELOG.md">Changelog</a></span></footer>
+</div>
+<script type="application/json" id="data">[{"run": "Design", "round": 1, "scores": {"design": 5.5, "content": 6.5, "language": 8.5, "visual_qa": 6.5}, "decision": "REVISE"}, {"run": "Design", "round": 2, "scores": {"design": 6.0, "content": 8.0, "language": 7.0, "visual_qa": 7.5}, "decision": "REVISE"}, {"run": "Writing", "round": 1, "scores": {"design": 7.5, "content": 8.0, "language": 9.5, "visual_qa": 10}, "decision": "REVISE"}, {"run": "Writing", "round": 2, "scores": {"design": 8.5, "content": 9.5, "language": 8.5, "visual_qa": 10}, "decision": "REVISE"}, {"run": "Hardpass 3.0", "round": 2, "scores": {"design": 7.5, "content": 7.5, "language": 7.5, "visual_qa": 10}, "decision": "REVISE"}]</script>
+<script>
+  const rows = JSON.parse(document.getElementById("data").textContent);
+  const cell = (tag, text, cls) => { const e = document.createElement(tag); e.textContent = text; if (cls) e.className = cls; return e; };
+  document.getElementById("ledger").append(...rows.map(r => {
+    const tr = document.createElement("tr");
+    tr.append(cell("td", r.run), cell("td", String(r.round)));
+    for (const k of ["design", "content", "language", "visual_qa"]) {
+      const s = r.scores[k];
+      tr.append(cell("td", s == null ? "—" : s.toFixed(1), "n" + (s != null && s < 9 ? " low" : "")));
+    }
+    const td = document.createElement("td"); td.append(cell("span", r.decision, "v " + (r.decision === "PASS" ? "yes" : "no"))); tr.append(td);
+    return tr;
+  }));
+  const cmp = document.getElementById("cmp"), range = cmp.querySelector("input");
+  const set = () => cmp.style.setProperty("--pos", range.value + "%");
+  range.addEventListener("input", set); set();
+  document.getElementById("copy").addEventListener("click", async e => {
+    try { await navigator.clipboard.writeText(document.getElementById("cmd").textContent); e.target.textContent = "Copied"; }
+    catch { e.target.textContent = "Select it"; }
+    setTimeout(() => e.target.textContent = "Copy", 1600);
+  });
+  document.querySelectorAll(".seg button").forEach(b => b.addEventListener("click", () => {
+    document.querySelectorAll(".seg button").forEach(o => o.setAttribute("aria-pressed", String(o === b)));
+    document.querySelectorAll("[data-pane]").forEach(p => p.hidden = p.dataset.pane !== b.dataset.show);
+  }));
+</script>
+</body>
+</html>

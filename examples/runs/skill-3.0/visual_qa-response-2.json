@@ -1,0 +1,94 @@
+{
+ "role": "visual_qa",
+ "snapshot_id": "731d7604d7512e5a08caf9fff4cf15897ea2ed52b9e0f062348e180f37b68569",
+ "review": "full",
+ "criteria": [
+  {
+   "id": "tests",
+   "points": 2,
+   "evidence": [
+    "verifier_suite",
+    "gate-src",
+    "guard-src"
+   ],
+   "reason": "verifier_suite-2.json records exit 0 and its .stderr shows 'Ran 156 tests ... OK', with log and input hashes that match the files; my rerun of the same discover command in a /tmp copy also ran 156 tests, OK."
+  },
+  {
+   "id": "sensitivity",
+   "points": 2,
+   "evidence": [
+    "verifier_suite-red",
+    "verifier_suite",
+    "gate-src"
+   ],
+   "reason": "In the red receipt only gate.py differs (04149bab..., the 2.2.0 verifier at commit 0fb632b) and it exits 1 with 19 failures and 2 errors, all in test_sensitivity (missing sensitivity/red_receipt behavior, old gate returning PASS). Swapping that gate.py into a /tmp copy reproduced the same counts."
+  },
+  {
+   "id": "reproduction",
+   "points": 2,
+   "evidence": [
+    "replay",
+    "gate-src"
+   ],
+   "reason": "replay-2.json exited 0; my rerun of examples/check-sensitivity/demo.py produced stdout byte-identical to replay-2.json.stdout (sha256 d585b78d...), and its four decisions match the table in examples/check-sensitivity/README.md."
+  },
+  {
+   "id": "integrity",
+   "points": 2,
+   "evidence": [
+    "links",
+    "discovery",
+    "catalog",
+    "readme",
+    "skill-md"
+   ],
+   "reason": "I re-resolved 130 relative Markdown links outside dated folders (0 broken) and 69 in the deliverables including anchors; all fixture files listed for the 12 scenarios in evals.json exist. discovery.txt lists one skill, hardpass, with the SKILL.md description verbatim; the CLI run itself was not rerun offline."
+  },
+  {
+   "id": "residue",
+   "points": 2,
+   "evidence": [
+    "no_silenced_checks",
+    "gate-src",
+    "guard-src",
+    "verifier_suite"
+   ],
+   "reason": "The guard reports 0 findings on gate-change.diff, which equals git diff 0fb632b..HEAD for gate.py apart from rename header lines, and my rerun agrees. Reading the added gate.py lines showed no skip, debug output, commented-out or unreachable code."
+  }
+ ],
+ "findings": [
+  {
+   "severity": "minor",
+   "location": "CHANGELOG.md, 3.0.0 entry, 'Added 15 verifier tests for the new field and 8 for the diff guard'",
+   "problem": "skills/hardpass/scripts/test_diffguard.py holds 10 tests (all 10 run); 8 is the count at HEAD before the working-tree additions.",
+   "criteria": [
+    "tests"
+   ],
+   "user_impact": "A reader checking the release note against the suite finds a wrong number.",
+   "repair_check": "The number in CHANGELOG.md equals the tests run by unittest discover with -p 'test_diffguard.py'."
+  },
+  {
+   "severity": "minor",
+   "location": "skills/hardpass/evals/evals.json, scenario 11 ('The delivery note has at most five lines') versus skills/hardpass/references/intake.md, One-line improvement",
+   "problem": "intake.md now puts the five lines of assumptions and changes inside the compact receipt, which also carries status, four scores, rounds, time, checks and gaps (SKILL.md section 7). The scenario still limits the whole delivery note to five lines.",
+   "criteria": [
+    "integrity"
+   ],
+   "user_impact": "A worker that follows the instructions can be graded as failing scenario 11.",
+   "repair_check": "Scenario 11, intake.md and the CHANGELOG bullet state the same scope for the five-line limit."
+  },
+  {
+   "severity": "minor",
+   "location": "skills/hardpass/scripts/diffguard.py, scan(): deleted_test_file detection",
+   "problem": "Optional refinement. A test file renamed out of the test paths (100% similarity), or an empty or binary test file deleted alongside another change, has no '+++ /dev/null' line; in my probes the guard returned count 0, exit 0.",
+   "criteria": [
+    "residue"
+   ],
+   "user_impact": "A test disabled by renaming is not surfaced as a lead.",
+   "repair_check": "A diff with 'rename from tests/test_a.py' / 'rename to old/a.bak' yields a finding, or code-quality.md names this limit."
+  }
+ ],
+ "contract_hash": "001823993b8acc492e7b01b36642623f74ddc70a008049367531c8d161e8bec1",
+ "round": 2,
+ "evidence_hash": "70b17602ea3c1477d113b08e3b0d06096128c6324ccf8ef1bfb6d654253d9601"
+}

@@ -1,0 +1,245 @@
+.........................................................................................................................FF.EFFFFFFFFFFFFFFEFFF..................
+======================================================================
+ERROR: test_failing_then_passing_capture_is_accepted (test_sensitivity.KnownBadReceiptTests.test_failing_then_passing_capture_is_accepted)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/redfix/skill-3.0/skills/hardpass/scripts/test_sensitivity.py", line 63, in test_failing_then_passing_capture_is_accepted
+    result["sensitivity"])
+    ~~~~~~^^^^^^^^^^^^^^^
+KeyError: 'sensitivity'
+
+======================================================================
+ERROR: test_template_and_gate_require_the_known_bad_attempt (test_sensitivity.KnownBadReceiptTests.test_template_and_gate_require_the_known_bad_attempt)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/redfix/skill-3.0/skills/hardpass/scripts/test_sensitivity.py", line 67, in test_template_and_gate_require_the_known_bad_attempt
+    self.assertIsNone(generated["checks"][0]["red_receipt"])
+                      ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^
+KeyError: 'red_receipt'
+
+======================================================================
+FAIL: test_changed_test_between_attempts_is_rejected (test_sensitivity.KnownBadReceiptTests.test_changed_test_between_attempts_is_rejected)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/redfix/skill-3.0/skills/hardpass/scripts/test_sensitivity.py", line 153, in test_changed_test_between_attempts_is_rejected
+    result = self.assert_decision("BLOCKED")
+  File "/tmp/redfix/skill-3.0/skills/hardpass/scripts/test_gate.py", line 60, in assert_decision
+    self.assertEqual(exit_code, code, result)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 1 != 0 : {'decision': 'PASS', 'round': 1, 'scores': {'design': 10, 'content': 10, 'language': 10, 'visual_qa': 10}, 'underlying_decision': 'PASS', 'can_build_next': False, 'threshold': 9, 'reasons': [], 'snapshot_id': '8de02f9442919a070466c8e9a4c030c0367aa315a1566aee6ade387375034515', 'contract_hash': '1966d6fae6b0c4a697b8559ccbc12793b7ac7afb2ed48f5cc62d8eb930e8b3b9', 'warnings': []}
+
+======================================================================
+FAIL: test_check_that_passes_on_the_bad_input_is_rejected (test_sensitivity.KnownBadReceiptTests.test_check_that_passes_on_the_bad_input_is_rejected)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/redfix/skill-3.0/skills/hardpass/scripts/test_sensitivity.py", line 78, in test_check_that_passes_on_the_bad_input_is_rejected
+    result = self.assert_decision("BLOCKED")
+  File "/tmp/redfix/skill-3.0/skills/hardpass/scripts/test_gate.py", line 60, in assert_decision
+    self.assertEqual(exit_code, code, result)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 1 != 0 : {'decision': 'PASS', 'round': 1, 'scores': {'design': 10, 'content': 10, 'language': 10, 'visual_qa': 10}, 'underlying_decision': 'PASS', 'can_build_next': False, 'threshold': 9, 'reasons': [], 'snapshot_id': '86a5e8b0e0b84e34d8f37598d118860b76aa00413657f24289667fdf5554802a', 'contract_hash': '1966d6fae6b0c4a697b8559ccbc12793b7ac7afb2ed48f5cc62d8eb930e8b3b9', 'warnings': []}
+
+======================================================================
+FAIL: test_failure_on_the_candidate_itself_is_not_a_known_bad_case (test_sensitivity.KnownBadReceiptTests.test_failure_on_the_candidate_itself_is_not_a_known_bad_case)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/redfix/skill-3.0/skills/hardpass/scripts/test_sensitivity.py", line 90, in test_failure_on_the_candidate_itself_is_not_a_known_bad_case
+    result = self.assert_decision("BLOCKED")
+  File "/tmp/redfix/skill-3.0/skills/hardpass/scripts/test_gate.py", line 60, in assert_decision
+    self.assertEqual(exit_code, code, result)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 1 != 0 : {'decision': 'PASS', 'round': 1, 'scores': {'design': 10, 'content': 10, 'language': 10, 'visual_qa': 10}, 'underlying_decision': 'PASS', 'can_build_next': False, 'threshold': 9, 'reasons': [], 'snapshot_id': 'e67ad697ff030fc3349b89755c3b5614c8d0023dfaf4f222366c4a484d737dc5', 'contract_hash': '1966d6fae6b0c4a697b8559ccbc12793b7ac7afb2ed48f5cc62d8eb930e8b3b9', 'warnings': []}
+
+======================================================================
+FAIL: test_field_is_schema_3_and_names_frozen_commands (test_sensitivity.KnownBadReceiptTests.test_field_is_schema_3_and_names_frozen_commands) (value={'absent': ['artifact.txt']})
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/redfix/skill-3.0/skills/hardpass/scripts/test_sensitivity.py", line 144, in test_field_is_schema_3_and_names_frozen_commands
+    self.assert_decision("INVALID", 2)
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^
+  File "/tmp/redfix/skill-3.0/skills/hardpass/scripts/test_gate.py", line 60, in assert_decision
+    self.assertEqual(exit_code, code, result)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 2 != 1 : {'decision': 'BLOCKED', 'round': 1, 'scores': {'design': 10, 'content': 10, 'language': 10, 'visual_qa': 10}, 'underlying_decision': 'BLOCKED', 'can_build_next': True, 'threshold': 9, 'reasons': ['Missing captured command receipt: main-action'], 'snapshot_id': '71d1c67fcbbe50ed6f68ac37662970ba38e98cd04bf92aee82be10b693f65667', 'contract_hash': '712956527eb16b97739eaa83257153eea15c92e2168650b314503ded2169f5c8', 'warnings': []}
+
+======================================================================
+FAIL: test_field_is_schema_3_and_names_frozen_commands (test_sensitivity.KnownBadReceiptTests.test_field_is_schema_3_and_names_frozen_commands) (value=['main-action'])
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/redfix/skill-3.0/skills/hardpass/scripts/test_sensitivity.py", line 144, in test_field_is_schema_3_and_names_frozen_commands
+    self.assert_decision("INVALID", 2)
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^
+  File "/tmp/redfix/skill-3.0/skills/hardpass/scripts/test_gate.py", line 60, in assert_decision
+    self.assertEqual(exit_code, code, result)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 2 != 1 : {'decision': 'BLOCKED', 'round': 1, 'scores': {'design': 10, 'content': 10, 'language': 10, 'visual_qa': 10}, 'underlying_decision': 'BLOCKED', 'can_build_next': True, 'threshold': 9, 'reasons': ['Missing captured command receipt: main-action'], 'snapshot_id': '71d1c67fcbbe50ed6f68ac37662970ba38e98cd04bf92aee82be10b693f65667', 'contract_hash': 'fa49318153167735a5a0a19ae5544d51bbd26e31baedf1d9bc1730f95b98e145', 'warnings': []}
+
+======================================================================
+FAIL: test_field_is_schema_3_and_names_frozen_commands (test_sensitivity.KnownBadReceiptTests.test_field_is_schema_3_and_names_frozen_commands) (value='main-action')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/redfix/skill-3.0/skills/hardpass/scripts/test_sensitivity.py", line 144, in test_field_is_schema_3_and_names_frozen_commands
+    self.assert_decision("INVALID", 2)
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^
+  File "/tmp/redfix/skill-3.0/skills/hardpass/scripts/test_gate.py", line 60, in assert_decision
+    self.assertEqual(exit_code, code, result)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 2 != 1 : {'decision': 'BLOCKED', 'round': 1, 'scores': {'design': 10, 'content': 10, 'language': 10, 'visual_qa': 10}, 'underlying_decision': 'BLOCKED', 'can_build_next': True, 'threshold': 9, 'reasons': ['Missing captured command receipt: main-action'], 'snapshot_id': '71d1c67fcbbe50ed6f68ac37662970ba38e98cd04bf92aee82be10b693f65667', 'contract_hash': 'b8e039104726105f371641dec205fbc66dad0d7d25d784f74aca27a4981ac664', 'warnings': []}
+
+======================================================================
+FAIL: test_field_is_schema_3_and_names_frozen_commands (test_sensitivity.KnownBadReceiptTests.test_field_is_schema_3_and_names_frozen_commands) (value={'main-action': []})
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/redfix/skill-3.0/skills/hardpass/scripts/test_sensitivity.py", line 144, in test_field_is_schema_3_and_names_frozen_commands
+    self.assert_decision("INVALID", 2)
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^
+  File "/tmp/redfix/skill-3.0/skills/hardpass/scripts/test_gate.py", line 60, in assert_decision
+    self.assertEqual(exit_code, code, result)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 2 != 1 : {'decision': 'BLOCKED', 'round': 1, 'scores': {'design': 10, 'content': 10, 'language': 10, 'visual_qa': 10}, 'underlying_decision': 'BLOCKED', 'can_build_next': True, 'threshold': 9, 'reasons': ['Missing captured command receipt: main-action'], 'snapshot_id': '71d1c67fcbbe50ed6f68ac37662970ba38e98cd04bf92aee82be10b693f65667', 'contract_hash': 'f0f5a656807858cd54bbff4c92bcbb914cc9743e42e1f1279d751355a4302f55', 'warnings': []}
+
+======================================================================
+FAIL: test_field_is_schema_3_and_names_frozen_commands (test_sensitivity.KnownBadReceiptTests.test_field_is_schema_3_and_names_frozen_commands) (value={'main-action': ['other.txt']})
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/redfix/skill-3.0/skills/hardpass/scripts/test_sensitivity.py", line 144, in test_field_is_schema_3_and_names_frozen_commands
+    self.assert_decision("INVALID", 2)
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^
+  File "/tmp/redfix/skill-3.0/skills/hardpass/scripts/test_gate.py", line 60, in assert_decision
+    self.assertEqual(exit_code, code, result)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 2 != 1 : {'decision': 'BLOCKED', 'round': 1, 'scores': {'design': 10, 'content': 10, 'language': 10, 'visual_qa': 10}, 'underlying_decision': 'BLOCKED', 'can_build_next': True, 'threshold': 9, 'reasons': ['Missing captured command receipt: main-action'], 'snapshot_id': '71d1c67fcbbe50ed6f68ac37662970ba38e98cd04bf92aee82be10b693f65667', 'contract_hash': '270725d8c6e42a570f6610eaedb8114b8e8a2fa81ffa4a9523e7e83b6a5241c1', 'warnings': []}
+
+======================================================================
+FAIL: test_field_is_schema_3_and_names_frozen_commands (test_sensitivity.KnownBadReceiptTests.test_field_is_schema_3_and_names_frozen_commands) (value={'main-action': ['artifact.txt', 'verify_artifact.py']})
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/redfix/skill-3.0/skills/hardpass/scripts/test_sensitivity.py", line 144, in test_field_is_schema_3_and_names_frozen_commands
+    self.assert_decision("INVALID", 2)
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^
+  File "/tmp/redfix/skill-3.0/skills/hardpass/scripts/test_gate.py", line 60, in assert_decision
+    self.assertEqual(exit_code, code, result)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 2 != 1 : {'decision': 'BLOCKED', 'round': 1, 'scores': {'design': 10, 'content': 10, 'language': 10, 'visual_qa': 10}, 'underlying_decision': 'BLOCKED', 'can_build_next': True, 'threshold': 9, 'reasons': ['Missing captured command receipt: main-action'], 'snapshot_id': '71d1c67fcbbe50ed6f68ac37662970ba38e98cd04bf92aee82be10b693f65667', 'contract_hash': 'c2adf1746d5ae6b0fac274acae8dc1fb9f8270995d4d16f9803319930eeb22cd', 'warnings': []}
+
+======================================================================
+FAIL: test_field_is_schema_3_and_names_frozen_commands (test_sensitivity.KnownBadReceiptTests.test_field_is_schema_3_and_names_frozen_commands) (value={'main-action': ['artifact.txt', 'artifact.txt']})
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/redfix/skill-3.0/skills/hardpass/scripts/test_sensitivity.py", line 144, in test_field_is_schema_3_and_names_frozen_commands
+    self.assert_decision("INVALID", 2)
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^
+  File "/tmp/redfix/skill-3.0/skills/hardpass/scripts/test_gate.py", line 60, in assert_decision
+    self.assertEqual(exit_code, code, result)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 2 != 1 : {'decision': 'BLOCKED', 'round': 1, 'scores': {'design': 10, 'content': 10, 'language': 10, 'visual_qa': 10}, 'underlying_decision': 'BLOCKED', 'can_build_next': True, 'threshold': 9, 'reasons': ['Missing captured command receipt: main-action'], 'snapshot_id': '71d1c67fcbbe50ed6f68ac37662970ba38e98cd04bf92aee82be10b693f65667', 'contract_hash': 'ef8bc95ce51e4b729cba5e7589f13e73d42246c00c98f4213f3db85de5e432a2', 'warnings': []}
+
+======================================================================
+FAIL: test_known_bad_attempt_must_use_the_same_frozen_command (test_sensitivity.KnownBadReceiptTests.test_known_bad_attempt_must_use_the_same_frozen_command)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/redfix/skill-3.0/skills/hardpass/scripts/test_sensitivity.py", line 108, in test_known_bad_attempt_must_use_the_same_frozen_command
+    self.assert_decision("INVALID", 2)
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^
+  File "/tmp/redfix/skill-3.0/skills/hardpass/scripts/test_gate.py", line 60, in assert_decision
+    self.assertEqual(exit_code, code, result)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 2 != 0 : {'decision': 'PASS', 'round': 1, 'scores': {'design': 10, 'content': 10, 'language': 10, 'visual_qa': 10}, 'underlying_decision': 'PASS', 'can_build_next': False, 'threshold': 9, 'reasons': [], 'snapshot_id': 'ae55ec8adcbf125c24611f774febdb43830882469d566d29d08d3bc8d45c5cde', 'contract_hash': '1966d6fae6b0c4a697b8559ccbc12793b7ac7afb2ed48f5cc62d8eb930e8b3b9', 'warnings': []}
+
+======================================================================
+FAIL: test_known_bad_reference_must_be_tracked_test_evidence (test_sensitivity.KnownBadReceiptTests.test_known_bad_reference_must_be_tracked_test_evidence) [unknown]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/redfix/skill-3.0/skills/hardpass/scripts/test_sensitivity.py", line 126, in test_known_bad_reference_must_be_tracked_test_evidence
+    self.assert_decision("BLOCKED")
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^
+  File "/tmp/redfix/skill-3.0/skills/hardpass/scripts/test_gate.py", line 60, in assert_decision
+    self.assertEqual(exit_code, code, result)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 1 != 0 : {'decision': 'PASS', 'round': 1, 'scores': {'design': 10, 'content': 10, 'language': 10, 'visual_qa': 10}, 'underlying_decision': 'PASS', 'can_build_next': False, 'threshold': 9, 'reasons': [], 'snapshot_id': '4b2f2584070a436a542bd28ac116fdf9816e84da563c8456c5156d27ee2a20e2', 'contract_hash': '1966d6fae6b0c4a697b8559ccbc12793b7ac7afb2ed48f5cc62d8eb930e8b3b9', 'warnings': []}
+
+======================================================================
+FAIL: test_known_bad_reference_must_be_tracked_test_evidence (test_sensitivity.KnownBadReceiptTests.test_known_bad_reference_must_be_tracked_test_evidence) [kind]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/redfix/skill-3.0/skills/hardpass/scripts/test_sensitivity.py", line 126, in test_known_bad_reference_must_be_tracked_test_evidence
+    self.assert_decision("BLOCKED")
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^
+  File "/tmp/redfix/skill-3.0/skills/hardpass/scripts/test_gate.py", line 60, in assert_decision
+    self.assertEqual(exit_code, code, result)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 1 != 0 : {'decision': 'PASS', 'round': 1, 'scores': {'design': 10, 'content': 10, 'language': 10, 'visual_qa': 10}, 'underlying_decision': 'PASS', 'can_build_next': False, 'threshold': 9, 'reasons': [], 'snapshot_id': '4b2f2584070a436a542bd28ac116fdf9816e84da563c8456c5156d27ee2a20e2', 'contract_hash': '1966d6fae6b0c4a697b8559ccbc12793b7ac7afb2ed48f5cc62d8eb930e8b3b9', 'warnings': []}
+
+======================================================================
+FAIL: test_malformed_known_bad_receipt_is_named (test_sensitivity.KnownBadReceiptTests.test_malformed_known_bad_receipt_is_named)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/redfix/skill-3.0/skills/hardpass/scripts/test_sensitivity.py", line 171, in test_malformed_known_bad_receipt_is_named
+    result = self.assert_decision("BLOCKED")
+  File "/tmp/redfix/skill-3.0/skills/hardpass/scripts/test_gate.py", line 60, in assert_decision
+    self.assertEqual(exit_code, code, result)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 1 != 0 : {'decision': 'PASS', 'round': 1, 'scores': {'design': 10, 'content': 10, 'language': 10, 'visual_qa': 10}, 'underlying_decision': 'PASS', 'can_build_next': False, 'threshold': 9, 'reasons': [], 'snapshot_id': 'a2667f13d8a39089be41375095b0f94f0a6abed1cf6af195743293fac06c0e1c', 'contract_hash': '1966d6fae6b0c4a697b8559ccbc12793b7ac7afb2ed48f5cc62d8eb930e8b3b9', 'warnings': []}
+
+======================================================================
+FAIL: test_passing_receipt_cannot_serve_as_its_own_known_bad_case (test_sensitivity.KnownBadReceiptTests.test_passing_receipt_cannot_serve_as_its_own_known_bad_case)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/redfix/skill-3.0/skills/hardpass/scripts/test_sensitivity.py", line 132, in test_passing_receipt_cannot_serve_as_its_own_known_bad_case
+    self.assert_decision("BLOCKED")
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^
+  File "/tmp/redfix/skill-3.0/skills/hardpass/scripts/test_gate.py", line 60, in assert_decision
+    self.assertEqual(exit_code, code, result)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 1 != 0 : {'decision': 'PASS', 'round': 1, 'scores': {'design': 10, 'content': 10, 'language': 10, 'visual_qa': 10}, 'underlying_decision': 'PASS', 'can_build_next': False, 'threshold': 9, 'reasons': [], 'snapshot_id': 'b4195acd595b9be60d39bd968c87cff4936f00f7cd66f60110fe6baa07e90378', 'contract_hash': '1966d6fae6b0c4a697b8559ccbc12793b7ac7afb2ed48f5cc62d8eb930e8b3b9', 'warnings': []}
+
+======================================================================
+FAIL: test_replaced_known_bad_log_blocks (test_sensitivity.KnownBadReceiptTests.test_replaced_known_bad_log_blocks)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/redfix/skill-3.0/skills/hardpass/scripts/test_sensitivity.py", line 115, in test_replaced_known_bad_log_blocks
+    self.assert_decision("BLOCKED")
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^
+  File "/tmp/redfix/skill-3.0/skills/hardpass/scripts/test_gate.py", line 60, in assert_decision
+    self.assertEqual(exit_code, code, result)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 1 != 0 : {'decision': 'PASS', 'round': 1, 'scores': {'design': 10, 'content': 10, 'language': 10, 'visual_qa': 10}, 'underlying_decision': 'PASS', 'can_build_next': False, 'threshold': 9, 'reasons': [], 'snapshot_id': 'dc2260cf09164c671a33438c589105375a50cda42f7fdd7b70550688e4f9719c', 'contract_hash': '1966d6fae6b0c4a697b8559ccbc12793b7ac7afb2ed48f5cc62d8eb930e8b3b9', 'warnings': []}
+
+======================================================================
+FAIL: test_timeout_is_not_a_demonstrated_failure (test_sensitivity.KnownBadReceiptTests.test_timeout_is_not_a_demonstrated_failure)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/redfix/skill-3.0/skills/hardpass/scripts/test_sensitivity.py", line 100, in test_timeout_is_not_a_demonstrated_failure
+    self.assertTrue(any("did not fail by exit code" in r for r in result["reasons"]))
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: False is not true
+
+======================================================================
+FAIL: test_unlisted_known_bad_reference_is_reported (test_sensitivity.KnownBadReceiptTests.test_unlisted_known_bad_reference_is_reported)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/redfix/skill-3.0/skills/hardpass/scripts/test_sensitivity.py", line 164, in test_unlisted_known_bad_reference_is_reported
+    self.assertTrue(any("red_receipt ignored" in w for w in result["warnings"]))
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: False is not true
+
+======================================================================
+FAIL: test_older_schemas_reject_the_field (test_sensitivity.LegacySchemaTests.test_older_schemas_reject_the_field)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/redfix/skill-3.0/skills/hardpass/scripts/test_sensitivity.py", line 192, in test_older_schemas_reject_the_field
+    self.assertEqual((2, "INVALID"), (code, result["decision"]))
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Tuples differ: (2, 'INVALID') != (0, 'PASS')
+
+First differing element 0:
+2
+0
+
+- (2, 'INVALID')
++ (0, 'PASS')
+
+----------------------------------------------------------------------
+Ran 154 tests in 3.773s
+
+FAILED (failures=19, errors=2)

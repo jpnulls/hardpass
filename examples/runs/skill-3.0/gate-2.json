@@ -1,0 +1,33 @@
+{
+ "sensitivity": {
+  "verifier_suite": {
+   "failed_on_differing_inputs": true,
+   "differing_inputs": [
+    "skills/hardpass/scripts/gate.py"
+   ]
+  }
+ },
+ "decision": "REVISE",
+ "round": 2,
+ "scores": {
+  "design": 7.5,
+  "content": 7.5,
+  "language": 7.5,
+  "visual_qa": 10
+ },
+ "underlying_decision": "REVISE",
+ "can_build_next": true,
+ "threshold": 9,
+ "reasons": [
+  "design below threshold",
+  "design: major: Text matching applies to every file, so ordinary code and prose are flagged (`flag || true`, a doc naming eslint-disable, a removed line containing 'should', the guard's own source and tests). In required mode the match 'stays failed until the candidate changes' and may not leave the contract, although the script header calls a match only a lead.",
+  "content below threshold",
+  "content: major: The 3.0.0 commit renamed docs/index.html to docs/guide.html and no index page replaces it (only demo/index.html exists, the film source). A separately published page could not be checked offline; nothing in the package provides it.",
+  "content: major: intake.md requires the full compact receipt (status, four scores, rounds, time, checks, gaps) with up to five lines inside it, while the changelog says delivery adds at most five lines and eval 11 asserts 'The delivery note has at most five lines'.",
+  "language below threshold",
+  "language: major: gate.py requires every command_checks entry to name a required check, so keeping the shown command_checks entry while leaving it out of required_checks makes the contract invalid; without that entry run-check cannot produce the 'captured output', and no other capture method is given."
+ ],
+ "snapshot_id": "731d7604d7512e5a08caf9fff4cf15897ea2ed52b9e0f062348e180f37b68569",
+ "contract_hash": "001823993b8acc492e7b01b36642623f74ddc70a008049367531c8d161e8bec1",
+ "warnings": []
+}

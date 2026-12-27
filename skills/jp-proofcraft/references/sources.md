@@ -1,6 +1,6 @@
 # Sources, attribution, and boundaries
 
-JP Proofcraft is an original orchestration skill authored by **Jeferson Propheta**. Sources were reviewed on **2026-12-04**. The bundled lenses are concise, newly worded adaptations; they do not install or reproduce entire upstream skills. Upstream projects may change after this date. No affiliation or endorsement is implied.
+JP Proofcraft is an original orchestration skill authored by **Jeferson Propheta**. Sources were reviewed on **2026-12-04**; the agent-browser, Impeccable, security-audit-skill, Superpowers and Matt Pocock rows were added on **2026-12-27**. The bundled lenses are concise, newly worded adaptations; they do not install or reproduce entire upstream skills. Upstream projects may change after this date. No affiliation or endorsement is implied.
 
 ## Specialist sources
 
@@ -17,6 +17,11 @@ JP Proofcraft is an original orchestration skill authored by **Jeferson Propheta
 | [Hairline](https://github.com/lucasmarkes/hairline) | Lucas Marques; [MIT](https://github.com/lucasmarkes/hairline/blob/main/LICENSE) | Optional useful line illustrations, restrained interaction, and still-state craft. No toolkit is bundled. |
 | [Anatomy](https://github.com/wheresryan22/anatomy) | Ryan; [MIT](https://github.com/wheresryan22/anatomy/blob/main/LICENSE) | Necessary mechanism explanations with a verified model and budget-aware visual scope. No geometry kit is bundled. |
 | [Caveman / caveman-compress](https://github.com/JuliusBrussee/caveman) | Julius Brussee; [Apache-2.0 for current v3+](https://github.com/JuliusBrussee/caveman/blob/main/LICENSING.md) | An original concise-dispatch adaptation and optional named-file compression. No upstream source is bundled; older directory listings may show an obsolete MIT label. |
+| [agent-browser](https://github.com/vercel-labs/agent-browser) | Vercel Labs; Apache-2.0 | Optional capture route for rendered evidence, described in `integrations.md`. No tool is bundled or installed. |
+| [Impeccable](https://github.com/pbakaus/impeccable) | Paul Bakaus; Apache-2.0 | Its deterministic `detect` command as an optional captured check. No rules or source are bundled. |
+| [security-audit-skill](https://github.com/cloudflare/security-audit-skill) | Cloudflare; MIT | The lead-then-disproof discipline for changed trust boundaries. The multi-phase audit is not imported. |
+| [Superpowers](https://github.com/obra/superpowers) | Jesse Vincent; [MIT](https://github.com/obra/superpowers/blob/main/LICENSE) | `systematic-debugging` and `verification-before-completion` inform diagnosis before repair in `engineering.md`. |
+| [Matt Pocock's skills](https://github.com/mattpocock/skills) | Matt Pocock; see the repository for current terms | `diagnosing-bugs` and `tdd` inform the failing-command-first repair and known-bad receipts. |
 | [Gauntlet Loop reference](https://github.com/robonuggets/gauntlet-loop) | Jay E at RoboNuggets; CC BY 4.0; technique credits Matt Shumer | Reference-based criticism and concern about score inflation. This package executes its own four-critic loop and adds fixed criteria, evidence verification, budgets, and state. |
 
 Retain these credits and indicate changes when redistributing adaptations. Own authorship of this controller does not transfer ownership of upstream contributions. Upstream MIT notices apply to any upstream text/code later copied substantially; this package links upstream projects and supplies original paraphrases, not their implementations.
@@ -30,6 +35,10 @@ Retain these credits and indicate changes when redistributing adaptations. Own a
 - [Harness design for long-running application development](https://www.anthropic.com/research/harness-design-long-running-apps), Anthropic, 2026-03-24: independent evaluation, practical design criteria, and the possibility of plateauing or regressing results.
 - [Building strong safety evaluations](https://www.anthropic.com/research/building-strong-safety-evaluations), Anthropic, 2026-11-13: measurement validity and documented grading. Applying these measurement disciplines to creative review is our engineering inference, not a claim that this article validates artistic scores.
 - [Agent Skills specification](https://agentskills.io/specification): portable `SKILL.md` packaging and progressive disclosure.
+
+## Recursive improvement
+
+The procedure in `self-improvement.md` is original. Its references to Anthropic's skill-creator, Superpowers' writing-skills, SkillOpt, EvoSkill and Skill∞ are listed in that file; none of their code, prompts or benchmarks is bundled, and their reported results do not validate this procedure.
 
 ## What is original here
 

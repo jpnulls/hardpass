@@ -140,6 +140,8 @@ New contracts use **schema 3**. They declare primary deliverables, required cove
 
 For executable checks, freeze the argument list, working directory, relevant input files and timeout before running `gate.py run-check`. It captures the attempt's exit result, complete stdout/stderr byte logs, elapsed capture window and input hashes before and after execution. Failed attempts remain available; retries use new paths. The gate validates the receipt against the frozen command and run identity, then checks the declared inputs and logs against the reviewed snapshot. Missing, failed, input-mutating or stale attempts cannot satisfy that command gate.
 
+A passing receipt does not show that a check can fail. List a check and its inputs under test in `sensitivity_checks` and the gate also requires a captured attempt where the same frozen command failed by exit code while only those inputs differed from the candidate, such as the unrepaired file. The gate cannot tell why the command failed; a reviewer reads the log. In a [small replay](examples/check-sensitivity/README.md), a test that passes on the broken module is accepted without the field and blocked with it. This is in the repository after 2.2.0 and not yet in a release.
+
 `gate.py check` is read-only. **`run-check` executes the authorized command with the host's existing permissions; it is not a sandbox or authenticated attestation.** It uses an argument list without a shell. Undeclared inputs, inherited environment and external services are not automatically fingerprinted. Include dependencies that affect the result and inspect the actual evidence. The helper cannot establish that an observer listened, a source supports a claim, or an artistic judgment is correct. Missing evidence remains **unverified**.
 
 For media, technical decoding and audio levels do not establish musical fit or intelligibility. Required listening must actually occur. Hybrid deliverables retain separate coverage obligations, so a passing post cannot conceal an unreviewed video.
@@ -196,6 +198,7 @@ The film was made with Lemo-Opuscar's production workflow, original motion desig
 | [Intake](skills/jp-proofcraft/references/intake.md) | Essential questions, defaults, and caveats. |
 | [Engineering](skills/jp-proofcraft/references/engineering.md) | Ponytail adapter and behavior checks. |
 | [Distribution](skills/jp-proofcraft/references/distribution.md) | Documentation and launch work when requested. |
+| [Recursive improvement](skills/jp-proofcraft/references/self-improvement.md) | Turning recurring misses into failing cases and gated edits to the skill itself. |
 | [Contract template](skills/jp-proofcraft/assets/contract.example.json) | Machine-readable starting configuration. |
 | [Verifier](skills/jp-proofcraft/scripts/gate.py) | Deterministic record validation. |
 

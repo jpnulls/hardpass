@@ -236,36 +236,52 @@ def validate_contract(contract):
             command_capture.validate_spec(spec)
             require(bool({"test", "trace"}.intersection(check_kinds[cid])),
                     f"Command check {cid} must allow test or trace evidence")
+    if "sensitivity_checks" in contract:
+        require(contract["schema_version"] == 3, "sensitivity_checks requires schema 3")
+        sensitive = contract["sensitivity_checks"]
+        require(isinstance(sensitive, dict) and set(sensitive) <= set(contract["command_checks"]),
+                "sensitivity_checks must map frozen command checks to their inputs under test")
+        for cid, subject in sensitive.items():
+            subject = strings(subject, f"{cid} inputs under test")
+            declared = contract["command_checks"][cid]["inputs"]
+            require(len(set(subject)) == len(subject) and set(subject) < set(declared),
+                    f"Inputs under test for {cid} must be some, not all, of its declared inputs")
 
 
-def inspect_command_receipt(root, contract, cid, item, evidence, files):
-    """Check declared capture provenance; this is not external attestation."""
+def inspect_command_receipt(root, contract, cid, item, evidence, files, red=False):
+    """Check declared capture provenance; this is not external attestation.
+
+    With red=True, inspect the known-bad attempt instead: the same frozen command
+    must have failed by exit code against inputs that differ from the candidate.
+    """
     blocked, failures = [], []
-    ref = item.get("command_receipt")
+    field = "red_receipt" if red else "command_receipt"
+    label = "Known-bad receipt" if red else "Command receipt"
+    ref = item.get(field)
     if ref is None:
-        return [f"Missing captured command receipt: {cid}"], []
-    nonempty(ref, "command_receipt")
-    if ref not in evidence or ref not in (item.get("evidence") or []):
-        return [f"Command receipt must be a check evidence reference: {cid}"], []
+        return [f"Missing {'known-bad (red)' if red else 'captured command'} receipt: {cid}"], []
+    nonempty(ref, field)
+    if ref not in evidence or (not red and ref not in (item.get("evidence") or [])):
+        return [f"{label} must be a{'n' if red else ' check'} evidence reference: {cid}"], []
     record = evidence[ref]
     if record["kind"] not in {"test", "trace"} or record["path"] not in files:
-        return [f"Command receipt needs tracked test or trace evidence: {cid}"], []
+        return [f"{label} needs tracked test or trace evidence: {cid}"], []
     try:
         receipt_path = (root / relative(record["path"])).resolve(strict=True)
         require(receipt_path.is_relative_to(root), "Command receipt escapes root")
         receipt = read_json(receipt_path)
     except (OSError, ValueError, RuntimeError) as error:
-        return [f"Unavailable or malformed command receipt {cid}: {error}"], []
+        return [f"Unavailable or malformed {label.lower()} {cid}: {error}"], []
     require(type(receipt.get("receipt_version")) is int and receipt["receipt_version"] == 1,
             "Unsupported command receipt version")
     spec = contract["command_checks"][cid]
     require(receipt.get("run_id") == contract["run_id"] and receipt.get("check_id") == cid,
-            f"Command receipt belongs to a different run or check: {cid}")
+            f"{label} belongs to a different run or check: {cid}")
     require(receipt.get("spec_hash") == digest(spec)
             and receipt.get("argv") == spec["argv"] and receipt.get("cwd") == spec["cwd"]
             and type(receipt.get("timeout_seconds")) in (int, float)
             and receipt["timeout_seconds"] == spec["timeout_seconds"],
-            f"Command receipt differs from the frozen command spec: {cid}")
+            f"{label} differs from the frozen command spec: {cid}")
     stamp = nonempty(receipt.get("started_at"), "Command started_at")
     try:
         parsed = datetime.fromisoformat(stamp.replace("Z", "+00:00"))
@@ -284,6 +300,8 @@ def inspect_command_receipt(root, contract, cid, item, evidence, files):
                 "Invalid before-input hash")
         require(after[path] is None or (isinstance(after[path], str) and SHA256.fullmatch(after[path])),
                 "Invalid after-input hash")
+        if red:
+            continue
         if path not in files or before[path] != after[path] or after[path] != files.get(path):
             blocked.append(f"Command input is missing, changed, or stale for {cid}: {path}")
     for name in ("stdout", "stderr"):
@@ -308,6 +326,17 @@ def inspect_command_receipt(root, contract, cid, item, evidence, files):
                      else "changed_inputs" if before != after else "failed" if exit_code != 0
                      else "passed")
     require(receipt.get("status") == actual_status, f"Inconsistent captured command status: {cid}")
+    if red:
+        differing = sorted(path for path in spec["inputs"] if before[path] != files.get(path))
+        outside = sorted(set(differing) - set(contract["sensitivity_checks"][cid]))
+        if actual_status != "failed":
+            blocked.append(f"Known-bad attempt did not fail by exit code for {cid}: {actual_status}")
+        elif not differing:
+            blocked.append(f"Known-bad attempt used the candidate's own inputs for {cid}")
+        elif outside:
+            blocked.append(f"Known-bad attempt for {cid} changed inputs outside those under test: "
+                           + ", ".join(outside))
+        return blocked, differing
     if actual_status != "passed":
         failures.append(f"Captured command did not pass {cid}: {actual_status}")
     return blocked, failures
@@ -352,6 +381,8 @@ def new_report(contract, manifest, round_number):
         for item in report["checks"]:
             if item["id"] in contract["command_checks"]:
                 item["command_receipt"] = None
+            if item["id"] in contract.get("sensitivity_checks", ()):
+                item["red_receipt"] = None
     if contract.get("bind_reviews"):
         for critic in report["critics"]:
             critic.update(contract_hash=report["contract_hash"], round=round_number)
@@ -524,7 +555,7 @@ def check(root, contract, report):
                 failures.append(f"{role}: {severity}: {finding['problem']}")
     checks = report.get("checks")
     require(isinstance(checks, list), "checks must be an array")
-    checked = set()
+    checked, sensitivity, unlisted = set(), {}, []
     for item in checks:
         require(isinstance(item, dict), "Check must be an object")
         cid = item.get("id")
@@ -544,6 +575,14 @@ def check(root, contract, report):
                 root, contract, cid, item, evidence, files)
             blocked.extend(command_blocks)
             failures.extend(command_failures)
+            if cid in contract.get("sensitivity_checks", ()):
+                red_blocks, differing = inspect_command_receipt(
+                    root, contract, cid, item, evidence, files, red=True)
+                blocked.extend(red_blocks)
+                sensitivity[cid] = {"failed_on_differing_inputs": not red_blocks,
+                                    "differing_inputs": differing}
+        if item.get("red_receipt") is not None and cid not in contract.get("sensitivity_checks", ()):
+            unlisted.append(cid)
         if status == "unverified":
             blocked.append(f"Unverified required check: {cid}")
         elif status == "fail":
@@ -631,7 +670,9 @@ def check(root, contract, report):
                  "and recorded time/cost limits are not enforced."] if version == 1 else [])
     if version < 3:
         warnings.append("Legacy schema: criterion meanings and captured command receipts are not enforced.")
-    return {"decision": decision, "round": round_number, "scores": scores,
+    warnings.extend(f"red_receipt ignored: {cid} is not listed in sensitivity_checks" for cid in unlisted)
+    result = {"sensitivity": sensitivity} if "sensitivity_checks" in contract else {}
+    return {**result, "decision": decision, "round": round_number, "scores": scores,
             "underlying_decision": underlying_decision,
             "can_build_next": decision != "PASS" and not budget_blocked and not budget_exhausted
                               and not time_over and not cost_over

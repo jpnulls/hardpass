@@ -105,7 +105,7 @@ A report contains:
 | `evidence` | Stable IDs mapped to `{path, kind}`; each path is covered by the snapshot. |
 | `coverage` | Array of `{id, evidence: [evidence IDs]}` for the declared obligations. |
 | `critics` | Exactly four current reviews, each naming its role and snapshot. |
-| `checks` | One `{id, status, evidence}` record per required check; add `command_receipt: "evidence-ID"` when a command spec exists. |
+| `checks` | One `{id, status, evidence}` record per required check; add `command_receipt: "evidence-ID"` when a command spec exists, and `red_receipt: "evidence-ID"` when the check is listed in `sensitivity_checks`. |
 | `elapsed_seconds` | Nonnegative measured total elapsed time, or `null` when unknown. |
 | `cost` | `null`, or `{amount, currency, measurement}` as described below. |
 
@@ -148,6 +148,23 @@ python3 "$SKILL_DIR/scripts/gate.py" run-check \
 Add the receipt as `test` or `trace` evidence, cite its ID in both that check's `evidence` list and `command_receipt`, and snapshot the receipt, both logs, and all inputs. Failed, timed-out, launch-error, or input-mutating attempts cannot satisfy the command gate. Replacing an input and making a new snapshot does not make an old passing receipt current. The declared inputs must match before execution, after execution, and the candidate snapshot. The gate also checks the exact spec and run/check identity. Nonzero exit returns 1 from `run-check`; invalid/preflight input returns 2; a captured passing command returns 0.
 
 Execution uses an argument list without a shell and the host's current permissions. It is **not a sandbox**: an authorized command may access resources beyond the declared root. On POSIX, timeout termination targets the initial process group; detached processes are not a general containment guarantee. Other platforms terminate the direct process. Output files are not truncated; choose commands with bounded output and appropriate host resource controls. Inherited environment, toolchain versions, external services, concurrent changes, and undeclared inputs are not automatically fingerprinted. Record relevant versions and provenance separately. The receipt is locally generated evidence, not a signature or authenticated attestation; coherent forgery remains outside the verifier's trust boundary.
+
+### Known-bad receipts
+
+A passing receipt shows that a command passed. It does not show that the command can fail. To require that proof, list the check in the contract before building:
+
+```json
+"sensitivity_checks": {"parser_behavior": ["parser.py"]}
+```
+
+The field is optional and needs schema 3. Each key names a `command_checks` entry; its value lists the inputs under test, which must be some but not all of that command's declared inputs. Every other input, the test code included, has to be identical in both attempts. For each listed check the report carries a second reference, `red_receipt`, beside `command_receipt`. Capture it with the same `run-check` command and a different `--out` path while the declared inputs hold a known-bad state:
+
+- **Repair:** run the check against the unrepaired files first. This is the receipt a test-first repair produces anyway.
+- **New work:** copy the candidate into an isolated fixture, break one material requirement, capture there with the same contract, and copy the receipt and logs back. Never break the candidate in place.
+
+Add the red receipt to the evidence map as `test` or `trace` and snapshot it with both logs. The gate accepts it only when it carries the same run, check and frozen command specification as the passing receipt, ended as `failed` by exit code, and recorded differing bytes in at least one input under test and in no other declared input. A timeout, launch error, input mutation, passing attempt, a failure on the candidate's own inputs, or a changed test file blocks acceptance. The result adds `sensitivity: {check: {failed_on_differing_inputs, differing_inputs}}`, and a `red_receipt` on an unlisted check produces a warning.
+
+`failed_on_differing_inputs` records that such an attempt exists. It is not a verdict on the cause. The gate cannot see why a command failed: a missing import, an undeclared file or the inherited environment can fail a command regardless of the input under test. Read the red log; the reviewer decides whether the command failed for the intended reason. One known-bad case shows that the check can fail, not that it catches every wrong result. A verifier older than this field ignores it without warning, so confirm that the result contains the `sensitivity` object before relying on it.
 
 ## 4. Freshness and reuse
 

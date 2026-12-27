@@ -1,5 +1,14 @@
 # Changelog
 
+## Unreleased
+
+- A required check could pass without ever having failed, so a test too weak to notice the defect still satisfied the gate. Schema 3 contracts can now map checks to their inputs under test in `sensitivity_checks`. Each one needs a second captured attempt, `red_receipt`, in which the same frozen command failed by exit code while only those inputs differed from the reviewed candidate. A timeout, a launch error, a passing attempt, a failure on the candidate's own inputs or a changed test file blocks acceptance. The gate does not establish why the command failed. Contracts without the field keep their behavior and output. See the [replay](examples/check-sensitivity/README.md).
+- Added diagnosis before repair to the engineering gate: reproduce with a failing command, test one stated cause at a time, and keep that command as the regression check.
+- Added three optional capabilities: a capture route for rendered evidence, a deterministic design detector run as a captured check, and a scoped security review when a trust boundary changes. None is bundled or installed.
+- Added a recursive improvement procedure. A recurring miss becomes a recorded lesson, then a case that fails on the current skill, then one bounded edit judged by the previous accepted version. The procedure applies to itself, may not weaken thresholds, checks or evaluation cases, and ends in a proposal for the owner.
+- Added evaluation scenarios 9 and 10 for the known-bad receipt and for improvement under a fixed judge. Neither has been run with a model.
+- Added 15 verifier tests for the new field. The command-gate suite also reruns with the field present and empty. The version number is unchanged until release.
+
 ## 2.2.0 · 2026-12-27 (America/Sao_Paulo)
 
 - A team could reuse the same artifact under a changed brief and carry over the wrong review. New schema 3 contracts can set `bind_reviews` to true. Each response must then match the contract, snapshot, evidence map and round. This prevents an evidence ID from silently changing meaning. Scored criteria cannot keep the default unfinished reason. The example enables it. Existing contracts keep their behavior.

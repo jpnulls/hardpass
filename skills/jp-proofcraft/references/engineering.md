@@ -18,6 +18,16 @@ For backend work, inspect applicable validation, authorization, persistence, and
 
 For automation, establish what starts the work, what records completion, and what happens after interruption. Where retries or repeated delivery can occur, bound timeouts/retries and verify required idempotency or duplicate handling. Check cancellation, resumption, concurrency, and irreversible side effects when the task actually uses them. Do not introduce this infrastructure speculatively.
 
+## Diagnose before repairing
+
+For a defect, obtain a failing observation before proposing a cause. Build the fastest deterministic command that fails on the reported symptom, then reduce it until every remaining input is needed. Without such a command, say what was tried and what access is missing; do not present a guess as a diagnosis.
+
+State the suspected cause as a prediction that an observation could contradict, and test one change at a time. Repair the cause at the place it originates and keep the failing command as the regression check. When that command is a required check, capture its failing attempt before the repair and list it in `sensitivity_checks` ([protocol](protocol.md#known-bad-receipts)); the pair of receipts then shows the outcome changed between the two states of the file under test. Whether the repair is the reason remains a reviewer's judgment from the logs. Remove temporary probes before the candidate is frozen.
+
+If two repairs of the same symptom fail, stop patching. Recheck the reproduction and the assumed boundary before a third attempt; this is the strategy change the controller requires before STALLED.
+
+This is an original summary informed by [diagnosing-bugs](https://github.com/mattpocock/skills/blob/main/skills/engineering/diagnosing-bugs/SKILL.md) and [tdd](https://github.com/mattpocock/skills/blob/main/skills/engineering/tdd/SKILL.md) in Matt Pocock's skills, and by [systematic-debugging](https://github.com/obra/superpowers/blob/main/skills/systematic-debugging/SKILL.md) and [verification-before-completion](https://github.com/obra/superpowers/blob/main/skills/verification-before-completion/SKILL.md) in Superpowers. Load a trusted installed copy when available, without its own intake or completion loop.
+
 ## Evidence required when relevant
 
 - Run the project's applicable build, typecheck, and lint checks. Record commands and results; distinguish new failures from existing ones.

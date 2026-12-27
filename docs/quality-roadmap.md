@@ -2,6 +2,10 @@
 
 This roadmap separates implemented controls from planned evaluation work. The [validation record](validation.md) and [2.1.0 self-review campaign](../examples/self-review-2026-12-06/README.md) describe what has actually been checked. Passing verifier tests and reviewing the instructions establish useful foundations; they do not establish superior results across projects, models, or hosts.
 
+## After 2.2.0: check sensitivity, first step
+
+The verifier can now require a captured failing attempt for a listed check ([protocol](../skills/jp-proofcraft/references/protocol.md#known-bad-receipts), [replay](../examples/check-sensitivity/README.md)). This covers executable checks only and one known-bad case per check. The seeded-defect experiments for calculations and factual writing described below remain open, and no model run has exercised the new evaluation scenario.
+
 ## Current groundwork in 2.2.0
 
 Schema 3 teams can bind each critic to the contract, candidate and round. The [Factory adapter](../skills/jp-proofcraft/references/factory-adapter.md) describes how to check effects on a user journey. The benefit across models, providers and production workloads still needs paired measurements.

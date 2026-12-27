@@ -11,15 +11,17 @@
   "notesVisible": true,
   "pressed": [],
   "selectedTab": "Harbor Café",
-  "markdownShown": "false",
+  "markdownShown": false,
+  "exportLabel": "Show project as Markdown",
+  "tabsClipped": false,
   "pageWidth": 1440,
   "overflowX": false,
   "errors": [],
   "firstView": {
    "viewportHeight": 900,
-   "firstTagBottom": 288,
-   "exportButtonBottom": 355,
-   "firstNoteTop": 370
+   "firstTagBottom": 285,
+   "exportButtonBottom": 352,
+   "firstNoteTop": 367
   }
  },
  {
@@ -35,7 +37,9 @@
    "#print"
   ],
   "selectedTab": "Harbor Café",
-  "markdownShown": "false",
+  "markdownShown": false,
+  "exportLabel": "Show project as Markdown",
+  "tabsClipped": false,
   "pageWidth": 1440,
   "overflowX": false,
   "errors": [],
@@ -47,14 +51,15 @@
   "count": "All 3 notes in Harbor Café, as Markdown",
   "notes": [
    "Menu board sizes",
+   "Call with Inês",
    "Cup stock"
   ],
   "notesVisible": false,
-  "pressed": [
-   "#print"
-  ],
+  "pressed": [],
   "selectedTab": "Harbor Café",
-  "markdownShown": "true",
+  "markdownShown": true,
+  "exportLabel": "Show notes",
+  "tabsClipped": false,
   "pageWidth": 1440,
   "overflowX": false,
   "errors": [],
@@ -62,25 +67,27 @@
  },
  {
   "viewport": "wide",
-  "step": "show notes again",
-  "count": "2 notes tagged #print in Harbor Café",
+  "step": "press #client while Markdown is shown",
+  "count": "2 notes tagged #client in Harbor Café",
   "notes": [
    "Menu board sizes",
-   "Cup stock"
+   "Call with Inês"
   ],
   "notesVisible": true,
   "pressed": [
-   "#print"
+   "#client"
   ],
   "selectedTab": "Harbor Café",
-  "markdownShown": "false",
+  "markdownShown": false,
+  "exportLabel": "Show project as Markdown",
+  "tabsClipped": false,
   "pageWidth": 1440,
   "overflowX": false,
   "errors": []
  },
  {
   "viewport": "wide",
-  "step": "release #print",
+  "step": "release #client",
   "count": "3 notes in Harbor Café",
   "notes": [
    "Menu board sizes",
@@ -90,7 +97,9 @@
   "notesVisible": true,
   "pressed": [],
   "selectedTab": "Harbor Café",
-  "markdownShown": "false",
+  "markdownShown": false,
+  "exportLabel": "Show project as Markdown",
+  "tabsClipped": false,
   "pageWidth": 1440,
   "overflowX": false,
   "errors": []
@@ -106,7 +115,9 @@
   "notesVisible": true,
   "pressed": [],
   "selectedTab": "Field Guide",
-  "markdownShown": "false",
+  "markdownShown": false,
+  "exportLabel": "Show project as Markdown",
+  "tabsClipped": false,
   "pageWidth": 1440,
   "overflowX": false,
   "errors": [],
@@ -124,7 +135,9 @@
    "#type"
   ],
   "selectedTab": "Field Guide",
-  "markdownShown": "false",
+  "markdownShown": false,
+  "exportLabel": "Show project as Markdown",
+  "tabsClipped": false,
   "pageWidth": 1440,
   "overflowX": false,
   "errors": []
@@ -140,7 +153,9 @@
   "notesVisible": true,
   "pressed": [],
   "selectedTab": "Studio site",
-  "markdownShown": "false",
+  "markdownShown": false,
+  "exportLabel": "Show project as Markdown",
+  "tabsClipped": false,
   "pageWidth": 1440,
   "overflowX": false,
   "errors": []
@@ -167,15 +182,17 @@
   "notesVisible": true,
   "pressed": [],
   "selectedTab": "Harbor Café",
-  "markdownShown": "false",
+  "markdownShown": false,
+  "exportLabel": "Show project as Markdown",
+  "tabsClipped": false,
   "pageWidth": 390,
   "overflowX": false,
   "errors": [],
   "firstView": {
    "viewportHeight": 844,
-   "firstTagBottom": 505,
-   "exportButtonBottom": 595,
-   "firstNoteTop": 610
+   "firstTagBottom": 475,
+   "exportButtonBottom": 583,
+   "firstNoteTop": 598
   }
  },
  {
@@ -191,7 +208,9 @@
    "#print"
   ],
   "selectedTab": "Harbor Café",
-  "markdownShown": "false",
+  "markdownShown": false,
+  "exportLabel": "Show project as Markdown",
+  "tabsClipped": false,
   "pageWidth": 390,
   "overflowX": false,
   "errors": [],
@@ -203,14 +222,15 @@
   "count": "All 3 notes in Harbor Café, as Markdown",
   "notes": [
    "Menu board sizes",
+   "Call with Inês",
    "Cup stock"
   ],
   "notesVisible": false,
-  "pressed": [
-   "#print"
-  ],
+  "pressed": [],
   "selectedTab": "Harbor Café",
-  "markdownShown": "true",
+  "markdownShown": true,
+  "exportLabel": "Show notes",
+  "tabsClipped": false,
   "pageWidth": 390,
   "overflowX": false,
   "errors": [],
@@ -218,25 +238,27 @@
  },
  {
   "viewport": "narrow",
-  "step": "show notes again",
-  "count": "2 notes tagged #print in Harbor Café",
+  "step": "press #client while Markdown is shown",
+  "count": "2 notes tagged #client in Harbor Café",
   "notes": [
    "Menu board sizes",
-   "Cup stock"
+   "Call with Inês"
   ],
   "notesVisible": true,
   "pressed": [
-   "#print"
+   "#client"
   ],
   "selectedTab": "Harbor Café",
-  "markdownShown": "false",
+  "markdownShown": false,
+  "exportLabel": "Show project as Markdown",
+  "tabsClipped": false,
   "pageWidth": 390,
   "overflowX": false,
   "errors": []
  },
  {
   "viewport": "narrow",
-  "step": "release #print",
+  "step": "release #client",
   "count": "3 notes in Harbor Café",
   "notes": [
    "Menu board sizes",
@@ -246,7 +268,9 @@
   "notesVisible": true,
   "pressed": [],
   "selectedTab": "Harbor Café",
-  "markdownShown": "false",
+  "markdownShown": false,
+  "exportLabel": "Show project as Markdown",
+  "tabsClipped": false,
   "pageWidth": 390,
   "overflowX": false,
   "errors": []
@@ -262,7 +286,9 @@
   "notesVisible": true,
   "pressed": [],
   "selectedTab": "Field Guide",
-  "markdownShown": "false",
+  "markdownShown": false,
+  "exportLabel": "Show project as Markdown",
+  "tabsClipped": false,
   "pageWidth": 390,
   "overflowX": false,
   "errors": [],
@@ -280,7 +306,9 @@
    "#type"
   ],
   "selectedTab": "Field Guide",
-  "markdownShown": "false",
+  "markdownShown": false,
+  "exportLabel": "Show project as Markdown",
+  "tabsClipped": false,
   "pageWidth": 390,
   "overflowX": false,
   "errors": []
@@ -296,7 +324,9 @@
   "notesVisible": true,
   "pressed": [],
   "selectedTab": "Studio site",
-  "markdownShown": "false",
+  "markdownShown": false,
+  "exportLabel": "Show project as Markdown",
+  "tabsClipped": false,
   "pageWidth": 390,
   "overflowX": false,
   "errors": []
@@ -323,15 +353,17 @@
   "notesVisible": true,
   "pressed": [],
   "selectedTab": "Harbor Café",
-  "markdownShown": "false",
+  "markdownShown": false,
+  "exportLabel": "Show project as Markdown",
+  "tabsClipped": false,
   "pageWidth": 320,
   "overflowX": false,
   "errors": [],
   "firstView": {
    "viewportHeight": 640,
-   "firstTagBottom": 520,
-   "exportButtonBottom": 662,
-   "firstNoteTop": 677
+   "firstTagBottom": 565,
+   "exportButtonBottom": 725,
+   "firstNoteTop": 740
   }
  },
  {
@@ -347,11 +379,13 @@
    "#print"
   ],
   "selectedTab": "Harbor Café",
-  "markdownShown": "false",
+  "markdownShown": false,
+  "exportLabel": "Show project as Markdown",
+  "tabsClipped": false,
   "pageWidth": 320,
   "overflowX": false,
   "errors": [],
-  "exportButtonShiftPx": 15
+  "exportButtonShiftPx": 0
  },
  {
   "viewport": "small",
@@ -359,14 +393,15 @@
   "count": "All 3 notes in Harbor Café, as Markdown",
   "notes": [
    "Menu board sizes",
+   "Call with Inês",
    "Cup stock"
   ],
   "notesVisible": false,
-  "pressed": [
-   "#print"
-  ],
+  "pressed": [],
   "selectedTab": "Harbor Café",
-  "markdownShown": "true",
+  "markdownShown": true,
+  "exportLabel": "Show notes",
+  "tabsClipped": false,
   "pageWidth": 320,
   "overflowX": false,
   "errors": [],
@@ -374,25 +409,27 @@
  },
  {
   "viewport": "small",
-  "step": "show notes again",
-  "count": "2 notes tagged #print in Harbor Café",
+  "step": "press #client while Markdown is shown",
+  "count": "2 notes tagged #client in Harbor Café",
   "notes": [
    "Menu board sizes",
-   "Cup stock"
+   "Call with Inês"
   ],
   "notesVisible": true,
   "pressed": [
-   "#print"
+   "#client"
   ],
   "selectedTab": "Harbor Café",
-  "markdownShown": "false",
+  "markdownShown": false,
+  "exportLabel": "Show project as Markdown",
+  "tabsClipped": false,
   "pageWidth": 320,
   "overflowX": false,
   "errors": []
  },
  {
   "viewport": "small",
-  "step": "release #print",
+  "step": "release #client",
   "count": "3 notes in Harbor Café",
   "notes": [
    "Menu board sizes",
@@ -402,7 +439,9 @@
   "notesVisible": true,
   "pressed": [],
   "selectedTab": "Harbor Café",
-  "markdownShown": "false",
+  "markdownShown": false,
+  "exportLabel": "Show project as Markdown",
+  "tabsClipped": false,
   "pageWidth": 320,
   "overflowX": false,
   "errors": []
@@ -418,7 +457,9 @@
   "notesVisible": true,
   "pressed": [],
   "selectedTab": "Field Guide",
-  "markdownShown": "false",
+  "markdownShown": false,
+  "exportLabel": "Show project as Markdown",
+  "tabsClipped": false,
   "pageWidth": 320,
   "overflowX": false,
   "errors": [],
@@ -436,7 +477,9 @@
    "#type"
   ],
   "selectedTab": "Field Guide",
-  "markdownShown": "false",
+  "markdownShown": false,
+  "exportLabel": "Show project as Markdown",
+  "tabsClipped": false,
   "pageWidth": 320,
   "overflowX": false,
   "errors": []
@@ -452,7 +495,9 @@
   "notesVisible": true,
   "pressed": [],
   "selectedTab": "Studio site",
-  "markdownShown": "false",
+  "markdownShown": false,
+  "exportLabel": "Show project as Markdown",
+  "tabsClipped": false,
   "pageWidth": 320,
   "overflowX": false,
   "errors": []

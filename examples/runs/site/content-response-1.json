@@ -1,0 +1,171 @@
+{
+ "role": "content",
+ "snapshot_id": "4d763ce8c7da34b3aeca7ce3064fb402a443b804e04c6600595b6e3e77c9b788",
+ "review": "full",
+ "criteria": [
+  {
+   "id": "task_support",
+   "points": 1.5,
+   "evidence": [
+    "page-src",
+    "wide",
+    "narrow",
+    "small",
+    "trace"
+   ],
+   "reason": "Install command, copy button (trace: 'Copied', correct clipboard) and first-view fit work at all three widths, and both help links are present. On the phone renders the ledger is cut after the Content/Language columns, so a visitor cannot see the recorded verdicts without finding an uncued sideways scroll."
+  },
+  {
+   "id": "completeness",
+   "points": 1,
+   "evidence": [
+    "page-src",
+    "wide",
+    "readme",
+    "trace"
+   ],
+   "reason": "Install, four runs, method, limits and contribution path are present, and the trace shows the slider and text switch working. The page omits that no recorded run ever reached PASS and that the displayed 'After' outputs are later candidates that no critic or gate reviewed."
+  },
+  {
+   "id": "accuracy",
+   "points": 0,
+   "evidence": [
+    "page-src",
+    "wide",
+    "readme"
+   ],
+   "reason": "The ledger numbers match gate-1/gate-2, but the 'round one' lists include at least four findings that first appear in round two, the 'After' artifacts differ by hash from the reviewed round-2 snapshots, and the diff guard is presented as a gate check."
+  },
+  {
+   "id": "information_order",
+   "points": 1,
+   "evidence": [
+    "page-src",
+    "wide",
+    "narrow",
+    "small"
+   ],
+   "reason": "Proof and limits precede the help request. On phones the Gate column, the failure evidence, is off-screen in the ledger, and nothing next to the before/after displays says they were never passed or reviewed."
+  },
+  {
+   "id": "consistency",
+   "points": 1,
+   "evidence": [
+    "page-src",
+    "readme",
+    "wide"
+   ],
+   "reason": "Name, version 3.0.0, install command and licenses agree with the README. 'Four tasks, with one model family, once each' conflicts with the model-free Run 3 and the two-task Run 2, 'Every run on this page' omits Run 3 from the ledger, and the fourth role appears as both 'Verification' and 'Visual QA'."
+  }
+ ],
+ "findings": [
+  {
+   "severity": "blocker",
+   "location": "docs/index.html #design comparison and 'Open after', #writing 'After' panes, assets/demos/after-view.jpg",
+   "problem": "The shown 'After' outputs are not the gated ones: after.html, aviso-after.txt and release-note-after.md hash differently from snapshot-2 and match snapshot-3, which has no critic responses or gate file. The page places them beside round 1-2 REVISE scores and never says they are unreviewed.",
+   "criteria": [
+    "accuracy",
+    "completeness",
+    "information_order"
+   ],
+   "user_impact": "A reader takes the polished result as the verified product of the loop.",
+   "repair_check": "Each 'After' is either the exact reviewed candidate with its scores, or visibly labelled as a post-round-2, unreviewed repair; hashes checked against the named snapshot."
+  },
+  {
+   "severity": "major",
+   "location": "#design, #writing and #self lists under 'What the critics rejected in round one'",
+   "problem": "Round-two findings are presented as round one: 320 px overflow and the sample-export-as-real-output claim (design run), 'Sync is faster' (writing content round 2), and the guard flagging ordinary code with no exception (design round 2). Round-one responses contain none of these.",
+   "criteria": [
+    "accuracy"
+   ],
+   "user_impact": "A skeptic who opens the run records finds the page's proof is wrong.",
+   "repair_check": "Every list item traces to a finding in a response file of the stated round, or the heading and item state the real round."
+  },
+  {
+   "severity": "major",
+   "location": "#writing and #design 'rejected' lists",
+   "problem": "Minor findings are listed as things the critics 'rejected' (permission-to-promise, verb moods, 'faster sync' heading; all minor, language scored 9.5). They blocked nothing.",
+   "criteria": [
+    "accuracy"
+   ],
+   "user_impact": "Overstates how much the critics rejected.",
+   "repair_check": "The list holds only major findings, or each item is labelled minor/non-blocking."
+  },
+  {
+   "severity": "major",
+   "location": "#limits 'What the gate checks', fifth item",
+   "problem": "'A diff that skips no test and silences no lint or type error' is not something gate.py checks. It is an optional diffguard command that a contract may leave out or run as advisory (code-quality.md), and it is textual and finite.",
+   "criteria": [
+    "accuracy"
+   ],
+   "user_impact": "Users trust the gate to block silenced checks when by default it does not.",
+   "repair_check": "The item says it is an optional captured check that matches common patterns, or is removed."
+  },
+  {
+   "severity": "major",
+   "location": "Hero paragraph and ledger caption",
+   "problem": "'Repairs until the evidence passes' and 'Nothing here was allowed to pass in round one' imply later passes, but every recorded decision is REVISE and the page does not say the runs ended without PASS.",
+   "criteria": [
+    "completeness",
+    "accuracy",
+    "information_order"
+   ],
+   "user_impact": "Readers believe the loop converged in these runs.",
+   "repair_check": "The ledger caption or limits state that none of these runs reached PASS and why they stopped."
+  },
+  {
+   "severity": "major",
+   "location": "#code table headers 'Ordinary gate' / 'Hardpass gate'",
+   "problem": "Both columns are the Hardpass verifier, without and with sensitivity_checks (README: 'Gate' vs 'Gate with sensitivity_checks'). The four role approvals were synthetic, which the page does not say, and the failing-run requirement applies only to listed checks, not every check.",
+   "criteria": [
+    "accuracy"
+   ],
+   "user_impact": "Reads as a comparison against other tools, with reviewed PASS verdicts.",
+   "repair_check": "Headers name the field off/on, and the note states approvals are synthetic and the field is opt-in."
+  },
+  {
+   "severity": "major",
+   "location": ".ledger .scroll and Run 3 table at 390 and 320 px (page-narrow.jpg, page-small.jpg)",
+   "problem": "The Gate column (and Language, Verification) is off-screen with no visible scroll cue; Run 3's gate columns are hidden the same way.",
+   "criteria": [
+    "task_support",
+    "information_order"
+   ],
+   "user_impact": "Phone readers miss the verdicts, the main proof and failure signal.",
+   "repair_check": "At 320 px each row shows its gate verdict without horizontal scrolling."
+  },
+  {
+   "severity": "minor",
+   "location": "#limits last item and ledger caption",
+   "problem": "'The runs above are four tasks, with one model family, once each' is wrong: Run 3 used no model and Run 2 covers two texts. 'Every run on this page' excludes Run 3.",
+   "criteria": [
+    "consistency"
+   ],
+   "user_impact": "Small contradictions reduce trust.",
+   "repair_check": "Counts and caption match the runs and check-sensitivity README."
+  },
+  {
+   "severity": "minor",
+   "location": "#writing release note 'After'",
+   "problem": "'The documentation lists the remaining bug fixes' is not in release-note-facts.json; the source only says to see the documentation for more details.",
+   "criteria": [
+    "accuracy"
+   ],
+   "user_impact": "The showcase contains an unsupported claim while saying facts were checked.",
+   "repair_check": "The sentence only points to the documentation, or the fact is supplied."
+  },
+  {
+   "severity": "minor",
+   "location": "#design list label 'Visual QA' vs ledger and method 'Verification'",
+   "problem": "One role has two names with no explanation on the page.",
+   "criteria": [
+    "consistency"
+   ],
+   "user_impact": "Readers may think there are five critics.",
+   "repair_check": "One name is used, or the equivalence is stated once."
+  }
+ ],
+ "contract_hash": "6b64c1b8aa302a84c7a5a1a181c67cc0584bd32a62d561208285faa5a7904be4",
+ "round": 1,
+ "evidence_hash": "d8f5da761b73a3617badf192bca2aaadb60c7b92c9cac2458818c35fb7d2d419"
+}

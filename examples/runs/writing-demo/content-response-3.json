@@ -1,0 +1,78 @@
+{
+  "role": "content",
+  "snapshot_id": "d3ebf40dc3db24a82b3e692103eb33891ce463c036d0f0c0ba8fac27ac277522",
+  "review": "full",
+  "criteria": [
+    {
+      "id": "problem",
+      "points": 2,
+      "evidence": [
+        "en-after",
+        "pt-after",
+        "en-before",
+        "pt-before"
+      ],
+      "reason": "Release note lines 1-3 state the key rename and the refusal to start; notice lines 1-2 state which block loses its elevators, when, and what residents with reduced mobility can do."
+    },
+    {
+      "id": "benefit",
+      "points": 2,
+      "evidence": [
+        "en-after",
+        "en-facts",
+        "pt-after",
+        "pt-before"
+      ],
+      "reason": "Bullet at line 7 keeps 1.2 s, 3.1 s, 10,000 files, version 2.3 and the benchmark qualifier, line 8 keeps #412, and the notice keeps 14/01/2027, 8h-12h, blocks A and B and ramal 9."
+    },
+    {
+      "id": "evidence",
+      "points": 1,
+      "evidence": [
+        "en-after",
+        "en-before",
+        "en-facts",
+        "pt-after",
+        "pt-before"
+      ],
+      "reason": "release-note-after.md line 10 says the documentation lists the remaining bug fixes, but the before text only says to see the documentation for more details and the facts file says nothing about what the documentation contains. The other statements in both texts trace to the sources."
+    },
+    {
+      "id": "primary_action",
+      "points": 2,
+      "evidence": [
+        "en-after",
+        "pt-after"
+      ],
+      "reason": "Release note title and line 3 give one action (rename `interval` to `poll_interval`), and notice line 2 gives one action for those who need help (contact the portaria on ramal 9)."
+    },
+    {
+      "id": "claim_integrity",
+      "points": 1,
+      "evidence": [
+        "en-after",
+        "en-before",
+        "en-facts",
+        "pt-after",
+        "pt-before"
+      ],
+      "reason": "Release note line 10 adds a claim about the documentation's contents and narrows 'various bug fixes and stability improvements' to 'remaining bug fixes', so stability improvements disappear. The notice adds and drops no material fact."
+    }
+  ],
+  "findings": [
+    {
+      "severity": "major",
+      "location": "examples/demos/writing/release-note-after.md, line 10",
+      "problem": "'The documentation lists the remaining bug fixes' is unsupported: the source only says 'Please see the documentation for more details'. The sentence also drops the 'stability improvements' stated in the before text.",
+      "criteria": [
+        "evidence",
+        "claim_integrity"
+      ],
+      "user_impact": "A user may go to the documentation expecting a complete fix list that may not exist, and does not learn that stability work was announced.",
+      "repair_check": "Line 10 makes no claim about what the documentation contains beyond 'more details', and mentions bug fixes and stability improvements only as far as the before text states them, e.g. '2.4 also includes other bug fixes and stability improvements. See the documentation for details.'"
+    }
+  ],
+  "contract_hash": "9c0c2826783613f73a5399288083e643bd14c4b03a33fd20ae01f75fef72b137",
+  "round": 3,
+  "evidence_hash": "aafc5cecd9f142223d13b5607a2455f9ae5732984a392c377cc6962d4edd2686"
+}

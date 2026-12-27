@@ -1,0 +1,723 @@
+{
+ "schema_version": 3,
+ "round": 1,
+ "contract_hash": "6b64c1b8aa302a84c7a5a1a181c67cc0584bd32a62d561208285faa5a7904be4",
+ "snapshot": {
+  "id": "4d763ce8c7da34b3aeca7ce3064fb402a443b804e04c6600595b6e3e77c9b788",
+  "files": {
+   "README.md": "e466d808460a28feb773949610b3a6f0400763ca180590fb3e3f6a3c19ccf35a",
+   "docs/index.html": "c13261ffad8409652e77fab5c4fe3e2bfefa527c62c1ec0262bb2f7d9a348411",
+   "examples/runs/site/page-narrow.jpg": "40b5dc965d77b9e7701875003937eef016880946e0a399a86414692d6fc320c2",
+   "examples/runs/site/page-small.jpg": "04574e55cf139f584eace72975d5c755cf02349cc78a4312a242807f681176e9",
+   "examples/runs/site/page-trace.json": "f088f3075a4f4bb7b1ff147af67353190f004f3afed24c3d7023bb9406f106be",
+   "examples/runs/site/page-wide.jpg": "0182ea209369be11b5920b322bca370a92d920ec929713c99cd94e3fb42c9094"
+  }
+ },
+ "evidence": {
+  "page-src": {
+   "path": "docs/index.html",
+   "kind": "source"
+  },
+  "readme": {
+   "path": "README.md",
+   "kind": "source"
+  },
+  "wide": {
+   "path": "examples/runs/site/page-wide.jpg",
+   "kind": "screenshot"
+  },
+  "narrow": {
+   "path": "examples/runs/site/page-narrow.jpg",
+   "kind": "screenshot"
+  },
+  "small": {
+   "path": "examples/runs/site/page-small.jpg",
+   "kind": "screenshot"
+  },
+  "trace": {
+   "path": "examples/runs/site/page-trace.json",
+   "kind": "trace"
+  }
+ },
+ "critics": [
+  {
+   "role": "design",
+   "snapshot_id": "4d763ce8c7da34b3aeca7ce3064fb402a443b804e04c6600595b6e3e77c9b788",
+   "review": "full",
+   "criteria": [
+    {
+     "id": "direction",
+     "points": 1.5,
+     "evidence": [
+      "wide",
+      "narrow",
+      "page-src"
+     ],
+     "reason": "The mono score table under the hero is a clear verification-ledger idea on black and white. Below it, the page repeats one stock block (mono eyebrow, large headline left, grey paragraph right, list) for nearly every section, so the ledger idea does not carry through (wide, sections Run 1 to Method)."
+    },
+    {
+     "id": "hierarchy",
+     "points": 0.5,
+     "evidence": [
+      "wide",
+      "narrow",
+      "small",
+      "page-src"
+     ],
+     "reason": "At 1440 the what, install, proof order works, but at 390 and 320 the ledger's Language, Verification and Gate columns and the code table's Hardpass gate column are off-screen with the caption cut mid-sentence. The limits sit at about 80% of the page and their nav link is removed under 880px."
+    },
+    {
+     "id": "identity",
+     "points": 1,
+     "evidence": [
+      "wide",
+      "narrow",
+      "page-src"
+     ],
+     "reason": "The mono tabular scores and verdict words are specific to a verifier, but red also colours every critic role label in the three finding lists (.caught b, line 77) and every sub-9 score (.low, line 54), against the direction that red and green appear only on gate verdicts."
+    },
+    {
+     "id": "interaction",
+     "points": 0.5,
+     "evidence": [
+      "trace",
+      "page-src",
+      "narrow"
+     ],
+     "reason": "The trace shows slider, switch and copy responding, and my render confirmed pointer and tap on the slider. Keyboard focus is clipped by overflow:clip: the Copy button shows only a thin blue sliver and the focused 'Release note' button shows no ring at all (own render of lines 37 and 89)."
+    },
+    {
+     "id": "coherence",
+     "points": 1,
+     "evidence": [
+      "wide",
+      "narrow",
+      "small",
+      "page-src"
+     ],
+     "reason": "Rules, type scale and section spacing are consistent at 1440. On phones both tables are cut at the right edge, and the finding lists say 'Visual QA' where the ledger and Method section say 'Verification' (lines 149, 162, 216)."
+    }
+   ],
+   "findings": [
+    {
+     "severity": "blocker",
+     "location": "docs/index.html .ledger tables (#runs lines 146-152, #code lines 189-195) at 390 and 320",
+     "problem": ".scroll holds 590-606px tables in 272-342px boxes: Gate, Verification, Language and the Hardpass gate column are off-screen, the caption is cut mid-sentence, and there is no scroll cue.",
+     "criteria": [
+      "hierarchy",
+      "coherence"
+     ],
+     "user_impact": "A phone reader sees no verdict at all, including REVISE and BLOCKED, which are the proof the page exists to show.",
+     "repair_check": "At 320 and 390, every verdict and score and the full caption are visible without horizontal scrolling (stacked rows or a reduced layout)."
+    },
+    {
+     "severity": "blocker",
+     "location": ".cmd (line 37) Copy button and .seg (line 89) text switch",
+     "problem": "overflow:clip on both wrappers cuts off the 2px/3px-offset focus ring. Copy shows a sliver on one edge; Release note shows nothing.",
+     "criteria": [
+      "interaction"
+     ],
+     "user_impact": "Keyboard users cannot tell that Copy or the switch is focused.",
+     "repair_check": "Tabbing to Copy and to each switch button shows a complete, visible focus ring."
+    },
+    {
+     "severity": "major",
+     "location": "#cmp (lines 64-72, 125, 159) at 390/320, and default position at all widths",
+     "problem": "The comparison shrinks a 1440x900 desktop capture to 342x214 or 272x170, so text is unreadable; the .cmp.phone style is never used. At the 50% default the after page headline is hidden under the before half.",
+     "criteria": [
+      "hierarchy"
+     ],
+     "user_impact": "The main design proof cannot be judged on a phone and the improved headline is not seen without dragging.",
+     "repair_check": "Under 880px the comparison serves phone-width captures (or stacked full images) with legible headlines; the initial state exposes the after headline."
+    },
+    {
+     "severity": "major",
+     "location": "Run 1 (#design) and Run 2 (#writing) After displays",
+     "problem": "Neither section states next to the After artifact that its latest recorded gate is REVISE (design 6.0 in round 2); only round-one findings are listed, which reads as if those were then resolved.",
+     "criteria": [
+      "hierarchy"
+     ],
+     "user_impact": "A skeptical reader can take the After versions as passed work, or must cross-match the top ledger to learn otherwise.",
+     "repair_check": "Each run section shows its latest recorded verdict beside the After artifact, and the ledger or caption explains what REVISE means."
+    },
+    {
+     "severity": "major",
+     "location": "#limits (line 218) and nav (lines 122, 134)",
+     "problem": "Limits are the second-to-last block (y about 4630 of 5411 at 1440, 7020 of 8642 at 390), and under 880px the Limits and Runs links are hidden.",
+     "criteria": [
+      "hierarchy"
+     ],
+     "user_impact": "On a phone a skeptic must scroll about 80% of the page to find the limits, contrary to the success observation.",
+     "repair_check": "A Limits link is visible in the first screen at every width, or a short limits line sits next to the ledger."
+    },
+    {
+     "severity": "major",
+     "location": ".caught b (line 77) and .low (line 54)",
+     "problem": "Red is applied to critic role names and individual scores, not only to gate verdicts.",
+     "criteria": [
+      "identity"
+     ],
+     "user_impact": "Red stops meaning \"failed verdict\"; labels such as Design and Content look like failures themselves.",
+     "repair_check": "Red and green appear only on PASS, REVISE and BLOCKED; role labels and scores use ink with a non-colour cue if needed."
+    },
+    {
+     "severity": "minor",
+     "location": ".under links (Open before, Open after, Run records, Source) and footer links",
+     "problem": "These links are 17px tall in my render at every width, while the trace reports a smallest link or button height of 44px.",
+     "criteria": [
+      "interaction"
+     ],
+     "user_impact": "Small touch targets on phones, and the recorded check misses them.",
+     "repair_check": "All standalone links have at least a 44px (minimum 24px) hit height and the check measures every a and button."
+    },
+    {
+     "severity": "minor",
+     "location": "Ledger caption (line 148) and finding labels (lines 162, 181, 205)",
+     "problem": "The caption says \"Every run on this page\" but Run 3 is not in the table; \"Visual QA\" (line 162) and \"Verification\" name the same critic.",
+     "criteria": [
+      "coherence"
+     ],
+     "user_impact": "The reader has to reconcile run numbering and critic names.",
+     "repair_check": "The caption matches the rows listed and one critic name is used throughout."
+    },
+    {
+     "severity": "minor",
+     "location": "Hero at 320x568",
+     "problem": "The install command starts near the bottom edge and Copy is below the fold.",
+     "criteria": [
+      "hierarchy"
+     ],
+     "user_impact": "On small phones the command cannot be copied from the first screen.",
+     "repair_check": "At 320x568 the command and Copy button are fully in view on load."
+    }
+   ],
+   "contract_hash": "6b64c1b8aa302a84c7a5a1a181c67cc0584bd32a62d561208285faa5a7904be4",
+   "round": 1,
+   "evidence_hash": "d8f5da761b73a3617badf192bca2aaadb60c7b92c9cac2458818c35fb7d2d419"
+  },
+  {
+   "role": "content",
+   "snapshot_id": "4d763ce8c7da34b3aeca7ce3064fb402a443b804e04c6600595b6e3e77c9b788",
+   "review": "full",
+   "criteria": [
+    {
+     "id": "task_support",
+     "points": 1.5,
+     "evidence": [
+      "page-src",
+      "wide",
+      "narrow",
+      "small",
+      "trace"
+     ],
+     "reason": "Install command, copy button (trace: 'Copied', correct clipboard) and first-view fit work at all three widths, and both help links are present. On the phone renders the ledger is cut after the Content/Language columns, so a visitor cannot see the recorded verdicts without finding an uncued sideways scroll."
+    },
+    {
+     "id": "completeness",
+     "points": 1,
+     "evidence": [
+      "page-src",
+      "wide",
+      "readme",
+      "trace"
+     ],
+     "reason": "Install, four runs, method, limits and contribution path are present, and the trace shows the slider and text switch working. The page omits that no recorded run ever reached PASS and that the displayed 'After' outputs are later candidates that no critic or gate reviewed."
+    },
+    {
+     "id": "accuracy",
+     "points": 0,
+     "evidence": [
+      "page-src",
+      "wide",
+      "readme"
+     ],
+     "reason": "The ledger numbers match gate-1/gate-2, but the 'round one' lists include at least four findings that first appear in round two, the 'After' artifacts differ by hash from the reviewed round-2 snapshots, and the diff guard is presented as a gate check."
+    },
+    {
+     "id": "information_order",
+     "points": 1,
+     "evidence": [
+      "page-src",
+      "wide",
+      "narrow",
+      "small"
+     ],
+     "reason": "Proof and limits precede the help request. On phones the Gate column, the failure evidence, is off-screen in the ledger, and nothing next to the before/after displays says they were never passed or reviewed."
+    },
+    {
+     "id": "consistency",
+     "points": 1,
+     "evidence": [
+      "page-src",
+      "readme",
+      "wide"
+     ],
+     "reason": "Name, version 3.0.0, install command and licenses agree with the README. 'Four tasks, with one model family, once each' conflicts with the model-free Run 3 and the two-task Run 2, 'Every run on this page' omits Run 3 from the ledger, and the fourth role appears as both 'Verification' and 'Visual QA'."
+    }
+   ],
+   "findings": [
+    {
+     "severity": "blocker",
+     "location": "docs/index.html #design comparison and 'Open after', #writing 'After' panes, assets/demos/after-view.jpg",
+     "problem": "The shown 'After' outputs are not the gated ones: after.html, aviso-after.txt and release-note-after.md hash differently from snapshot-2 and match snapshot-3, which has no critic responses or gate file. The page places them beside round 1-2 REVISE scores and never says they are unreviewed.",
+     "criteria": [
+      "accuracy",
+      "completeness",
+      "information_order"
+     ],
+     "user_impact": "A reader takes the polished result as the verified product of the loop.",
+     "repair_check": "Each 'After' is either the exact reviewed candidate with its scores, or visibly labelled as a post-round-2, unreviewed repair; hashes checked against the named snapshot."
+    },
+    {
+     "severity": "major",
+     "location": "#design, #writing and #self lists under 'What the critics rejected in round one'",
+     "problem": "Round-two findings are presented as round one: 320 px overflow and the sample-export-as-real-output claim (design run), 'Sync is faster' (writing content round 2), and the guard flagging ordinary code with no exception (design round 2). Round-one responses contain none of these.",
+     "criteria": [
+      "accuracy"
+     ],
+     "user_impact": "A skeptic who opens the run records finds the page's proof is wrong.",
+     "repair_check": "Every list item traces to a finding in a response file of the stated round, or the heading and item state the real round."
+    },
+    {
+     "severity": "major",
+     "location": "#writing and #design 'rejected' lists",
+     "problem": "Minor findings are listed as things the critics 'rejected' (permission-to-promise, verb moods, 'faster sync' heading; all minor, language scored 9.5). They blocked nothing.",
+     "criteria": [
+      "accuracy"
+     ],
+     "user_impact": "Overstates how much the critics rejected.",
+     "repair_check": "The list holds only major findings, or each item is labelled minor/non-blocking."
+    },
+    {
+     "severity": "major",
+     "location": "#limits 'What the gate checks', fifth item",
+     "problem": "'A diff that skips no test and silences no lint or type error' is not something gate.py checks. It is an optional diffguard command that a contract may leave out or run as advisory (code-quality.md), and it is textual and finite.",
+     "criteria": [
+      "accuracy"
+     ],
+     "user_impact": "Users trust the gate to block silenced checks when by default it does not.",
+     "repair_check": "The item says it is an optional captured check that matches common patterns, or is removed."
+    },
+    {
+     "severity": "major",
+     "location": "Hero paragraph and ledger caption",
+     "problem": "'Repairs until the evidence passes' and 'Nothing here was allowed to pass in round one' imply later passes, but every recorded decision is REVISE and the page does not say the runs ended without PASS.",
+     "criteria": [
+      "completeness",
+      "accuracy",
+      "information_order"
+     ],
+     "user_impact": "Readers believe the loop converged in these runs.",
+     "repair_check": "The ledger caption or limits state that none of these runs reached PASS and why they stopped."
+    },
+    {
+     "severity": "major",
+     "location": "#code table headers 'Ordinary gate' / 'Hardpass gate'",
+     "problem": "Both columns are the Hardpass verifier, without and with sensitivity_checks (README: 'Gate' vs 'Gate with sensitivity_checks'). The four role approvals were synthetic, which the page does not say, and the failing-run requirement applies only to listed checks, not every check.",
+     "criteria": [
+      "accuracy"
+     ],
+     "user_impact": "Reads as a comparison against other tools, with reviewed PASS verdicts.",
+     "repair_check": "Headers name the field off/on, and the note states approvals are synthetic and the field is opt-in."
+    },
+    {
+     "severity": "major",
+     "location": ".ledger .scroll and Run 3 table at 390 and 320 px (page-narrow.jpg, page-small.jpg)",
+     "problem": "The Gate column (and Language, Verification) is off-screen with no visible scroll cue; Run 3's gate columns are hidden the same way.",
+     "criteria": [
+      "task_support",
+      "information_order"
+     ],
+     "user_impact": "Phone readers miss the verdicts, the main proof and failure signal.",
+     "repair_check": "At 320 px each row shows its gate verdict without horizontal scrolling."
+    },
+    {
+     "severity": "minor",
+     "location": "#limits last item and ledger caption",
+     "problem": "'The runs above are four tasks, with one model family, once each' is wrong: Run 3 used no model and Run 2 covers two texts. 'Every run on this page' excludes Run 3.",
+     "criteria": [
+      "consistency"
+     ],
+     "user_impact": "Small contradictions reduce trust.",
+     "repair_check": "Counts and caption match the runs and check-sensitivity README."
+    },
+    {
+     "severity": "minor",
+     "location": "#writing release note 'After'",
+     "problem": "'The documentation lists the remaining bug fixes' is not in release-note-facts.json; the source only says to see the documentation for more details.",
+     "criteria": [
+      "accuracy"
+     ],
+     "user_impact": "The showcase contains an unsupported claim while saying facts were checked.",
+     "repair_check": "The sentence only points to the documentation, or the fact is supplied."
+    },
+    {
+     "severity": "minor",
+     "location": "#design list label 'Visual QA' vs ledger and method 'Verification'",
+     "problem": "One role has two names with no explanation on the page.",
+     "criteria": [
+      "consistency"
+     ],
+     "user_impact": "Readers may think there are five critics.",
+     "repair_check": "One name is used, or the equivalence is stated once."
+    }
+   ],
+   "contract_hash": "6b64c1b8aa302a84c7a5a1a181c67cc0584bd32a62d561208285faa5a7904be4",
+   "round": 1,
+   "evidence_hash": "d8f5da761b73a3617badf192bca2aaadb60c7b92c9cac2458818c35fb7d2d419"
+  },
+  {
+   "role": "language",
+   "snapshot_id": "4d763ce8c7da34b3aeca7ce3064fb402a443b804e04c6600595b6e3e77c9b788",
+   "review": "full",
+   "criteria": [
+    {
+     "id": "clarity",
+     "points": 1,
+     "evidence": [
+      "page-src",
+      "wide",
+      "readme"
+     ],
+     "reason": "\"It fixes a definition of done\" (line 140) reads as repairing it, and \"Ordinary gate\", \"receipts\", \"known-bad run\" and \"frozen contract\" (lines 190, 202, 210) are never explained on the page. The demos also never say whether the \"after\" results passed."
+    },
+    {
+     "id": "voice",
+     "points": 1,
+     "evidence": [
+      "page-src",
+      "wide"
+     ],
+     "reason": "Most prose is plain, but \"the page most agents produce\" (line 157) is an unbacked generalisation, and \"repairs until the evidence passes\" (line 140) and \"asks for that failing run\" (line 187) promise more than the README supports."
+    },
+    {
+     "id": "specificity",
+     "points": 1,
+     "evidence": [
+      "page-src",
+      "readme",
+      "wide"
+     ],
+     "reason": "Findings and benchmark figures are concrete, but the ledger caption says \"Every run on this page\" while Run 3 and Run 4 round one have no row (lines 148, 246). The model family and the three blind comparisons (lines 229, 231) are neither named nor linked."
+    },
+    {
+     "id": "action_labels",
+     "points": 1.5,
+     "evidence": [
+      "page-src",
+      "wide",
+      "trace"
+     ],
+     "reason": "Copy, Open before/after and Report a false pass are clear, but three links are all \"Run records\" (lines 160, 179, 206), one is a bare \"Source\" (line 196), and the copy-failure label is \"Select it\" (line 265)."
+    },
+    {
+     "id": "fidelity",
+     "points": 1,
+     "evidence": [
+      "page-src",
+      "wide"
+     ],
+     "reason": "The page lists a Language finding under \"What the critics rejected in round one\" although its own ledger gives Writing round 1 Language 9.5, above the bar of 9; severities are not shown. Summaries could not be compared with the critic records, which are outside the evidence map."
+    }
+   ],
+   "findings": [
+    {
+     "severity": "major",
+     "location": "docs/index.html lines 140, 157-182, 201; ledger data line 246",
+     "problem": "No run shown reached PASS (every ledger row is REVISE), yet the hero says it \"repairs until the evidence passes\", the before/after demos never say the outputs did not pass, and \"failed it first\" implies it later passed. The README allows stopping short of PASS (ROUND_LIMIT, STALLED and others).",
+     "criteria": [
+      "clarity",
+      "voice"
+     ],
+     "user_impact": "A skeptic takes the shown \"after\" results and the 3.0 release as having passed, then feels misled by the table.",
+     "repair_check": "Each demo states its latest decision next to the output; the hero says repair can stop without a pass; \"failed it first\" is removed unless a PASS row exists."
+    },
+    {
+     "severity": "major",
+     "location": "docs/index.html line 148 (ledger caption)",
+     "problem": "\"Every run on this page, as the verifier recorded it\" is false: Run 3 has no row and Run 4 has only round 2. \"Nothing here was allowed to pass in round one\" is then also broader than the table shows.",
+     "criteria": [
+      "specificity"
+     ],
+     "user_impact": "The first verifiable claim a reader checks does not hold.",
+     "repair_check": "The caption names which runs and rounds are listed and why Run 3 and Run 4 round one are absent."
+    },
+    {
+     "severity": "major",
+     "location": "docs/index.html line 231 vs lines 166-168, 186-196",
+     "problem": "\"The runs above are four tasks, with one model family, once each\" conflicts with the page: Run 3 is a deterministic script with \"No model\", and Run 2 holds two texts. The model family is not named.",
+     "criteria": [
+      "specificity"
+     ],
+     "user_impact": "The limits section, meant to earn trust, is wrong about its own sample size.",
+     "repair_check": "The sentence counts only model runs, matches the sections above and names the model family."
+    },
+    {
+     "severity": "major",
+     "location": "docs/index.html line 187 (Run 3 intro)",
+     "problem": "\"Hardpass asks for that failing run before it accepts the passing one\" is unconditional. README line 143 and page line 223 say this applies only to checks listed in sensitivity_checks.",
+     "criteria": [
+      "voice"
+     ],
+     "user_impact": "A developer believes every test is proven able to fail, and relies on a guard that is opt-in.",
+     "repair_check": "The sentence limits the claim to checks listed in sensitivity_checks."
+    },
+    {
+     "severity": "major",
+     "location": "docs/index.html line 181 (Language item) and ledger line 246",
+     "problem": "A \"grammatical, but uneven\" remark from a critic that scored 9.5 (at or above the bar) is presented as something the critics rejected.",
+     "criteria": [
+      "fidelity"
+     ],
+     "user_impact": "Severity is inflated and contradicts the table.",
+     "repair_check": "The item is removed or labelled as a minor note, and each listed finding carries its recorded severity."
+    },
+    {
+     "severity": "minor",
+     "location": "docs/index.html line 224",
+     "problem": "\"A diff that skips no test and silences no lint or type error\" is an absolute guarantee; README describes a silenced-check guard but not as a gate condition, and the guard itself was not verifiable from the evidence.",
+     "criteria": [
+      "voice"
+     ],
+     "user_impact": "Readers assume no suppression can get through.",
+     "repair_check": "Wording says which command check flags known patterns and that it is heuristic."
+    },
+    {
+     "severity": "minor",
+     "location": "docs/index.html line 140",
+     "problem": "\"It fixes a definition of done\" is ambiguous on a page about repairing things.",
+     "criteria": [
+      "clarity"
+     ],
+     "user_impact": "First-screen misreading.",
+     "repair_check": "Uses \"sets\" or \"writes down\"."
+    },
+    {
+     "severity": "minor",
+     "location": "docs/index.html lines 162, 205 vs lines 149, 216",
+     "problem": "Findings are labelled \"Verification\" and \"Visual QA\" while table and method only say Verification; the relation is never stated.",
+     "criteria": [
+      "clarity"
+     ],
+     "user_impact": "Looks like a fifth critic.",
+     "repair_check": "One name is used, or the page states they are the same role."
+    },
+    {
+     "severity": "minor",
+     "location": "docs/index.html line 179",
+     "problem": "\"extension\" (a phone extension) beside \"key name\" reads as a file extension.",
+     "criteria": [
+      "clarity"
+     ],
+     "user_impact": "Confusing list of checked facts.",
+     "repair_check": "Says \"phone extension\"."
+    },
+    {
+     "severity": "minor",
+     "location": "docs/index.html lines 160, 179, 196, 206",
+     "problem": "Three identical \"Run records\" links and a bare \"Source\" do not say which records or source.",
+     "criteria": [
+      "action_labels"
+     ],
+     "user_impact": "Link lists and screen readers cannot tell them apart.",
+     "repair_check": "Each link name includes its run or target."
+    },
+    {
+     "severity": "minor",
+     "location": "docs/index.html line 265",
+     "problem": "Copy failure shows \"Select it\".",
+     "criteria": [
+      "action_labels"
+     ],
+     "user_impact": "Reader does not know the copy failed or what to select.",
+     "repair_check": "Label says the copy failed and to select the command."
+    }
+   ],
+   "contract_hash": "6b64c1b8aa302a84c7a5a1a181c67cc0584bd32a62d561208285faa5a7904be4",
+   "round": 1,
+   "evidence_hash": "d8f5da761b73a3617badf192bca2aaadb60c7b92c9cac2458818c35fb7d2d419"
+  },
+  {
+   "role": "visual_qa",
+   "snapshot_id": "4d763ce8c7da34b3aeca7ce3064fb402a443b804e04c6600595b6e3e77c9b788",
+   "review": "full",
+   "criteria": [
+    {
+     "id": "layout",
+     "points": 1,
+     "evidence": [
+      "wide",
+      "narrow",
+      "small",
+      "page-src"
+     ],
+     "reason": "The 1440 render has no overlap or page overflow, but in the 390 and 320 renders the ledger (caption, score columns, Gate) and the code-run table are sliced off at the right edge of their containers."
+    },
+    {
+     "id": "adaptation",
+     "points": 0.5,
+     "evidence": [
+      "narrow",
+      "small",
+      "page-src",
+      "trace"
+     ],
+     "reason": "Text panes stack cleanly, but at 390 the ledger is 590px inside 342px and the code table 606px (272px at 320), hiding Verification/Gate and Hardpass gate with no cue; the comparison shrinks to 342x214 / 272x170 and its contents are unreadable."
+    },
+    {
+     "id": "accessibility",
+     "points": 0.5,
+     "evidence": [
+      "page-src",
+      "wide",
+      "trace"
+     ],
+     "reason": "Contrast passes (soft 7.13 on white, 6.49 on wash; red 5.64; green 7.66) and reduced motion is handled, but in my own render the focus ring of Copy and both switch buttons is clipped by overflow:clip (lines 37, 89) to a single inner edge or nothing, and the copied state is not announced."
+    },
+    {
+     "id": "states",
+     "points": 1,
+     "evidence": [
+      "trace",
+      "page-src"
+     ],
+     "reason": "Arrow/Home keys, pt-BR switch and copy label work per trace and my keyboard run, but at slider End the 'After' tag sits over a fully 'Before' image and at Home the 'Before' tag sits over a fully 'After' image (lines 71-72, 159)."
+    },
+    {
+     "id": "delivery_integrity",
+     "points": 1,
+     "evidence": [
+      "trace",
+      "wide",
+      "narrow",
+      "small",
+      "page-src"
+     ],
+     "reason": "Renders match my re-render of docs/index.html and the trace shows no console errors, but its 'smallest link or button height px: 44' step only measured buttons, nav links and .btn, while eight other links are 17px tall."
+    }
+   ],
+   "findings": [
+    {
+     "severity": "major",
+     "location": "docs/index.html lines 46-55, 146-151, 189-195 (#runs and #code tables) at 390 and 320",
+     "problem": "White-space:nowrap tables overflow their .scroll wrappers (590/606px in 342px): at 390 Language, Verification and Gate (every REVISE) and the Hardpass gate column are off-screen; at 320 Content onward is gone. The ledger caption stretches with the table and is cut mid-sentence. No scroll affordance.",
+     "criteria": [
+      "layout",
+      "adaptation"
+     ],
+     "user_impact": "A phone visitor sees no verdicts or failures, and the code run loses its whole point (BLOCKED vs PASS).",
+     "repair_check": "At 390 and 320 every column including gate verdicts and the full caption are visible without horizontal scrolling (stacked or condensed rows)."
+    },
+    {
+     "severity": "major",
+     "location": "docs/index.html lines 23, 37 (.cmd overflow:clip), 89 (.seg overflow:clip)",
+     "problem": "The 2px focus outline with 3px offset is clipped by the parent. Copy shows only a vertical line on its left edge; switch buttons show only the shared edge or no visible ring.",
+     "criteria": [
+      "accessibility"
+     ],
+     "user_impact": "Keyboard users cannot reliably see where focus is, the same defect the page says its critics rejected (line 162).",
+     "repair_check": "Tabbing to Copy, Release note and Aviso shows a complete visible ring on all sides in screenshots at 1440 and 390."
+    },
+    {
+     "severity": "major",
+     "location": "docs/index.html lines 71-72, 159 (.tagl) and 260-262",
+     "problem": "Before/After tags are static, so at the slider extremes a tag labels the wrong image: End shows only Before with an After tag, Home shows only After with a Before tag.",
+     "criteria": [
+      "states"
+     ],
+     "user_impact": "The comparison states something false about which page is shown.",
+     "repair_check": "At --pos 0% only the After tag is visible and at 100% only the Before tag is visible."
+    },
+    {
+     "severity": "minor",
+     "location": "docs/index.html lines 64-69, 125, 159 (comparison on phones)",
+     "problem": "Desktop 1440x900 captures are scaled to 342x214 and 272x170, so headline-level differences are barely legible and body text is not. The .cmp.phone rule is unused: no element has that class.",
+     "criteria": [
+      "adaptation"
+     ],
+     "user_impact": "The design result cannot be judged on a phone without opening two other pages.",
+     "repair_check": "At 390 the comparison uses phone captures (or equivalent crop) with legible text."
+    },
+    {
+     "severity": "minor",
+     "location": "docs/index.html line 141 and 263-267 (#copy)",
+     "problem": "aria-label \"Copy the install command\" overrides the visible \"Copied\" / \"Select it\" text and there is no live region.",
+     "criteria": [
+      "accessibility"
+     ],
+     "user_impact": "Screen reader users get no confirmation or failure message.",
+     "repair_check": "The result of copying is exposed through a live region or the accessible name changes with the label."
+    },
+    {
+     "severity": "minor",
+     "location": "examples/runs/site/page-trace.json step \"smallest link or button height px\" (lines 160, 179, 196, 206, 244 of index.html)",
+     "problem": "The step name claims all links and buttons but the selector was button, nav a, a.btn; Open before/after, Run records, Source, Usage guide and Changelog are 17px tall.",
+     "criteria": [
+      "delivery_integrity",
+      "accessibility"
+     ],
+     "user_impact": "The evidence overstates control sizes and the small links are hard to tap.",
+     "repair_check": "The trace measures every a and button, and standalone links have at least a 24px (preferably 44px) target."
+    }
+   ],
+   "contract_hash": "6b64c1b8aa302a84c7a5a1a181c67cc0584bd32a62d561208285faa5a7904be4",
+   "round": 1,
+   "evidence_hash": "d8f5da761b73a3617badf192bca2aaadb60c7b92c9cac2458818c35fb7d2d419"
+  }
+ ],
+ "checks": [
+  {
+   "id": "render_coverage",
+   "status": "pass",
+   "evidence": [
+    "wide",
+    "narrow",
+    "small"
+   ]
+  },
+  {
+   "id": "behavior",
+   "status": "pass",
+   "evidence": [
+    "trace"
+   ]
+  },
+  {
+   "id": "claims",
+   "status": "pass",
+   "evidence": [
+    "page-src",
+    "readme"
+   ]
+  }
+ ],
+ "coverage": [
+  {
+   "id": "page-wide",
+   "evidence": [
+    "wide"
+   ]
+  },
+  {
+   "id": "page-narrow",
+   "evidence": [
+    "narrow",
+    "small"
+   ]
+  },
+  {
+   "id": "copy",
+   "evidence": [
+    "page-src"
+   ]
+  },
+  {
+   "id": "behavior",
+   "evidence": [
+    "trace"
+   ]
+  }
+ ],
+ "elapsed_seconds": null,
+ "cost": null
+}

@@ -1,0 +1,62 @@
+{
+  "after-src": {
+    "path": "examples/demos/design/after.html",
+    "kind": "source"
+  },
+  "before-src": {
+    "path": "examples/demos/design/before.html",
+    "kind": "source"
+  },
+  "facts": {
+    "path": "skills/hardpass/evals/files/product-facts.json",
+    "kind": "source"
+  },
+  "direction": {
+    "path": "examples/demos/design/direction.json",
+    "kind": "source"
+  },
+  "after-wide": {
+    "path": "examples/demos/design/after-wide.jpg",
+    "kind": "screenshot"
+  },
+  "after-wide-filtered": {
+    "path": "examples/demos/design/after-wide-filtered.jpg",
+    "kind": "screenshot"
+  },
+  "after-narrow": {
+    "path": "examples/demos/design/after-narrow.jpg",
+    "kind": "screenshot"
+  },
+  "after-narrow-filtered": {
+    "path": "examples/demos/design/after-narrow-filtered.jpg",
+    "kind": "screenshot"
+  },
+  "before-wide": {
+    "path": "examples/demos/design/before-wide.jpg",
+    "kind": "screenshot"
+  },
+  "before-narrow": {
+    "path": "examples/demos/design/before-narrow.jpg",
+    "kind": "screenshot"
+  },
+  "after-small": {
+    "path": "examples/demos/design/after-small.jpg",
+    "kind": "screenshot"
+  },
+  "after-small-filtered": {
+    "path": "examples/demos/design/after-small-filtered.jpg",
+    "kind": "screenshot"
+  },
+  "trace": {
+    "path": "examples/demos/design/interaction-trace.json",
+    "kind": "trace"
+  },
+  "detector-after": {
+    "path": "examples/demos/design/detector-after.txt",
+    "kind": "inspection"
+  },
+  "detector-before": {
+    "path": "examples/demos/design/detector-before.txt",
+    "kind": "inspection"
+  }
+}

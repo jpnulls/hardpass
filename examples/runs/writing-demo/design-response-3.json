@@ -1,0 +1,103 @@
+{
+  "role": "design",
+  "snapshot_id": "d3ebf40dc3db24a82b3e692103eb33891ce463c036d0f0c0ba8fac27ac277522",
+  "review": "full",
+  "criteria": [
+    {
+      "id": "audience_fit",
+      "points": 1,
+      "evidence": [
+        "en-after",
+        "en-before",
+        "en-facts",
+        "pt-after",
+        "pt-before"
+      ],
+      "reason": "Both texts put the reader's consequence up front, but release-note-after.md line 10 tells upgraders that the documentation lists the remaining bug fixes, which release-note-facts.json never states; before line 1 only mentions unnamed fixes and, separately, 'see the documentation for more details'."
+    },
+    {
+      "id": "opening",
+      "points": 2,
+      "evidence": [
+        "en-after",
+        "en-before",
+        "pt-after",
+        "pt-before"
+      ],
+      "reason": "release-note-after.md line 1 states the rename-before-upgrade action and line 3 names both keys; aviso-after.txt line 1 gives block, loss of elevators, date and hours, replacing the ceremonial openings of both before texts."
+    },
+    {
+      "id": "hierarchy",
+      "points": 1.5,
+      "evidence": [
+        "en-after",
+        "pt-after"
+      ],
+      "reason": "Order follows consequence in both, but in release-note-after.md line 8 is almost wholly bold while the mandatory rename on line 3 is plain, and aviso-after.txt has no break between the title (line 1) and the accessibility sentence (line 2)."
+    },
+    {
+      "id": "pacing",
+      "points": 1.5,
+      "evidence": [
+        "en-after",
+        "pt-after",
+        "pt-before"
+      ],
+      "reason": "The note (66 words) and notice (42 words) fit their channels, but aviso-after.txt line 4 spends a sentence repeating 'Os elevadores do bloco B' from the title only to add 'manutenção preventiva'."
+    },
+    {
+      "id": "distinctness",
+      "points": 2,
+      "evidence": [
+        "en-after",
+        "pt-after"
+      ],
+      "reason": "The note uses a Markdown headline, imperative and bulleted changes; the notice is bare plain text with a conversational 'é só falar com a portaria' and an institutional sign-off. They share only the lead-with-consequence order, which suits both."
+    }
+  ],
+  "findings": [
+    {
+      "severity": "major",
+      "location": "examples/demos/writing/release-note-after.md line 10",
+      "problem": "'The documentation lists the remaining bug fixes' is not a supplied fact. The facts file has one fix and says nothing about documentation contents; the sentence merges two separate statements of the before text into a new claim.",
+      "criteria": [
+        "audience_fit"
+      ],
+      "user_impact": "An upgrader may look in the documentation for a fix list that may not exist; this also matches the brief failure example of adding a fact.",
+      "repair_check": "Line 10 is removed or claims no more than the before text does (for example 'See the documentation for details.')."
+    },
+    {
+      "severity": "minor",
+      "location": "examples/demos/writing/release-note-after.md lines 3, 7-8",
+      "problem": "Emphasis is inverted and inconsistent: bullet 2 is bolded as a whole sentence, bullet 1 has a bold lead-in plus plain detail, and the required rename instruction has no emphasis beyond its code spans.",
+      "criteria": [
+        "hierarchy"
+      ],
+      "user_impact": "A skimmer is drawn to the optional changes, the crash fix most, rather than the step that prevents a failed start.",
+      "repair_check": "No optional bullet carries more bold than the required action, and both bullets use the same pattern (or neither uses bold)."
+    },
+    {
+      "severity": "minor",
+      "location": "examples/demos/writing/aviso-after.txt lines 1-2",
+      "problem": "The title has no end punctuation or blank line before line 2, while the less important line 4 is set off by one. In plain text the title is not visually a title.",
+      "criteria": [
+        "hierarchy"
+      ],
+      "user_impact": "In a group message or on a lobby board the date line and accessibility sentence read as one dense block to someone standing.",
+      "repair_check": "A blank line separates line 1 from the rest."
+    },
+    {
+      "severity": "minor",
+      "location": "examples/demos/writing/aviso-after.txt line 4",
+      "problem": "'Os elevadores do bloco B estarão em manutenção preventiva.' restates the title's subject and places the reason as a detached afterthought.",
+      "criteria": [
+        "pacing"
+      ],
+      "user_impact": "The reader rereads the same subject for one new piece of information.",
+      "repair_check": "The reason is stated without repeating the subject (for example 'Motivo: manutenção preventiva.')."
+    }
+  ],
+  "contract_hash": "9c0c2826783613f73a5399288083e643bd14c4b03a33fd20ae01f75fef72b137",
+  "round": 3,
+  "evidence_hash": "aafc5cecd9f142223d13b5607a2455f9ae5732984a392c377cc6962d4edd2686"
+}

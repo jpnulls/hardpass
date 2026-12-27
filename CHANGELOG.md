@@ -4,8 +4,8 @@
 
 - Renamed the skill to **Hardpass**, invoked as `hardpass`, in its own repository. The package is `skills/hardpass`. Runs saved under `.proofcraft/` or `.gauntlet/` remain resumable. Earlier entries below keep the names in use when they were written.
 - “Improve this” with an attached artifact now starts without questions. The audience, purpose and constraints are read from the artifact and recorded as assumptions. Delivery is the artifact and the usual compact receipt, with the assumptions and main changes in at most five lines of it.
-- Added a writing direction so that rewrites are rebuilt around the reader before they are polished, and do not converge on one voice. Text is worked and judged in its own language.
-- Added a code-quality lens and `diffguard.py`, which reports added lines that skip a test, silence a lint or type error, exclude coverage or weaken a pipeline step, and files that lose assertions. It reads a diff and runs nothing. Prose files are skipped, and an exceptions file records skips the user has approved.
+- Added a writing direction with preserve, evolve and explore modes. In evolve and explore, a text is rebuilt around the reader before it is polished, and rewrites should not converge on one voice. Text is worked and judged in its own language.
+- Added a code-quality lens and `diffguard.py`, which reports added lines that skip a test, silence a lint or type error, exclude coverage or weaken a pipeline step, and files that lose assertions. It reads a diff and runs nothing. Markdown and similar prose files are skipped, and an exceptions file records skips the user has approved, one line per skip.
 - Added an optional code-graph capability for finding callers and tests of changed code.
 - Added evaluation scenarios 11 and 12. Neither has been run with a model.
 

@@ -1,0 +1,121 @@
+{
+  "role": "content",
+  "snapshot_id": "bb874dfdfb2663b802e7b8865b690491732807169ad4de677e8e5849236adcb6",
+  "review": "full",
+  "criteria": [
+    {
+      "id": "correctness",
+      "points": 1.5,
+      "evidence": [
+        "gate-src",
+        "guard-src",
+        "ref-protocol",
+        "ref-code-quality",
+        "skill-md",
+        "ref-engineering",
+        "verifier_suite",
+        "verifier_suite-red",
+        "replay",
+        "no_silenced_checks",
+        "ref-self-improvement",
+        "ref-intake"
+      ],
+      "reason": "In a /tmp copy the suite (159 tests) and replay reproduced, and the known-bad rules in protocol.md match inspect_command_receipt. The --allow mechanism in code-quality.md excuses every later match of the same file and kind, which I reproduced: a second, unapproved it.skip passed with exit 0."
+    },
+    {
+      "id": "completeness",
+      "points": 2,
+      "evidence": [
+        "changelog",
+        "ref-craft",
+        "ref-intake",
+        "ref-code-quality",
+        "guard-src",
+        "gate-src",
+        "ref-integrations",
+        "ref-self-improvement",
+        "ref-engineering",
+        "catalog",
+        "verifier_suite"
+      ],
+      "reason": "Each 3.0.0 entry has a matching artifact: writing direction and any-language text in craft.md, one-line improvement in intake.md, code-quality.md with diffguard.py, three capabilities plus code graph in integrations.md, scenarios 9 to 12 with their fixtures, and sensitivity_checks in gate.py with tests."
+    },
+    {
+      "id": "claim_integrity",
+      "points": 1.5,
+      "evidence": [
+        "readme",
+        "changelog",
+        "ref-self-improvement",
+        "replay",
+        "ref-code-quality",
+        "guard-src",
+        "catalog",
+        "ref-protocol"
+      ],
+      "reason": "Unrun scenarios 9 to 12 and the unrun improvement procedure are labeled, and the README replay claim matches the capture. The guard's stated limit 'skips prose files' does not disclose that its PROSE regex also skips .html/.htm and every .txt file, including CMakeLists.txt and requirements.txt."
+    },
+    {
+      "id": "attribution",
+      "points": 2,
+      "evidence": [
+        "sources",
+        "ref-craft",
+        "ref-code-quality",
+        "ref-engineering",
+        "ref-integrations",
+        "ref-self-improvement",
+        "readme"
+      ],
+      "reason": "Adapted sources are named with a license in sources.md and in the adapting reference, Graphify and the research papers are marked as not adapted, and sources.md and README state that no affiliation or bundling is implied. Upstream license accuracy was not checked offline."
+    },
+    {
+      "id": "compatibility",
+      "points": 2,
+      "evidence": [
+        "gate-src",
+        "ref-protocol",
+        "skill-md",
+        "verifier_suite",
+        "changelog",
+        "ref-intake"
+      ],
+      "reason": "gate.py adds the sensitivity key, known-bad inspection and warning only when sensitivity_checks or red_receipt is present, keeps schema 1 and 2 warnings, and protocol.md says older verifiers ignore the field silently. The command-gate suite passed with the field empty."
+    }
+  ],
+  "findings": [
+    {
+      "severity": "minor",
+      "location": "skills/hardpass/references/code-quality.md, 'Silenced checks' > Required check; skills/hardpass/scripts/diffguard.py read_allowed/main",
+      "problem": "An exception is keyed on (file, kind) only, so one approved skip also excuses every later skip of that kind in the file, reported under 'allowed' with the old reason; exit 0. The text speaks of approving 'a skip' and does not warn of this, and editing an already declared exceptions.tsv does not change the contract hash.",
+      "criteria": [
+        "correctness"
+      ],
+      "user_impact": "A new, unapproved silenced test can satisfy a required no_silenced_checks gate.",
+      "repair_check": "A diff with one approved and one new skip in the same file exits 1, or code-quality.md states that an entry covers all present and future matches of that kind in the file and that reviewers must read 'allowed'."
+    },
+    {
+      "severity": "minor",
+      "location": "skills/hardpass/references/protocol.md 'Bound reviews' and 'Known-bad receipts'; gate.py critic_packet key list",
+      "problem": "Protocol leaves the judgment of why the known-bad run failed to a reviewer reading the red log, but critic-packet omits sensitivity_checks and command_checks, and the steps add only the red receipt to the evidence map while the logs are merely snapshotted. This run's evidence-3.json maps verifier_suite-red but not its stderr log.",
+      "criteria": [
+        "correctness"
+      ],
+      "user_impact": "A bound reviewer may never learn which inputs were under test or be pointed to the log, so an unrelated failure can pass unexamined.",
+      "repair_check": "Protocol tells the coordinator to add the red stderr/stdout logs to the evidence map and share the sensitivity mapping, or critic_packet includes it."
+    },
+    {
+      "severity": "minor",
+      "location": "skills/hardpass/references/code-quality.md 'Silenced checks' last paragraph; diffguard.py PROSE regex",
+      "problem": "'It skips prose files' hides that .html/.htm (which can hold inline scripts) and all .txt files (CMakeLists.txt, requirements.txt) are classed as prose.",
+      "criteria": [
+        "claim_integrity"
+      ],
+      "user_impact": "A user may read a clean result as covering these files when they were never scanned.",
+      "repair_check": "The skipped extensions are listed in code-quality.md, or HTML and build-related .txt files are scanned."
+    }
+  ],
+  "contract_hash": "001823993b8acc492e7b01b36642623f74ddc70a008049367531c8d161e8bec1",
+  "round": 3,
+  "evidence_hash": "bee97c2d6a043819b91db35717f38af596d5b3c9e2c04c573dc8f60047f61cdb"
+}

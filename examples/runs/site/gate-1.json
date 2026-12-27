@@ -1,0 +1,43 @@
+{
+ "decision": "REVISE",
+ "round": 1,
+ "scores": {
+  "design": 4.5,
+  "content": 4.5,
+  "language": 5.5,
+  "visual_qa": 4.0
+ },
+ "underlying_decision": "REVISE",
+ "can_build_next": true,
+ "threshold": 9,
+ "reasons": [
+  "design below threshold",
+  "design: blocker: .scroll holds 590-606px tables in 272-342px boxes: Gate, Verification, Language and the Hardpass gate column are off-screen, the caption is cut mid-sentence, and there is no scroll cue.",
+  "design: blocker: overflow:clip on both wrappers cuts off the 2px/3px-offset focus ring. Copy shows a sliver on one edge; Release note shows nothing.",
+  "design: major: The comparison shrinks a 1440x900 desktop capture to 342x214 or 272x170, so text is unreadable; the .cmp.phone style is never used. At the 50% default the after page headline is hidden under the before half.",
+  "design: major: Neither section states next to the After artifact that its latest recorded gate is REVISE (design 6.0 in round 2); only round-one findings are listed, which reads as if those were then resolved.",
+  "design: major: Limits are the second-to-last block (y about 4630 of 5411 at 1440, 7020 of 8642 at 390), and under 880px the Limits and Runs links are hidden.",
+  "design: major: Red is applied to critic role names and individual scores, not only to gate verdicts.",
+  "content below threshold",
+  "content: blocker: The shown 'After' outputs are not the gated ones: after.html, aviso-after.txt and release-note-after.md hash differently from snapshot-2 and match snapshot-3, which has no critic responses or gate file. The page places them beside round 1-2 REVISE scores and never says they are unreviewed.",
+  "content: major: Round-two findings are presented as round one: 320 px overflow and the sample-export-as-real-output claim (design run), 'Sync is faster' (writing content round 2), and the guard flagging ordinary code with no exception (design round 2). Round-one responses contain none of these.",
+  "content: major: Minor findings are listed as things the critics 'rejected' (permission-to-promise, verb moods, 'faster sync' heading; all minor, language scored 9.5). They blocked nothing.",
+  "content: major: 'A diff that skips no test and silences no lint or type error' is not something gate.py checks. It is an optional diffguard command that a contract may leave out or run as advisory (code-quality.md), and it is textual and finite.",
+  "content: major: 'Repairs until the evidence passes' and 'Nothing here was allowed to pass in round one' imply later passes, but every recorded decision is REVISE and the page does not say the runs ended without PASS.",
+  "content: major: Both columns are the Hardpass verifier, without and with sensitivity_checks (README: 'Gate' vs 'Gate with sensitivity_checks'). The four role approvals were synthetic, which the page does not say, and the failing-run requirement applies only to listed checks, not every check.",
+  "content: major: The Gate column (and Language, Verification) is off-screen with no visible scroll cue; Run 3's gate columns are hidden the same way.",
+  "language below threshold",
+  "language: major: No run shown reached PASS (every ledger row is REVISE), yet the hero says it \"repairs until the evidence passes\", the before/after demos never say the outputs did not pass, and \"failed it first\" implies it later passed. The README allows stopping short of PASS (ROUND_LIMIT, STALLED and others).",
+  "language: major: \"Every run on this page, as the verifier recorded it\" is false: Run 3 has no row and Run 4 has only round 2. \"Nothing here was allowed to pass in round one\" is then also broader than the table shows.",
+  "language: major: \"The runs above are four tasks, with one model family, once each\" conflicts with the page: Run 3 is a deterministic script with \"No model\", and Run 2 holds two texts. The model family is not named.",
+  "language: major: \"Hardpass asks for that failing run before it accepts the passing one\" is unconditional. README line 143 and page line 223 say this applies only to checks listed in sensitivity_checks.",
+  "language: major: A \"grammatical, but uneven\" remark from a critic that scored 9.5 (at or above the bar) is presented as something the critics rejected.",
+  "visual_qa below threshold",
+  "visual_qa: major: White-space:nowrap tables overflow their .scroll wrappers (590/606px in 342px): at 390 Language, Verification and Gate (every REVISE) and the Hardpass gate column are off-screen; at 320 Content onward is gone. The ledger caption stretches with the table and is cut mid-sentence. No scroll affordance.",
+  "visual_qa: major: The 2px focus outline with 3px offset is clipped by the parent. Copy shows only a vertical line on its left edge; switch buttons show only the shared edge or no visible ring.",
+  "visual_qa: major: Before/After tags are static, so at the slider extremes a tag labels the wrong image: End shows only Before with an After tag, Home shows only After with a Before tag."
+ ],
+ "snapshot_id": "4d763ce8c7da34b3aeca7ce3064fb402a443b804e04c6600595b6e3e77c9b788",
+ "contract_hash": "6b64c1b8aa302a84c7a5a1a181c67cc0584bd32a62d561208285faa5a7904be4",
+ "warnings": []
+}

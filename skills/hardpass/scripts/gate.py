@@ -244,7 +244,7 @@ def validate_contract(contract):
         for cid, subject in sensitive.items():
             subject = strings(subject, f"{cid} inputs under test")
             declared = contract["command_checks"][cid]["inputs"]
-            require(len(set(subject)) == len(subject) and set(subject) < set(declared),
+            require(set(subject) < set(declared),
                     f"Inputs under test for {cid} must be some, not all, of its declared inputs")
 
 
@@ -412,7 +412,8 @@ def critic_packet(contract, manifest, round_number, role, evidence):
     packet = {k: contract[k] for k in (
         "run_id", "brief", "working_language", "task_profile", "visual_mode",
         "success_observations", "failure_examples", "deliverables", "deliverable_acceptance",
-        "required_checks", "check_evidence_kinds", "time_limit_minutes", "cost_limit"
+        "required_checks", "check_evidence_kinds", "time_limit_minutes", "cost_limit",
+        "sensitivity_checks"
     ) if k in contract}
     packet["coverage"] = [item for item in contract["required_coverage"]
                           if role in item["review_roles"]]

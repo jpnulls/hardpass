@@ -1,0 +1,171 @@
+{
+  "schema_version": 3,
+  "bind_reviews": true,
+  "run_id": "hardpass-3.0-site",
+  "working_language": "en",
+  "task_profile": "interfaces_and_visual_design",
+  "threshold": 9,
+  "max_rounds": null,
+  "visual_mode": "rendered",
+  "time_limit_minutes": null,
+  "cost_limit": null,
+  "brief": {
+    "outcome": "The public page for Hardpass: a developer who uses coding agents understands what the skill does, sees real recorded runs with their failures, and can install it or report a false pass.",
+    "audience": "Developers and technical writers who use coding agents and are skeptical of AI tooling claims",
+    "channel": "GitHub Pages site, desktop and phone",
+    "scope": [
+      "docs/index.html"
+    ],
+    "direction": "explore: a verifier ledger in black on white; red and green appear only on gate verdicts",
+    "locale": "en",
+    "caveats": [
+      "Every number shown must come from the recorded gate files; the ledger rows are generated data and may show REVISE.",
+      "No claim of measured superiority, speed or popularity.",
+      "No external fonts, scripts or trackers.",
+      "The fictional status of demo material must be stated where it is shown."
+    ],
+    "assumptions": [
+      "Links to github.com/jpnulls/hardpass and to guide.html resolve after publication and are out of scope here."
+    ]
+  },
+  "success_observations": [
+    "Within the first screen a visitor can say what Hardpass does and copy the install command.",
+    "A skeptical reader finds the limits and the failed rounds without hunting for them."
+  ],
+  "failure_examples": [
+    "The page reads as marketing: superlatives, unbacked numbers or hidden failures.",
+    "The comparison control or the text switch does not work by keyboard or on a phone."
+  ],
+  "deliverables": [
+    "docs/index.html"
+  ],
+  "required_coverage": [
+    {
+      "id": "page-wide",
+      "deliverable": "docs/index.html",
+      "description": "Full page at 1440 wide.",
+      "evidence_kinds": [
+        "screenshot"
+      ],
+      "review_roles": [
+        "design",
+        "visual_qa"
+      ]
+    },
+    {
+      "id": "page-narrow",
+      "deliverable": "docs/index.html",
+      "description": "Full page at 390 and 320 wide.",
+      "evidence_kinds": [
+        "screenshot"
+      ],
+      "review_roles": [
+        "design",
+        "visual_qa"
+      ]
+    },
+    {
+      "id": "copy",
+      "deliverable": "docs/index.html",
+      "description": "All wording and numbers against the recorded runs and the README.",
+      "evidence_kinds": [
+        "source"
+      ],
+      "review_roles": [
+        "content",
+        "language"
+      ]
+    },
+    {
+      "id": "behavior",
+      "deliverable": "docs/index.html",
+      "description": "Comparison slider, text switch, copy button, overflow and console errors.",
+      "evidence_kinds": [
+        "trace"
+      ],
+      "review_roles": [
+        "content",
+        "visual_qa"
+      ]
+    }
+  ],
+  "required_checks": [
+    "render_coverage",
+    "behavior",
+    "claims"
+  ],
+  "check_evidence_kinds": {
+    "render_coverage": [
+      "screenshot"
+    ],
+    "behavior": [
+      "trace"
+    ],
+    "claims": [
+      "source",
+      "inspection"
+    ]
+  },
+  "criteria": {
+    "design": [
+      "direction",
+      "hierarchy",
+      "identity",
+      "interaction",
+      "coherence"
+    ],
+    "content": [
+      "task_support",
+      "completeness",
+      "accuracy",
+      "information_order",
+      "consistency"
+    ],
+    "language": [
+      "clarity",
+      "voice",
+      "specificity",
+      "action_labels",
+      "fidelity"
+    ],
+    "visual_qa": [
+      "layout",
+      "adaptation",
+      "accessibility",
+      "states",
+      "delivery_integrity"
+    ]
+  },
+  "criterion_observations": {
+    "design": {
+      "direction": "The page has one clear idea that suits a verification tool and does not look like a template.",
+      "hierarchy": "What it is, how to get it, and the proof read in that order at every width.",
+      "identity": "Type, color and structure are specific to this product; color carries meaning only on verdicts.",
+      "interaction": "The slider, switch and copy button respond immediately and work by keyboard and touch.",
+      "coherence": "Spacing, rules, type scale and tables follow one system across sections."
+    },
+    "content": {
+      "task_support": "A visitor can understand the skill, install it and find how to help.",
+      "completeness": "Install command, four runs, method, limits and contribution path are all present.",
+      "accuracy": "Every score, verdict and finding matches the recorded runs; nothing is overstated.",
+      "information_order": "Proof and limits come before the request for help.",
+      "consistency": "Names, versions, counts and links agree across the page and with the README."
+    },
+    "language": {
+      "clarity": "A developer understands each section on first read.",
+      "voice": "Plain and direct, without hype or filler.",
+      "specificity": "Claims name concrete things that happened.",
+      "action_labels": "Buttons and links say what they do or where they go.",
+      "fidelity": "Summaries of critic findings keep their meaning and severity."
+    },
+    "visual_qa": {
+      "layout": "No clipping, overlap or horizontal overflow in the supplied renders.",
+      "adaptation": "Tables, the comparison and the text panes stay usable at 390 and 320.",
+      "accessibility": "Keyboard operation, focus visibility, control sizes, contrast, alt text and reduced motion hold.",
+      "states": "Slider positions, both text panes and the copied state behave as required.",
+      "delivery_integrity": "Renders and trace correspond to the delivered file; no console errors."
+    }
+  },
+  "execution_receipt": "examples/runs/site/run-report.md",
+  "command_checks": {}
+}

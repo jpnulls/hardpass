@@ -1,0 +1,122 @@
+{
+ "role": "visual_qa",
+ "snapshot_id": "97edfb5ad1986162a43a2b52f5aed9c7afccaf14252c8d192867372b503032f8",
+ "review": "full",
+ "criteria": [
+  {
+   "id": "layout",
+   "points": 1,
+   "evidence": [
+    "after-small",
+    "after-small-filtered",
+    "after-wide",
+    "after-wide-filtered",
+    "after-src"
+   ],
+   "reason": "Wide and 390 renders show no page overflow, but after-small and after-small-filtered cut the third project tab to 'Studio' at the card edge. My own renders also show the tab focus ring sliced off by the .tabs scroll container at 320, 861 and 1440."
+  },
+  {
+   "id": "adaptation",
+   "points": 1,
+   "evidence": [
+    "after-narrow",
+    "after-narrow-filtered",
+    "after-small",
+    "after-small-filtered",
+    "trace"
+   ],
+   "reason": "At 390 the sample stays usable and filter and export work. At 320 'Studio site' is truncated with the scrollbar hidden (my measurement: tabs scrollWidth 295 vs clientWidth 260), so one of the three sample projects is not readable until scrolled or selected."
+  },
+  {
+   "id": "accessibility",
+   "points": 1,
+   "evidence": [
+    "trace",
+    "after-src",
+    "after-narrow"
+   ],
+   "reason": "Arrow/End tab keys, 44px controls, reduced motion and text contrast (6.8:1 lowest text pair measured, #47525e on #e9eef2) hold. Tab focus rings are clipped, and at 390 keyboard order goes header link (y16), then the CTA below the sample (y1024), then back up to the tabs (y402)."
+  },
+  {
+   "id": "states",
+   "points": 1,
+   "evidence": [
+    "after-wide",
+    "after-wide-filtered",
+    "after-narrow-filtered",
+    "trace",
+    "after-src"
+   ],
+   "reason": "Default, filtered and Markdown-open states switch as traced. With Markdown open the tag buttons stay active and turn red when pressed, but the panel and count do not change (All 3 notes), so the control looks broken in that state."
+  },
+  {
+   "id": "delivery_integrity",
+   "points": 2,
+   "evidence": [
+    "after-src",
+    "trace",
+    "after-wide",
+    "after-narrow",
+    "detector-after"
+   ],
+   "reason": "My renders of after.html match the supplied screenshots, counts and note titles in the trace follow from the source, and the trace and my runs record no console or page errors."
+  }
+ ],
+ "findings": [
+  {
+   "severity": "major",
+   "location": "after.html lines 19 and 36 (.tabs overflow-x:auto with padding 3px 3px 0)",
+   "problem": "The 2px focus outline at 3px offset needs 5px of room; the scroll container gives 3px top and sides and 0 bottom, so the focused tab shows only side strokes and fragments (seen at 320, 861, 1440).",
+   "criteria": [
+    "layout",
+    "accessibility"
+   ],
+   "user_impact": "Keyboard users get a broken, weak focus indicator on the project tabs.",
+   "repair_check": "A screenshot of each keyboard-focused tab at 320, 390 and 1440 shows an unbroken ring on all four sides (for example negative outline-offset on .tab)."
+  },
+  {
+   "severity": "major",
+   "location": "after.html lines 36-37 and 73; after-small.jpg tab row",
+   "problem": "At 320px the third tab is cut to 'Studio' at the card edge, with the scrollbar hidden and no scroll cue.",
+   "criteria": [
+    "layout",
+    "adaptation"
+   ],
+   "user_impact": "Small-phone visitors see a truncated project name that reads as a layout bug.",
+   "repair_check": "At 320px .tabs scrollWidth equals clientWidth and all three names are fully visible."
+  },
+  {
+   "severity": "major",
+   "location": "after.html lines 91-106 and 69 (DOM order say, go, book; narrow grid order say, book, go)",
+   "problem": "Below 861px the visual order differs from DOM order: Tab goes from the header to the CTA under the sample (y1024), then jumps back up to the tabs (y402).",
+   "criteria": [
+    "accessibility"
+   ],
+   "user_impact": "Keyboard and screen-reader users on narrow or zoomed layouts get a disordered sequence and the page scrolls down and back up.",
+   "repair_check": "At 390px the Tab sequence and reading order follow the top-to-bottom visual order."
+  },
+  {
+   "severity": "minor",
+   "location": "after.html lines 157 and 194-199 (tags while Markdown is open)",
+   "problem": "Pressing a tag in Markdown view only toggles its red pressed style; panel and count are unchanged.",
+   "criteria": [
+    "states"
+   ],
+   "user_impact": "The visitor believes the filter failed or that the export is filtered.",
+   "repair_check": "In Markdown view, tags are either disabled or hidden, or pressing one returns to the filtered list or visibly updates the output."
+  },
+  {
+   "severity": "minor",
+   "location": "after.html lines 196-197 (#export)",
+   "problem": "The button changes its label and also sets aria-pressed, so it is announced as 'Show notes, pressed' while notes are not shown.",
+   "criteria": [
+    "accessibility"
+   ],
+   "user_impact": "Screen-reader users hear a contradictory state.",
+   "repair_check": "Either the label stays constant with aria-pressed, or aria-pressed is removed and only the label changes."
+  }
+ ],
+ "contract_hash": "37bb0ec430444c2f54cabd51921890966213b6e1329d7fd813c88cc45c5694bc",
+ "round": 3,
+ "evidence_hash": "cde78aae53b26073908ae5058dda96d6943cf61f7fa9c04d393695367748f603"
+}

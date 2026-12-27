@@ -134,6 +134,17 @@ class DiffGuardTests(unittest.TestCase):
         code, result = self.run_cli(text, "tests/other.test.js\tskipped_test\tunrelated\n")
         self.assertEqual(1, code)
         self.assertEqual(2, self.run_cli(text, "tests/slow.test.js\tskipped_test\n")[0])
+        two = diff("tests/slow.test.js", "+it.skip('a', () => {})", "+it.skip('b', () => {})")
+        code, result = self.run_cli(two, allow)
+        self.assertEqual((1, 1, 1), (code, result["count"], len(result["allowed"])))
+
+    def test_assertion_balance_counts_only_assertions_in_test_files(self):
+        ordinary = diff("src/client.py", "-    # callers should verify the token first",
+                        "-    session = connect(verify=False)", "+    session = connect()")
+        self.assertEqual(0, self.run_cli(ordinary)[0])
+        code, result = self.run_cli(diff("tests/client.test.js", "-  expect(connect()).toBeTruthy()",
+                                         "+  connect()"))
+        self.assertEqual((1, ["removed_assertions"]), (code, result["kinds"]))
 
 
 if __name__ == "__main__":

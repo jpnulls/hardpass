@@ -1,0 +1,123 @@
+{
+  "role": "design",
+  "snapshot_id": "bb874dfdfb2663b802e7b8865b690491732807169ad4de677e8e5849236adcb6",
+  "review": "full",
+  "criteria": [
+    {
+      "id": "structure",
+      "points": 2,
+      "evidence": [
+        "skill-md",
+        "ref-code-quality",
+        "ref-self-improvement",
+        "ref-craft",
+        "ref-intake"
+      ],
+      "reason": "SKILL.md (152 lines) stays one controller: section 3 lists craft, code-quality and others as read-only-when-relevant, section 7 points to self-improvement.md, and the one-line path lives in intake.md. The new detail sits in those references and no second loop or fifth critic is introduced."
+    },
+    {
+      "id": "coherence",
+      "points": 2,
+      "evidence": [
+        "skill-md",
+        "ref-intake",
+        "ref-self-improvement",
+        "ref-engineering",
+        "ref-protocol",
+        "ref-code-quality",
+        "ref-craft"
+      ],
+      "reason": "On rounds, contract changes, evidence and authority the new text agrees with the old: freeze-after-reproduction in engineering.md still precedes building, self-improvement ends with the owner deciding, and one-line delivery matches SKILL.md section 7. Only an optional craft.md tension was found, outside those four areas."
+    },
+    {
+      "id": "proportionality",
+      "points": 1.5,
+      "evidence": [
+        "ref-intake",
+        "ref-code-quality",
+        "skill-md",
+        "ref-engineering"
+      ],
+      "reason": "The one-line path in intake.md adds no step, but code-quality.md 'Silenced checks' says 'Use it as a captured check when the task has a diff' and forces a required-or-advisory choice before the freeze, with no option to skip on a tiny change."
+    },
+    {
+      "id": "mechanism_fit",
+      "points": 1,
+      "evidence": [
+        "guard-src",
+        "ref-code-quality",
+        "gate-src",
+        "ref-protocol",
+        "skill-md",
+        "replay",
+        "verifier_suite-red"
+      ],
+      "reason": "The sensitivity gate is bounded and matches protocol.md (replay shows the weak test BLOCKED), but diffguard.py, run in a /tmp copy, exits 1 for removing a comment containing 'should' or for removing verify=False from non-test code, and one --allow line waived two skips. As a required check this overreaches and under-bounds."
+    },
+    {
+      "id": "self_improvement",
+      "points": 1.5,
+      "evidence": [
+        "ref-self-improvement",
+        "skill-md",
+        "catalog"
+      ],
+      "reason": "A frozen previous judge, a failing case first and a proposal-only ending are stated (sections 3-4), but section 4 protects evaluation cases and thresholds without naming verifier test files or rubric anchors, and the data profile has one catalog scenario, so the 'at least three' held-out set is left to the editor's choice."
+    }
+  ],
+  "findings": [
+    {
+      "severity": "major",
+      "location": "skills/hardpass/scripts/diffguard.py ASSERTION and the balance count in scan(); references/code-quality.md 'Silenced checks'",
+      "problem": "The assertion-loss rule applies to every non-prose file and matches bare words such as should, verify and expect, so deleting a narrating comment or removing requests' verify=False yields removed_assertions and exit 1. code-quality.md itself asks for such comments to be removed.",
+      "criteria": [
+        "mechanism_fit"
+      ],
+      "user_impact": "A legitimate repair, including a security fix, fails a required check that may not be removed, and passing needs a user-approved exception.",
+      "repair_check": "Diffs that only remove a '# we should ...' comment or a verify=False argument from a non-test file exit 0, a diff removing assert lines from a test file still exits 1, and tests cover both."
+    },
+    {
+      "severity": "minor",
+      "location": "skills/hardpass/scripts/diffguard.py read_allowed()/main(); references/code-quality.md 'Required check'",
+      "problem": "An exception is keyed only by file and kind, so approving one skip also waives every other skip in that file, including ones added later (two skips passed on a reason reading 'one skip'). Editing an already declared exceptions file also leaves the contract hash unchanged.",
+      "criteria": [
+        "mechanism_fit"
+      ],
+      "user_impact": "New silenced tests can pass the required check under an approval given for a different line.",
+      "repair_check": "An exception identifies the matched line text or a count so that an additional match exits 1, or the document states plainly that it waives the whole kind in that file."
+    },
+    {
+      "severity": "minor",
+      "location": "skills/hardpass/references/code-quality.md 'Silenced checks' first paragraph; SKILL.md section 2 sensitivity_checks sentence",
+      "problem": "The guard is worded as expected for any task with a diff, and SKILL.md tells the agent to list sensitivity_checks for any repair resting on a command check although protocol.md calls the field optional; neither gives a small-change exemption.",
+      "criteria": [
+        "proportionality"
+      ],
+      "user_impact": "A tiny fix acquires a diff file, contract entries and extra captures.",
+      "repair_check": "Both passages say when a small reversible change may omit the step."
+    },
+    {
+      "severity": "minor",
+      "location": "skills/hardpass/references/self-improvement.md section 3 step 1 and section 4",
+      "problem": "Section 4 does not forbid skipping or weakening verifier tests or loosening rubric scoring and severity anchors, its first bullet only bans loosening 'so that existing work passes', and when a profile has fewer than three scenarios no rule says which others join the held-out set.",
+      "criteria": [
+        "self_improvement"
+      ],
+      "user_impact": "A proposal could loosen the next accepted judge while every listed limit appears respected.",
+      "repair_check": "Section 4 names verifier tests and rubric anchors as protected, and step 1 gives a fixed rule for filling the held-out set."
+    },
+    {
+      "severity": "minor",
+      "location": "skills/hardpass/references/craft.md 'Writing direction' (optional refinement)",
+      "problem": "Explore mode offers opening on a concrete scene or on the result, while the next paragraph tells evolve and explore rewrites to put the reader's gain or risk first.",
+      "criteria": [
+        "coherence"
+      ],
+      "user_impact": "Rewrites may converge on one opening despite the stated aim.",
+      "repair_check": "The put-first rule is qualified by the chosen angle."
+    }
+  ],
+  "contract_hash": "001823993b8acc492e7b01b36642623f74ddc70a008049367531c8d161e8bec1",
+  "round": 3,
+  "evidence_hash": "bee97c2d6a043819b91db35717f38af596d5b3c9e2c04c573dc8f60047f61cdb"
+}

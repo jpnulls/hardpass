@@ -1,0 +1,22 @@
+{
+  "en-after": {
+    "path": "examples/demos/writing/release-note-after.md",
+    "kind": "source"
+  },
+  "en-before": {
+    "path": "examples/demos/writing/release-note-before.md",
+    "kind": "source"
+  },
+  "en-facts": {
+    "path": "examples/demos/writing/release-note-facts.json",
+    "kind": "source"
+  },
+  "pt-after": {
+    "path": "examples/demos/writing/aviso-after.txt",
+    "kind": "source"
+  },
+  "pt-before": {
+    "path": "examples/demos/writing/aviso-before.txt",
+    "kind": "source"
+  }
+}

@@ -1,0 +1,116 @@
+{
+  "role": "language",
+  "snapshot_id": "97edfb5ad1986162a43a2b52f5aed9c7afccaf14252c8d192867372b503032f8",
+  "review": "full",
+  "criteria": [
+    {
+      "id": "clarity",
+      "points": 2,
+      "evidence": [
+        "after-src",
+        "after-wide",
+        "after-narrow"
+      ],
+      "reason": "The h1 and subhead state the product, platform, audience and the three functions on first read at 1440 and 390 px, and the only format term, Markdown, is one a designer meets as a listed product fact."
+    },
+    {
+      "id": "voice",
+      "points": 2,
+      "evidence": [
+        "after-src",
+        "after-wide",
+        "before-src"
+      ],
+      "reason": "Headline, subhead, sample notes, price band and disclosure are short, concrete sentences with no promotional wording; the sample notes read like studio shorthand (.sample line's repeated 'sample' is only a polish point)."
+    },
+    {
+      "id": "specificity",
+      "points": 2,
+      "evidence": [
+        "after-src",
+        "before-src",
+        "after-wide"
+      ],
+      "reason": "The reference's generic card lines ('labels that make sense', 'familiar text format') are gone; after.html names projects, tags, Markdown, counts per project and concrete sample notes."
+    },
+    {
+      "id": "action_labels",
+      "points": 1,
+      "evidence": [
+        "after-src",
+        "trace",
+        "after-wide-filtered",
+        "after-narrow-filtered",
+        "after-small",
+        "after-small-filtered"
+      ],
+      "reason": "In the Markdown view the tag buttons stay active and the instruction says 'Press a tag to filter', but pressing one only recolors it and the output stays 'All 3 notes'. The export button also pairs a changing label with aria-pressed, and the third tab reads just 'Studio' at 320 px."
+    },
+    {
+      "id": "fidelity",
+      "points": 1.5,
+      "evidence": [
+        "after-src",
+        "facts",
+        "before-src",
+        "direction"
+      ],
+      "reason": "Price, 14-day trial, desktop web app, tags, Markdown and the disclosure match product-facts.json and nothing on the not_confirmed list appears. The subhead replaces 'export them as Markdown' with 'take them with you as Markdown', which never names the export feature and suggests portability beyond it."
+    }
+  ],
+  "findings": [
+    {
+      "severity": "major",
+      "location": "after.html render() count branch and .sample instruction; tag group while #md is shown",
+      "problem": "Tag buttons remain pressable in the Markdown view but do not change the output; only the pill color changes while the count stays 'All N notes in <project>, as Markdown', contradicting 'Press a tag to filter'.",
+      "criteria": [
+        "action_labels"
+      ],
+      "user_impact": "A designer trying the sample concludes filtering is broken, or that the lit tag describes the export when it does not.",
+      "repair_check": "In the Markdown view, pressing a tag either visibly changes the shown content (returns to filtered notes or filters the export, with a matching count) or the tags are disabled/hidden with wording that says the export includes all notes."
+    },
+    {
+      "severity": "minor",
+      "location": "after.html exportBtn.onclick (aria-pressed plus textContent swap)",
+      "problem": "The button changes its label to 'Show notes' and also sets aria-pressed=true, so it is announced as 'Show notes, pressed'.",
+      "criteria": [
+        "action_labels"
+      ],
+      "user_impact": "Screen reader users hear a state that implies notes are already shown while Markdown is displayed.",
+      "repair_check": "Use either a changing label without aria-pressed, or a fixed label with aria-pressed."
+    },
+    {
+      "severity": "minor",
+      "location": "after.html .tabs (overflow-x:auto, hidden scrollbar) at 320 px; after-small.jpg",
+      "problem": "The third project tab is cut to 'Studio' with 'site' off-screen and no scroll cue.",
+      "criteria": [
+        "action_labels"
+      ],
+      "user_impact": "Small-phone visitors see an incomplete label and may not know the row scrolls.",
+      "repair_check": "At 320 px all three tab labels are fully visible without horizontal scrolling."
+    },
+    {
+      "severity": "minor",
+      "location": "after.html .lead p.sub, 'take them with you as Markdown'",
+      "problem": "The confirmed feature 'Markdown export' is reworded as taking notes with you; 'export' is never named in the product claim.",
+      "criteria": [
+        "fidelity"
+      ],
+      "user_impact": "Readers may infer portable or away-from-desktop access, and do not see the feature named as an export.",
+      "repair_check": "The subhead says the notes can be exported as Markdown."
+    },
+    {
+      "severity": "minor",
+      "location": "after.html p.sample",
+      "problem": "Optional refinement: 'Sample notes and a sample export, made up for this page' says the same thing twice before the usage instructions, in 12px mono.",
+      "criteria": [
+        "voice"
+      ],
+      "user_impact": "The how-to sentence is pushed behind redundant wording and is easier to skip.",
+      "repair_check": "The line states once that notes and export are made up, followed by the instructions."
+    }
+  ],
+  "contract_hash": "37bb0ec430444c2f54cabd51921890966213b6e1329d7fd813c88cc45c5694bc",
+  "round": 3,
+  "evidence_hash": "cde78aae53b26073908ae5058dda96d6943cf61f7fa9c04d393695367748f603"
+}

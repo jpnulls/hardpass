@@ -1,0 +1,140 @@
+{
+  "role": "language",
+  "snapshot_id": "bb874dfdfb2663b802e7b8865b690491732807169ad4de677e8e5849236adcb6",
+  "review": "full",
+  "criteria": [
+    {
+      "id": "clarity",
+      "points": 1.5,
+      "evidence": [
+        "skill-md",
+        "ref-protocol",
+        "ref-intake",
+        "ref-integrations",
+        "ref-engineering",
+        "readme"
+      ],
+      "reason": "Most new instructions name a concrete action (SKILL.md section 2, intake.md 'One-line improvement', engineering.md 'Diagnose before repairing', integrations.md capability sections, README evidence section). The 'New work' bullet under protocol.md 'Known-bad receipts' says 'the same --out path' without saying same as what, one paragraph after requiring 'a different --out path'."
+    },
+    {
+      "id": "precision",
+      "points": 1.5,
+      "evidence": [
+        "ref-code-quality",
+        "guard-src",
+        "ref-protocol",
+        "gate-src",
+        "changelog",
+        "ref-craft"
+      ],
+      "reason": "'Known-bad', 'inputs under test' and 'lead' are used consistently and match gate.py. code-quality.md understates what an exceptions entry allows and says shell patterns apply to 'scripts' although diffguard.py skips .py and .js for them; both reproduced on a copy of the guard."
+    },
+    {
+      "id": "naming",
+      "points": 2,
+      "evidence": [
+        "skill-md",
+        "readme",
+        "changelog",
+        "ref-protocol",
+        "ref-craft",
+        "ref-integrations",
+        "catalog",
+        "gate-src"
+      ],
+      "reason": "The active files read use Hardpass, hardpass and .hardpass. Earlier names occur only in the successor and migration sentences (SKILL.md, protocol.md), the verifier-version history sentence, and README history, film and attribution passages."
+    },
+    {
+      "id": "followability",
+      "points": 1.5,
+      "evidence": [
+        "skill-md",
+        "ref-code-quality",
+        "ref-self-improvement",
+        "ref-craft",
+        "ref-intake",
+        "ref-protocol"
+      ],
+      "reason": "The sequences in SKILL.md, self-improvement.md section 3 and code-quality.md can be executed in order, with three gaps: the required-check recipe omits check_evidence_kinds, no rule picks a writing mode for a bare 'improve this', and self-improvement.md says the recursive level has no exemption but then exempts section 4."
+    },
+    {
+      "id": "fidelity",
+      "points": 2,
+      "evidence": [
+        "skill-md",
+        "ref-intake",
+        "ref-craft",
+        "ref-engineering",
+        "ref-protocol",
+        "ref-integrations",
+        "changelog"
+      ],
+      "reason": "A read-only diff against a locally installed 2.1.0 JP Proofcraft copy (not the immediate 2.2.0 predecessor) showed that replaced lines are renames, extensions, or the English-only rules whose removal CHANGELOG 2.2.0 records. No existing rule was seen to change meaning otherwise."
+    }
+  ],
+  "findings": [
+    {
+      "severity": "minor",
+      "location": "skills/hardpass/references/protocol.md, 'Known-bad receipts', bullet 'New work'",
+      "problem": "'capture there with the same contract and the same --out path' has no referent and reads against 'a different --out path' just above; the intended meaning is the relative path the red receipt will occupy in the project.",
+      "criteria": [
+        "clarity"
+      ],
+      "user_impact": "An agent may reuse the passing receipt's path and overwrite it when copying back.",
+      "repair_check": "The bullet states that the fixture --out equals the red receipt's intended project-relative path and differs from the passing receipt's path."
+    },
+    {
+      "severity": "minor",
+      "location": "skills/hardpass/references/code-quality.md, 'Silenced checks', 'Required check' bullet",
+      "problem": "An exceptions entry is keyed only on file and kind, so it allows every present and later match of that kind in the file (a second, unapproved skip returned exit 0). The text speaks of 'A skip the user has approved', says 'one line per file' and calls a later addition a contract change, although editing an already declared allow file leaves the contract hash unchanged.",
+      "criteria": [
+        "precision"
+      ],
+      "user_impact": "An unapproved skip can pass a required check while the reader believes only one approved skip was allowed.",
+      "repair_check": "The text says one line per file and kind, that it covers all matches of that kind in the file, and that the gate does not detect later edits to the exceptions file; or the guard narrows the match."
+    },
+    {
+      "severity": "minor",
+      "location": "skills/hardpass/references/code-quality.md, paragraph beginning 'The guard reads only the diff'",
+      "problem": "'applies shell and pipeline patterns only to scripts and configuration' is wrong for non-shell scripts: a .py line containing git commit --no-verify produced no finding. HTML is also silently treated as prose, so it.skip inside a .html script is not reported.",
+      "criteria": [
+        "precision"
+      ],
+      "user_impact": "A reader assumes scripts or inline HTML scripts were checked when they were not.",
+      "repair_check": "The text names the covered file types (shell, YAML, TOML, config, build files) and states that HTML is skipped."
+    },
+    {
+      "severity": "minor",
+      "location": "skills/hardpass/references/code-quality.md, 'Required check' bullet",
+      "problem": "It says to list the command in required_checks and command_checks but omits check_evidence_kinds, which gate.py requires for every required check.",
+      "criteria": [
+        "followability"
+      ],
+      "user_impact": "A contract written from this recipe alone is rejected as INVALID.",
+      "repair_check": "The recipe names check_evidence_kinds with test or trace."
+    },
+    {
+      "severity": "minor",
+      "location": "skills/hardpass/references/intake.md 'One-line improvement' and references/craft.md 'Writing direction'",
+      "problem": "Neither says which of preserve, evolve or explore applies to 'Improve this', although only evolve and explore rebuild structure; CHANGELOG 3.0.0 says rewrites are rebuilt before polishing without that condition.",
+      "criteria": [
+        "followability"
+      ],
+      "user_impact": "Two agents can return a light copyedit or a restructured rewrite for the same one-line request.",
+      "repair_check": "A default mode for a bare improvement request is stated, and the CHANGELOG sentence matches it."
+    },
+    {
+      "severity": "minor",
+      "location": "skills/hardpass/references/self-improvement.md, introduction table paragraph versus section 4, last bullet",
+      "problem": "'The third row makes the process recursive. It has no exemption' conflicts with 'Change this section ... never as the outcome of a cycle', and the third row covers this whole file.",
+      "criteria": [
+        "followability"
+      ],
+      "user_impact": "An agent cannot tell whether a lesson may lead to an edit of section 4.",
+      "repair_check": "The introduction names section 4 as the one exception."
+    }
+  ],
+  "contract_hash": "001823993b8acc492e7b01b36642623f74ddc70a008049367531c8d161e8bec1",
+  "round": 3,
+  "evidence_hash": "bee97c2d6a043819b91db35717f38af596d5b3c9e2c04c573dc8f60047f61cdb"
+}

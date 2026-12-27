@@ -1,0 +1,155 @@
+{
+ "role": "design",
+ "snapshot_id": "4d763ce8c7da34b3aeca7ce3064fb402a443b804e04c6600595b6e3e77c9b788",
+ "review": "full",
+ "criteria": [
+  {
+   "id": "direction",
+   "points": 1.5,
+   "evidence": [
+    "wide",
+    "narrow",
+    "page-src"
+   ],
+   "reason": "The mono score table under the hero is a clear verification-ledger idea on black and white. Below it, the page repeats one stock block (mono eyebrow, large headline left, grey paragraph right, list) for nearly every section, so the ledger idea does not carry through (wide, sections Run 1 to Method)."
+  },
+  {
+   "id": "hierarchy",
+   "points": 0.5,
+   "evidence": [
+    "wide",
+    "narrow",
+    "small",
+    "page-src"
+   ],
+   "reason": "At 1440 the what, install, proof order works, but at 390 and 320 the ledger's Language, Verification and Gate columns and the code table's Hardpass gate column are off-screen with the caption cut mid-sentence. The limits sit at about 80% of the page and their nav link is removed under 880px."
+  },
+  {
+   "id": "identity",
+   "points": 1,
+   "evidence": [
+    "wide",
+    "narrow",
+    "page-src"
+   ],
+   "reason": "The mono tabular scores and verdict words are specific to a verifier, but red also colours every critic role label in the three finding lists (.caught b, line 77) and every sub-9 score (.low, line 54), against the direction that red and green appear only on gate verdicts."
+  },
+  {
+   "id": "interaction",
+   "points": 0.5,
+   "evidence": [
+    "trace",
+    "page-src",
+    "narrow"
+   ],
+   "reason": "The trace shows slider, switch and copy responding, and my render confirmed pointer and tap on the slider. Keyboard focus is clipped by overflow:clip: the Copy button shows only a thin blue sliver and the focused 'Release note' button shows no ring at all (own render of lines 37 and 89)."
+  },
+  {
+   "id": "coherence",
+   "points": 1,
+   "evidence": [
+    "wide",
+    "narrow",
+    "small",
+    "page-src"
+   ],
+   "reason": "Rules, type scale and section spacing are consistent at 1440. On phones both tables are cut at the right edge, and the finding lists say 'Visual QA' where the ledger and Method section say 'Verification' (lines 149, 162, 216)."
+  }
+ ],
+ "findings": [
+  {
+   "severity": "blocker",
+   "location": "docs/index.html .ledger tables (#runs lines 146-152, #code lines 189-195) at 390 and 320",
+   "problem": ".scroll holds 590-606px tables in 272-342px boxes: Gate, Verification, Language and the Hardpass gate column are off-screen, the caption is cut mid-sentence, and there is no scroll cue.",
+   "criteria": [
+    "hierarchy",
+    "coherence"
+   ],
+   "user_impact": "A phone reader sees no verdict at all, including REVISE and BLOCKED, which are the proof the page exists to show.",
+   "repair_check": "At 320 and 390, every verdict and score and the full caption are visible without horizontal scrolling (stacked rows or a reduced layout)."
+  },
+  {
+   "severity": "blocker",
+   "location": ".cmd (line 37) Copy button and .seg (line 89) text switch",
+   "problem": "overflow:clip on both wrappers cuts off the 2px/3px-offset focus ring. Copy shows a sliver on one edge; Release note shows nothing.",
+   "criteria": [
+    "interaction"
+   ],
+   "user_impact": "Keyboard users cannot tell that Copy or the switch is focused.",
+   "repair_check": "Tabbing to Copy and to each switch button shows a complete, visible focus ring."
+  },
+  {
+   "severity": "major",
+   "location": "#cmp (lines 64-72, 125, 159) at 390/320, and default position at all widths",
+   "problem": "The comparison shrinks a 1440x900 desktop capture to 342x214 or 272x170, so text is unreadable; the .cmp.phone style is never used. At the 50% default the after page headline is hidden under the before half.",
+   "criteria": [
+    "hierarchy"
+   ],
+   "user_impact": "The main design proof cannot be judged on a phone and the improved headline is not seen without dragging.",
+   "repair_check": "Under 880px the comparison serves phone-width captures (or stacked full images) with legible headlines; the initial state exposes the after headline."
+  },
+  {
+   "severity": "major",
+   "location": "Run 1 (#design) and Run 2 (#writing) After displays",
+   "problem": "Neither section states next to the After artifact that its latest recorded gate is REVISE (design 6.0 in round 2); only round-one findings are listed, which reads as if those were then resolved.",
+   "criteria": [
+    "hierarchy"
+   ],
+   "user_impact": "A skeptical reader can take the After versions as passed work, or must cross-match the top ledger to learn otherwise.",
+   "repair_check": "Each run section shows its latest recorded verdict beside the After artifact, and the ledger or caption explains what REVISE means."
+  },
+  {
+   "severity": "major",
+   "location": "#limits (line 218) and nav (lines 122, 134)",
+   "problem": "Limits are the second-to-last block (y about 4630 of 5411 at 1440, 7020 of 8642 at 390), and under 880px the Limits and Runs links are hidden.",
+   "criteria": [
+    "hierarchy"
+   ],
+   "user_impact": "On a phone a skeptic must scroll about 80% of the page to find the limits, contrary to the success observation.",
+   "repair_check": "A Limits link is visible in the first screen at every width, or a short limits line sits next to the ledger."
+  },
+  {
+   "severity": "major",
+   "location": ".caught b (line 77) and .low (line 54)",
+   "problem": "Red is applied to critic role names and individual scores, not only to gate verdicts.",
+   "criteria": [
+    "identity"
+   ],
+   "user_impact": "Red stops meaning \"failed verdict\"; labels such as Design and Content look like failures themselves.",
+   "repair_check": "Red and green appear only on PASS, REVISE and BLOCKED; role labels and scores use ink with a non-colour cue if needed."
+  },
+  {
+   "severity": "minor",
+   "location": ".under links (Open before, Open after, Run records, Source) and footer links",
+   "problem": "These links are 17px tall in my render at every width, while the trace reports a smallest link or button height of 44px.",
+   "criteria": [
+    "interaction"
+   ],
+   "user_impact": "Small touch targets on phones, and the recorded check misses them.",
+   "repair_check": "All standalone links have at least a 44px (minimum 24px) hit height and the check measures every a and button."
+  },
+  {
+   "severity": "minor",
+   "location": "Ledger caption (line 148) and finding labels (lines 162, 181, 205)",
+   "problem": "The caption says \"Every run on this page\" but Run 3 is not in the table; \"Visual QA\" (line 162) and \"Verification\" name the same critic.",
+   "criteria": [
+    "coherence"
+   ],
+   "user_impact": "The reader has to reconcile run numbering and critic names.",
+   "repair_check": "The caption matches the rows listed and one critic name is used throughout."
+  },
+  {
+   "severity": "minor",
+   "location": "Hero at 320x568",
+   "problem": "The install command starts near the bottom edge and Copy is below the fold.",
+   "criteria": [
+    "hierarchy"
+   ],
+   "user_impact": "On small phones the command cannot be copied from the first screen.",
+   "repair_check": "At 320x568 the command and Copy button are fully in view on load."
+  }
+ ],
+ "contract_hash": "6b64c1b8aa302a84c7a5a1a181c67cc0584bd32a62d561208285faa5a7904be4",
+ "round": 1,
+ "evidence_hash": "d8f5da761b73a3617badf192bca2aaadb60c7b92c9cac2458818c35fb7d2d419"
+}

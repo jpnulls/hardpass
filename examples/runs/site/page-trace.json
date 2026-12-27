@@ -4,7 +4,7 @@
   "step": "load",
   "pageWidth": 1440,
   "errors": [],
-  "ledgerRows": 5,
+  "ledgerRows": 10,
   "installVisibleInFirstView": true,
   "brokenImages": 0
  },
@@ -13,7 +13,7 @@
   "step": "slider: 10 x ArrowRight",
   "pageWidth": 1440,
   "errors": [],
-  "pos": "60%"
+  "pos": "45%"
  },
  {
   "viewport": "wide",
@@ -51,7 +51,7 @@
   "step": "load",
   "pageWidth": 390,
   "errors": [],
-  "ledgerRows": 5,
+  "ledgerRows": 10,
   "installVisibleInFirstView": true,
   "brokenImages": 0
  },
@@ -60,7 +60,7 @@
   "step": "slider: 10 x ArrowRight",
   "pageWidth": 390,
   "errors": [],
-  "pos": "60%"
+  "pos": "45%"
  },
  {
   "viewport": "narrow",
@@ -98,8 +98,8 @@
   "step": "load",
   "pageWidth": 320,
   "errors": [],
-  "ledgerRows": 5,
-  "installVisibleInFirstView": true,
+  "ledgerRows": 10,
+  "installVisibleInFirstView": false,
   "brokenImages": 0
  },
  {
@@ -107,7 +107,7 @@
   "step": "slider: 10 x ArrowRight",
   "pageWidth": 320,
   "errors": [],
-  "pos": "60%"
+  "pos": "45%"
  },
  {
   "viewport": "small",

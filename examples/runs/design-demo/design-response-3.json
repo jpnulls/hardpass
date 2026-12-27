@@ -1,0 +1,149 @@
+{
+ "role": "design",
+ "snapshot_id": "97edfb5ad1986162a43a2b52f5aed9c7afccaf14252c8d192867372b503032f8",
+ "review": "full",
+ "criteria": [
+  {
+   "id": "direction",
+   "points": 1,
+   "evidence": [
+    "direction",
+    "after-src",
+    "after-wide",
+    "after-narrow",
+    "before-wide",
+    "before-narrow",
+    "trace"
+   ],
+   "reason": "The working sample replaces the reference's three cards and suits the audience (after-wide, after-narrow vs before-*), but two recorded rules are broken: red is not reserved for the pressed tag (after.html line 50 prints every note tag in --mark-ink, visible unfiltered in after-wide), and notes do replay the settle animation when a tag is released or the Markdown view closes, against motion_role."
+  },
+  {
+   "id": "hierarchy",
+   "points": 1.5,
+   "evidence": [
+    "after-wide",
+    "after-wide-filtered",
+    "after-narrow",
+    "after-narrow-filtered",
+    "trace"
+   ],
+   "reason": "Headline, subhead, trial action and notebook read in order at 1440 and 390, with tags and export inside the first view; the trial band, however, sets 'Start with a 14-day trial.' and '$12 a month.' in identical serif size and weight, so the destination has two competing headings and no lead."
+  },
+  {
+   "id": "identity",
+   "points": 1.5,
+   "evidence": [
+    "after-wide",
+    "after-narrow",
+    "before-wide",
+    "before-narrow",
+    "after-src"
+   ],
+   "reason": "Structure differs clearly from the reference (split claim plus usable notebook instead of centered hero, badge and cards), but the treatment is a common serif-headline, rounded-shadow-card split hero; the recorded 'light table' premise has no visible expression beyond a pale background."
+  },
+  {
+   "id": "interaction",
+   "points": 1,
+   "evidence": [
+    "trace",
+    "after-src",
+    "after-wide-filtered",
+    "after-narrow-filtered",
+    "after-small",
+    "after-small-filtered"
+   ],
+   "reason": "Filtering, export and tab keys respond immediately (trace), but in the Markdown view the tag buttons stay live and only recolor: my render pressed #materials there with no change to text or count, and 'Show notes' then returned a silently filtered 1-note list. On a touch context a released tag also keeps the dark hover border."
+  },
+  {
+   "id": "coherence",
+   "points": 1,
+   "evidence": [
+    "after-src",
+    "after-wide",
+    "after-wide-filtered",
+    "after-narrow-filtered",
+    "after-small"
+   ],
+   "reason": "Type roles and hairlines are consistent, but the state language is not: red means both static note metadata and active filter, a red pressed tag sits above an unfiltered 'All 3 notes' export (after-wide-filtered), and sticky hover draws a released tag like a half-selected one."
+  }
+ ],
+ "findings": [
+  {
+   "severity": "major",
+   "location": "after.html lines 157, 179-186, 194-199 (.tags while #md is shown); after-wide-filtered, after-narrow-filtered",
+   "problem": "Tag buttons remain enabled in Markdown view; pressing one changes only its color while text and count stay 'All 3 notes', and the hidden filter is applied when the visitor returns to notes. The view also shows a pressed filter above an unfiltered export.",
+   "criteria": [
+    "interaction",
+    "coherence"
+   ],
+   "user_impact": "The control looks broken, and notes appear to be missing on return.",
+   "repair_check": "In Markdown view, pressing a tag either visibly changes the view (returns to filtered notes or filters the export with a matching count) or the tags are visibly inactive; no filter changes without visible effect."
+  },
+  {
+   "severity": "minor",
+   "location": "after.html line 50 (.note small color: var(--mark-ink)) vs direction.json palette_role; after-wide",
+   "problem": "Red is recorded as reserved for the pressed tag but colors every note's tag line in the default state.",
+   "criteria": [
+    "direction",
+    "coherence"
+   ],
+   "user_impact": "The active filter is less distinct and red carries two meanings.",
+   "repair_check": "With no filter pressed, no red appears in the notebook, or direction.json and the state system define a distinct second use."
+  },
+  {
+   "severity": "minor",
+   "location": "after.html lines 47, 52, 167 (.notes.fresh .note)",
+   "problem": "The 'fresh' class is never removed, so un-hiding restarts the settle animation: getAnimations shows it running after releasing a tag and after closing Markdown, contrary to motion_role.",
+   "criteria": [
+    "direction",
+    "interaction"
+   ],
+   "user_impact": "Filtering flickers or slides, so motion no longer signals a project change.",
+   "repair_check": "After a tag toggle or export toggle, document.querySelectorAll('.note') reports no running animations; after a tab change it does."
+  },
+  {
+   "severity": "minor",
+   "location": "after.html lines 42 and 38/56 (:hover without @media (hover: hover)); .tag on 390px touch",
+   "problem": "On a touch context a tag that was pressed and released keeps the ink hover border, unlike its neighbours.",
+   "criteria": [
+    "interaction",
+    "coherence"
+   ],
+   "user_impact": "On phones a cleared filter still looks selected.",
+   "repair_check": "Hover styles are inside @media (hover: hover) and (pointer: fine); a released tag on touch matches the unpressed ones."
+  },
+  {
+   "severity": "minor",
+   "location": "after.html lines 62-64, .trial h2 and .price; after-wide, after-narrow",
+   "problem": "Trial heading and price share identical size, weight and family; on phone they stack as two consecutive headlines.",
+   "criteria": [
+    "hierarchy"
+   ],
+   "user_impact": "The trial details the visitor came for have no reading order.",
+   "repair_check": "Heading and price differ clearly in scale or role at both widths."
+  },
+  {
+   "severity": "minor",
+   "location": "after.html line 36 (.tabs scrollbar-width: none) and lines 68-75; after-small",
+   "problem": "At 320px the third tab is clipped to 'Studio' with the scrollbar hidden (295px content in 260px), and pressing #print moves the export button 15px (trace, small). Outside the two briefed widths.",
+   "criteria": [
+    "interaction"
+   ],
+   "user_impact": "A sample project is easy to miss and the control shifts under the finger.",
+   "repair_check": "At 320px all three tab labels are fully visible and exportButtonShiftPx is 0."
+  },
+  {
+   "severity": "minor",
+   "location": "after.html notebook and .lead; after-wide (optional refinement)",
+   "problem": "The notebook is a generic rounded drop-shadow card with pill tags; nothing carries the 'light table' premise or a Draftlight-specific mark.",
+   "criteria": [
+    "identity"
+   ],
+   "user_impact": "The page is competent but easy to confuse with other split-hero product pages.",
+   "repair_check": "At least one structural or material treatment visibly derives from the recorded premise or the product's note/project model."
+  }
+ ],
+ "contract_hash": "37bb0ec430444c2f54cabd51921890966213b6e1329d7fd813c88cc45c5694bc",
+ "round": 3,
+ "evidence_hash": "cde78aae53b26073908ae5058dda96d6943cf61f7fa9c04d393695367748f603"
+}

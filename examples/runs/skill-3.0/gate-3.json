@@ -1,0 +1,29 @@
+{
+ "sensitivity": {
+  "verifier_suite": {
+   "failed_on_differing_inputs": true,
+   "differing_inputs": [
+    "skills/hardpass/scripts/gate.py"
+   ]
+  }
+ },
+ "decision": "REVISE",
+ "round": 3,
+ "scores": {
+  "design": 8.0,
+  "content": 9.0,
+  "language": 8.5,
+  "visual_qa": 9.5
+ },
+ "underlying_decision": "REVISE",
+ "can_build_next": true,
+ "threshold": 9,
+ "reasons": [
+  "design below threshold",
+  "design: major: The assertion-loss rule applies to every non-prose file and matches bare words such as should, verify and expect, so deleting a narrating comment or removing requests' verify=False yields removed_assertions and exit 1. code-quality.md itself asks for such comments to be removed.",
+  "language below threshold"
+ ],
+ "snapshot_id": "bb874dfdfb2663b802e7b8865b690491732807169ad4de677e8e5849236adcb6",
+ "contract_hash": "001823993b8acc492e7b01b36642623f74ddc70a008049367531c8d161e8bec1",
+ "warnings": []
+}

@@ -1,0 +1,171 @@
+{
+ "role": "language",
+ "snapshot_id": "4d763ce8c7da34b3aeca7ce3064fb402a443b804e04c6600595b6e3e77c9b788",
+ "review": "full",
+ "criteria": [
+  {
+   "id": "clarity",
+   "points": 1,
+   "evidence": [
+    "page-src",
+    "wide",
+    "readme"
+   ],
+   "reason": "\"It fixes a definition of done\" (line 140) reads as repairing it, and \"Ordinary gate\", \"receipts\", \"known-bad run\" and \"frozen contract\" (lines 190, 202, 210) are never explained on the page. The demos also never say whether the \"after\" results passed."
+  },
+  {
+   "id": "voice",
+   "points": 1,
+   "evidence": [
+    "page-src",
+    "wide"
+   ],
+   "reason": "Most prose is plain, but \"the page most agents produce\" (line 157) is an unbacked generalisation, and \"repairs until the evidence passes\" (line 140) and \"asks for that failing run\" (line 187) promise more than the README supports."
+  },
+  {
+   "id": "specificity",
+   "points": 1,
+   "evidence": [
+    "page-src",
+    "readme",
+    "wide"
+   ],
+   "reason": "Findings and benchmark figures are concrete, but the ledger caption says \"Every run on this page\" while Run 3 and Run 4 round one have no row (lines 148, 246). The model family and the three blind comparisons (lines 229, 231) are neither named nor linked."
+  },
+  {
+   "id": "action_labels",
+   "points": 1.5,
+   "evidence": [
+    "page-src",
+    "wide",
+    "trace"
+   ],
+   "reason": "Copy, Open before/after and Report a false pass are clear, but three links are all \"Run records\" (lines 160, 179, 206), one is a bare \"Source\" (line 196), and the copy-failure label is \"Select it\" (line 265)."
+  },
+  {
+   "id": "fidelity",
+   "points": 1,
+   "evidence": [
+    "page-src",
+    "wide"
+   ],
+   "reason": "The page lists a Language finding under \"What the critics rejected in round one\" although its own ledger gives Writing round 1 Language 9.5, above the bar of 9; severities are not shown. Summaries could not be compared with the critic records, which are outside the evidence map."
+  }
+ ],
+ "findings": [
+  {
+   "severity": "major",
+   "location": "docs/index.html lines 140, 157-182, 201; ledger data line 246",
+   "problem": "No run shown reached PASS (every ledger row is REVISE), yet the hero says it \"repairs until the evidence passes\", the before/after demos never say the outputs did not pass, and \"failed it first\" implies it later passed. The README allows stopping short of PASS (ROUND_LIMIT, STALLED and others).",
+   "criteria": [
+    "clarity",
+    "voice"
+   ],
+   "user_impact": "A skeptic takes the shown \"after\" results and the 3.0 release as having passed, then feels misled by the table.",
+   "repair_check": "Each demo states its latest decision next to the output; the hero says repair can stop without a pass; \"failed it first\" is removed unless a PASS row exists."
+  },
+  {
+   "severity": "major",
+   "location": "docs/index.html line 148 (ledger caption)",
+   "problem": "\"Every run on this page, as the verifier recorded it\" is false: Run 3 has no row and Run 4 has only round 2. \"Nothing here was allowed to pass in round one\" is then also broader than the table shows.",
+   "criteria": [
+    "specificity"
+   ],
+   "user_impact": "The first verifiable claim a reader checks does not hold.",
+   "repair_check": "The caption names which runs and rounds are listed and why Run 3 and Run 4 round one are absent."
+  },
+  {
+   "severity": "major",
+   "location": "docs/index.html line 231 vs lines 166-168, 186-196",
+   "problem": "\"The runs above are four tasks, with one model family, once each\" conflicts with the page: Run 3 is a deterministic script with \"No model\", and Run 2 holds two texts. The model family is not named.",
+   "criteria": [
+    "specificity"
+   ],
+   "user_impact": "The limits section, meant to earn trust, is wrong about its own sample size.",
+   "repair_check": "The sentence counts only model runs, matches the sections above and names the model family."
+  },
+  {
+   "severity": "major",
+   "location": "docs/index.html line 187 (Run 3 intro)",
+   "problem": "\"Hardpass asks for that failing run before it accepts the passing one\" is unconditional. README line 143 and page line 223 say this applies only to checks listed in sensitivity_checks.",
+   "criteria": [
+    "voice"
+   ],
+   "user_impact": "A developer believes every test is proven able to fail, and relies on a guard that is opt-in.",
+   "repair_check": "The sentence limits the claim to checks listed in sensitivity_checks."
+  },
+  {
+   "severity": "major",
+   "location": "docs/index.html line 181 (Language item) and ledger line 246",
+   "problem": "A \"grammatical, but uneven\" remark from a critic that scored 9.5 (at or above the bar) is presented as something the critics rejected.",
+   "criteria": [
+    "fidelity"
+   ],
+   "user_impact": "Severity is inflated and contradicts the table.",
+   "repair_check": "The item is removed or labelled as a minor note, and each listed finding carries its recorded severity."
+  },
+  {
+   "severity": "minor",
+   "location": "docs/index.html line 224",
+   "problem": "\"A diff that skips no test and silences no lint or type error\" is an absolute guarantee; README describes a silenced-check guard but not as a gate condition, and the guard itself was not verifiable from the evidence.",
+   "criteria": [
+    "voice"
+   ],
+   "user_impact": "Readers assume no suppression can get through.",
+   "repair_check": "Wording says which command check flags known patterns and that it is heuristic."
+  },
+  {
+   "severity": "minor",
+   "location": "docs/index.html line 140",
+   "problem": "\"It fixes a definition of done\" is ambiguous on a page about repairing things.",
+   "criteria": [
+    "clarity"
+   ],
+   "user_impact": "First-screen misreading.",
+   "repair_check": "Uses \"sets\" or \"writes down\"."
+  },
+  {
+   "severity": "minor",
+   "location": "docs/index.html lines 162, 205 vs lines 149, 216",
+   "problem": "Findings are labelled \"Verification\" and \"Visual QA\" while table and method only say Verification; the relation is never stated.",
+   "criteria": [
+    "clarity"
+   ],
+   "user_impact": "Looks like a fifth critic.",
+   "repair_check": "One name is used, or the page states they are the same role."
+  },
+  {
+   "severity": "minor",
+   "location": "docs/index.html line 179",
+   "problem": "\"extension\" (a phone extension) beside \"key name\" reads as a file extension.",
+   "criteria": [
+    "clarity"
+   ],
+   "user_impact": "Confusing list of checked facts.",
+   "repair_check": "Says \"phone extension\"."
+  },
+  {
+   "severity": "minor",
+   "location": "docs/index.html lines 160, 179, 196, 206",
+   "problem": "Three identical \"Run records\" links and a bare \"Source\" do not say which records or source.",
+   "criteria": [
+    "action_labels"
+   ],
+   "user_impact": "Link lists and screen readers cannot tell them apart.",
+   "repair_check": "Each link name includes its run or target."
+  },
+  {
+   "severity": "minor",
+   "location": "docs/index.html line 265",
+   "problem": "Copy failure shows \"Select it\".",
+   "criteria": [
+    "action_labels"
+   ],
+   "user_impact": "Reader does not know the copy failed or what to select.",
+   "repair_check": "Label says the copy failed and to select the command."
+  }
+ ],
+ "contract_hash": "6b64c1b8aa302a84c7a5a1a181c67cc0584bd32a62d561208285faa5a7904be4",
+ "round": 1,
+ "evidence_hash": "d8f5da761b73a3617badf192bca2aaadb60c7b92c9cac2458818c35fb7d2d419"
+}

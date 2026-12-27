@@ -1,1 +1,3 @@
-Checked 136 relative links in docs/index.html and in Markdown files outside dated evidence folders (examples/validation-*, self-review-*, v2-validation, visual-guide, pricing-card, wizard, runs; demo/; docs/archive); broken: 0
+Method: Python 3.13.18 script run from the repository root; for each file, every Markdown link target or HTML href/src/srcset that is not http(s) or mailto is resolved against the file and tested with os.path.exists. Fragments are not checked.
+Scope: docs/index.html and Markdown files outside dated evidence folders (examples/validation-*, self-review-*, v2-validation, visual-guide, pricing-card, wizard, runs; demo/; docs/archive).
+Result: 138 relative links checked; broken: 0; exit status 0.

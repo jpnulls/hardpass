@@ -10,7 +10,7 @@
   "imagery": "No pictures; the notebook with plausible studio notes is the image",
   "density": "Compact inside the notebook, open around it",
   "geometry": "Ruled sheets and hairlines; one framed object on the page",
-  "palette_role": "Cool vellum and graphite; red pencil reserved for the pressed tag",
+  "palette_role": "Cool vellum and graphite over a faint drafting grid; red pencil only on the pressed tag",
   "motion_role": "Notes settle in 220 ms when the project changes, not when a tag filters; controls give press feedback; none with reduced motion",
   "comparison": "before.html: centered hero, pill badge, three equal cards on dark purple. Changed structure (working sample replaces cards), narrative (try before read) and palette role."
 }

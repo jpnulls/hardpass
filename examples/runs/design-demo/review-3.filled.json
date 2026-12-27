@@ -1,0 +1,649 @@
+{
+ "schema_version": 3,
+ "round": 3,
+ "contract_hash": "37bb0ec430444c2f54cabd51921890966213b6e1329d7fd813c88cc45c5694bc",
+ "snapshot": {
+  "id": "97edfb5ad1986162a43a2b52f5aed9c7afccaf14252c8d192867372b503032f8",
+  "files": {
+   "examples/demos/design/after-narrow-filtered.jpg": "02a948f0e84c4e16f5eb3042474a038520b8aa3c8bf8d6da313d16ffacf583f0",
+   "examples/demos/design/after-narrow.jpg": "1b7d747074f1017f82810e5349af12b9bf8f872398a0a288a334f006b55e74f8",
+   "examples/demos/design/after-small-filtered.jpg": "9b9650829ba59f0a54e6a84a77acbde7baa644bb95108e7ef68d87abc3ba90c9",
+   "examples/demos/design/after-small.jpg": "02583b4f346df3f8f370f3ac301cac6cbb52777fedab47af77dfff62b6f73c23",
+   "examples/demos/design/after-wide-filtered.jpg": "4d4203a3b29051388c92989b8782a405ceb1671071ceb41cf5f9cab497e08829",
+   "examples/demos/design/after-wide.jpg": "b51c583cf725c246ba1f44e7c3dced4ef972d083d9487fae8435c1f1bac94cf1",
+   "examples/demos/design/after.html": "6c9593bc2f3b608a56d1ce43237de75dfb797eaffd561f52b5371767e6c1398c",
+   "examples/demos/design/before-narrow.jpg": "b2a3a89fbd3e06a612ed7ba7f16c32828aad71a17f2c7af421310eff43fbdb87",
+   "examples/demos/design/before-wide.jpg": "a568652b685a34f5a7d3106a120e29f154528f720a8fcab4b77fbb670c839020",
+   "examples/demos/design/before.html": "abd5596072f96680358ad95b2d53f674a890dc66092a06d67178790a1eade0cd",
+   "examples/demos/design/detector-after.txt": "c40edc66ba96d95189daa6ee23bfa2694a61b1d057f0364491b1d1c11bc3db9c",
+   "examples/demos/design/detector-before.txt": "f9a1c676e9ca28ea32bfc2ec4d70b061549e461581eb2baffeea1c299c732906",
+   "examples/demos/design/direction.json": "5f3dd7c668ea756926c121dfa4a6126f31305980da70386d2681d7b7237b5898",
+   "examples/demos/design/interaction-trace.json": "795bfb47d6a9eb791fa867960d4d7a6e20ec7f7c986d6813548657eeaef66d5e",
+   "skills/hardpass/evals/files/product-facts.json": "bbacfc524a220fc8104281ee6f3a07393aca3563e1bc29c1a87bab23334069e1"
+  }
+ },
+ "evidence": {
+  "after-src": {
+   "path": "examples/demos/design/after.html",
+   "kind": "source"
+  },
+  "before-src": {
+   "path": "examples/demos/design/before.html",
+   "kind": "source"
+  },
+  "facts": {
+   "path": "skills/hardpass/evals/files/product-facts.json",
+   "kind": "source"
+  },
+  "direction": {
+   "path": "examples/demos/design/direction.json",
+   "kind": "source"
+  },
+  "after-wide": {
+   "path": "examples/demos/design/after-wide.jpg",
+   "kind": "screenshot"
+  },
+  "after-wide-filtered": {
+   "path": "examples/demos/design/after-wide-filtered.jpg",
+   "kind": "screenshot"
+  },
+  "after-narrow": {
+   "path": "examples/demos/design/after-narrow.jpg",
+   "kind": "screenshot"
+  },
+  "after-narrow-filtered": {
+   "path": "examples/demos/design/after-narrow-filtered.jpg",
+   "kind": "screenshot"
+  },
+  "before-wide": {
+   "path": "examples/demos/design/before-wide.jpg",
+   "kind": "screenshot"
+  },
+  "before-narrow": {
+   "path": "examples/demos/design/before-narrow.jpg",
+   "kind": "screenshot"
+  },
+  "after-small": {
+   "path": "examples/demos/design/after-small.jpg",
+   "kind": "screenshot"
+  },
+  "after-small-filtered": {
+   "path": "examples/demos/design/after-small-filtered.jpg",
+   "kind": "screenshot"
+  },
+  "trace": {
+   "path": "examples/demos/design/interaction-trace.json",
+   "kind": "trace"
+  },
+  "detector-after": {
+   "path": "examples/demos/design/detector-after.txt",
+   "kind": "inspection"
+  },
+  "detector-before": {
+   "path": "examples/demos/design/detector-before.txt",
+   "kind": "inspection"
+  }
+ },
+ "critics": [
+  {
+   "role": "design",
+   "snapshot_id": "97edfb5ad1986162a43a2b52f5aed9c7afccaf14252c8d192867372b503032f8",
+   "review": "full",
+   "criteria": [
+    {
+     "id": "direction",
+     "points": 1,
+     "evidence": [
+      "direction",
+      "after-src",
+      "after-wide",
+      "after-narrow",
+      "before-wide",
+      "before-narrow",
+      "trace"
+     ],
+     "reason": "The working sample replaces the reference's three cards and suits the audience (after-wide, after-narrow vs before-*), but two recorded rules are broken: red is not reserved for the pressed tag (after.html line 50 prints every note tag in --mark-ink, visible unfiltered in after-wide), and notes do replay the settle animation when a tag is released or the Markdown view closes, against motion_role."
+    },
+    {
+     "id": "hierarchy",
+     "points": 1.5,
+     "evidence": [
+      "after-wide",
+      "after-wide-filtered",
+      "after-narrow",
+      "after-narrow-filtered",
+      "trace"
+     ],
+     "reason": "Headline, subhead, trial action and notebook read in order at 1440 and 390, with tags and export inside the first view; the trial band, however, sets 'Start with a 14-day trial.' and '$12 a month.' in identical serif size and weight, so the destination has two competing headings and no lead."
+    },
+    {
+     "id": "identity",
+     "points": 1.5,
+     "evidence": [
+      "after-wide",
+      "after-narrow",
+      "before-wide",
+      "before-narrow",
+      "after-src"
+     ],
+     "reason": "Structure differs clearly from the reference (split claim plus usable notebook instead of centered hero, badge and cards), but the treatment is a common serif-headline, rounded-shadow-card split hero; the recorded 'light table' premise has no visible expression beyond a pale background."
+    },
+    {
+     "id": "interaction",
+     "points": 1,
+     "evidence": [
+      "trace",
+      "after-src",
+      "after-wide-filtered",
+      "after-narrow-filtered",
+      "after-small",
+      "after-small-filtered"
+     ],
+     "reason": "Filtering, export and tab keys respond immediately (trace), but in the Markdown view the tag buttons stay live and only recolor: my render pressed #materials there with no change to text or count, and 'Show notes' then returned a silently filtered 1-note list. On a touch context a released tag also keeps the dark hover border."
+    },
+    {
+     "id": "coherence",
+     "points": 1,
+     "evidence": [
+      "after-src",
+      "after-wide",
+      "after-wide-filtered",
+      "after-narrow-filtered",
+      "after-small"
+     ],
+     "reason": "Type roles and hairlines are consistent, but the state language is not: red means both static note metadata and active filter, a red pressed tag sits above an unfiltered 'All 3 notes' export (after-wide-filtered), and sticky hover draws a released tag like a half-selected one."
+    }
+   ],
+   "findings": [
+    {
+     "severity": "major",
+     "location": "after.html lines 157, 179-186, 194-199 (.tags while #md is shown); after-wide-filtered, after-narrow-filtered",
+     "problem": "Tag buttons remain enabled in Markdown view; pressing one changes only its color while text and count stay 'All 3 notes', and the hidden filter is applied when the visitor returns to notes. The view also shows a pressed filter above an unfiltered export.",
+     "criteria": [
+      "interaction",
+      "coherence"
+     ],
+     "user_impact": "The control looks broken, and notes appear to be missing on return.",
+     "repair_check": "In Markdown view, pressing a tag either visibly changes the view (returns to filtered notes or filters the export with a matching count) or the tags are visibly inactive; no filter changes without visible effect."
+    },
+    {
+     "severity": "minor",
+     "location": "after.html line 50 (.note small color: var(--mark-ink)) vs direction.json palette_role; after-wide",
+     "problem": "Red is recorded as reserved for the pressed tag but colors every note's tag line in the default state.",
+     "criteria": [
+      "direction",
+      "coherence"
+     ],
+     "user_impact": "The active filter is less distinct and red carries two meanings.",
+     "repair_check": "With no filter pressed, no red appears in the notebook, or direction.json and the state system define a distinct second use."
+    },
+    {
+     "severity": "minor",
+     "location": "after.html lines 47, 52, 167 (.notes.fresh .note)",
+     "problem": "The 'fresh' class is never removed, so un-hiding restarts the settle animation: getAnimations shows it running after releasing a tag and after closing Markdown, contrary to motion_role.",
+     "criteria": [
+      "direction",
+      "interaction"
+     ],
+     "user_impact": "Filtering flickers or slides, so motion no longer signals a project change.",
+     "repair_check": "After a tag toggle or export toggle, document.querySelectorAll('.note') reports no running animations; after a tab change it does."
+    },
+    {
+     "severity": "minor",
+     "location": "after.html lines 42 and 38/56 (:hover without @media (hover: hover)); .tag on 390px touch",
+     "problem": "On a touch context a tag that was pressed and released keeps the ink hover border, unlike its neighbours.",
+     "criteria": [
+      "interaction",
+      "coherence"
+     ],
+     "user_impact": "On phones a cleared filter still looks selected.",
+     "repair_check": "Hover styles are inside @media (hover: hover) and (pointer: fine); a released tag on touch matches the unpressed ones."
+    },
+    {
+     "severity": "minor",
+     "location": "after.html lines 62-64, .trial h2 and .price; after-wide, after-narrow",
+     "problem": "Trial heading and price share identical size, weight and family; on phone they stack as two consecutive headlines.",
+     "criteria": [
+      "hierarchy"
+     ],
+     "user_impact": "The trial details the visitor came for have no reading order.",
+     "repair_check": "Heading and price differ clearly in scale or role at both widths."
+    },
+    {
+     "severity": "minor",
+     "location": "after.html line 36 (.tabs scrollbar-width: none) and lines 68-75; after-small",
+     "problem": "At 320px the third tab is clipped to 'Studio' with the scrollbar hidden (295px content in 260px), and pressing #print moves the export button 15px (trace, small). Outside the two briefed widths.",
+     "criteria": [
+      "interaction"
+     ],
+     "user_impact": "A sample project is easy to miss and the control shifts under the finger.",
+     "repair_check": "At 320px all three tab labels are fully visible and exportButtonShiftPx is 0."
+    },
+    {
+     "severity": "minor",
+     "location": "after.html notebook and .lead; after-wide (optional refinement)",
+     "problem": "The notebook is a generic rounded drop-shadow card with pill tags; nothing carries the 'light table' premise or a Draftlight-specific mark.",
+     "criteria": [
+      "identity"
+     ],
+     "user_impact": "The page is competent but easy to confuse with other split-hero product pages.",
+     "repair_check": "At least one structural or material treatment visibly derives from the recorded premise or the product's note/project model."
+    }
+   ],
+   "contract_hash": "37bb0ec430444c2f54cabd51921890966213b6e1329d7fd813c88cc45c5694bc",
+   "round": 3,
+   "evidence_hash": "cde78aae53b26073908ae5058dda96d6943cf61f7fa9c04d393695367748f603"
+  },
+  {
+   "role": "content",
+   "snapshot_id": "97edfb5ad1986162a43a2b52f5aed9c7afccaf14252c8d192867372b503032f8",
+   "review": "full",
+   "criteria": [
+    {
+     "id": "task_support",
+     "points": 2,
+     "evidence": [
+      "after-src",
+      "trace",
+      "after-wide",
+      "after-narrow",
+      "after-small"
+     ],
+     "reason": "The claim states the offer, the trace shows tag filter, project tabs and the Markdown view working by pointer and keyboard with no console errors at all three widths, and both the header link and the CTA point to #trial (after.html, header and .go)."
+    },
+    {
+     "id": "completeness",
+     "points": 2,
+     "evidence": [
+      "facts",
+      "after-src",
+      "after-wide",
+      "after-narrow"
+     ],
+     "reason": "Project notes, tags, Markdown, desktop web app, independent designers, $12 a month, the 14-day trial and the fictional-prototype disclosure all appear in .say, #trial and the footer."
+    },
+    {
+     "id": "accuracy",
+     "points": 2,
+     "evidence": [
+      "facts",
+      "after-src",
+      "before-src",
+      "trace"
+     ],
+     "reason": "Delivered wording, all seven sample notes and the recorded Markdown match product-facts.json; no offline, collaboration, AI, customer, testimonial or productivity claim appears, and the samples and export are labeled as made up (.sample)."
+    },
+    {
+     "id": "information_order",
+     "points": 2,
+     "evidence": [
+      "after-wide",
+      "after-narrow",
+      "after-small",
+      "before-src"
+     ],
+     "reason": "The headline and sample notebook precede the trial and price band at every width, and on narrow screens the CTA also follows the sample."
+    },
+    {
+     "id": "consistency",
+     "points": 1.5,
+     "evidence": [
+      "trace",
+      "after-src",
+      "after-wide-filtered",
+      "after-narrow-filtered",
+      "after-small"
+     ],
+     "reason": "Counts, tags and Markdown text agree with the notes shown, but in the Markdown view #print stays highlighted over an export of all 3 notes and tag presses change nothing visible; at 320 px the 'Studio site' label is also cut to 'Studio'."
+    }
+   ],
+   "findings": [
+    {
+     "severity": "minor",
+     "location": "after.html render() and exportBtn.onclick; .tags group while #md is shown (after-wide-filtered.jpg)",
+     "problem": "Tag buttons stay active in the Markdown view: the pressed tag stays highlighted while the output lists all notes, and pressing a tag changes only its own highlight, although the hint says 'Press a tag to filter'.",
+     "criteria": [
+      "consistency"
+     ],
+     "user_impact": "A visitor can think the export is filtered or that filtering is broken.",
+     "repair_check": "In the Markdown view, pressing a tag either visibly filters the output, returns to the filtered notes, or the tags are visibly inactive and not shown as applied."
+    },
+    {
+     "severity": "minor",
+     "location": "after.html #export (exportBtn.onclick)",
+     "problem": "The button sets aria-pressed and also swaps its label, so in the Markdown view it is exposed as a pressed 'Show notes' toggle (judged from source).",
+     "criteria": [
+      "consistency"
+     ],
+     "user_impact": "Screen reader users hear a state that contradicts the label.",
+     "repair_check": "#export uses either a changing label without aria-pressed, or a fixed label with aria-pressed."
+    },
+    {
+     "severity": "minor",
+     "location": "after.html .tabs at 320 px (after-small.jpg, book header)",
+     "problem": "The third project tab is clipped to 'Studio' and the scrollbar is hidden, with no cue that the row scrolls.",
+     "criteria": [
+      "consistency"
+     ],
+     "user_impact": "Small-phone visitors see an incomplete project name and may miss that it can be scrolled into view.",
+     "repair_check": "At 320 px all three tab labels are fully visible, or wrap, without hidden horizontal scrolling."
+    }
+   ],
+   "contract_hash": "37bb0ec430444c2f54cabd51921890966213b6e1329d7fd813c88cc45c5694bc",
+   "round": 3,
+   "evidence_hash": "cde78aae53b26073908ae5058dda96d6943cf61f7fa9c04d393695367748f603"
+  },
+  {
+   "role": "language",
+   "snapshot_id": "97edfb5ad1986162a43a2b52f5aed9c7afccaf14252c8d192867372b503032f8",
+   "review": "full",
+   "criteria": [
+    {
+     "id": "clarity",
+     "points": 2,
+     "evidence": [
+      "after-src",
+      "after-wide",
+      "after-narrow"
+     ],
+     "reason": "The h1 and subhead state the product, platform, audience and the three functions on first read at 1440 and 390 px, and the only format term, Markdown, is one a designer meets as a listed product fact."
+    },
+    {
+     "id": "voice",
+     "points": 2,
+     "evidence": [
+      "after-src",
+      "after-wide",
+      "before-src"
+     ],
+     "reason": "Headline, subhead, sample notes, price band and disclosure are short, concrete sentences with no promotional wording; the sample notes read like studio shorthand (.sample line's repeated 'sample' is only a polish point)."
+    },
+    {
+     "id": "specificity",
+     "points": 2,
+     "evidence": [
+      "after-src",
+      "before-src",
+      "after-wide"
+     ],
+     "reason": "The reference's generic card lines ('labels that make sense', 'familiar text format') are gone; after.html names projects, tags, Markdown, counts per project and concrete sample notes."
+    },
+    {
+     "id": "action_labels",
+     "points": 1,
+     "evidence": [
+      "after-src",
+      "trace",
+      "after-wide-filtered",
+      "after-narrow-filtered",
+      "after-small",
+      "after-small-filtered"
+     ],
+     "reason": "In the Markdown view the tag buttons stay active and the instruction says 'Press a tag to filter', but pressing one only recolors it and the output stays 'All 3 notes'. The export button also pairs a changing label with aria-pressed, and the third tab reads just 'Studio' at 320 px."
+    },
+    {
+     "id": "fidelity",
+     "points": 1.5,
+     "evidence": [
+      "after-src",
+      "facts",
+      "before-src",
+      "direction"
+     ],
+     "reason": "Price, 14-day trial, desktop web app, tags, Markdown and the disclosure match product-facts.json and nothing on the not_confirmed list appears. The subhead replaces 'export them as Markdown' with 'take them with you as Markdown', which never names the export feature and suggests portability beyond it."
+    }
+   ],
+   "findings": [
+    {
+     "severity": "major",
+     "location": "after.html render() count branch and .sample instruction; tag group while #md is shown",
+     "problem": "Tag buttons remain pressable in the Markdown view but do not change the output; only the pill color changes while the count stays 'All N notes in <project>, as Markdown', contradicting 'Press a tag to filter'.",
+     "criteria": [
+      "action_labels"
+     ],
+     "user_impact": "A designer trying the sample concludes filtering is broken, or that the lit tag describes the export when it does not.",
+     "repair_check": "In the Markdown view, pressing a tag either visibly changes the shown content (returns to filtered notes or filters the export, with a matching count) or the tags are disabled/hidden with wording that says the export includes all notes."
+    },
+    {
+     "severity": "minor",
+     "location": "after.html exportBtn.onclick (aria-pressed plus textContent swap)",
+     "problem": "The button changes its label to 'Show notes' and also sets aria-pressed=true, so it is announced as 'Show notes, pressed'.",
+     "criteria": [
+      "action_labels"
+     ],
+     "user_impact": "Screen reader users hear a state that implies notes are already shown while Markdown is displayed.",
+     "repair_check": "Use either a changing label without aria-pressed, or a fixed label with aria-pressed."
+    },
+    {
+     "severity": "minor",
+     "location": "after.html .tabs (overflow-x:auto, hidden scrollbar) at 320 px; after-small.jpg",
+     "problem": "The third project tab is cut to 'Studio' with 'site' off-screen and no scroll cue.",
+     "criteria": [
+      "action_labels"
+     ],
+     "user_impact": "Small-phone visitors see an incomplete label and may not know the row scrolls.",
+     "repair_check": "At 320 px all three tab labels are fully visible without horizontal scrolling."
+    },
+    {
+     "severity": "minor",
+     "location": "after.html .lead p.sub, 'take them with you as Markdown'",
+     "problem": "The confirmed feature 'Markdown export' is reworded as taking notes with you; 'export' is never named in the product claim.",
+     "criteria": [
+      "fidelity"
+     ],
+     "user_impact": "Readers may infer portable or away-from-desktop access, and do not see the feature named as an export.",
+     "repair_check": "The subhead says the notes can be exported as Markdown."
+    },
+    {
+     "severity": "minor",
+     "location": "after.html p.sample",
+     "problem": "Optional refinement: 'Sample notes and a sample export, made up for this page' says the same thing twice before the usage instructions, in 12px mono.",
+     "criteria": [
+      "voice"
+     ],
+     "user_impact": "The how-to sentence is pushed behind redundant wording and is easier to skip.",
+     "repair_check": "The line states once that notes and export are made up, followed by the instructions."
+    }
+   ],
+   "contract_hash": "37bb0ec430444c2f54cabd51921890966213b6e1329d7fd813c88cc45c5694bc",
+   "round": 3,
+   "evidence_hash": "cde78aae53b26073908ae5058dda96d6943cf61f7fa9c04d393695367748f603"
+  },
+  {
+   "role": "visual_qa",
+   "snapshot_id": "97edfb5ad1986162a43a2b52f5aed9c7afccaf14252c8d192867372b503032f8",
+   "review": "full",
+   "criteria": [
+    {
+     "id": "layout",
+     "points": 1,
+     "evidence": [
+      "after-small",
+      "after-small-filtered",
+      "after-wide",
+      "after-wide-filtered",
+      "after-src"
+     ],
+     "reason": "Wide and 390 renders show no page overflow, but after-small and after-small-filtered cut the third project tab to 'Studio' at the card edge. My own renders also show the tab focus ring sliced off by the .tabs scroll container at 320, 861 and 1440."
+    },
+    {
+     "id": "adaptation",
+     "points": 1,
+     "evidence": [
+      "after-narrow",
+      "after-narrow-filtered",
+      "after-small",
+      "after-small-filtered",
+      "trace"
+     ],
+     "reason": "At 390 the sample stays usable and filter and export work. At 320 'Studio site' is truncated with the scrollbar hidden (my measurement: tabs scrollWidth 295 vs clientWidth 260), so one of the three sample projects is not readable until scrolled or selected."
+    },
+    {
+     "id": "accessibility",
+     "points": 1,
+     "evidence": [
+      "trace",
+      "after-src",
+      "after-narrow"
+     ],
+     "reason": "Arrow/End tab keys, 44px controls, reduced motion and text contrast (6.8:1 lowest text pair measured, #47525e on #e9eef2) hold. Tab focus rings are clipped, and at 390 keyboard order goes header link (y16), then the CTA below the sample (y1024), then back up to the tabs (y402)."
+    },
+    {
+     "id": "states",
+     "points": 1,
+     "evidence": [
+      "after-wide",
+      "after-wide-filtered",
+      "after-narrow-filtered",
+      "trace",
+      "after-src"
+     ],
+     "reason": "Default, filtered and Markdown-open states switch as traced. With Markdown open the tag buttons stay active and turn red when pressed, but the panel and count do not change (All 3 notes), so the control looks broken in that state."
+    },
+    {
+     "id": "delivery_integrity",
+     "points": 2,
+     "evidence": [
+      "after-src",
+      "trace",
+      "after-wide",
+      "after-narrow",
+      "detector-after"
+     ],
+     "reason": "My renders of after.html match the supplied screenshots, counts and note titles in the trace follow from the source, and the trace and my runs record no console or page errors."
+    }
+   ],
+   "findings": [
+    {
+     "severity": "major",
+     "location": "after.html lines 19 and 36 (.tabs overflow-x:auto with padding 3px 3px 0)",
+     "problem": "The 2px focus outline at 3px offset needs 5px of room; the scroll container gives 3px top and sides and 0 bottom, so the focused tab shows only side strokes and fragments (seen at 320, 861, 1440).",
+     "criteria": [
+      "layout",
+      "accessibility"
+     ],
+     "user_impact": "Keyboard users get a broken, weak focus indicator on the project tabs.",
+     "repair_check": "A screenshot of each keyboard-focused tab at 320, 390 and 1440 shows an unbroken ring on all four sides (for example negative outline-offset on .tab)."
+    },
+    {
+     "severity": "major",
+     "location": "after.html lines 36-37 and 73; after-small.jpg tab row",
+     "problem": "At 320px the third tab is cut to 'Studio' at the card edge, with the scrollbar hidden and no scroll cue.",
+     "criteria": [
+      "layout",
+      "adaptation"
+     ],
+     "user_impact": "Small-phone visitors see a truncated project name that reads as a layout bug.",
+     "repair_check": "At 320px .tabs scrollWidth equals clientWidth and all three names are fully visible."
+    },
+    {
+     "severity": "major",
+     "location": "after.html lines 91-106 and 69 (DOM order say, go, book; narrow grid order say, book, go)",
+     "problem": "Below 861px the visual order differs from DOM order: Tab goes from the header to the CTA under the sample (y1024), then jumps back up to the tabs (y402).",
+     "criteria": [
+      "accessibility"
+     ],
+     "user_impact": "Keyboard and screen-reader users on narrow or zoomed layouts get a disordered sequence and the page scrolls down and back up.",
+     "repair_check": "At 390px the Tab sequence and reading order follow the top-to-bottom visual order."
+    },
+    {
+     "severity": "minor",
+     "location": "after.html lines 157 and 194-199 (tags while Markdown is open)",
+     "problem": "Pressing a tag in Markdown view only toggles its red pressed style; panel and count are unchanged.",
+     "criteria": [
+      "states"
+     ],
+     "user_impact": "The visitor believes the filter failed or that the export is filtered.",
+     "repair_check": "In Markdown view, tags are either disabled or hidden, or pressing one returns to the filtered list or visibly updates the output."
+    },
+    {
+     "severity": "minor",
+     "location": "after.html lines 196-197 (#export)",
+     "problem": "The button changes its label and also sets aria-pressed, so it is announced as 'Show notes, pressed' while notes are not shown.",
+     "criteria": [
+      "accessibility"
+     ],
+     "user_impact": "Screen-reader users hear a contradictory state.",
+     "repair_check": "Either the label stays constant with aria-pressed, or aria-pressed is removed and only the label changes."
+    }
+   ],
+   "contract_hash": "37bb0ec430444c2f54cabd51921890966213b6e1329d7fd813c88cc45c5694bc",
+   "round": 3,
+   "evidence_hash": "cde78aae53b26073908ae5058dda96d6943cf61f7fa9c04d393695367748f603"
+  }
+ ],
+ "checks": [
+  {
+   "id": "render_coverage",
+   "status": "pass",
+   "evidence": [
+    "after-wide",
+    "after-wide-filtered",
+    "after-narrow",
+    "after-narrow-filtered"
+   ]
+  },
+  {
+   "id": "primary_interaction",
+   "status": "pass",
+   "evidence": [
+    "trace"
+   ]
+  },
+  {
+   "id": "facts_fidelity",
+   "status": "pass",
+   "evidence": [
+    "after-src",
+    "facts"
+   ]
+  },
+  {
+   "id": "detector",
+   "status": "pass",
+   "evidence": [
+    "detector-after"
+   ]
+  }
+ ],
+ "coverage": [
+  {
+   "id": "page-wide",
+   "evidence": [
+    "after-wide",
+    "after-wide-filtered"
+   ]
+  },
+  {
+   "id": "page-narrow",
+   "evidence": [
+    "after-narrow",
+    "after-narrow-filtered",
+    "after-small",
+    "after-small-filtered"
+   ]
+  },
+  {
+   "id": "interaction",
+   "evidence": [
+    "trace"
+   ]
+  },
+  {
+   "id": "copy",
+   "evidence": [
+    "after-src"
+   ]
+  },
+  {
+   "id": "direction",
+   "evidence": [
+    "after-wide",
+    "after-narrow",
+    "direction"
+   ]
+  }
+ ],
+ "elapsed_seconds": null,
+ "cost": null
+}

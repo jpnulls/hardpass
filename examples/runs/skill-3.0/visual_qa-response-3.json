@@ -1,0 +1,83 @@
+{
+  "role": "visual_qa",
+  "snapshot_id": "bb874dfdfb2663b802e7b8865b690491732807169ad4de677e8e5849236adcb6",
+  "review": "full",
+  "criteria": [
+    {
+      "id": "tests",
+      "points": 2,
+      "evidence": [
+        "verifier_suite",
+        "catalog",
+        "guard-src"
+      ],
+      "reason": "Receipt verifier_suite-3 records exit 0 and its stderr log 'Ran 159 tests ... OK'; my rerun in a /tmp copy also passed 159/159, the 40 snapshot-3 file hashes match, and catalog v5 parses with its fixtures present (guard on refund.diff reports skip, removed assertions and 'as any', as scenario 12 expects)."
+    },
+    {
+      "id": "sensitivity",
+      "points": 2,
+      "evidence": [
+        "verifier_suite-red",
+        "verifier_suite",
+        "gate-src"
+      ],
+      "reason": "Of the nine declared inputs only gate.py differs (04149bab vs 4232a359); reverse-applying gate-change.diff reproduces 04149bab and the same 19 failures and 2 errors. The log shows PASS where BLOCKED or INVALID is required and missing sensitivity/red_receipt keys, not import or fixture errors."
+    },
+    {
+      "id": "reproduction",
+      "points": 2,
+      "evidence": [
+        "replay",
+        "readme"
+      ],
+      "reason": "replay-3 exits 0 and my rerun of examples/check-sensitivity/demo.py printed the same weak PASS/BLOCKED and strong PASS/PASS table found in examples/check-sensitivity/README.md."
+    },
+    {
+      "id": "integrity",
+      "points": 2,
+      "evidence": [
+        "links",
+        "discovery",
+        "skill-md",
+        "readme",
+        "catalog"
+      ],
+      "reason": "My own offline check of relative links and anchors in current Markdown and docs HTML found 0 broken (146 counted, against 136 in links.txt); discovery.txt shows the skills CLI finding one skill, hardpass, matching the SKILL.md name. The CLI run itself was not repeated offline."
+    },
+    {
+      "id": "residue",
+      "points": 1.5,
+      "evidence": [
+        "no_silenced_checks",
+        "gate-src",
+        "ref-code-quality"
+      ],
+      "reason": "The guard receipt and my rerun report 0 findings, but gate.py validate_contract retains a condition that can never be false: len(set(subject)) == len(subject) after strings() already rejects duplicates."
+    }
+  ],
+  "findings": [
+    {
+      "severity": "minor",
+      "location": "skills/hardpass/scripts/gate.py, validate_contract, sensitivity_checks loop (require on 'subject')",
+      "problem": "len(set(subject)) == len(subject) is unreachable as a failure: strings(subject, ...) on the line above already raises on duplicate entries. It is the kind of redundant guard code-quality.md lists as residue.",
+      "criteria": [
+        "residue"
+      ],
+      "user_impact": "A reader assumes duplicates can reach this point, and a duplicate would never produce this line's error message.",
+      "repair_check": "The require tests only set(subject) < set(declared), and the verifier suite still passes."
+    },
+    {
+      "severity": "minor",
+      "location": "examples/runs/skill-3.0/links.txt and discovery.txt",
+      "problem": "Optional: links.txt is one result sentence with no command, checker or file list, and discovery.txt omits the command line, CLI version and exit code. My independent link count (146) differs from the reported 136 and the difference cannot be explained from the file.",
+      "criteria": [
+        "integrity"
+      ],
+      "user_impact": "Others cannot reproduce or audit these two checks exactly.",
+      "repair_check": "Each file records the exact command or script, tool version and exit status that produced it."
+    }
+  ],
+  "contract_hash": "001823993b8acc492e7b01b36642623f74ddc70a008049367531c8d161e8bec1",
+  "round": 3,
+  "evidence_hash": "bee97c2d6a043819b91db35717f38af596d5b3c9e2c04c573dc8f60047f61cdb"
+}

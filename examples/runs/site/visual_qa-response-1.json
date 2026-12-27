@@ -1,0 +1,127 @@
+{
+ "role": "visual_qa",
+ "snapshot_id": "4d763ce8c7da34b3aeca7ce3064fb402a443b804e04c6600595b6e3e77c9b788",
+ "review": "full",
+ "criteria": [
+  {
+   "id": "layout",
+   "points": 1,
+   "evidence": [
+    "wide",
+    "narrow",
+    "small",
+    "page-src"
+   ],
+   "reason": "The 1440 render has no overlap or page overflow, but in the 390 and 320 renders the ledger (caption, score columns, Gate) and the code-run table are sliced off at the right edge of their containers."
+  },
+  {
+   "id": "adaptation",
+   "points": 0.5,
+   "evidence": [
+    "narrow",
+    "small",
+    "page-src",
+    "trace"
+   ],
+   "reason": "Text panes stack cleanly, but at 390 the ledger is 590px inside 342px and the code table 606px (272px at 320), hiding Verification/Gate and Hardpass gate with no cue; the comparison shrinks to 342x214 / 272x170 and its contents are unreadable."
+  },
+  {
+   "id": "accessibility",
+   "points": 0.5,
+   "evidence": [
+    "page-src",
+    "wide",
+    "trace"
+   ],
+   "reason": "Contrast passes (soft 7.13 on white, 6.49 on wash; red 5.64; green 7.66) and reduced motion is handled, but in my own render the focus ring of Copy and both switch buttons is clipped by overflow:clip (lines 37, 89) to a single inner edge or nothing, and the copied state is not announced."
+  },
+  {
+   "id": "states",
+   "points": 1,
+   "evidence": [
+    "trace",
+    "page-src"
+   ],
+   "reason": "Arrow/Home keys, pt-BR switch and copy label work per trace and my keyboard run, but at slider End the 'After' tag sits over a fully 'Before' image and at Home the 'Before' tag sits over a fully 'After' image (lines 71-72, 159)."
+  },
+  {
+   "id": "delivery_integrity",
+   "points": 1,
+   "evidence": [
+    "trace",
+    "wide",
+    "narrow",
+    "small",
+    "page-src"
+   ],
+   "reason": "Renders match my re-render of docs/index.html and the trace shows no console errors, but its 'smallest link or button height px: 44' step only measured buttons, nav links and .btn, while eight other links are 17px tall."
+  }
+ ],
+ "findings": [
+  {
+   "severity": "major",
+   "location": "docs/index.html lines 46-55, 146-151, 189-195 (#runs and #code tables) at 390 and 320",
+   "problem": "White-space:nowrap tables overflow their .scroll wrappers (590/606px in 342px): at 390 Language, Verification and Gate (every REVISE) and the Hardpass gate column are off-screen; at 320 Content onward is gone. The ledger caption stretches with the table and is cut mid-sentence. No scroll affordance.",
+   "criteria": [
+    "layout",
+    "adaptation"
+   ],
+   "user_impact": "A phone visitor sees no verdicts or failures, and the code run loses its whole point (BLOCKED vs PASS).",
+   "repair_check": "At 390 and 320 every column including gate verdicts and the full caption are visible without horizontal scrolling (stacked or condensed rows)."
+  },
+  {
+   "severity": "major",
+   "location": "docs/index.html lines 23, 37 (.cmd overflow:clip), 89 (.seg overflow:clip)",
+   "problem": "The 2px focus outline with 3px offset is clipped by the parent. Copy shows only a vertical line on its left edge; switch buttons show only the shared edge or no visible ring.",
+   "criteria": [
+    "accessibility"
+   ],
+   "user_impact": "Keyboard users cannot reliably see where focus is, the same defect the page says its critics rejected (line 162).",
+   "repair_check": "Tabbing to Copy, Release note and Aviso shows a complete visible ring on all sides in screenshots at 1440 and 390."
+  },
+  {
+   "severity": "major",
+   "location": "docs/index.html lines 71-72, 159 (.tagl) and 260-262",
+   "problem": "Before/After tags are static, so at the slider extremes a tag labels the wrong image: End shows only Before with an After tag, Home shows only After with a Before tag.",
+   "criteria": [
+    "states"
+   ],
+   "user_impact": "The comparison states something false about which page is shown.",
+   "repair_check": "At --pos 0% only the After tag is visible and at 100% only the Before tag is visible."
+  },
+  {
+   "severity": "minor",
+   "location": "docs/index.html lines 64-69, 125, 159 (comparison on phones)",
+   "problem": "Desktop 1440x900 captures are scaled to 342x214 and 272x170, so headline-level differences are barely legible and body text is not. The .cmp.phone rule is unused: no element has that class.",
+   "criteria": [
+    "adaptation"
+   ],
+   "user_impact": "The design result cannot be judged on a phone without opening two other pages.",
+   "repair_check": "At 390 the comparison uses phone captures (or equivalent crop) with legible text."
+  },
+  {
+   "severity": "minor",
+   "location": "docs/index.html line 141 and 263-267 (#copy)",
+   "problem": "aria-label \"Copy the install command\" overrides the visible \"Copied\" / \"Select it\" text and there is no live region.",
+   "criteria": [
+    "accessibility"
+   ],
+   "user_impact": "Screen reader users get no confirmation or failure message.",
+   "repair_check": "The result of copying is exposed through a live region or the accessible name changes with the label."
+  },
+  {
+   "severity": "minor",
+   "location": "examples/runs/site/page-trace.json step \"smallest link or button height px\" (lines 160, 179, 196, 206, 244 of index.html)",
+   "problem": "The step name claims all links and buttons but the selector was button, nav a, a.btn; Open before/after, Run records, Source, Usage guide and Changelog are 17px tall.",
+   "criteria": [
+    "delivery_integrity",
+    "accessibility"
+   ],
+   "user_impact": "The evidence overstates control sizes and the small links are hard to tap.",
+   "repair_check": "The trace measures every a and button, and standalone links have at least a 24px (preferably 44px) target."
+  }
+ ],
+ "contract_hash": "6b64c1b8aa302a84c7a5a1a181c67cc0584bd32a62d561208285faa5a7904be4",
+ "round": 1,
+ "evidence_hash": "d8f5da761b73a3617badf192bca2aaadb60c7b92c9cac2458818c35fb7d2d419"
+}

@@ -1,0 +1,74 @@
+{
+  "role": "language",
+  "snapshot_id": "d3ebf40dc3db24a82b3e692103eb33891ce463c036d0f0c0ba8fac27ac277522",
+  "review": "full",
+  "criteria": [
+    {
+      "id": "clarity",
+      "points": 2,
+      "evidence": [
+        "en-after",
+        "pt-after"
+      ],
+      "reason": "Each sentence reads in one pass: the note's opening two lines give the rename and the consequence, and the notice's title and first body line give the block, date, hours, fallback elevator and 'ramal 9'."
+    },
+    {
+      "id": "voice",
+      "points": 2,
+      "evidence": [
+        "en-after",
+        "pt-after",
+        "en-before",
+        "pt-before"
+      ],
+      "reason": "The note reads as a maintainer's direct instruction; the notice's 'é só falar com a portaria pelo ramal 9' and 'A Administração' suit a condominium board, in a plain, friendly register without the bureaucratic formulas of the before text."
+    },
+    {
+      "id": "specificity",
+      "points": 1,
+      "evidence": [
+        "en-after",
+        "en-before",
+        "en-facts"
+      ],
+      "reason": "The benchmark, issue and config-key claims are concrete, but the last line of release-note-after.md turns the vague 'various bug fixes' into a new claim, 'The documentation lists the remaining bug fixes.', instead of replacing it with a fact or removing it."
+    },
+    {
+      "id": "naturalness",
+      "points": 2,
+      "evidence": [
+        "pt-after",
+        "en-after"
+      ],
+      "reason": "'Bloco B sem elevadores em 14/01/2027, das 8h às 12h' and the rest of the notice follow pt-BR date and time conventions with no phrase that reads as translated English; the English has no formulaic filler."
+    },
+    {
+      "id": "fidelity",
+      "points": 1,
+      "evidence": [
+        "en-after",
+        "en-facts",
+        "en-before",
+        "pt-after",
+        "pt-before"
+      ],
+      "reason": "14/01/2027, 8h-12h, blocos A/B, ramal 9, `interval`, `poll_interval`, 1.2 s, 3.1 s and #412 are exact, but release-note-after.md's last line asserts that the documentation lists the remaining bug fixes, which neither the facts file nor the before text supplies."
+    }
+  ],
+  "findings": [
+    {
+      "severity": "major",
+      "location": "examples/demos/writing/release-note-after.md, last line: 'The documentation lists the remaining bug fixes.'",
+      "problem": "Unsupplied fact. The before text only says 'Please see the documentation for more details', and release-note-facts.json lists a single fix and says nothing about what the documentation contains; the brief says to add none.",
+      "criteria": [
+        "fidelity",
+        "specificity"
+      ],
+      "user_impact": "An upgrader may go to the documentation expecting a list of other fixes that may not exist there.",
+      "repair_check": "The sentence is removed, or reduced to what was supplied (for example 'See the documentation for more details.'), with no claim that it lists other bug fixes."
+    }
+  ],
+  "contract_hash": "9c0c2826783613f73a5399288083e643bd14c4b03a33fd20ae01f75fef72b137",
+  "round": 3,
+  "evidence_hash": "aafc5cecd9f142223d13b5607a2455f9ae5732984a392c377cc6962d4edd2686"
+}

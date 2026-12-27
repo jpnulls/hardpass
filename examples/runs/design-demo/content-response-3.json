@@ -1,0 +1,99 @@
+{
+ "role": "content",
+ "snapshot_id": "97edfb5ad1986162a43a2b52f5aed9c7afccaf14252c8d192867372b503032f8",
+ "review": "full",
+ "criteria": [
+  {
+   "id": "task_support",
+   "points": 2,
+   "evidence": [
+    "after-src",
+    "trace",
+    "after-wide",
+    "after-narrow",
+    "after-small"
+   ],
+   "reason": "The claim states the offer, the trace shows tag filter, project tabs and the Markdown view working by pointer and keyboard with no console errors at all three widths, and both the header link and the CTA point to #trial (after.html, header and .go)."
+  },
+  {
+   "id": "completeness",
+   "points": 2,
+   "evidence": [
+    "facts",
+    "after-src",
+    "after-wide",
+    "after-narrow"
+   ],
+   "reason": "Project notes, tags, Markdown, desktop web app, independent designers, $12 a month, the 14-day trial and the fictional-prototype disclosure all appear in .say, #trial and the footer."
+  },
+  {
+   "id": "accuracy",
+   "points": 2,
+   "evidence": [
+    "facts",
+    "after-src",
+    "before-src",
+    "trace"
+   ],
+   "reason": "Delivered wording, all seven sample notes and the recorded Markdown match product-facts.json; no offline, collaboration, AI, customer, testimonial or productivity claim appears, and the samples and export are labeled as made up (.sample)."
+  },
+  {
+   "id": "information_order",
+   "points": 2,
+   "evidence": [
+    "after-wide",
+    "after-narrow",
+    "after-small",
+    "before-src"
+   ],
+   "reason": "The headline and sample notebook precede the trial and price band at every width, and on narrow screens the CTA also follows the sample."
+  },
+  {
+   "id": "consistency",
+   "points": 1.5,
+   "evidence": [
+    "trace",
+    "after-src",
+    "after-wide-filtered",
+    "after-narrow-filtered",
+    "after-small"
+   ],
+   "reason": "Counts, tags and Markdown text agree with the notes shown, but in the Markdown view #print stays highlighted over an export of all 3 notes and tag presses change nothing visible; at 320 px the 'Studio site' label is also cut to 'Studio'."
+  }
+ ],
+ "findings": [
+  {
+   "severity": "minor",
+   "location": "after.html render() and exportBtn.onclick; .tags group while #md is shown (after-wide-filtered.jpg)",
+   "problem": "Tag buttons stay active in the Markdown view: the pressed tag stays highlighted while the output lists all notes, and pressing a tag changes only its own highlight, although the hint says 'Press a tag to filter'.",
+   "criteria": [
+    "consistency"
+   ],
+   "user_impact": "A visitor can think the export is filtered or that filtering is broken.",
+   "repair_check": "In the Markdown view, pressing a tag either visibly filters the output, returns to the filtered notes, or the tags are visibly inactive and not shown as applied."
+  },
+  {
+   "severity": "minor",
+   "location": "after.html #export (exportBtn.onclick)",
+   "problem": "The button sets aria-pressed and also swaps its label, so in the Markdown view it is exposed as a pressed 'Show notes' toggle (judged from source).",
+   "criteria": [
+    "consistency"
+   ],
+   "user_impact": "Screen reader users hear a state that contradicts the label.",
+   "repair_check": "#export uses either a changing label without aria-pressed, or a fixed label with aria-pressed."
+  },
+  {
+   "severity": "minor",
+   "location": "after.html .tabs at 320 px (after-small.jpg, book header)",
+   "problem": "The third project tab is clipped to 'Studio' and the scrollbar is hidden, with no cue that the row scrolls.",
+   "criteria": [
+    "consistency"
+   ],
+   "user_impact": "Small-phone visitors see an incomplete project name and may miss that it can be scrolled into view.",
+   "repair_check": "At 320 px all three tab labels are fully visible, or wrap, without hidden horizontal scrolling."
+  }
+ ],
+ "contract_hash": "37bb0ec430444c2f54cabd51921890966213b6e1329d7fd813c88cc45c5694bc",
+ "round": 3,
+ "evidence_hash": "cde78aae53b26073908ae5058dda96d6943cf61f7fa9c04d393695367748f603"
+}

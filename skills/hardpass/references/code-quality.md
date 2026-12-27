@@ -33,7 +33,7 @@ Keep one purpose per change. Past a few hundred changed lines, or when a change 
 
 ## Silenced checks
 
-A change that passes because a test was skipped, a lint rule disabled, a type error cast away, or a pipeline step allowed to fail has not passed. `scripts/diffguard.py` reads a unified diff and reports added lines that match common forms of this, plus deleted test files and files where more assertion lines were removed than added. Use it as a captured check when the task has a diff:
+Use the guard when a change touches tests, lint or type configuration, or pipeline files; a small edit elsewhere does not need it. A change that passes because a test was skipped, a lint rule disabled, a type error cast away, or a pipeline step allowed to fail has not passed. `scripts/diffguard.py` reads a unified diff and reports added lines that match common forms of this, plus deleted test files and files where more assertion lines were removed than added. Use it as a captured check when the task has a diff:
 
 ```json
 "command_checks": {
@@ -48,12 +48,12 @@ A change that passes because a test was skipped, a lint rule disabled, a type er
 
 Replace `SKILL_DIR` with the installed path, write the diff from the agreed base to the candidate into `change.diff`, and snapshot it. Decide before the contract is frozen which of two uses applies.
 
-- **Required check.** List the command in `required_checks` and `command_checks` as above. A match fails the check until the candidate changes. A skip the user has approved goes in an exceptions file, one line per file with the kind and the reason separated by tabs, passed as `--allow exceptions.tsv` and declared among the command's inputs before the freeze; the guard reports it under `allowed` and does not fail on it. Adding an exception after a match is a contract change and needs the user's decision.
+- **Required check.** List the command in `required_checks` and `command_checks` as above, and allow `test` evidence for it in `check_evidence_kinds`. A match fails the check until the candidate changes. A skip the user has approved goes in an exceptions file, one tab-separated line per skip with the file, the kind and the reason, passed as `--allow exceptions.tsv` and declared among the command's inputs before the freeze; the guard reports it under `allowed` and does not fail on it. Each line covers one match, so a second skip in the same file still fails. Adding an exception after a match is a contract change and needs the user's decision.
 - **Advisory.** Leave the command out of the contract, run the script directly, save its output to a file, and give that file to Verification as `inspection` evidence. A match is then a lead that needs a stated reason in the review. Do not use `run-check` for this: the verifier accepts captured commands only for required checks.
 
 Never move a required check out of the contract after it has matched.
 
-The guard reads only the diff it is given: it cannot confirm that the diff is the whole change, and it rejects an empty one. It skips prose files, applies shell and pipeline patterns only to scripts and configuration, and applies `as any` only to TypeScript. Its pattern list is finite and textual, so it can flag a string that merely contains a pattern, and a clean result does not show that no check was weakened.
+The guard reads only the diff it is given: it cannot confirm that the diff is the whole change, and it rejects an empty one. It skips Markdown, reStructuredText and AsciiDoc files. It applies the pipeline patterns (`|| true`, `--no-verify`, `continue-on-error`) only to shell scripts, YAML and similar configuration, not to commands built inside Python or JavaScript, and applies `as any` only to TypeScript. Its pattern list is finite and textual, so it can flag a string that merely contains a pattern, and a clean result does not show that no check was weakened.
 
 ## Sources and credit
 

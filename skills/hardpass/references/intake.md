@@ -14,7 +14,7 @@ Show only unresolved questions. Keep free-text answers possible. “Use defaults
 
 ## One-line improvement
 
-“Improve this”, with an artifact attached or in the project, is a complete request. Do not ask who it is for when the artifact answers that. Read the audience, purpose, channel, language and constraints from the artifact and its surroundings, record them as assumptions, and start. Keep its facts, names, numbers, links, locale and anything the user marked to keep. Ask one question only when two readings would produce different deliverables and the artifact gives no way to choose.
+“Improve this”, with an artifact attached or in the project, is a complete request. Do not ask who it is for when the artifact answers that. Read the audience, purpose, channel, language and constraints from the artifact and its surroundings, record them as assumptions, and start. Keep its facts, names, numbers, links, locale and anything the user marked to keep. For text, work in evolve mode as `craft.md` defines it, or in preserve mode when the artifact has an author's voice the user would expect back. Ask one question only when two readings would produce different deliverables and the artifact gives no way to choose.
 
 Deliver the improved artifact first, then the compact receipt that `SKILL.md` section 7 requires. Inside that receipt, give the assumptions made and the three changes that matter most, with the reason for each, in at most five lines. Offer the previous version for comparison instead of pasting both.
 

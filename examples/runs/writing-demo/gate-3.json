@@ -1,0 +1,25 @@
+{
+ "decision": "REVISE",
+ "round": 3,
+ "scores": {
+  "design": 8.0,
+  "content": 8,
+  "language": 8,
+  "visual_qa": 9
+ },
+ "underlying_decision": "REVISE",
+ "can_build_next": true,
+ "threshold": 9,
+ "reasons": [
+  "design below threshold",
+  "design: major: 'The documentation lists the remaining bug fixes' is not a supplied fact. The facts file has one fix and says nothing about documentation contents; the sentence merges two separate statements of the before text into a new claim.",
+  "content below threshold",
+  "content: major: 'The documentation lists the remaining bug fixes' is unsupported: the source only says 'Please see the documentation for more details'. The sentence also drops the 'stability improvements' stated in the before text.",
+  "language below threshold",
+  "language: major: Unsupplied fact. The before text only says 'Please see the documentation for more details', and release-note-facts.json lists a single fix and says nothing about what the documentation contains; the brief says to add none.",
+  "visual_qa: major: 'The documentation lists the remaining bug fixes.' is an added fact: the before text only says 'Please see the documentation for more details', and release-note-facts.json lists one fix and says nothing about documentation contents."
+ ],
+ "snapshot_id": "d3ebf40dc3db24a82b3e692103eb33891ce463c036d0f0c0ba8fac27ac277522",
+ "contract_hash": "9c0c2826783613f73a5399288083e643bd14c4b03a33fd20ae01f75fef72b137",
+ "warnings": []
+}

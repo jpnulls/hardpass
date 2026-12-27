@@ -1,0 +1,26 @@
+{
+ "decision": "REVISE",
+ "round": 3,
+ "scores": {
+  "design": 6.0,
+  "content": 9.5,
+  "language": 8.5,
+  "visual_qa": 6
+ },
+ "underlying_decision": "REVISE",
+ "can_build_next": true,
+ "threshold": 9,
+ "reasons": [
+  "design below threshold",
+  "design: major: Tag buttons remain enabled in Markdown view; pressing one changes only its color while text and count stay 'All 3 notes', and the hidden filter is applied when the visitor returns to notes. The view also shows a pressed filter above an unfiltered export.",
+  "language below threshold",
+  "language: major: Tag buttons remain pressable in the Markdown view but do not change the output; only the pill color changes while the count stays 'All N notes in <project>, as Markdown', contradicting 'Press a tag to filter'.",
+  "visual_qa below threshold",
+  "visual_qa: major: The 2px focus outline at 3px offset needs 5px of room; the scroll container gives 3px top and sides and 0 bottom, so the focused tab shows only side strokes and fragments (seen at 320, 861, 1440).",
+  "visual_qa: major: At 320px the third tab is cut to 'Studio' at the card edge, with the scrollbar hidden and no scroll cue.",
+  "visual_qa: major: Below 861px the visual order differs from DOM order: Tab goes from the header to the CTA under the sample (y1024), then jumps back up to the tabs (y402)."
+ ],
+ "snapshot_id": "97edfb5ad1986162a43a2b52f5aed9c7afccaf14252c8d192867372b503032f8",
+ "contract_hash": "37bb0ec430444c2f54cabd51921890966213b6e1329d7fd813c88cc45c5694bc",
+ "warnings": []
+}

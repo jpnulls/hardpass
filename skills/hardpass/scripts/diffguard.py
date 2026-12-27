@@ -3,7 +3,7 @@
 """Report added lines in a unified diff that silence or weaken a check.
 
 Reads a diff from a file path or standard input. Standard library only; it runs
-no command. Prose files are skipped, and some patterns apply only to the file
+no command. Markdown, reStructuredText and AsciiDoc files are skipped, and some patterns apply only to the file
 types where they mean a weakened check. `--allow FILE` names reviewed exceptions
 (file, kind and reason, tab-separated); they are reported but do not fail. A match is a lead for a reviewer, not proof
 of a defect: a skip can be justified, and a weakened check can be worded in a
@@ -19,7 +19,7 @@ import sys
 
 SHELL = r"(?:\.(?:sh|bash|zsh|ya?ml|toml|cfg|ini|mk)|(?:^|/)(?:Makefile|Dockerfile|Jenkinsfile|Procfile|package\.json|tox\.ini)[^/]*)$"
 TS = r"\.(?:ts|tsx|mts|cts)$"
-PROSE = re.compile(r"\.(?:md|mdx|rst|txt|adoc|html?)$", re.I)
+PROSE = re.compile(r"\.(?:md|mdx|rst|adoc)$", re.I)
 # kind -> [(pattern, file filter or None)]
 RULES = {
     "skipped_test": [(p, None) for p in (
@@ -43,7 +43,7 @@ RULES = {
 COMPILED = {kind: [(re.compile(p), re.compile(f) if f else None) for p, f in rules]
             for kind, rules in RULES.items()}
 TEST_FILE = re.compile(r"(?:^|/)(?:tests?|spec|__tests__)/|(?:^|/)test_[^/]*$|[._-](?:test|spec)\.[^/.]+$|_test\.[^/.]+$")
-ASSERTION = re.compile(r"\b(?:assert\w*|expect|should|require\.\w+|verify)\b")
+ASSERTION = re.compile(r"\bassert\w*\b|\bexpect\s*\(|\.should\b|\brequire\.\w+\s*\(|\bverify\s*\(")
 HUNK = re.compile(r"^@@ -\d+(?:,(\d+))? \+(\d+)(?:,(\d+))? @@")
 
 
@@ -81,12 +81,12 @@ def scan(text):
                     if any(p.search(body) and (f is None or f.search(path)) for p, f in rules):
                         findings.append({"file": path, "line": line_number, "kind": kind,
                                          "text": body.strip()[:200]})
-                if ASSERTION.search(body):
+                if TEST_FILE.search(path) and ASSERTION.search(body):
                     balance[path] = balance.get(path, 0) + 1
             line_number += 1
         elif raw.startswith("-"):
             old_left -= 1
-            if path and not PROSE.search(path) and ASSERTION.search(body):
+            if path and TEST_FILE.search(path) and ASSERTION.search(body):
                 balance[path] = balance.get(path, 0) - 1
         else:
             old_left -= 1
@@ -100,8 +100,11 @@ def scan(text):
 
 
 def read_allowed(path):
-    """Read reviewed exceptions: one `file<TAB>kind<TAB>reason` per line; # starts a comment."""
-    allowed = {}
+    """Read reviewed exceptions: one `file<TAB>kind<TAB>reason` per line; # starts a comment.
+
+    Each line waives one finding. Two skips in one file need two lines.
+    """
+    allowed = []
     with open(path, encoding="utf-8") as stream:
         for number, line in enumerate(stream, 1):
             line = line.rstrip("\n")
@@ -110,14 +113,14 @@ def read_allowed(path):
             parts = [part.strip() for part in line.split("\t")]
             if len(parts) != 3 or not all(parts):
                 raise ValueError(f"Allow file line {number} needs file, kind and reason, tab-separated")
-            allowed[(parts[0], parts[1])] = parts[2]
+            allowed.append(parts)
     return allowed
 
 
 def main(argv=None):
     argv = sys.argv[1:] if argv is None else argv
     try:
-        allowed = {}
+        allowed = []
         if "--allow" in argv:
             index = argv.index("--allow")
             if index + 1 >= len(argv):
@@ -137,9 +140,15 @@ def main(argv=None):
     except (OSError, ValueError) as error:
         print(json.dumps({"decision": "INVALID", "errors": [str(error)]}))
         return 2
-    accepted = [dict(item, reason=allowed[(item["file"], item["kind"])])
-                for item in findings if (item["file"], item["kind"]) in allowed]
-    findings = [item for item in findings if (item["file"], item["kind"]) not in allowed]
+    accepted, remaining = [], []
+    for item in findings:
+        match = next((entry for entry in allowed if entry[:2] == [item["file"], item["kind"]]), None)
+        if match:
+            allowed.remove(match)
+            accepted.append(dict(item, reason=match[2]))
+        else:
+            remaining.append(item)
+    findings = remaining
     kinds = sorted({item["kind"] for item in findings})
     print(json.dumps({"findings": findings, "kinds": kinds, "count": len(findings),
                       "allowed": accepted}, ensure_ascii=False))

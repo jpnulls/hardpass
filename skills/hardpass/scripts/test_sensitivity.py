@@ -171,6 +171,12 @@ class KnownBadReceiptTests(unittest.TestCase):
         result = self.assert_decision("BLOCKED")
         self.assertTrue(any("known-bad receipt" in r for r in result["reasons"]))
 
+    def test_reviewers_are_told_which_inputs_are_under_test(self):
+        self.contract["bind_reviews"] = True
+        packet = gate.critic_packet(self.contract, self.report["snapshot"], 1, "visual_qa",
+                                    self.report["evidence"])
+        self.assertEqual({"main-action": ["artifact.txt"]}, packet["sensitivity_checks"])
+
     def test_contracts_without_the_field_keep_their_output(self):
         del self.contract["sensitivity_checks"]
         self.rehash_contract()

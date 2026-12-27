@@ -1,0 +1,26 @@
+{
+  "page-src": {
+    "path": "docs/index.html",
+    "kind": "source"
+  },
+  "readme": {
+    "path": "README.md",
+    "kind": "source"
+  },
+  "wide": {
+    "path": "examples/runs/site/page-wide.jpg",
+    "kind": "screenshot"
+  },
+  "narrow": {
+    "path": "examples/runs/site/page-narrow.jpg",
+    "kind": "screenshot"
+  },
+  "small": {
+    "path": "examples/runs/site/page-small.jpg",
+    "kind": "screenshot"
+  },
+  "trace": {
+    "path": "examples/runs/site/page-trace.json",
+    "kind": "trace"
+  }
+}

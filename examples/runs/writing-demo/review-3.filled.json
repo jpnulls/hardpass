@@ -1,0 +1,412 @@
+{
+ "schema_version": 3,
+ "round": 3,
+ "contract_hash": "9c0c2826783613f73a5399288083e643bd14c4b03a33fd20ae01f75fef72b137",
+ "snapshot": {
+  "id": "d3ebf40dc3db24a82b3e692103eb33891ce463c036d0f0c0ba8fac27ac277522",
+  "files": {
+   "examples/demos/writing/aviso-after.txt": "95b43d549a9e3440bc8c944435732153ef78ffe6dc9ea27801b318609a697157",
+   "examples/demos/writing/aviso-before.txt": "11cc2c8bc7f619cef3c21bbd7aac562c291ceb3ce9d07bce0769ad949e2de01d",
+   "examples/demos/writing/release-note-after.md": "ccf14899575b025469e03067525277d15192b5853ce568030769380f0491c59d",
+   "examples/demos/writing/release-note-before.md": "34fd55b618dcdf395fa7726e55d90c3c0af0ee16aaafe6593caeaf5ef9c87423",
+   "examples/demos/writing/release-note-facts.json": "cc00083e3fe5abd958fb66a3f1168e59b775bb07e29e9a0bfa2263dc13407608"
+  }
+ },
+ "evidence": {
+  "en-after": {
+   "path": "examples/demos/writing/release-note-after.md",
+   "kind": "source"
+  },
+  "en-before": {
+   "path": "examples/demos/writing/release-note-before.md",
+   "kind": "source"
+  },
+  "en-facts": {
+   "path": "examples/demos/writing/release-note-facts.json",
+   "kind": "source"
+  },
+  "pt-after": {
+   "path": "examples/demos/writing/aviso-after.txt",
+   "kind": "source"
+  },
+  "pt-before": {
+   "path": "examples/demos/writing/aviso-before.txt",
+   "kind": "source"
+  }
+ },
+ "critics": [
+  {
+   "role": "design",
+   "snapshot_id": "d3ebf40dc3db24a82b3e692103eb33891ce463c036d0f0c0ba8fac27ac277522",
+   "review": "full",
+   "criteria": [
+    {
+     "id": "audience_fit",
+     "points": 1,
+     "evidence": [
+      "en-after",
+      "en-before",
+      "en-facts",
+      "pt-after",
+      "pt-before"
+     ],
+     "reason": "Both texts put the reader's consequence up front, but release-note-after.md line 10 tells upgraders that the documentation lists the remaining bug fixes, which release-note-facts.json never states; before line 1 only mentions unnamed fixes and, separately, 'see the documentation for more details'."
+    },
+    {
+     "id": "opening",
+     "points": 2,
+     "evidence": [
+      "en-after",
+      "en-before",
+      "pt-after",
+      "pt-before"
+     ],
+     "reason": "release-note-after.md line 1 states the rename-before-upgrade action and line 3 names both keys; aviso-after.txt line 1 gives block, loss of elevators, date and hours, replacing the ceremonial openings of both before texts."
+    },
+    {
+     "id": "hierarchy",
+     "points": 1.5,
+     "evidence": [
+      "en-after",
+      "pt-after"
+     ],
+     "reason": "Order follows consequence in both, but in release-note-after.md line 8 is almost wholly bold while the mandatory rename on line 3 is plain, and aviso-after.txt has no break between the title (line 1) and the accessibility sentence (line 2)."
+    },
+    {
+     "id": "pacing",
+     "points": 1.5,
+     "evidence": [
+      "en-after",
+      "pt-after",
+      "pt-before"
+     ],
+     "reason": "The note (66 words) and notice (42 words) fit their channels, but aviso-after.txt line 4 spends a sentence repeating 'Os elevadores do bloco B' from the title only to add 'manutenção preventiva'."
+    },
+    {
+     "id": "distinctness",
+     "points": 2,
+     "evidence": [
+      "en-after",
+      "pt-after"
+     ],
+     "reason": "The note uses a Markdown headline, imperative and bulleted changes; the notice is bare plain text with a conversational 'é só falar com a portaria' and an institutional sign-off. They share only the lead-with-consequence order, which suits both."
+    }
+   ],
+   "findings": [
+    {
+     "severity": "major",
+     "location": "examples/demos/writing/release-note-after.md line 10",
+     "problem": "'The documentation lists the remaining bug fixes' is not a supplied fact. The facts file has one fix and says nothing about documentation contents; the sentence merges two separate statements of the before text into a new claim.",
+     "criteria": [
+      "audience_fit"
+     ],
+     "user_impact": "An upgrader may look in the documentation for a fix list that may not exist; this also matches the brief failure example of adding a fact.",
+     "repair_check": "Line 10 is removed or claims no more than the before text does (for example 'See the documentation for details.')."
+    },
+    {
+     "severity": "minor",
+     "location": "examples/demos/writing/release-note-after.md lines 3, 7-8",
+     "problem": "Emphasis is inverted and inconsistent: bullet 2 is bolded as a whole sentence, bullet 1 has a bold lead-in plus plain detail, and the required rename instruction has no emphasis beyond its code spans.",
+     "criteria": [
+      "hierarchy"
+     ],
+     "user_impact": "A skimmer is drawn to the optional changes, the crash fix most, rather than the step that prevents a failed start.",
+     "repair_check": "No optional bullet carries more bold than the required action, and both bullets use the same pattern (or neither uses bold)."
+    },
+    {
+     "severity": "minor",
+     "location": "examples/demos/writing/aviso-after.txt lines 1-2",
+     "problem": "The title has no end punctuation or blank line before line 2, while the less important line 4 is set off by one. In plain text the title is not visually a title.",
+     "criteria": [
+      "hierarchy"
+     ],
+     "user_impact": "In a group message or on a lobby board the date line and accessibility sentence read as one dense block to someone standing.",
+     "repair_check": "A blank line separates line 1 from the rest."
+    },
+    {
+     "severity": "minor",
+     "location": "examples/demos/writing/aviso-after.txt line 4",
+     "problem": "'Os elevadores do bloco B estarão em manutenção preventiva.' restates the title's subject and places the reason as a detached afterthought.",
+     "criteria": [
+      "pacing"
+     ],
+     "user_impact": "The reader rereads the same subject for one new piece of information.",
+     "repair_check": "The reason is stated without repeating the subject (for example 'Motivo: manutenção preventiva.')."
+    }
+   ],
+   "contract_hash": "9c0c2826783613f73a5399288083e643bd14c4b03a33fd20ae01f75fef72b137",
+   "round": 3,
+   "evidence_hash": "aafc5cecd9f142223d13b5607a2455f9ae5732984a392c377cc6962d4edd2686"
+  },
+  {
+   "role": "content",
+   "snapshot_id": "d3ebf40dc3db24a82b3e692103eb33891ce463c036d0f0c0ba8fac27ac277522",
+   "review": "full",
+   "criteria": [
+    {
+     "id": "problem",
+     "points": 2,
+     "evidence": [
+      "en-after",
+      "pt-after",
+      "en-before",
+      "pt-before"
+     ],
+     "reason": "Release note lines 1-3 state the key rename and the refusal to start; notice lines 1-2 state which block loses its elevators, when, and what residents with reduced mobility can do."
+    },
+    {
+     "id": "benefit",
+     "points": 2,
+     "evidence": [
+      "en-after",
+      "en-facts",
+      "pt-after",
+      "pt-before"
+     ],
+     "reason": "Bullet at line 7 keeps 1.2 s, 3.1 s, 10,000 files, version 2.3 and the benchmark qualifier, line 8 keeps #412, and the notice keeps 14/01/2027, 8h-12h, blocks A and B and ramal 9."
+    },
+    {
+     "id": "evidence",
+     "points": 1,
+     "evidence": [
+      "en-after",
+      "en-before",
+      "en-facts",
+      "pt-after",
+      "pt-before"
+     ],
+     "reason": "release-note-after.md line 10 says the documentation lists the remaining bug fixes, but the before text only says to see the documentation for more details and the facts file says nothing about what the documentation contains. The other statements in both texts trace to the sources."
+    },
+    {
+     "id": "primary_action",
+     "points": 2,
+     "evidence": [
+      "en-after",
+      "pt-after"
+     ],
+     "reason": "Release note title and line 3 give one action (rename `interval` to `poll_interval`), and notice line 2 gives one action for those who need help (contact the portaria on ramal 9)."
+    },
+    {
+     "id": "claim_integrity",
+     "points": 1,
+     "evidence": [
+      "en-after",
+      "en-before",
+      "en-facts",
+      "pt-after",
+      "pt-before"
+     ],
+     "reason": "Release note line 10 adds a claim about the documentation's contents and narrows 'various bug fixes and stability improvements' to 'remaining bug fixes', so stability improvements disappear. The notice adds and drops no material fact."
+    }
+   ],
+   "findings": [
+    {
+     "severity": "major",
+     "location": "examples/demos/writing/release-note-after.md, line 10",
+     "problem": "'The documentation lists the remaining bug fixes' is unsupported: the source only says 'Please see the documentation for more details'. The sentence also drops the 'stability improvements' stated in the before text.",
+     "criteria": [
+      "evidence",
+      "claim_integrity"
+     ],
+     "user_impact": "A user may go to the documentation expecting a complete fix list that may not exist, and does not learn that stability work was announced.",
+     "repair_check": "Line 10 makes no claim about what the documentation contains beyond 'more details', and mentions bug fixes and stability improvements only as far as the before text states them, e.g. '2.4 also includes other bug fixes and stability improvements. See the documentation for details.'"
+    }
+   ],
+   "contract_hash": "9c0c2826783613f73a5399288083e643bd14c4b03a33fd20ae01f75fef72b137",
+   "round": 3,
+   "evidence_hash": "aafc5cecd9f142223d13b5607a2455f9ae5732984a392c377cc6962d4edd2686"
+  },
+  {
+   "role": "language",
+   "snapshot_id": "d3ebf40dc3db24a82b3e692103eb33891ce463c036d0f0c0ba8fac27ac277522",
+   "review": "full",
+   "criteria": [
+    {
+     "id": "clarity",
+     "points": 2,
+     "evidence": [
+      "en-after",
+      "pt-after"
+     ],
+     "reason": "Each sentence reads in one pass: the note's opening two lines give the rename and the consequence, and the notice's title and first body line give the block, date, hours, fallback elevator and 'ramal 9'."
+    },
+    {
+     "id": "voice",
+     "points": 2,
+     "evidence": [
+      "en-after",
+      "pt-after",
+      "en-before",
+      "pt-before"
+     ],
+     "reason": "The note reads as a maintainer's direct instruction; the notice's 'é só falar com a portaria pelo ramal 9' and 'A Administração' suit a condominium board, in a plain, friendly register without the bureaucratic formulas of the before text."
+    },
+    {
+     "id": "specificity",
+     "points": 1,
+     "evidence": [
+      "en-after",
+      "en-before",
+      "en-facts"
+     ],
+     "reason": "The benchmark, issue and config-key claims are concrete, but the last line of release-note-after.md turns the vague 'various bug fixes' into a new claim, 'The documentation lists the remaining bug fixes.', instead of replacing it with a fact or removing it."
+    },
+    {
+     "id": "naturalness",
+     "points": 2,
+     "evidence": [
+      "pt-after",
+      "en-after"
+     ],
+     "reason": "'Bloco B sem elevadores em 14/01/2027, das 8h às 12h' and the rest of the notice follow pt-BR date and time conventions with no phrase that reads as translated English; the English has no formulaic filler."
+    },
+    {
+     "id": "fidelity",
+     "points": 1,
+     "evidence": [
+      "en-after",
+      "en-facts",
+      "en-before",
+      "pt-after",
+      "pt-before"
+     ],
+     "reason": "14/01/2027, 8h-12h, blocos A/B, ramal 9, `interval`, `poll_interval`, 1.2 s, 3.1 s and #412 are exact, but release-note-after.md's last line asserts that the documentation lists the remaining bug fixes, which neither the facts file nor the before text supplies."
+    }
+   ],
+   "findings": [
+    {
+     "severity": "major",
+     "location": "examples/demos/writing/release-note-after.md, last line: 'The documentation lists the remaining bug fixes.'",
+     "problem": "Unsupplied fact. The before text only says 'Please see the documentation for more details', and release-note-facts.json lists a single fix and says nothing about what the documentation contains; the brief says to add none.",
+     "criteria": [
+      "fidelity",
+      "specificity"
+     ],
+     "user_impact": "An upgrader may go to the documentation expecting a list of other fixes that may not exist there.",
+     "repair_check": "The sentence is removed, or reduced to what was supplied (for example 'See the documentation for more details.'), with no claim that it lists other bug fixes."
+    }
+   ],
+   "contract_hash": "9c0c2826783613f73a5399288083e643bd14c4b03a33fd20ae01f75fef72b137",
+   "round": 3,
+   "evidence_hash": "aafc5cecd9f142223d13b5607a2455f9ae5732984a392c377cc6962d4edd2686"
+  },
+  {
+   "role": "visual_qa",
+   "snapshot_id": "d3ebf40dc3db24a82b3e692103eb33891ce463c036d0f0c0ba8fac27ac277522",
+   "review": "full",
+   "criteria": [
+    {
+     "id": "format",
+     "points": 2,
+     "evidence": [
+      "en-after",
+      "pt-after"
+     ],
+     "reason": "release-note-after.md has one H1, blank-line-separated paragraphs, a two-item list (lines 7-8), balanced backticks (4) and bold markers (4); aviso-after.txt is plain text with no Markdown syntax, tabs-free line ends, LF only and a final newline."
+    },
+    {
+     "id": "facts_check",
+     "points": 1,
+     "evidence": [
+      "en-before",
+      "en-facts",
+      "en-after",
+      "pt-before",
+      "pt-after"
+     ],
+     "reason": "2.4, 2.3, 10,000, 1.2 s, 3.1 s, #412, both key names, 14/01/2027, 8h às 12h, blocks A and B and ramal 9 are all unchanged. But release-note-after.md line 10 states that the documentation lists the remaining bug fixes, which neither the before text nor the facts file supplies, and the before text's 'stability improvements' are gone."
+    },
+    {
+     "id": "readability",
+     "points": 2,
+     "evidence": [
+      "en-after",
+      "pt-after"
+     ],
+     "reason": "The note puts the required rename in the H1 and line 3, followed by a two-bullet list; the notice gives time window in line 1 and the contact in line 2, four short lines in all."
+    },
+    {
+     "id": "consistency",
+     "points": 2,
+     "evidence": [
+      "en-after",
+      "pt-after"
+     ],
+     "reason": "The note's title ('rename one config key before you upgrade') matches its line 3; the notice title ('Bloco B sem elevadores', date and hours) agrees with the maintenance sentence on line 4 about bloco B."
+    },
+    {
+     "id": "delivery_integrity",
+     "points": 2,
+     "evidence": [
+      "en-after",
+      "pt-after",
+      "pt-before"
+     ],
+     "reason": "Both files sit at the scoped paths; a byte check shows valid UTF-8, NFC, no BOM, no U+FFFD or mojibake, with à, ã, ç, é and ó intact in aviso-after.txt. The snapshot hash was not compared, since the snapshot file is outside what this role may open."
+    }
+   ],
+   "findings": [
+    {
+     "severity": "major",
+     "location": "examples/demos/writing/release-note-after.md line 10",
+     "problem": "'The documentation lists the remaining bug fixes.' is an added fact: the before text only says 'Please see the documentation for more details', and release-note-facts.json lists one fix and says nothing about documentation contents.",
+     "criteria": [
+      "facts_check"
+     ],
+     "user_impact": "Upgraders are told a full fix list exists and that unlisted bugs were fixed; they may search for it and find nothing, and the exercise breaks its own add-no-facts rule.",
+     "repair_check": "The sentence is removed or reduced to the supplied wording (e.g. 'See the documentation for more details.'), with no claim about what the documentation lists; any copy in docs/index.html matches."
+    },
+    {
+     "severity": "minor",
+     "location": "examples/demos/writing/aviso-after.txt line 4",
+     "problem": "Optional: 'Os elevadores do bloco B estarão em manutenção preventiva.' mostly repeats the title and states the reason after the help instruction.",
+     "criteria": [
+      "readability"
+     ],
+     "user_impact": "A standing reader rereads that bloco B elevators are affected.",
+     "repair_check": "The reason is stated once without restating information already in the title, keeping bloco B and manutenção preventiva."
+    }
+   ],
+   "contract_hash": "9c0c2826783613f73a5399288083e643bd14c4b03a33fd20ae01f75fef72b137",
+   "round": 3,
+   "evidence_hash": "aafc5cecd9f142223d13b5607a2455f9ae5732984a392c377cc6962d4edd2686"
+  }
+ ],
+ "checks": [
+  {
+   "id": "facts_fidelity",
+   "status": "pass",
+   "evidence": [
+    "en-after",
+    "en-facts",
+    "en-before",
+    "pt-after",
+    "pt-before"
+   ]
+  },
+  {
+   "id": "format",
+   "status": "pass",
+   "evidence": [
+    "en-after",
+    "pt-after"
+   ]
+  }
+ ],
+ "coverage": [
+  {
+   "id": "en-note",
+   "evidence": [
+    "en-after"
+   ]
+  },
+  {
+   "id": "pt-notice",
+   "evidence": [
+    "pt-after"
+   ]
+  }
+ ],
+ "elapsed_seconds": null,
+ "cost": null
+}

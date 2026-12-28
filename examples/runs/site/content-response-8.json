@@ -1,0 +1,94 @@
+{
+ "role": "content",
+ "snapshot_id": "1abfdbc315176e3fd3d6b636273e68f41bf04dcbd61ce5994766ea90801f25f0",
+ "review": "full",
+ "criteria": [
+  {
+   "id": "task_support",
+   "points": 2,
+   "evidence": [
+    "page-src",
+    "readme",
+    "wide",
+    "narrow",
+    "small",
+    "trace"
+   ],
+   "reason": "The hero states what the skill does, the README's install command is in the first view at all three widths and copies exactly, and #help links to the false-pass template; comparison, text switch and copy run with no errors."
+  },
+  {
+   "id": "completeness",
+   "points": 2,
+   "evidence": [
+    "page-src",
+    "wide",
+    "wide-handle",
+    "narrow",
+    "small",
+    "trace"
+   ],
+   "reason": "Install, the four runs, method, limits and contribution path are present, and the trace shows a first raw touch swipe on a wide screen leaving After shown with the handle off."
+  },
+  {
+   "id": "accuracy",
+   "points": 2,
+   "evidence": [
+    "page-src",
+    "run-notes",
+    "gate-design",
+    "gate-writing",
+    "gate-skill",
+    "gate-site",
+    "en-after",
+    "pt-after",
+    "wide"
+   ],
+   "reason": "The four latest rows, including This page round 7 REVISE (9, 9.5, 10, 9.5), match the gate files, 3 of 4 and 32 total rows follow, and both text panes match the reviewed outputs."
+  },
+  {
+   "id": "information_order",
+   "points": 2,
+   "evidence": [
+    "page-src",
+    "wide",
+    "narrow",
+    "small"
+   ],
+   "reason": "Ledger, limits and failed rounds precede the help request at every captured width."
+  },
+  {
+   "id": "consistency",
+   "points": 1.5,
+   "evidence": [
+    "page-src",
+    "run-notes",
+    "gate-site",
+    "readme",
+    "wide",
+    "trace"
+   ],
+   "reason": "Names, version, command and counts agree and the site table row is fixed, but prose in the linked run notes still states page results that gate-7 and the page contradict."
+  }
+ ],
+ "findings": [
+  {
+   "kind": "defect",
+   "severity": "minor",
+   "location": "examples/runs/README.md: sentence under the runs table; section 'Rounds 3 to 5 of the page' (last sentence); table 'What is still open', row 'site'",
+   "problem": "The table row no longer names a round, but the text still says the page passed in round 5, that the handle returned 'on wide screens only, where the swipe defect cannot occur', and that the only open item is a preference about the disclosure label. gate-7.json records round 7 REVISE with a major swipe defect on a wide mouse screen. The last two were present in earlier rounds' notes and I did not report them then.",
+   "criteria": [
+    "consistency"
+   ],
+   "evidence": [
+    "run-notes",
+    "gate-site",
+    "page-src"
+   ],
+   "user_impact": "A reader following 'The run notes' from the limits list is told the swipe defect cannot occur, while the recorded review found it and the ledger shows REVISE.",
+   "repair_check": "The notes drop the page-specific status from these three places (pointing to the gate files) or state that round 7 found the swipe defect and it was repaired afterwards."
+  }
+ ],
+ "contract_hash": "970c96b83d9a35dccfdba51bf4fc94585f1acb7d942c0009070fc33e0bd80a0b",
+ "round": 8,
+ "evidence_hash": "0732a8fff37f979f8c22abc57ab080b53122af0e925182f654a016fdb3723449"
+}

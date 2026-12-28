@@ -1,0 +1,93 @@
+{
+ "role": "content",
+ "snapshot_id": "d4931b1ee94ed363f67b5d36237f405f661dd8cab5e950690c94bea1bb444cc5",
+ "review": "full",
+ "criteria": [
+  {
+   "id": "task_support",
+   "points": 2,
+   "evidence": [
+    "page-src",
+    "readme",
+    "wide",
+    "narrow",
+    "small",
+    "trace"
+   ],
+   "reason": "The hero states what the skill does, the README's install command is in the first view at all three widths and copies exactly, and #help links to the false-pass template; the trace runs the comparison, text switch and copy with no errors."
+  },
+  {
+   "id": "completeness",
+   "points": 2,
+   "evidence": [
+    "page-src",
+    "wide",
+    "wide-handle",
+    "narrow",
+    "small",
+    "trace"
+   ],
+   "reason": "Install, the four runs, method, limits and contribution path are present; the hint under the comparison says these are screenshots and names Before and After, and the trace shows a touch on a wide screen switching to buttons only."
+  },
+  {
+   "id": "accuracy",
+   "points": 2,
+   "evidence": [
+    "page-src",
+    "run-notes",
+    "gate-design",
+    "gate-writing",
+    "gate-skill",
+    "gate-site",
+    "en-after",
+    "pt-after",
+    "wide"
+   ],
+   "reason": "The four latest rows, including This page round 6 PASS (10, 10, 9.5, 9.5), match the gate files, 4 of 4 and 31 total rows follow, both text panes match the reviewed outputs, and the new hint matches the script."
+  },
+  {
+   "id": "information_order",
+   "points": 2,
+   "evidence": [
+    "page-src",
+    "wide",
+    "narrow",
+    "small"
+   ],
+   "reason": "Ledger, limits and failed rounds precede the help request at every captured width."
+  },
+  {
+   "id": "consistency",
+   "points": 1.5,
+   "evidence": [
+    "page-src",
+    "run-notes",
+    "gate-site",
+    "readme",
+    "wide"
+   ],
+   "reason": "Names, version, install command and row counts agree with the README and gates, but the linked run notes give the page's 'Last decision' as round 5 while the page and gate-6 show round 6."
+  }
+ ],
+ "findings": [
+  {
+   "kind": "defect",
+   "severity": "minor",
+   "location": "examples/runs/README.md runs table, row 'site', column 'Last decision', against the ledger row 'This page'",
+   "problem": "The cell says 'Passed in round 5; reviewed again after the drag handle returned', but that review has since been recorded as round 6 PASS (site/gate-6.json), which the page shows.",
+   "criteria": [
+    "consistency"
+   ],
+   "evidence": [
+    "run-notes",
+    "gate-site",
+    "page-src"
+   ],
+   "user_impact": "A reader following 'The run notes' from the limits list sees an older last decision than the ledger.",
+   "repair_check": "The cell and the sentence under the table either name no page round (pointing only to the highest gate-N.json) or match the latest gate file."
+  }
+ ],
+ "contract_hash": "970c96b83d9a35dccfdba51bf4fc94585f1acb7d942c0009070fc33e0bd80a0b",
+ "round": 7,
+ "evidence_hash": "18df8001f51a772d272b59639ea29a9f2ee4ed470d9f642aa448e35dbce98843"
+}

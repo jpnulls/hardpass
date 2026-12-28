@@ -13,6 +13,7 @@
   "pageWidth": 1440,
   "errors": [],
   "shown": [
+   "before",
    "after"
   ],
   "pressed": "After"
@@ -23,9 +24,53 @@
   "pageWidth": 1440,
   "errors": [],
   "shown": [
-   "before"
+   "before",
+   "after"
   ],
   "pressed": "Before"
+ },
+ {
+  "viewport": "wide",
+  "step": "comparison mode",
+  "pageWidth": 1440,
+  "errors": [],
+  "dragHandleActive": true,
+  "rangeDisplayed": true
+ },
+ {
+  "viewport": "wide",
+  "step": "handle: 10 x ArrowRight",
+  "pageWidth": 1440,
+  "errors": [],
+  "pos": "10%",
+  "pressed": "After"
+ },
+ {
+  "viewport": "wide",
+  "step": "handle: mouse drag to 75%",
+  "pageWidth": 1440,
+  "errors": [],
+  "beforeImageVisible": "inset(0px 25% 0px 0px)",
+  "pos": "75%",
+  "pressed": "Before"
+ },
+ {
+  "viewport": "wide",
+  "step": "button After with handle",
+  "pageWidth": 1440,
+  "errors": [],
+  "pos": "0%"
+ },
+ {
+  "viewport": "wide",
+  "step": "raw touch swipe on a wide mouse screen (first gesture)",
+  "pageWidth": 1440,
+  "errors": [],
+  "rangeValue": "0",
+  "pressed": "After",
+  "dragHandleActive": false,
+  "rangeDisplayed": false,
+  "picturesShown": 1
  },
  {
   "viewport": "wide",
@@ -41,7 +86,7 @@
   "step": "ledger: every round open",
   "pageWidth": 1440,
   "errors": [],
-  "allRows": 29
+  "allRows": 32
  },
  {
   "viewport": "wide",
@@ -133,6 +178,21 @@
  },
  {
   "viewport": "narrow",
+  "step": "comparison mode",
+  "pageWidth": 390,
+  "errors": [],
+  "dragHandleActive": false,
+  "rangeDisplayed": false
+ },
+ {
+  "viewport": "narrow",
+  "step": "touch: no drag control",
+  "pageWidth": 390,
+  "errors": [],
+  "picturesShown": 1
+ },
+ {
+  "viewport": "narrow",
   "step": "ledger",
   "pageWidth": 390,
   "errors": [],
@@ -145,7 +205,7 @@
   "step": "ledger: every round open",
   "pageWidth": 390,
   "errors": [],
-  "allRows": 29
+  "allRows": 32
  },
  {
   "viewport": "narrow",
@@ -237,6 +297,21 @@
  },
  {
   "viewport": "small",
+  "step": "comparison mode",
+  "pageWidth": 320,
+  "errors": [],
+  "dragHandleActive": false,
+  "rangeDisplayed": false
+ },
+ {
+  "viewport": "small",
+  "step": "touch: no drag control",
+  "pageWidth": 320,
+  "errors": [],
+  "picturesShown": 1
+ },
+ {
+  "viewport": "small",
   "step": "ledger",
   "pageWidth": 320,
   "errors": [],
@@ -249,7 +324,7 @@
   "step": "ledger: every round open",
   "pageWidth": 320,
   "errors": [],
-  "allRows": 29
+  "allRows": 32
  },
  {
   "viewport": "small",

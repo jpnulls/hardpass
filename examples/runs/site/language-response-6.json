@@ -1,0 +1,88 @@
+{
+ "role": "language",
+ "snapshot_id": "4e1ea16e75e1dde72c07d3f4b09f39e4fd0c75e67b369d04562c40b81e9e121a",
+ "review": "full",
+ "criteria": [
+  {
+   "id": "clarity",
+   "points": 1.5,
+   "evidence": [
+    "page-src",
+    "wide",
+    "wide-handle",
+    "narrow",
+    "small",
+    "trace"
+   ],
+   "reason": "Ledger, limits, replay and method sections read on first pass, but in handle mode the hint under the comparison no longer says the image is two screenshots, while the image shows 'Press a tag to filter' and live-looking buttons."
+  },
+  {
+   "id": "voice",
+   "points": 2,
+   "evidence": [
+    "page-src",
+    "wide",
+    "readme"
+   ],
+   "reason": "Copy, including the new 'Drag across the image, use the arrow keys on it, or press a button.', is plain and direct, with no hype, speed or popularity claim, in register with the README."
+  },
+  {
+   "id": "specificity",
+   "points": 2,
+   "evidence": [
+    "page-src",
+    "run-notes",
+    "gate-design",
+    "gate-writing",
+    "gate-skill",
+    "gate-site"
+   ],
+   "reason": "'4 of 4' and this page's round 5 row (10, 9.5, 10, 10, PASS) match the gate files, and the rule-change statements still match the run notes."
+  },
+  {
+   "id": "action_labels",
+   "points": 2,
+   "evidence": [
+    "page-src",
+    "wide",
+    "wide-handle",
+    "narrow",
+    "trace"
+   ],
+   "reason": "Before/After, the range input's label, Copy, 'Open the before page', 'Report a false pass' and the record links name their action or destination, and the trace shows the drag, arrow keys and buttons working."
+  },
+  {
+   "id": "fidelity",
+   "points": 2,
+   "evidence": [
+    "page-src",
+    "run-notes",
+    "en-after",
+    "pt-after",
+    "gate-skill"
+   ],
+   "reason": "The finding summaries checkable against the run notes keep meaning and severity, and both After texts match their files."
+  }
+ ],
+ "findings": [
+  {
+   "kind": "defect",
+   "severity": "minor",
+   "location": "docs/index.html #cmp-note .hint-slide (wide screens with a mouse)",
+   "problem": "The slide-mode hint replaces 'Screenshots of the two pages at this width.' with drag instructions only, so nothing there says the image is a picture. The screenshot shows tags, buttons and 'Press a tag to filter', and a click on them just moves the divider; 'press a button' can also read as a button inside the image.",
+   "criteria": [
+    "clarity"
+   ],
+   "user_impact": "A desktop visitor may try the sample inside the image and think it is broken.",
+   "repair_check": "In slide mode the hint says these are screenshots and names the Before and After buttons.",
+   "evidence": [
+    "page-src",
+    "wide-handle",
+    "wide"
+   ]
+  }
+ ],
+ "contract_hash": "970c96b83d9a35dccfdba51bf4fc94585f1acb7d942c0009070fc33e0bd80a0b",
+ "round": 6,
+ "evidence_hash": "c020f78bb30a4b93637c4be859e751f64715550698035b3ee58a7e9192619e3e"
+}

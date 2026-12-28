@@ -1,0 +1,114 @@
+{
+ "role": "design",
+ "snapshot_id": "d4931b1ee94ed363f67b5d36237f405f661dd8cab5e950690c94bea1bb444cc5",
+ "review": "full",
+ "criteria": [
+  {
+   "id": "direction",
+   "points": 2,
+   "evidence": [
+    "wide",
+    "narrow",
+    "page-src"
+   ],
+   "reason": "The black-on-white verdict ledger directly under the hero, including this page's own row, carries one verification-specific idea, with no decorative template blocks (wide and narrow, top)."
+  },
+  {
+   "id": "hierarchy",
+   "points": 2,
+   "evidence": [
+    "wide",
+    "narrow",
+    "small",
+    "page-src"
+   ],
+   "reason": "At 1440, 390 and 320 the sentence saying what Hardpass is precedes the install command, then ledger and limits follow, and the comparison loads showing the after page whole."
+  },
+  {
+   "id": "identity",
+   "points": 2,
+   "evidence": [
+    "wide",
+    "narrow",
+    "wide-handle",
+    "page-src"
+   ],
+   "reason": "Monospace ledger tables and red/green only on verdict spans are specific to a verifier record, and the handle and divider are drawn in ink."
+  },
+  {
+   "id": "interaction",
+   "points": 1,
+   "evidence": [
+    "page-src",
+    "trace",
+    "wide-handle"
+   ],
+   "reason": "Mouse drag and buttons work per the trace, but in a local headless render at 1440 the first touch on the comparison still moves the range before the handle is removed, so a touch or vertical swipe on the right half flips the view to Before (#design .cmp, pointerdown handler)."
+  },
+  {
+   "id": "coherence",
+   "points": 2,
+   "evidence": [
+    "wide",
+    "narrow",
+    "small",
+    "wide-handle",
+    "page-src"
+   ],
+   "reason": "Section heads, rules, type scale, both ledger tables and the ink handle follow one system across the screenshots."
+  }
+ ],
+ "findings": [
+  {
+   "kind": "defect",
+   "severity": "major",
+   "location": "docs/index.html script, cmp.addEventListener('pointerdown', ...) and range 'input' handler (wipe); #design .cmp on a wide screen with mouse as primary pointer plus touch",
+   "problem": "The pointerdown handler hides the range, but the browser still applies the touch position to it and fires input and change (order seen: pointerdown value 0, touchstart, input 70, change 70). A touch or vertical swipe starting on the right half replaces the After page with Before and presses Before; the swipe also scrolls the page. This contradicts the code comment saying the first touch must not move the handle while scrolling.",
+   "criteria": [
+    "interaction"
+   ],
+   "evidence": [
+    "page-src",
+    "trace"
+   ],
+   "user_impact": "A laptop-touchscreen visitor scrolling with a finger sees the old page swapped in without asking and may take it for the result. The trace step counts one picture shown but not which one, so it does not catch this.",
+   "repair_check": "In a 1440x900 desktop context, dispatch real touch events (CDP Input.dispatchTouchEvent) at 70% of the comparison width, once as a tap and once as a vertical swipe: the After picture stays shown, After stays pressed, and the range value stays 0."
+  },
+  {
+   "kind": "preference",
+   "severity": "minor",
+   "location": "#runs details summary 'Every round of every run (31)'",
+   "problem": "The collapsed label still does not say that most of those rounds did not pass.",
+   "criteria": [
+    "hierarchy"
+   ],
+   "user_impact": "A skeptical reader may not open it to find the failed rounds.",
+   "repair_check": "The summary states how many of the rounds did not pass, generated from the gate files."
+  },
+  {
+   "kind": "preference",
+   "severity": "minor",
+   "location": "#design .cmpseg buttons during a wipe (show() switches only above value 50)",
+   "problem": "With the handle partway, one button stays fully pressed while the frame shows both pages (wide-handle).",
+   "criteria": [
+    "interaction"
+   ],
+   "user_impact": "The button state reads as a single page while the view is a mix.",
+   "repair_check": "At values between 0 and 100 neither button is pressed."
+  },
+  {
+   "kind": "preference",
+   "severity": "minor",
+   "location": "#design .cmp .bar left: clamp(22px, var(--pos), calc(100% - 22px))",
+   "problem": "At load and at 100% the divider sits 22 px inside the frame with the same page on both sides.",
+   "criteria": [
+    "coherence"
+   ],
+   "user_impact": "The line at rest looks like a stray rule over the screenshot.",
+   "repair_check": "At values 0 and 100 the line coincides with the frame edge while the grip stays fully visible."
+  }
+ ],
+ "contract_hash": "970c96b83d9a35dccfdba51bf4fc94585f1acb7d942c0009070fc33e0bd80a0b",
+ "round": 7,
+ "evidence_hash": "18df8001f51a772d272b59639ea29a9f2ee4ed470d9f642aa448e35dbce98843"
+}

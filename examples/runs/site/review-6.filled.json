@@ -1,0 +1,492 @@
+{
+ "schema_version": 3,
+ "round": 6,
+ "contract_hash": "970c96b83d9a35dccfdba51bf4fc94585f1acb7d942c0009070fc33e0bd80a0b",
+ "snapshot": {
+  "id": "4e1ea16e75e1dde72c07d3f4b09f39e4fd0c75e67b369d04562c40b81e9e121a",
+  "files": {
+   "README.md": "eca956f83966984cb723754e84d37d5a036ec04411e769219cea6517fe498bd7",
+   "docs/index.html": "acca66ef340307a575921e2d8a01425d93f9438a242daea0bcb497e24ac3eeb2",
+   "examples/demos/writing/aviso-after.txt": "5ba30343340df15940fdf221cdc34f2a3b1c2fa07de6d644a65cc0f67e4d1559",
+   "examples/demos/writing/release-note-after.md": "5b074511caf99239dbd9d9e6c247fe1fae1b00309051b91dbb50048289fc0f8c",
+   "examples/runs/README.md": "c7a3971f35315088a9eab5b526ca046debc69870962dde4e49e58430e684295c",
+   "examples/runs/design-demo/gate-8.json": "f779840eafcc6dbb6550fab55cf27bd4922d7150984e61c09393d35a2e544a2e",
+   "examples/runs/site/detector.txt": "34b0462f543c73c5f743b9b2c3404bf421206a3104094523fe6bace49185eec1",
+   "examples/runs/site/gate-5.json": "0c75b2faf44f510e0bbdcf741b95034a4b58ab1f5d5fa404de687cc53cd022bb",
+   "examples/runs/site/page-narrow.jpg": "35991cd778f3254b4fefe48c4059d755c8e34bf01fdebe7adaa6dcfab2a37ff5",
+   "examples/runs/site/page-small.jpg": "e59f8e49c7af35321a8ffedf1c8ace7b2f8740d539f340596f48d0fa69c2a208",
+   "examples/runs/site/page-trace.json": "8c04be7bd7bfd3ea774d4048456280e76603313fb5fd8a097702e311f0485938",
+   "examples/runs/site/page-wide-handle.jpg": "76419681c58c466dc5ffefc98915e8eeba39601c4815a1ed7a9092f32444f93d",
+   "examples/runs/site/page-wide.jpg": "e74eb0190ab68d1aca2fb7b0adecb2467db63a7e58d2a37f9cc953ce7b6455bd",
+   "examples/runs/skill-3.0/gate-12.json": "de2f78b6bc0c96af34751cae0057d6d1cc06a97d1afa3d8895b043e07c8afe8c",
+   "examples/runs/writing-demo/gate-5.json": "06c678fd10fecabb8ae1421f2055990fd9784564cbd265da87e772e589e67017"
+  }
+ },
+ "evidence": {
+  "page-src": {
+   "path": "docs/index.html",
+   "kind": "source"
+  },
+  "readme": {
+   "path": "README.md",
+   "kind": "source"
+  },
+  "wide": {
+   "path": "examples/runs/site/page-wide.jpg",
+   "kind": "screenshot"
+  },
+  "narrow": {
+   "path": "examples/runs/site/page-narrow.jpg",
+   "kind": "screenshot"
+  },
+  "small": {
+   "path": "examples/runs/site/page-small.jpg",
+   "kind": "screenshot"
+  },
+  "wide-handle": {
+   "path": "examples/runs/site/page-wide-handle.jpg",
+   "kind": "screenshot"
+  },
+  "trace": {
+   "path": "examples/runs/site/page-trace.json",
+   "kind": "trace"
+  },
+  "run-notes": {
+   "path": "examples/runs/README.md",
+   "kind": "source"
+  },
+  "detector": {
+   "path": "examples/runs/site/detector.txt",
+   "kind": "inspection"
+  },
+  "gate-design": {
+   "path": "examples/runs/design-demo/gate-8.json",
+   "kind": "inspection"
+  },
+  "gate-writing": {
+   "path": "examples/runs/writing-demo/gate-5.json",
+   "kind": "inspection"
+  },
+  "gate-skill": {
+   "path": "examples/runs/skill-3.0/gate-12.json",
+   "kind": "inspection"
+  },
+  "gate-site": {
+   "path": "examples/runs/site/gate-5.json",
+   "kind": "inspection"
+  },
+  "en-after": {
+   "path": "examples/demos/writing/release-note-after.md",
+   "kind": "source"
+  },
+  "pt-after": {
+   "path": "examples/demos/writing/aviso-after.txt",
+   "kind": "source"
+  }
+ },
+ "critics": [
+  {
+   "role": "design",
+   "snapshot_id": "4e1ea16e75e1dde72c07d3f4b09f39e4fd0c75e67b369d04562c40b81e9e121a",
+   "review": "full",
+   "criteria": [
+    {
+     "id": "direction",
+     "points": 2,
+     "evidence": [
+      "wide",
+      "narrow",
+      "page-src"
+     ],
+     "reason": "The black-on-white verdict ledger directly under the hero, including this page's own row, carries one verification-specific idea, with no decorative template blocks (wide and narrow, top)."
+    },
+    {
+     "id": "hierarchy",
+     "points": 2,
+     "evidence": [
+      "wide",
+      "narrow",
+      "small",
+      "page-src",
+      "trace"
+     ],
+     "reason": "At 1440, 390 and 320 the sentence saying what Hardpass is precedes the install command, then ledger and limits follow; the comparison loads showing the after page whole, and the trace records replay verdicts visible without horizontal scrolling."
+    },
+    {
+     "id": "identity",
+     "points": 2,
+     "evidence": [
+      "wide",
+      "narrow",
+      "wide-handle",
+      "page-src"
+     ],
+     "reason": "Monospace ledger tables and red/green only on verdict spans are specific to a verifier record; the new drag handle and divider are drawn in ink (wide-handle)."
+    },
+    {
+     "id": "interaction",
+     "points": 2,
+     "evidence": [
+      "trace",
+      "wide-handle",
+      "page-src"
+     ],
+     "reason": "The trace shows handle drag, arrow keys and buttons working on wide mouse screens and buttons only at 390 and 320; a local headless render at 1440 and 881 confirmed drag, Home/End/arrows, Enter/Space, a focus outline and resize fallback, with touch and 768 getting buttons only and no script errors."
+    },
+    {
+     "id": "coherence",
+     "points": 2,
+     "evidence": [
+      "wide",
+      "narrow",
+      "small",
+      "wide-handle",
+      "page-src"
+     ],
+     "reason": "The handle reuses the page's ink, rules and focus outline, and section heads, type scale and both ledger tables follow one system across all screenshots."
+    }
+   ],
+   "findings": [
+    {
+     "kind": "preference",
+     "severity": "minor",
+     "location": "#runs details summary 'Every round of every run (30)'",
+     "problem": "The collapsed label still does not say that most of those rounds did not pass.",
+     "criteria": [
+      "hierarchy"
+     ],
+     "user_impact": "A skeptical reader may not open it to find the failed rounds.",
+     "repair_check": "The summary states how many of the rounds did not pass, generated from the gate files."
+    },
+    {
+     "kind": "preference",
+     "severity": "minor",
+     "location": "#design .cmpseg buttons during a wipe (show() switches only above value 50)",
+     "problem": "With the handle partway, one button stays fully pressed, for example After while about 40% of the frame shows the before page (wide-handle).",
+     "criteria": [
+      "interaction"
+     ],
+     "user_impact": "The button state reads as 'showing After' while the view is a mix.",
+     "repair_check": "At values between 0 and 100 neither button is pressed."
+    },
+    {
+     "kind": "preference",
+     "severity": "minor",
+     "location": "#design .cmp .bar left: clamp(22px, var(--pos), calc(100% - 22px))",
+     "problem": "At load and at 100% the divider line sits 22 px inside the frame with the same page on both sides of it, not on the actual wipe edge.",
+     "criteria": [
+      "coherence"
+     ],
+     "user_impact": "The line at rest looks like a stray rule over the screenshot.",
+     "repair_check": "At values 0 and 100 the line coincides with the frame edge while the grip stays fully visible."
+    }
+   ],
+   "contract_hash": "970c96b83d9a35dccfdba51bf4fc94585f1acb7d942c0009070fc33e0bd80a0b",
+   "round": 6,
+   "evidence_hash": "c020f78bb30a4b93637c4be859e751f64715550698035b3ee58a7e9192619e3e"
+  },
+  {
+   "role": "content",
+   "snapshot_id": "4e1ea16e75e1dde72c07d3f4b09f39e4fd0c75e67b369d04562c40b81e9e121a",
+   "review": "full",
+   "criteria": [
+    {
+     "id": "task_support",
+     "points": 2,
+     "evidence": [
+      "page-src",
+      "readme",
+      "wide",
+      "narrow",
+      "small",
+      "trace"
+     ],
+     "reason": "The hero states what the skill does, the README's install command is in the first view at all three widths and copies exactly, and #help links to the false-pass template; the trace runs the buttons, the drag handle, text switch and copy with no errors."
+    },
+    {
+     "id": "completeness",
+     "points": 2,
+     "evidence": [
+      "page-src",
+      "wide",
+      "wide-handle",
+      "narrow",
+      "small",
+      "trace"
+     ],
+     "reason": "Install, the four runs, method, limits and contribution path are present; the comparison is a drag handle plus buttons on the wide mouse layout and buttons only at 390 and 320 px, with the hint text changing to match."
+    },
+    {
+     "id": "accuracy",
+     "points": 2,
+     "evidence": [
+      "page-src",
+      "run-notes",
+      "gate-design",
+      "gate-writing",
+      "gate-skill",
+      "gate-site",
+      "en-after",
+      "pt-after",
+      "wide"
+     ],
+     "reason": "The four latest rows, including This page round 5 PASS, match the four gate files, 4 of 4 and 30 total rows follow from them, both text panes match the reviewed outputs, and the closing note says the version being read is not in the ledger."
+    },
+    {
+     "id": "information_order",
+     "points": 2,
+     "evidence": [
+      "page-src",
+      "wide",
+      "narrow",
+      "small"
+     ],
+     "reason": "Ledger, limits and failed rounds precede the help request at every captured width."
+    },
+    {
+     "id": "consistency",
+     "points": 2,
+     "evidence": [
+      "page-src",
+      "run-notes",
+      "readme",
+      "wide",
+      "trace"
+     ],
+     "reason": "Names, version, install command, row counts and pass status agree across the page, the run notes and the README, and the leftover sentence in the run notes has been replaced."
+    }
+   ],
+   "findings": [],
+   "contract_hash": "970c96b83d9a35dccfdba51bf4fc94585f1acb7d942c0009070fc33e0bd80a0b",
+   "round": 6,
+   "evidence_hash": "c020f78bb30a4b93637c4be859e751f64715550698035b3ee58a7e9192619e3e"
+  },
+  {
+   "role": "language",
+   "snapshot_id": "4e1ea16e75e1dde72c07d3f4b09f39e4fd0c75e67b369d04562c40b81e9e121a",
+   "review": "full",
+   "criteria": [
+    {
+     "id": "clarity",
+     "points": 1.5,
+     "evidence": [
+      "page-src",
+      "wide",
+      "wide-handle",
+      "narrow",
+      "small",
+      "trace"
+     ],
+     "reason": "Ledger, limits, replay and method sections read on first pass, but in handle mode the hint under the comparison no longer says the image is two screenshots, while the image shows 'Press a tag to filter' and live-looking buttons."
+    },
+    {
+     "id": "voice",
+     "points": 2,
+     "evidence": [
+      "page-src",
+      "wide",
+      "readme"
+     ],
+     "reason": "Copy, including the new 'Drag across the image, use the arrow keys on it, or press a button.', is plain and direct, with no hype, speed or popularity claim, in register with the README."
+    },
+    {
+     "id": "specificity",
+     "points": 2,
+     "evidence": [
+      "page-src",
+      "run-notes",
+      "gate-design",
+      "gate-writing",
+      "gate-skill",
+      "gate-site"
+     ],
+     "reason": "'4 of 4' and this page's round 5 row (10, 9.5, 10, 10, PASS) match the gate files, and the rule-change statements still match the run notes."
+    },
+    {
+     "id": "action_labels",
+     "points": 2,
+     "evidence": [
+      "page-src",
+      "wide",
+      "wide-handle",
+      "narrow",
+      "trace"
+     ],
+     "reason": "Before/After, the range input's label, Copy, 'Open the before page', 'Report a false pass' and the record links name their action or destination, and the trace shows the drag, arrow keys and buttons working."
+    },
+    {
+     "id": "fidelity",
+     "points": 2,
+     "evidence": [
+      "page-src",
+      "run-notes",
+      "en-after",
+      "pt-after",
+      "gate-skill"
+     ],
+     "reason": "The finding summaries checkable against the run notes keep meaning and severity, and both After texts match their files."
+    }
+   ],
+   "findings": [
+    {
+     "kind": "defect",
+     "severity": "minor",
+     "location": "docs/index.html #cmp-note .hint-slide (wide screens with a mouse)",
+     "problem": "The slide-mode hint replaces 'Screenshots of the two pages at this width.' with drag instructions only, so nothing there says the image is a picture. The screenshot shows tags, buttons and 'Press a tag to filter', and a click on them just moves the divider; 'press a button' can also read as a button inside the image.",
+     "criteria": [
+      "clarity"
+     ],
+     "user_impact": "A desktop visitor may try the sample inside the image and think it is broken.",
+     "repair_check": "In slide mode the hint says these are screenshots and names the Before and After buttons.",
+     "evidence": [
+      "page-src",
+      "wide-handle",
+      "wide"
+     ]
+    }
+   ],
+   "contract_hash": "970c96b83d9a35dccfdba51bf4fc94585f1acb7d942c0009070fc33e0bd80a0b",
+   "round": 6,
+   "evidence_hash": "c020f78bb30a4b93637c4be859e751f64715550698035b3ee58a7e9192619e3e"
+  },
+  {
+   "role": "visual_qa",
+   "snapshot_id": "4e1ea16e75e1dde72c07d3f4b09f39e4fd0c75e67b369d04562c40b81e9e121a",
+   "review": "full",
+   "criteria": [
+    {
+     "id": "layout",
+     "points": 2,
+     "evidence": [
+      "wide",
+      "wide-handle",
+      "narrow",
+      "small",
+      "page-src"
+     ],
+     "reason": "No clipping, overlap or horizontal overflow shows in the wide, narrow and small renders or in the dragged-handle state, and my run found none from 1440 to 320 wide. The handle stays whole inside the frame at 0 and 100."
+    },
+    {
+     "id": "adaptation",
+     "points": 2,
+     "evidence": [
+      "narrow",
+      "small",
+      "wide-handle",
+      "trace",
+      "page-src"
+     ],
+     "reason": "At 390 and 320 there is no range control, the buttons swap one phone screenshot, and the replay table, ledger and text panes stay readable. The drag handle appears at 881 and 1024 without overflow, and resizing across 880 switches modes cleanly."
+    },
+    {
+     "id": "accessibility",
+     "points": 2,
+     "evidence": [
+      "page-src",
+      "trace",
+      "wide-handle"
+     ],
+     "reason": "The handle is in the Tab order with a label and a visible focus outline, arrows, Home and End move it, and both buttons still work from the keyboard. Divider and handle remain visible in forced colours."
+    },
+    {
+     "id": "states",
+     "points": 1.5,
+     "evidence": [
+      "trace",
+      "wide-handle",
+      "page-src",
+      "narrow"
+     ],
+     "reason": "Keyboard, mouse drag, both buttons, the text switch and the copied state behave as recorded and as I reproduced. In wide mode with a fine primary pointer, an emulated vertical touch swipe over the image moved the divider from 0 to 80 while the page scrolled."
+    },
+    {
+     "id": "delivery_integrity",
+     "points": 2,
+     "evidence": [
+      "trace",
+      "wide",
+      "narrow",
+      "small",
+      "page-src",
+      "detector"
+     ],
+     "reason": "My fresh renders at 1440, 390 and 320 match the supplied sizes with only JPEG-level differences. The trace has no console errors or broken images and the detector exited 0 with no output."
+    }
+   ],
+   "findings": [
+    {
+     "severity": "minor",
+     "kind": "defect",
+     "location": "docs/index.html, script constant `wide` (hover, fine pointer, min-width 881px) and .cmp.slide input",
+     "problem": "The mode is chosen from the primary pointer only, so a touchscreen laptop gets the full-image range; an emulated vertical swipe starting on it (CDP touch events, 1366x768, any-pointer coarse true) changed the value from 0 to 80 and pressed 'Before' while the page scrolled. This is the round 2 swipe defect on hybrid devices; not tested on physical hardware.",
+     "criteria": [
+      "states"
+     ],
+     "user_impact": "A touchscreen-laptop visitor scrolling past the run changes the comparison without meaning to.",
+     "evidence": [
+      "page-src"
+     ],
+     "repair_check": "In a 1366x768 browser with fine primary pointer and touch, a vertical swipe starting on #cmp scrolls the page and leaves input.value unchanged, while mouse drag still moves the divider (for example, ignore touch pointers on the range or require not (any-pointer: coarse))."
+    }
+   ],
+   "contract_hash": "970c96b83d9a35dccfdba51bf4fc94585f1acb7d942c0009070fc33e0bd80a0b",
+   "round": 6,
+   "evidence_hash": "c020f78bb30a4b93637c4be859e751f64715550698035b3ee58a7e9192619e3e"
+  }
+ ],
+ "checks": [
+  {
+   "id": "render_coverage",
+   "status": "pass",
+   "evidence": [
+    "wide",
+    "narrow",
+    "small"
+   ]
+  },
+  {
+   "id": "behavior",
+   "status": "pass",
+   "evidence": [
+    "trace"
+   ]
+  },
+  {
+   "id": "claims",
+   "status": "pass",
+   "evidence": [
+    "page-src",
+    "readme"
+   ]
+  }
+ ],
+ "coverage": [
+  {
+   "id": "page-wide",
+   "evidence": [
+    "wide"
+   ]
+  },
+  {
+   "id": "page-narrow",
+   "evidence": [
+    "narrow",
+    "small"
+   ]
+  },
+  {
+   "id": "copy",
+   "evidence": [
+    "page-src"
+   ]
+  },
+  {
+   "id": "behavior",
+   "evidence": [
+    "trace"
+   ]
+  }
+ ],
+ "elapsed_seconds": null,
+ "cost": null
+}

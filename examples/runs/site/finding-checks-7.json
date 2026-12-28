@@ -1,0 +1,12 @@
+[
+ {
+  "role": "design",
+  "finding": 0,
+  "status": "reproduced",
+  "evidence": [
+   "page-src",
+   "trace"
+  ],
+  "note": "With raw touch events sent to a mouse-primary 1440 px page, a vertical swipe starting at 80% of the comparison's width changed the range from 0 to 80 and the pressed button from After to Before, while the page scrolled. The handle was switched off only after that first gesture."
+ }
+]

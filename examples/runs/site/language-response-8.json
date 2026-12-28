@@ -1,0 +1,71 @@
+{
+ "role": "language",
+ "snapshot_id": "1abfdbc315176e3fd3d6b636273e68f41bf04dcbd61ce5994766ea90801f25f0",
+ "review": "full",
+ "criteria": [
+  {
+   "id": "clarity",
+   "points": 2,
+   "evidence": [
+    "page-src",
+    "wide",
+    "wide-handle",
+    "narrow",
+    "small",
+    "trace"
+   ],
+   "reason": "Sections read on first pass at all three widths; the comparison caption matches the mode (drag instructions with the handle, screenshot caption without), and the ledger key explains this page's REVISE."
+  },
+  {
+   "id": "voice",
+   "points": 2,
+   "evidence": [
+    "page-src",
+    "wide",
+    "readme"
+   ],
+   "reason": "Copy is plain and direct with no hype, speed or popularity claim, in register with the README."
+  },
+  {
+   "id": "specificity",
+   "points": 2,
+   "evidence": [
+    "page-src",
+    "run-notes",
+    "gate-design",
+    "gate-writing",
+    "gate-skill",
+    "gate-site"
+   ],
+   "reason": "'3 of 4', this page's round 7 row (9, 9.5, 10, 9.5, REVISE) and the demo status scores match the gate files, and the rule-change statements match the run notes."
+  },
+  {
+   "id": "action_labels",
+   "points": 2,
+   "evidence": [
+    "page-src",
+    "wide",
+    "wide-handle",
+    "narrow",
+    "trace"
+   ],
+   "reason": "The hint names the Before and After buttons, links such as 'Open the before page' and 'Report a false pass' name their destination or action, and the trace shows drag, keys, buttons and copy working."
+  },
+  {
+   "id": "fidelity",
+   "points": 2,
+   "evidence": [
+    "page-src",
+    "run-notes",
+    "en-after",
+    "pt-after",
+    "gate-skill"
+   ],
+   "reason": "The finding summaries checkable against the run notes keep meaning and severity, and both After texts match their files."
+  }
+ ],
+ "findings": [],
+ "contract_hash": "970c96b83d9a35dccfdba51bf4fc94585f1acb7d942c0009070fc33e0bd80a0b",
+ "round": 8,
+ "evidence_hash": "0732a8fff37f979f8c22abc57ab080b53122af0e925182f654a016fdb3723449"
+}

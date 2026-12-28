@@ -7,9 +7,9 @@ Four reviewed runs and their records, made on 27 December 2026. Each folder hold
 | [skill-3.0](skill-3.0) | The Hardpass 3.0.0 package itself | 12 | PASS in round 12 (Design 9, Content 9.5, Language 9.5, Verification 10), from the independent release reviewers |
 | [design-demo](design-demo) | “Improve this” on a default landing page | 8 | PASS in round 8 (Design 9, Content 10, Language 10, Visual QA 9.5), from the second set of critics, under defect-bound scores |
 | [writing-demo](writing-demo) | “Improve this” on an English release note and a pt-BR notice | 5 | PASS in round 5 (Design 10, Content 9.5, Language 10, Verification 9.5) |
-| [site](site) | The public page, `docs/index.html` | 5 | PASS in round 5 (Design 10, Content 9.5, Language 10, Visual QA 10); the published page is exactly the file reviewed in that round |
+| [site](site) | The public page, `docs/index.html` | see folder | The page is reviewed again after every change to it. Its decisions are `site/gate-N.json`, the highest N being the latest; this table does not repeat them |
 
-All four runs stand at PASS in their latest round. The page passed in its round 5 (Design 10, Content 9.5, Language 10, Visual QA 10); the page itself shows its round 4, because a page cannot list the review of the version being reviewed.
+The package and both demos stand at PASS in their latest round. The page's decisions are in its gate files; the page itself always shows its own previous round, because it cannot list the review of the version being reviewed.
 
 ## How the runs were made
 
@@ -55,7 +55,7 @@ Round 12 passed with four minor findings open, about two things (three critics r
 
 ## Rounds 3 to 5 of the page
 
-The page was rebuilt after round 2: a Before/After toggle replaced the drag comparison, the ledger shows the latest round of each run with every round in a disclosure, and the price line was removed at the owner's request. Two of the four round 2 critics could not be resumed by the host; two new critics took those roles in round 3 and were given the earlier findings of the role without the scores. Round 3 found the replay table cut off on phones and two statements that did not match these notes; round 4 found an overclaim introduced by the round 3 repair. Round 5 passed with one minor defect and one preference open.
+The page was rebuilt after round 2: a Before/After toggle replaced the drag comparison, the ledger shows the latest round of each run with every round in a disclosure, and the price line was removed at the owner's request. Two of the four round 2 critics could not be resumed by the host; two new critics took those roles in round 3 and were given the earlier findings of the role without the scores. Round 3 found the replay table cut off on phones and two statements that did not match these notes; round 4 found an overclaim introduced by the round 3 repair. Round 5 passed. The owner then asked for the drag handle back alongside the buttons, and it returned for mouse users on wide screens. Round 6 passed but found that a touchscreen laptop could still move the handle while scrolling; the first repair missed the first gesture (round 7, REVISE); the second turns the handle off whenever a touch pointer exists and puts back any change a touch makes (round 8).
 
 ## What is still open
 
@@ -64,7 +64,7 @@ The page was rebuilt after round 2: a Before/After toggle replaced the drag comp
 | skill-3.0 | `SKILL.md` is about 12% longer than in 2.2.0. The diff guard reports a modified test file as deleted when a `diff -ruN` header gives it an epoch timestamp. |
 | design-demo | Ten minor findings, four of them preferences; two are departures from the page's own direction file. |
 | writing-demo | Two critics count the removed vague line of the release note as lost content. |
-| site | One preference about the label of the round disclosure. |
+| site | See the findings in its latest review file; after round 8 they were preferences about the comparison control and a label, plus corrections to these notes. |
 
 No benchmark against a plain prompt has been run on 3.0.0. The reviewers and the builder are models from one family, and every run was done once.
 

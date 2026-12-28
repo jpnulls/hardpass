@@ -80,7 +80,7 @@
     {
       "id": "behavior",
       "deliverable": "docs/index.html",
-      "description": "Before/after toggle, text switch, ledger, copy button, overflow and console errors.",
+      "description": "Before/after buttons, the drag handle on wide mouse screens, text switch, ledger, copy button, overflow and console errors.",
       "evidence_kinds": [
         "trace"
       ],
@@ -142,7 +142,7 @@
       "direction": "The page has one clear idea that suits a verification tool and does not look like a template.",
       "hierarchy": "What it is, how to get it, and the proof read in that order at every width.",
       "identity": "Type, color and structure are specific to this product; color carries meaning only on verdicts.",
-      "interaction": "The before/after toggle, text switch and copy button respond immediately and work by keyboard and touch.",
+      "interaction": "The before/after buttons, the drag handle, the text switch and the copy button respond immediately and work by keyboard and touch.",
       "coherence": "Spacing, rules, type scale and tables follow one system across sections."
     },
     "content": {

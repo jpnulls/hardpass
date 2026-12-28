@@ -1,0 +1,99 @@
+{
+ "role": "design",
+ "snapshot_id": "1abfdbc315176e3fd3d6b636273e68f41bf04dcbd61ce5994766ea90801f25f0",
+ "review": "full",
+ "criteria": [
+  {
+   "id": "direction",
+   "points": 2,
+   "evidence": [
+    "wide",
+    "narrow",
+    "page-src"
+   ],
+   "reason": "The black-on-white verdict ledger directly under the hero, including this page's own REVISE row, carries one verification-specific idea, with no decorative template blocks (wide and narrow, top)."
+  },
+  {
+   "id": "hierarchy",
+   "points": 2,
+   "evidence": [
+    "wide",
+    "narrow",
+    "small",
+    "page-src"
+   ],
+   "reason": "At 1440, 390 and 320 the sentence saying what Hardpass is precedes the install command, then ledger and limits follow, and the comparison loads showing the after page whole."
+  },
+  {
+   "id": "identity",
+   "points": 2,
+   "evidence": [
+    "wide",
+    "narrow",
+    "wide-handle",
+    "page-src"
+   ],
+   "reason": "Monospace ledger tables and red/green only on verdict spans are specific to a verifier record, and the handle and divider are drawn in ink."
+  },
+  {
+   "id": "interaction",
+   "points": 2,
+   "evidence": [
+    "page-src",
+    "trace",
+    "wide-handle"
+   ],
+   "reason": "The trace shows drag, arrows and buttons on a wide mouse screen and the first raw touch swipe leaving range 0 and After pressed; in a local headless render, taps and both swipe directions from values 0, 30 and 100 changed neither the value nor the pressed button."
+  },
+  {
+   "id": "coherence",
+   "points": 2,
+   "evidence": [
+    "wide",
+    "narrow",
+    "small",
+    "wide-handle",
+    "page-src"
+   ],
+   "reason": "Section heads, rules, type scale, both ledger tables and the ink handle follow one system across the screenshots."
+  }
+ ],
+ "findings": [
+  {
+   "kind": "preference",
+   "severity": "minor",
+   "location": "#runs details summary 'Every round of every run (32)'",
+   "problem": "The collapsed label still does not say that most of those rounds did not pass.",
+   "criteria": [
+    "hierarchy"
+   ],
+   "user_impact": "A skeptical reader may not open it to find the failed rounds.",
+   "repair_check": "The summary states how many of the rounds did not pass, generated from the gate files."
+  },
+  {
+   "kind": "preference",
+   "severity": "minor",
+   "location": "#design .cmpseg buttons during a wipe (show() switches only above value 50)",
+   "problem": "With the handle partway, one button stays fully pressed while the frame shows both pages (wide-handle).",
+   "criteria": [
+    "interaction"
+   ],
+   "user_impact": "The button state reads as a single page while the view is a mix.",
+   "repair_check": "At values between 0 and 100 neither button is pressed."
+  },
+  {
+   "kind": "preference",
+   "severity": "minor",
+   "location": "#design .cmp .bar left: clamp(22px, var(--pos), calc(100% - 22px))",
+   "problem": "At load and at 100% the divider sits 22 px inside the frame with the same page on both sides.",
+   "criteria": [
+    "coherence"
+   ],
+   "user_impact": "The line at rest looks like a stray rule over the screenshot.",
+   "repair_check": "At values 0 and 100 the line coincides with the frame edge while the grip stays fully visible."
+  }
+ ],
+ "contract_hash": "970c96b83d9a35dccfdba51bf4fc94585f1acb7d942c0009070fc33e0bd80a0b",
+ "round": 8,
+ "evidence_hash": "0732a8fff37f979f8c22abc57ab080b53122af0e925182f654a016fdb3723449"
+}

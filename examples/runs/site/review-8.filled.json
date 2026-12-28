@@ -1,0 +1,476 @@
+{
+ "schema_version": 3,
+ "round": 8,
+ "contract_hash": "970c96b83d9a35dccfdba51bf4fc94585f1acb7d942c0009070fc33e0bd80a0b",
+ "snapshot": {
+  "id": "1abfdbc315176e3fd3d6b636273e68f41bf04dcbd61ce5994766ea90801f25f0",
+  "files": {
+   "README.md": "eca956f83966984cb723754e84d37d5a036ec04411e769219cea6517fe498bd7",
+   "docs/index.html": "2f8be8d9b5381cc9f3343d1c07f1fd3bf207f41be6ab55a03649d3bc8f4eb91b",
+   "examples/demos/writing/aviso-after.txt": "5ba30343340df15940fdf221cdc34f2a3b1c2fa07de6d644a65cc0f67e4d1559",
+   "examples/demos/writing/release-note-after.md": "5b074511caf99239dbd9d9e6c247fe1fae1b00309051b91dbb50048289fc0f8c",
+   "examples/runs/README.md": "c484f1330c21a1329982e21a2b88c07dc0f4726bcd174ea512ce7aff6f200ee9",
+   "examples/runs/design-demo/gate-8.json": "f779840eafcc6dbb6550fab55cf27bd4922d7150984e61c09393d35a2e544a2e",
+   "examples/runs/site/detector.txt": "34b0462f543c73c5f743b9b2c3404bf421206a3104094523fe6bace49185eec1",
+   "examples/runs/site/gate-7.json": "c1b65a7f3bcaba5153345bd649ee3841550d73816c8018e3895831f946af8550",
+   "examples/runs/site/page-narrow.jpg": "355c0c70936e37a3c11821eac278bb753465d1b20ab5da1c15ba5a658b73bf41",
+   "examples/runs/site/page-small.jpg": "1a1a147cb6ae4923ec6f451d808f1aba8b445a7affbe6d3055bff6dabff11db3",
+   "examples/runs/site/page-trace.json": "0b832e82d1dc2d74240615d0e47291d50410817de366fd8b8e2e5f04221376b9",
+   "examples/runs/site/page-wide-handle.jpg": "dfc18a976943afd15c6e53355e4cb1ae6f315602f9360a93fc88a11fa68f6e3f",
+   "examples/runs/site/page-wide.jpg": "acd73384b1b40f19d0f22887495ee388e1eb99296d8148bdab5ff8d949aeaaf4",
+   "examples/runs/skill-3.0/gate-12.json": "de2f78b6bc0c96af34751cae0057d6d1cc06a97d1afa3d8895b043e07c8afe8c",
+   "examples/runs/writing-demo/gate-5.json": "06c678fd10fecabb8ae1421f2055990fd9784564cbd265da87e772e589e67017"
+  }
+ },
+ "evidence": {
+  "page-src": {
+   "path": "docs/index.html",
+   "kind": "source"
+  },
+  "readme": {
+   "path": "README.md",
+   "kind": "source"
+  },
+  "wide": {
+   "path": "examples/runs/site/page-wide.jpg",
+   "kind": "screenshot"
+  },
+  "narrow": {
+   "path": "examples/runs/site/page-narrow.jpg",
+   "kind": "screenshot"
+  },
+  "small": {
+   "path": "examples/runs/site/page-small.jpg",
+   "kind": "screenshot"
+  },
+  "wide-handle": {
+   "path": "examples/runs/site/page-wide-handle.jpg",
+   "kind": "screenshot"
+  },
+  "trace": {
+   "path": "examples/runs/site/page-trace.json",
+   "kind": "trace"
+  },
+  "run-notes": {
+   "path": "examples/runs/README.md",
+   "kind": "source"
+  },
+  "detector": {
+   "path": "examples/runs/site/detector.txt",
+   "kind": "inspection"
+  },
+  "gate-design": {
+   "path": "examples/runs/design-demo/gate-8.json",
+   "kind": "inspection"
+  },
+  "gate-writing": {
+   "path": "examples/runs/writing-demo/gate-5.json",
+   "kind": "inspection"
+  },
+  "gate-skill": {
+   "path": "examples/runs/skill-3.0/gate-12.json",
+   "kind": "inspection"
+  },
+  "gate-site": {
+   "path": "examples/runs/site/gate-7.json",
+   "kind": "inspection"
+  },
+  "en-after": {
+   "path": "examples/demos/writing/release-note-after.md",
+   "kind": "source"
+  },
+  "pt-after": {
+   "path": "examples/demos/writing/aviso-after.txt",
+   "kind": "source"
+  }
+ },
+ "critics": [
+  {
+   "role": "design",
+   "snapshot_id": "1abfdbc315176e3fd3d6b636273e68f41bf04dcbd61ce5994766ea90801f25f0",
+   "review": "full",
+   "criteria": [
+    {
+     "id": "direction",
+     "points": 2,
+     "evidence": [
+      "wide",
+      "narrow",
+      "page-src"
+     ],
+     "reason": "The black-on-white verdict ledger directly under the hero, including this page's own REVISE row, carries one verification-specific idea, with no decorative template blocks (wide and narrow, top)."
+    },
+    {
+     "id": "hierarchy",
+     "points": 2,
+     "evidence": [
+      "wide",
+      "narrow",
+      "small",
+      "page-src"
+     ],
+     "reason": "At 1440, 390 and 320 the sentence saying what Hardpass is precedes the install command, then ledger and limits follow, and the comparison loads showing the after page whole."
+    },
+    {
+     "id": "identity",
+     "points": 2,
+     "evidence": [
+      "wide",
+      "narrow",
+      "wide-handle",
+      "page-src"
+     ],
+     "reason": "Monospace ledger tables and red/green only on verdict spans are specific to a verifier record, and the handle and divider are drawn in ink."
+    },
+    {
+     "id": "interaction",
+     "points": 2,
+     "evidence": [
+      "page-src",
+      "trace",
+      "wide-handle"
+     ],
+     "reason": "The trace shows drag, arrows and buttons on a wide mouse screen and the first raw touch swipe leaving range 0 and After pressed; in a local headless render, taps and both swipe directions from values 0, 30 and 100 changed neither the value nor the pressed button."
+    },
+    {
+     "id": "coherence",
+     "points": 2,
+     "evidence": [
+      "wide",
+      "narrow",
+      "small",
+      "wide-handle",
+      "page-src"
+     ],
+     "reason": "Section heads, rules, type scale, both ledger tables and the ink handle follow one system across the screenshots."
+    }
+   ],
+   "findings": [
+    {
+     "kind": "preference",
+     "severity": "minor",
+     "location": "#runs details summary 'Every round of every run (32)'",
+     "problem": "The collapsed label still does not say that most of those rounds did not pass.",
+     "criteria": [
+      "hierarchy"
+     ],
+     "user_impact": "A skeptical reader may not open it to find the failed rounds.",
+     "repair_check": "The summary states how many of the rounds did not pass, generated from the gate files."
+    },
+    {
+     "kind": "preference",
+     "severity": "minor",
+     "location": "#design .cmpseg buttons during a wipe (show() switches only above value 50)",
+     "problem": "With the handle partway, one button stays fully pressed while the frame shows both pages (wide-handle).",
+     "criteria": [
+      "interaction"
+     ],
+     "user_impact": "The button state reads as a single page while the view is a mix.",
+     "repair_check": "At values between 0 and 100 neither button is pressed."
+    },
+    {
+     "kind": "preference",
+     "severity": "minor",
+     "location": "#design .cmp .bar left: clamp(22px, var(--pos), calc(100% - 22px))",
+     "problem": "At load and at 100% the divider sits 22 px inside the frame with the same page on both sides.",
+     "criteria": [
+      "coherence"
+     ],
+     "user_impact": "The line at rest looks like a stray rule over the screenshot.",
+     "repair_check": "At values 0 and 100 the line coincides with the frame edge while the grip stays fully visible."
+    }
+   ],
+   "contract_hash": "970c96b83d9a35dccfdba51bf4fc94585f1acb7d942c0009070fc33e0bd80a0b",
+   "round": 8,
+   "evidence_hash": "0732a8fff37f979f8c22abc57ab080b53122af0e925182f654a016fdb3723449"
+  },
+  {
+   "role": "content",
+   "snapshot_id": "1abfdbc315176e3fd3d6b636273e68f41bf04dcbd61ce5994766ea90801f25f0",
+   "review": "full",
+   "criteria": [
+    {
+     "id": "task_support",
+     "points": 2,
+     "evidence": [
+      "page-src",
+      "readme",
+      "wide",
+      "narrow",
+      "small",
+      "trace"
+     ],
+     "reason": "The hero states what the skill does, the README's install command is in the first view at all three widths and copies exactly, and #help links to the false-pass template; comparison, text switch and copy run with no errors."
+    },
+    {
+     "id": "completeness",
+     "points": 2,
+     "evidence": [
+      "page-src",
+      "wide",
+      "wide-handle",
+      "narrow",
+      "small",
+      "trace"
+     ],
+     "reason": "Install, the four runs, method, limits and contribution path are present, and the trace shows a first raw touch swipe on a wide screen leaving After shown with the handle off."
+    },
+    {
+     "id": "accuracy",
+     "points": 2,
+     "evidence": [
+      "page-src",
+      "run-notes",
+      "gate-design",
+      "gate-writing",
+      "gate-skill",
+      "gate-site",
+      "en-after",
+      "pt-after",
+      "wide"
+     ],
+     "reason": "The four latest rows, including This page round 7 REVISE (9, 9.5, 10, 9.5), match the gate files, 3 of 4 and 32 total rows follow, and both text panes match the reviewed outputs."
+    },
+    {
+     "id": "information_order",
+     "points": 2,
+     "evidence": [
+      "page-src",
+      "wide",
+      "narrow",
+      "small"
+     ],
+     "reason": "Ledger, limits and failed rounds precede the help request at every captured width."
+    },
+    {
+     "id": "consistency",
+     "points": 1.5,
+     "evidence": [
+      "page-src",
+      "run-notes",
+      "gate-site",
+      "readme",
+      "wide",
+      "trace"
+     ],
+     "reason": "Names, version, command and counts agree and the site table row is fixed, but prose in the linked run notes still states page results that gate-7 and the page contradict."
+    }
+   ],
+   "findings": [
+    {
+     "kind": "defect",
+     "severity": "minor",
+     "location": "examples/runs/README.md: sentence under the runs table; section 'Rounds 3 to 5 of the page' (last sentence); table 'What is still open', row 'site'",
+     "problem": "The table row no longer names a round, but the text still says the page passed in round 5, that the handle returned 'on wide screens only, where the swipe defect cannot occur', and that the only open item is a preference about the disclosure label. gate-7.json records round 7 REVISE with a major swipe defect on a wide mouse screen. The last two were present in earlier rounds' notes and I did not report them then.",
+     "criteria": [
+      "consistency"
+     ],
+     "evidence": [
+      "run-notes",
+      "gate-site",
+      "page-src"
+     ],
+     "user_impact": "A reader following 'The run notes' from the limits list is told the swipe defect cannot occur, while the recorded review found it and the ledger shows REVISE.",
+     "repair_check": "The notes drop the page-specific status from these three places (pointing to the gate files) or state that round 7 found the swipe defect and it was repaired afterwards."
+    }
+   ],
+   "contract_hash": "970c96b83d9a35dccfdba51bf4fc94585f1acb7d942c0009070fc33e0bd80a0b",
+   "round": 8,
+   "evidence_hash": "0732a8fff37f979f8c22abc57ab080b53122af0e925182f654a016fdb3723449"
+  },
+  {
+   "role": "language",
+   "snapshot_id": "1abfdbc315176e3fd3d6b636273e68f41bf04dcbd61ce5994766ea90801f25f0",
+   "review": "full",
+   "criteria": [
+    {
+     "id": "clarity",
+     "points": 2,
+     "evidence": [
+      "page-src",
+      "wide",
+      "wide-handle",
+      "narrow",
+      "small",
+      "trace"
+     ],
+     "reason": "Sections read on first pass at all three widths; the comparison caption matches the mode (drag instructions with the handle, screenshot caption without), and the ledger key explains this page's REVISE."
+    },
+    {
+     "id": "voice",
+     "points": 2,
+     "evidence": [
+      "page-src",
+      "wide",
+      "readme"
+     ],
+     "reason": "Copy is plain and direct with no hype, speed or popularity claim, in register with the README."
+    },
+    {
+     "id": "specificity",
+     "points": 2,
+     "evidence": [
+      "page-src",
+      "run-notes",
+      "gate-design",
+      "gate-writing",
+      "gate-skill",
+      "gate-site"
+     ],
+     "reason": "'3 of 4', this page's round 7 row (9, 9.5, 10, 9.5, REVISE) and the demo status scores match the gate files, and the rule-change statements match the run notes."
+    },
+    {
+     "id": "action_labels",
+     "points": 2,
+     "evidence": [
+      "page-src",
+      "wide",
+      "wide-handle",
+      "narrow",
+      "trace"
+     ],
+     "reason": "The hint names the Before and After buttons, links such as 'Open the before page' and 'Report a false pass' name their destination or action, and the trace shows drag, keys, buttons and copy working."
+    },
+    {
+     "id": "fidelity",
+     "points": 2,
+     "evidence": [
+      "page-src",
+      "run-notes",
+      "en-after",
+      "pt-after",
+      "gate-skill"
+     ],
+     "reason": "The finding summaries checkable against the run notes keep meaning and severity, and both After texts match their files."
+    }
+   ],
+   "findings": [],
+   "contract_hash": "970c96b83d9a35dccfdba51bf4fc94585f1acb7d942c0009070fc33e0bd80a0b",
+   "round": 8,
+   "evidence_hash": "0732a8fff37f979f8c22abc57ab080b53122af0e925182f654a016fdb3723449"
+  },
+  {
+   "role": "visual_qa",
+   "snapshot_id": "1abfdbc315176e3fd3d6b636273e68f41bf04dcbd61ce5994766ea90801f25f0",
+   "review": "full",
+   "criteria": [
+    {
+     "id": "layout",
+     "points": 2,
+     "evidence": [
+      "wide",
+      "wide-handle",
+      "narrow",
+      "small",
+      "page-src"
+     ],
+     "reason": "The wide, narrow, small and dragged-handle images show no clipping or overlap, including the updated ledger rows, and my run found no page or table overflow from 1440 to 320 wide."
+    },
+    {
+     "id": "adaptation",
+     "points": 2,
+     "evidence": [
+      "narrow",
+      "small",
+      "wide-handle",
+      "trace",
+      "page-src"
+     ],
+     "reason": "At 390 and 320 there is no range control and the ledger, comparison and text panes stay readable. Wide mouse screens keep the handle, and resizing across 880 switches modes cleanly."
+    },
+    {
+     "id": "accessibility",
+     "points": 2,
+     "evidence": [
+      "page-src",
+      "trace",
+      "wide-handle"
+     ],
+     "reason": "The handle is in the Tab order with a label and visible focus outline and responds to arrows, Home and End, the buttons work by keyboard, targets are 44 px and the focus and forced-colour code is unchanged."
+    },
+    {
+     "id": "states",
+     "points": 2,
+     "evidence": [
+      "trace",
+      "page-src",
+      "wide-handle"
+     ],
+     "reason": "Keyboard, mouse drag, buttons, text switch and copy behave as recorded. In emulated touch at 1366, 1440 and 900 wide, first-gesture swipes and taps left the value at 0 with After shown, and the buttons still switched afterwards."
+    },
+    {
+     "id": "delivery_integrity",
+     "points": 2,
+     "evidence": [
+      "trace",
+      "wide",
+      "narrow",
+      "small",
+      "page-src",
+      "detector"
+     ],
+     "reason": "My fresh renders at 1440, 390 and 320 match the supplied sizes with only JPEG-level differences. The trace has no console errors and the detector exited 0 with no output."
+    }
+   ],
+   "findings": [],
+   "contract_hash": "970c96b83d9a35dccfdba51bf4fc94585f1acb7d942c0009070fc33e0bd80a0b",
+   "round": 8,
+   "evidence_hash": "0732a8fff37f979f8c22abc57ab080b53122af0e925182f654a016fdb3723449"
+  }
+ ],
+ "checks": [
+  {
+   "id": "render_coverage",
+   "status": "pass",
+   "evidence": [
+    "wide",
+    "narrow",
+    "small"
+   ]
+  },
+  {
+   "id": "behavior",
+   "status": "pass",
+   "evidence": [
+    "trace"
+   ]
+  },
+  {
+   "id": "claims",
+   "status": "pass",
+   "evidence": [
+    "page-src",
+    "readme"
+   ]
+  }
+ ],
+ "coverage": [
+  {
+   "id": "page-wide",
+   "evidence": [
+    "wide"
+   ]
+  },
+  {
+   "id": "page-narrow",
+   "evidence": [
+    "narrow",
+    "small"
+   ]
+  },
+  {
+   "id": "copy",
+   "evidence": [
+    "page-src"
+   ]
+  },
+  {
+   "id": "behavior",
+   "evidence": [
+    "trace"
+   ]
+  }
+ ],
+ "elapsed_seconds": null,
+ "cost": null
+}

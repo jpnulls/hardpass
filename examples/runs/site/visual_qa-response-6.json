@@ -1,0 +1,84 @@
+{
+ "role": "visual_qa",
+ "snapshot_id": "4e1ea16e75e1dde72c07d3f4b09f39e4fd0c75e67b369d04562c40b81e9e121a",
+ "review": "full",
+ "criteria": [
+  {
+   "id": "layout",
+   "points": 2,
+   "evidence": [
+    "wide",
+    "wide-handle",
+    "narrow",
+    "small",
+    "page-src"
+   ],
+   "reason": "No clipping, overlap or horizontal overflow shows in the wide, narrow and small renders or in the dragged-handle state, and my run found none from 1440 to 320 wide. The handle stays whole inside the frame at 0 and 100."
+  },
+  {
+   "id": "adaptation",
+   "points": 2,
+   "evidence": [
+    "narrow",
+    "small",
+    "wide-handle",
+    "trace",
+    "page-src"
+   ],
+   "reason": "At 390 and 320 there is no range control, the buttons swap one phone screenshot, and the replay table, ledger and text panes stay readable. The drag handle appears at 881 and 1024 without overflow, and resizing across 880 switches modes cleanly."
+  },
+  {
+   "id": "accessibility",
+   "points": 2,
+   "evidence": [
+    "page-src",
+    "trace",
+    "wide-handle"
+   ],
+   "reason": "The handle is in the Tab order with a label and a visible focus outline, arrows, Home and End move it, and both buttons still work from the keyboard. Divider and handle remain visible in forced colours."
+  },
+  {
+   "id": "states",
+   "points": 1.5,
+   "evidence": [
+    "trace",
+    "wide-handle",
+    "page-src",
+    "narrow"
+   ],
+   "reason": "Keyboard, mouse drag, both buttons, the text switch and the copied state behave as recorded and as I reproduced. In wide mode with a fine primary pointer, an emulated vertical touch swipe over the image moved the divider from 0 to 80 while the page scrolled."
+  },
+  {
+   "id": "delivery_integrity",
+   "points": 2,
+   "evidence": [
+    "trace",
+    "wide",
+    "narrow",
+    "small",
+    "page-src",
+    "detector"
+   ],
+   "reason": "My fresh renders at 1440, 390 and 320 match the supplied sizes with only JPEG-level differences. The trace has no console errors or broken images and the detector exited 0 with no output."
+  }
+ ],
+ "findings": [
+  {
+   "severity": "minor",
+   "kind": "defect",
+   "location": "docs/index.html, script constant `wide` (hover, fine pointer, min-width 881px) and .cmp.slide input",
+   "problem": "The mode is chosen from the primary pointer only, so a touchscreen laptop gets the full-image range; an emulated vertical swipe starting on it (CDP touch events, 1366x768, any-pointer coarse true) changed the value from 0 to 80 and pressed 'Before' while the page scrolled. This is the round 2 swipe defect on hybrid devices; not tested on physical hardware.",
+   "criteria": [
+    "states"
+   ],
+   "user_impact": "A touchscreen-laptop visitor scrolling past the run changes the comparison without meaning to.",
+   "evidence": [
+    "page-src"
+   ],
+   "repair_check": "In a 1366x768 browser with fine primary pointer and touch, a vertical swipe starting on #cmp scrolls the page and leaves input.value unchanged, while mouse drag still moves the divider (for example, ignore touch pointers on the range or require not (any-pointer: coarse))."
+  }
+ ],
+ "contract_hash": "970c96b83d9a35dccfdba51bf4fc94585f1acb7d942c0009070fc33e0bd80a0b",
+ "round": 6,
+ "evidence_hash": "c020f78bb30a4b93637c4be859e751f64715550698035b3ee58a7e9192619e3e"
+}

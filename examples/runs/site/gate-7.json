@@ -1,0 +1,19 @@
+{
+ "decision": "REVISE",
+ "round": 7,
+ "scores": {
+  "design": 9,
+  "content": 9.5,
+  "language": 10,
+  "visual_qa": 9.5
+ },
+ "underlying_decision": "REVISE",
+ "can_build_next": true,
+ "threshold": 9,
+ "reasons": [
+  "design: major: The pointerdown handler hides the range, but the browser still applies the touch position to it and fires input and change (order seen: pointerdown value 0, touchstart, input 70, change 70). A touch or vertical swipe starting on the right half replaces the After page with Before and presses Before; the swipe also scrolls the page. This contradicts the code comment saying the first touch must not move the handle while scrolling."
+ ],
+ "snapshot_id": "d4931b1ee94ed363f67b5d36237f405f661dd8cab5e950690c94bea1bb444cc5",
+ "contract_hash": "970c96b83d9a35dccfdba51bf4fc94585f1acb7d942c0009070fc33e0bd80a0b",
+ "warnings": []
+}

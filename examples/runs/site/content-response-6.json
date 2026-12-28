@@ -1,0 +1,76 @@
+{
+ "role": "content",
+ "snapshot_id": "4e1ea16e75e1dde72c07d3f4b09f39e4fd0c75e67b369d04562c40b81e9e121a",
+ "review": "full",
+ "criteria": [
+  {
+   "id": "task_support",
+   "points": 2,
+   "evidence": [
+    "page-src",
+    "readme",
+    "wide",
+    "narrow",
+    "small",
+    "trace"
+   ],
+   "reason": "The hero states what the skill does, the README's install command is in the first view at all three widths and copies exactly, and #help links to the false-pass template; the trace runs the buttons, the drag handle, text switch and copy with no errors."
+  },
+  {
+   "id": "completeness",
+   "points": 2,
+   "evidence": [
+    "page-src",
+    "wide",
+    "wide-handle",
+    "narrow",
+    "small",
+    "trace"
+   ],
+   "reason": "Install, the four runs, method, limits and contribution path are present; the comparison is a drag handle plus buttons on the wide mouse layout and buttons only at 390 and 320 px, with the hint text changing to match."
+  },
+  {
+   "id": "accuracy",
+   "points": 2,
+   "evidence": [
+    "page-src",
+    "run-notes",
+    "gate-design",
+    "gate-writing",
+    "gate-skill",
+    "gate-site",
+    "en-after",
+    "pt-after",
+    "wide"
+   ],
+   "reason": "The four latest rows, including This page round 5 PASS, match the four gate files, 4 of 4 and 30 total rows follow from them, both text panes match the reviewed outputs, and the closing note says the version being read is not in the ledger."
+  },
+  {
+   "id": "information_order",
+   "points": 2,
+   "evidence": [
+    "page-src",
+    "wide",
+    "narrow",
+    "small"
+   ],
+   "reason": "Ledger, limits and failed rounds precede the help request at every captured width."
+  },
+  {
+   "id": "consistency",
+   "points": 2,
+   "evidence": [
+    "page-src",
+    "run-notes",
+    "readme",
+    "wide",
+    "trace"
+   ],
+   "reason": "Names, version, install command, row counts and pass status agree across the page, the run notes and the README, and the leftover sentence in the run notes has been replaced."
+  }
+ ],
+ "findings": [],
+ "contract_hash": "970c96b83d9a35dccfdba51bf4fc94585f1acb7d942c0009070fc33e0bd80a0b",
+ "round": 6,
+ "evidence_hash": "c020f78bb30a4b93637c4be859e751f64715550698035b3ee58a7e9192619e3e"
+}

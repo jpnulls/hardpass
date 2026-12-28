@@ -1,0 +1,83 @@
+{
+ "role": "visual_qa",
+ "snapshot_id": "d4931b1ee94ed363f67b5d36237f405f661dd8cab5e950690c94bea1bb444cc5",
+ "review": "full",
+ "criteria": [
+  {
+   "id": "layout",
+   "points": 2,
+   "evidence": [
+    "wide",
+    "wide-handle",
+    "narrow",
+    "small",
+    "page-src"
+   ],
+   "reason": "The wide, narrow, small and dragged-handle images show no clipping or overlap, including the reworded comparison note and its link row, and my run found no page or table overflow from 1440 to 320 wide."
+  },
+  {
+   "id": "adaptation",
+   "points": 2,
+   "evidence": [
+    "narrow",
+    "small",
+    "wide-handle",
+    "trace",
+    "page-src"
+   ],
+   "reason": "At 390 and 320 there is no range control and the ledger, replay table and text panes stay readable. Wide mouse screens get the handle, and resizing across 880 switches modes cleanly."
+  },
+  {
+   "id": "accessibility",
+   "points": 2,
+   "evidence": [
+    "page-src",
+    "trace",
+    "wide-handle"
+   ],
+   "reason": "The handle has a label, a visible focus outline and arrow, Home and End operation, the buttons work from the keyboard, targets are 44 px and the focus and forced-colour code is unchanged from what I verified last round."
+  },
+  {
+   "id": "states",
+   "points": 1.5,
+   "evidence": [
+    "trace",
+    "page-src",
+    "wide-handle"
+   ],
+   "reason": "Keyboard, mouse drag, buttons, text switch and copy behave as recorded. With touch on a wide fine-pointer screen, the first swipe on the comparison still changes the value and the shown page; only later swipes are harmless."
+  },
+  {
+   "id": "delivery_integrity",
+   "points": 2,
+   "evidence": [
+    "trace",
+    "wide",
+    "narrow",
+    "small",
+    "page-src",
+    "detector"
+   ],
+   "reason": "My fresh renders at 1440, 390 and 320 match the supplied sizes with only JPEG-level differences. The trace has no console errors and the detector exited 0 with no output."
+  }
+ ],
+ "findings": [
+  {
+   "severity": "minor",
+   "kind": "defect",
+   "location": "docs/index.html, the capture-phase pointerdown listener on #cmp (script, after sliding()/mode())",
+   "problem": "The touch repair does not stop the first gesture: hiding the range on pointerdown still lets that touch set its value. With CDP touch at 1366x768, 1440x900 and 900x700, a vertical swipe at 80% of the width changed value 0 to 80 and replaced After with Before while the page scrolled; a plain tap did the same. Emulated only.",
+   "criteria": [
+    "states"
+   ],
+   "user_impact": "A touchscreen-laptop visitor's first scroll over the run flips it to the Before page without being asked.",
+   "evidence": [
+    "page-src"
+   ],
+   "repair_check": "With touch on a 1366x768 fine-pointer browser, a first vertical swipe starting on #cmp at 80% width scrolls the page and leaves input.value 0 with After pressed, and mouse drag still works before any touch (for example, restore the previous value in the pointerdown/input path for touch, or keep the range pointer-events off for touch)."
+  }
+ ],
+ "contract_hash": "970c96b83d9a35dccfdba51bf4fc94585f1acb7d942c0009070fc33e0bd80a0b",
+ "round": 7,
+ "evidence_hash": "18df8001f51a772d272b59639ea29a9f2ee4ed470d9f642aa448e35dbce98843"
+}

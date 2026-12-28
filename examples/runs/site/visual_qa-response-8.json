@@ -1,0 +1,68 @@
+{
+ "role": "visual_qa",
+ "snapshot_id": "1abfdbc315176e3fd3d6b636273e68f41bf04dcbd61ce5994766ea90801f25f0",
+ "review": "full",
+ "criteria": [
+  {
+   "id": "layout",
+   "points": 2,
+   "evidence": [
+    "wide",
+    "wide-handle",
+    "narrow",
+    "small",
+    "page-src"
+   ],
+   "reason": "The wide, narrow, small and dragged-handle images show no clipping or overlap, including the updated ledger rows, and my run found no page or table overflow from 1440 to 320 wide."
+  },
+  {
+   "id": "adaptation",
+   "points": 2,
+   "evidence": [
+    "narrow",
+    "small",
+    "wide-handle",
+    "trace",
+    "page-src"
+   ],
+   "reason": "At 390 and 320 there is no range control and the ledger, comparison and text panes stay readable. Wide mouse screens keep the handle, and resizing across 880 switches modes cleanly."
+  },
+  {
+   "id": "accessibility",
+   "points": 2,
+   "evidence": [
+    "page-src",
+    "trace",
+    "wide-handle"
+   ],
+   "reason": "The handle is in the Tab order with a label and visible focus outline and responds to arrows, Home and End, the buttons work by keyboard, targets are 44 px and the focus and forced-colour code is unchanged."
+  },
+  {
+   "id": "states",
+   "points": 2,
+   "evidence": [
+    "trace",
+    "page-src",
+    "wide-handle"
+   ],
+   "reason": "Keyboard, mouse drag, buttons, text switch and copy behave as recorded. In emulated touch at 1366, 1440 and 900 wide, first-gesture swipes and taps left the value at 0 with After shown, and the buttons still switched afterwards."
+  },
+  {
+   "id": "delivery_integrity",
+   "points": 2,
+   "evidence": [
+    "trace",
+    "wide",
+    "narrow",
+    "small",
+    "page-src",
+    "detector"
+   ],
+   "reason": "My fresh renders at 1440, 390 and 320 match the supplied sizes with only JPEG-level differences. The trace has no console errors and the detector exited 0 with no output."
+  }
+ ],
+ "findings": [],
+ "contract_hash": "970c96b83d9a35dccfdba51bf4fc94585f1acb7d942c0009070fc33e0bd80a0b",
+ "round": 8,
+ "evidence_hash": "0732a8fff37f979f8c22abc57ab080b53122af0e925182f654a016fdb3723449"
+}

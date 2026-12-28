@@ -1,0 +1,23 @@
+{
+  "id": "9b69cb627ea195fa5670ade5938df91d8303e9af994fcb5e5c19e7a293f386f9",
+  "files": {
+    "examples/demos/design/after-narrow-filtered.jpg": "240339324f15151813840568e0bccfc8ebdd443f6a03fafb9995cf6537355f26",
+    "examples/demos/design/after-narrow-markdown.jpg": "1764e033b6e825d76ce1ef379ac0edc12a93213d26ffe9d1bfb42d1aee4fe3ba",
+    "examples/demos/design/after-narrow.jpg": "fd16486e596acb7447bedc6c748682267c9a85a62bc400df86d6e41726b5ada8",
+    "examples/demos/design/after-small-filtered.jpg": "f5b9ba765f1ac17c3a96a196900ab1f67c1b3f35db7bec638da26f8e9e883160",
+    "examples/demos/design/after-small-markdown.jpg": "ae57ed7057c6a7bd4ef0e5c7d7ae371ba72db3cd39c9aa3dce17d24b76e3dfb7",
+    "examples/demos/design/after-small.jpg": "1eea352e81a904a24f84968bd89a10bbb670019f47e32332d447421d4b4742d9",
+    "examples/demos/design/after-wide-filtered.jpg": "a311d23a536859d1328a07271ca0755036a54e26823f08819cbff93ed0df76f3",
+    "examples/demos/design/after-wide-markdown.jpg": "53fb031a157a1b8991fa7cf459d78a46af4cb704f5d57192940b04e1632e5ee2",
+    "examples/demos/design/after-wide.jpg": "de804e04e4c770bbdd69058d71b18f6f089171d075d70d2efd50648e1817d0f7",
+    "examples/demos/design/after.html": "8b80b67806c3413db9a4905b2dbed1269368e007c2c8e4450c1fd89c278f467c",
+    "examples/demos/design/before-narrow.jpg": "b2a3a89fbd3e06a612ed7ba7f16c32828aad71a17f2c7af421310eff43fbdb87",
+    "examples/demos/design/before-wide.jpg": "a568652b685a34f5a7d3106a120e29f154528f720a8fcab4b77fbb670c839020",
+    "examples/demos/design/before.html": "abd5596072f96680358ad95b2d53f674a890dc66092a06d67178790a1eade0cd",
+    "examples/demos/design/detector-after.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "examples/demos/design/detector-before.txt": "f9a1c676e9ca28ea32bfc2ec4d70b061549e461581eb2baffeea1c299c732906",
+    "examples/demos/design/direction.json": "f1806bee9909cf2b28e5b253bba74e89d824d52f8ce09a8a9beb00838e93c6d0",
+    "examples/demos/design/interaction-trace.json": "f7fd702bb7f1d8bfd7111f2e1e12a0ef0bbc5854f7a41b4ed349eb11f51f0c22",
+    "skills/hardpass/evals/files/product-facts.json": "bbacfc524a220fc8104281ee6f3a07393aca3563e1bc29c1a87bab23334069e1"
+  }
+}

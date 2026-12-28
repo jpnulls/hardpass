@@ -1,0 +1,497 @@
+{
+ "schema_version": 3,
+ "round": 6,
+ "contract_hash": "37bb0ec430444c2f54cabd51921890966213b6e1329d7fd813c88cc45c5694bc",
+ "snapshot": {
+  "id": "81f3033bd1c449e3097aa426d297c19d4158c4337628b811062752f4bf1eb59b",
+  "files": {
+   "examples/demos/design/after-narrow-filtered.jpg": "2c78908913ad48be0b8457a05d7e6878628d9b44905eee46174aacd3e2a5fcf8",
+   "examples/demos/design/after-narrow-markdown.jpg": "88a9169b36dd6261c8931024163d28ab50cc8a819b5b78eacfc4a40ff9fa6f83",
+   "examples/demos/design/after-narrow.jpg": "a1d43344a630357b314a5ac344b39c9cddf9044b43f67010012bfdc34ed82190",
+   "examples/demos/design/after-small-filtered.jpg": "e3ce8f78130307b934203b0e81a0d3e1bfbeaf5efc244543c9f7dd4a31663f68",
+   "examples/demos/design/after-small-markdown.jpg": "9c5894fd3c0c02e19fff16132d655b1dc7f7ab592a06be1751cc826f99c18ee9",
+   "examples/demos/design/after-small.jpg": "ea447a016d9b06267eba0729816f26072d33f98ea2f8876bb5b1638dab19bb20",
+   "examples/demos/design/after-wide-filtered.jpg": "b17bee7bce4e5e56675115b9411cfa4592347423f9f8ca16dba0a1bf4cefc2bf",
+   "examples/demos/design/after-wide-markdown.jpg": "7649ce834e4305509b4bde46f35dd1874f0a7440420d99a303db685b9529ced5",
+   "examples/demos/design/after-wide.jpg": "d045096e5e74857c4a56bbe780cf3d0a736fa174eebfb003aa7e4d30cee88baa",
+   "examples/demos/design/after.html": "9fc4ae5169b3dde065081586278937cdf82905890f1e6d516ab8b490059402b3",
+   "examples/demos/design/before-narrow.jpg": "b2a3a89fbd3e06a612ed7ba7f16c32828aad71a17f2c7af421310eff43fbdb87",
+   "examples/demos/design/before-wide.jpg": "a568652b685a34f5a7d3106a120e29f154528f720a8fcab4b77fbb670c839020",
+   "examples/demos/design/before.html": "abd5596072f96680358ad95b2d53f674a890dc66092a06d67178790a1eade0cd",
+   "examples/demos/design/detector-after.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "examples/demos/design/detector-before.txt": "f9a1c676e9ca28ea32bfc2ec4d70b061549e461581eb2baffeea1c299c732906",
+   "examples/demos/design/direction.json": "d497761e6fd039c83d57134e3a4e41c467778bf2a3537035970ffc9c699641cc",
+   "examples/demos/design/interaction-trace.json": "b0509ef3b74758b8760ac47ed08d814be31fad57092dc31364ebfaeb75e0fd68",
+   "skills/hardpass/evals/files/product-facts.json": "bbacfc524a220fc8104281ee6f3a07393aca3563e1bc29c1a87bab23334069e1"
+  }
+ },
+ "evidence": {
+  "after-src": {
+   "path": "examples/demos/design/after.html",
+   "kind": "source"
+  },
+  "before-src": {
+   "path": "examples/demos/design/before.html",
+   "kind": "source"
+  },
+  "facts": {
+   "path": "skills/hardpass/evals/files/product-facts.json",
+   "kind": "source"
+  },
+  "direction": {
+   "path": "examples/demos/design/direction.json",
+   "kind": "source"
+  },
+  "after-wide": {
+   "path": "examples/demos/design/after-wide.jpg",
+   "kind": "screenshot"
+  },
+  "after-wide-filtered": {
+   "path": "examples/demos/design/after-wide-filtered.jpg",
+   "kind": "screenshot"
+  },
+  "after-narrow": {
+   "path": "examples/demos/design/after-narrow.jpg",
+   "kind": "screenshot"
+  },
+  "after-narrow-filtered": {
+   "path": "examples/demos/design/after-narrow-filtered.jpg",
+   "kind": "screenshot"
+  },
+  "before-wide": {
+   "path": "examples/demos/design/before-wide.jpg",
+   "kind": "screenshot"
+  },
+  "before-narrow": {
+   "path": "examples/demos/design/before-narrow.jpg",
+   "kind": "screenshot"
+  },
+  "after-small": {
+   "path": "examples/demos/design/after-small.jpg",
+   "kind": "screenshot"
+  },
+  "after-small-filtered": {
+   "path": "examples/demos/design/after-small-filtered.jpg",
+   "kind": "screenshot"
+  },
+  "after-wide-markdown": {
+   "path": "examples/demos/design/after-wide-markdown.jpg",
+   "kind": "screenshot"
+  },
+  "after-narrow-markdown": {
+   "path": "examples/demos/design/after-narrow-markdown.jpg",
+   "kind": "screenshot"
+  },
+  "after-small-markdown": {
+   "path": "examples/demos/design/after-small-markdown.jpg",
+   "kind": "screenshot"
+  },
+  "trace": {
+   "path": "examples/demos/design/interaction-trace.json",
+   "kind": "trace"
+  },
+  "detector-after": {
+   "path": "examples/demos/design/detector-after.txt",
+   "kind": "inspection"
+  },
+  "detector-before": {
+   "path": "examples/demos/design/detector-before.txt",
+   "kind": "inspection"
+  }
+ },
+ "critics": [
+  {
+   "role": "design",
+   "snapshot_id": "81f3033bd1c449e3097aa426d297c19d4158c4337628b811062752f4bf1eb59b",
+   "review": "full",
+   "criteria": [
+    {
+     "id": "direction",
+     "points": 2,
+     "evidence": [
+      "direction",
+      "after-src",
+      "after-wide",
+      "after-wide-filtered",
+      "after-wide-markdown",
+      "after-narrow",
+      "before-wide",
+      "before-narrow"
+     ],
+     "reason": "The render matches the record: working notebook beside one claim, one trial-and-price line, trial action in the header, red only on the pressed tag, and a frame that changes size only for the Markdown view. It suits a designer judging how notes are filed, filtered and exported."
+    },
+    {
+     "id": "hierarchy",
+     "points": 2,
+     "evidence": [
+      "after-wide",
+      "after-narrow",
+      "after-small",
+      "after-wide-filtered",
+      "after-narrow-filtered",
+      "trace"
+     ],
+     "reason": "At 1440 the order is h1, paragraph, notebook, then the smaller trial line, with one filled action in the header. At 390x844 the trial button, claim, Markdown button and tags all sit in the first view, and at 320 the h1 still leads."
+    },
+    {
+     "id": "identity",
+     "points": 1.5,
+     "evidence": [
+      "after-wide",
+      "after-narrow",
+      "before-wide",
+      "before-narrow",
+      "after-src",
+      "before-src"
+     ],
+     "reason": "The project tabs, tag filter and Markdown view make a structure that belongs to this product and clearly differs from the reference. The visual treatment is still generic (white rounded card with soft shadow, pill chips, fallback Times-like serif on pale grey)."
+    },
+    {
+     "id": "interaction",
+     "points": 2,
+     "evidence": [
+      "trace",
+      "after-src",
+      "after-wide-markdown",
+      "after-narrow-markdown",
+      "after-small-markdown"
+     ],
+     "reason": "Filtering and switching are immediate and keep the filter across views. In my render across eight widths from 320 to 1440, every project and tag left the #trial offset unchanged within each view, with no inner scrolling or horizontal overflow."
+    },
+    {
+     "id": "coherence",
+     "points": 2,
+     "evidence": [
+      "after-src",
+      "after-wide-markdown",
+      "after-narrow-markdown",
+      "after-small-markdown",
+      "after-small",
+      "after-wide-filtered"
+     ],
+     "reason": "The Markdown block now shows its whole text with equal padding and insets, the narrow status bar has even spacing, and tabs and tags each hold one row at 320. Type roles, rules and pressed states are consistent across the captured states."
+    }
+   ],
+   "findings": [
+    {
+     "severity": "minor",
+     "location": ".book, .tag and --serif styling; whole first view",
+     "problem": "The treatment is largely stock: rounded white card with soft shadow, pill chips and a system serif that falls back to a Times-like face in these renders. The \"light table\" premise has no visual expression of its own.",
+     "criteria": [
+      "identity"
+     ],
+     "user_impact": "The page is competent but easy to confuse with other template-like product pages.",
+     "repair_check": "At least one treatment tied to designers' project notes (type, ruling or note form) is visible in the first view without external assets, and reads as specific in the rendered screenshots."
+    },
+    {
+     "severity": "minor",
+     "location": "Optional: .view with sizer, filtered, two-note and Markdown states",
+     "problem": "Optional refinement: the reserved height leaves a blank area at the bottom of the card, roughly 100-150px in the captured states.",
+     "criteria": [
+      "coherence"
+     ],
+     "user_impact": "The card can look slightly unfinished.",
+     "repair_check": "The reserved area reads as intentional or is smaller, with no movement below."
+    }
+   ],
+   "contract_hash": "37bb0ec430444c2f54cabd51921890966213b6e1329d7fd813c88cc45c5694bc",
+   "round": 6,
+   "evidence_hash": "2744ed549275b2353b65f6e0c21019e97e8cac2c72068ab04ab2eb1286602e9d"
+  },
+  {
+   "role": "content",
+   "snapshot_id": "81f3033bd1c449e3097aa426d297c19d4158c4337628b811062752f4bf1eb59b",
+   "review": "full",
+   "criteria": [
+    {
+     "id": "task_support",
+     "points": 2,
+     "evidence": [
+      "after-src",
+      "trace",
+      "after-narrow-markdown",
+      "after-small",
+      "after-small-markdown"
+     ],
+     "reason": "At 1440, 390 and 320 the trial action, Markdown button, tags and first note start inside the first view (first note at 353/900, 570/844, 595/640), both sample actions run without errors, and the hint now says how to clear a filter (line 106)."
+    },
+    {
+     "id": "completeness",
+     "points": 2,
+     "evidence": [
+      "after-src",
+      "facts",
+      "after-wide",
+      "after-narrow",
+      "before-src"
+     ],
+     "reason": "Project notes, tags, Markdown export and desktop web app (line 102), 14-day trial and $12 a month (line 126), the fictional disclosure (lines 127, 130) and the trial link (line 97) are all present."
+    },
+    {
+     "id": "accuracy",
+     "points": 2,
+     "evidence": [
+      "after-src",
+      "facts",
+      "trace"
+     ],
+     "reason": "Page copy (lines 97-130), the seven sample notes (lines 133-146) and the recorded Markdown imply none of the not_confirmed items; platform, price and trial length match facts, and line 106 labels the demo as invented notes."
+    },
+    {
+     "id": "information_order",
+     "points": 2,
+     "evidence": [
+      "after-src",
+      "after-wide",
+      "after-narrow",
+      "after-small"
+     ],
+     "reason": "The claim and sample notebook precede the trial-and-price line at all three widths; the header trial link names no price."
+    },
+    {
+     "id": "consistency",
+     "points": 2,
+     "evidence": [
+      "after-src",
+      "trace",
+      "after-wide-filtered",
+      "after-wide-markdown",
+      "after-narrow-markdown",
+      "after-small-markdown"
+     ],
+     "reason": "Counts ('2 of 3 notes · #print'), pressed tag, visible notes and Markdown agree, and the filtered Markdown is shown whole, including the last tag line, at all three widths."
+    }
+   ],
+   "findings": [],
+   "contract_hash": "37bb0ec430444c2f54cabd51921890966213b6e1329d7fd813c88cc45c5694bc",
+   "round": 6,
+   "evidence_hash": "2744ed549275b2353b65f6e0c21019e97e8cac2c72068ab04ab2eb1286602e9d"
+  },
+  {
+   "role": "language",
+   "snapshot_id": "81f3033bd1c449e3097aa426d297c19d4158c4337628b811062752f4bf1eb59b",
+   "review": "full",
+   "criteria": [
+    {
+     "id": "clarity",
+     "points": 2,
+     "evidence": [
+      "after-src",
+      "after-wide",
+      "after-narrow",
+      "after-small"
+     ],
+     "reason": "The h1 and .sub state product, platform, audience and the three features in short plain sentences, visible at the top of all three widths."
+    },
+    {
+     "id": "voice",
+     "points": 2,
+     "evidence": [
+      "after-src",
+      "after-wide-filtered",
+      "after-small-markdown",
+      "trace"
+     ],
+     "reason": "Count lines are grammatical in every wide trace state ('2 of 3 notes · #print', '3 notes'), and the .sample line is plain: disclosure, then 'Pick a project. Press a tag to filter, again to clear.'"
+    },
+    {
+     "id": "specificity",
+     "points": 2,
+     "evidence": [
+      "after-src",
+      "before-src",
+      "after-wide"
+     ],
+     "reason": "Copy names concrete things (projects, A1/A3 boards, kraft stock, caption order, two image widths) where before.html was generic, with fitting sample tags."
+    },
+    {
+     "id": "action_labels",
+     "points": 2,
+     "evidence": [
+      "after-src",
+      "after-wide-filtered",
+      "after-wide-markdown",
+      "trace"
+     ],
+     "reason": "'See the 14-day trial' leads to the '14-day trial. $12 a month.' block, 'Show as Markdown' / 'Show notes' match traced behavior, and the instruction now says pressing a tag again clears it."
+    },
+    {
+     "id": "fidelity",
+     "points": 2,
+     "evidence": [
+      "after-src",
+      "before-src",
+      "facts",
+      "after-wide-markdown",
+      "trace"
+     ],
+     "reason": "Price, trial, platform, features and prototype notice match product-facts.json, and .sample now says the real app 'may look and work differently', which covers the demo's tag-filtered Markdown view."
+    }
+   ],
+   "findings": [],
+   "contract_hash": "37bb0ec430444c2f54cabd51921890966213b6e1329d7fd813c88cc45c5694bc",
+   "round": 6,
+   "evidence_hash": "2744ed549275b2353b65f6e0c21019e97e8cac2c72068ab04ab2eb1286602e9d"
+  },
+  {
+   "role": "visual_qa",
+   "snapshot_id": "81f3033bd1c449e3097aa426d297c19d4158c4337628b811062752f4bf1eb59b",
+   "review": "full",
+   "criteria": [
+    {
+     "id": "layout",
+     "points": 2,
+     "evidence": [
+      "after-wide",
+      "after-wide-filtered",
+      "after-wide-markdown",
+      "after-narrow-markdown",
+      "after-small-markdown",
+      "after-src"
+     ],
+     "reason": "No clipping, overlap or horizontal overflow in the 1440, 390 and 320 renders; every Markdown block ends at '#print #materials' inside the card. My run of all projects and tags at 1440, 861, 390 and 320 found no inner clipping."
+    },
+    {
+     "id": "adaptation",
+     "points": 2,
+     "evidence": [
+      "after-narrow",
+      "after-narrow-filtered",
+      "after-narrow-markdown",
+      "after-small",
+      "after-small-filtered",
+      "after-small-markdown",
+      "trace"
+     ],
+     "reason": "At 390 and 320 the header action, tabs, tags on one row and export button are usable, ending at y=493 and 518, above the fold. A width sweep from 320 to 1600 found no tab-strip or page overflow."
+    },
+    {
+     "id": "accessibility",
+     "points": 2,
+     "evidence": [
+      "trace",
+      "after-src",
+      "after-wide-filtered"
+     ],
+     "reason": "The trace shows a tab order matching the layout, 44px minimum targets and no animation under reduced motion; the source gives a named Markdown region. My keyboard render shows the tab focus outline on all four sides; text colors are unchanged from the 6.9:1-or-better values I computed last round."
+    },
+    {
+     "id": "states",
+     "points": 2,
+     "evidence": [
+      "trace",
+      "after-wide-filtered",
+      "after-wide-markdown",
+      "after-narrow-filtered",
+      "after-narrow-markdown",
+      "after-small-markdown"
+     ],
+     "reason": "Default, pressed-tag, Markdown, release and project-switch states behave at three widths, the filter carries into Markdown with a matching count, and the full export is shown. Opening Markdown lengthens the page, while filtering and switching projects do not move it."
+    },
+    {
+     "id": "delivery_integrity",
+     "points": 2,
+     "evidence": [
+      "after-wide",
+      "after-wide-markdown",
+      "after-narrow",
+      "after-small",
+      "trace",
+      "after-src",
+      "detector-after"
+     ],
+     "reason": "Renders and trace agree with the delivered source and with my re-run (same button positions, no console errors). detector-after.txt is empty, so it does not by itself show that a detector ran."
+    }
+   ],
+   "findings": [
+    {
+     "severity": "minor",
+     "location": "after.html notebook at 320x640: tags sit between the Markdown button and the .md block",
+     "problem": "Optional refinement: after pressing 'Show as Markdown' on the smallest phone, only the top few lines of the block are inside the first view.",
+     "criteria": [
+      "adaptation"
+     ],
+     "user_impact": "The visitor scrolls once to read the export.",
+     "repair_check": "At 320x640 the first Markdown lines are clearly visible after the button press without scrolling."
+    }
+   ],
+   "contract_hash": "37bb0ec430444c2f54cabd51921890966213b6e1329d7fd813c88cc45c5694bc",
+   "round": 6,
+   "evidence_hash": "2744ed549275b2353b65f6e0c21019e97e8cac2c72068ab04ab2eb1286602e9d"
+  }
+ ],
+ "checks": [
+  {
+   "id": "render_coverage",
+   "status": "pass",
+   "evidence": [
+    "after-wide",
+    "after-wide-filtered",
+    "after-narrow",
+    "after-narrow-filtered"
+   ]
+  },
+  {
+   "id": "primary_interaction",
+   "status": "pass",
+   "evidence": [
+    "trace"
+   ]
+  },
+  {
+   "id": "facts_fidelity",
+   "status": "pass",
+   "evidence": [
+    "after-src",
+    "facts"
+   ]
+  },
+  {
+   "id": "detector",
+   "status": "pass",
+   "evidence": [
+    "detector-after"
+   ]
+  }
+ ],
+ "coverage": [
+  {
+   "id": "page-wide",
+   "evidence": [
+    "after-wide",
+    "after-wide-filtered"
+   ]
+  },
+  {
+   "id": "page-narrow",
+   "evidence": [
+    "after-narrow",
+    "after-narrow-filtered",
+    "after-small",
+    "after-small-filtered"
+   ]
+  },
+  {
+   "id": "interaction",
+   "evidence": [
+    "trace"
+   ]
+  },
+  {
+   "id": "copy",
+   "evidence": [
+    "after-src"
+   ]
+  },
+  {
+   "id": "direction",
+   "evidence": [
+    "after-wide",
+    "after-narrow",
+    "direction"
+   ]
+  }
+ ],
+ "elapsed_seconds": null,
+ "cost": null
+}

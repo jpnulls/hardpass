@@ -1,0 +1,599 @@
+{
+ "schema_version": 3,
+ "round": 5,
+ "contract_hash": "37bb0ec430444c2f54cabd51921890966213b6e1329d7fd813c88cc45c5694bc",
+ "snapshot": {
+  "id": "9b69cb627ea195fa5670ade5938df91d8303e9af994fcb5e5c19e7a293f386f9",
+  "files": {
+   "examples/demos/design/after-narrow-filtered.jpg": "240339324f15151813840568e0bccfc8ebdd443f6a03fafb9995cf6537355f26",
+   "examples/demos/design/after-narrow-markdown.jpg": "1764e033b6e825d76ce1ef379ac0edc12a93213d26ffe9d1bfb42d1aee4fe3ba",
+   "examples/demos/design/after-narrow.jpg": "fd16486e596acb7447bedc6c748682267c9a85a62bc400df86d6e41726b5ada8",
+   "examples/demos/design/after-small-filtered.jpg": "f5b9ba765f1ac17c3a96a196900ab1f67c1b3f35db7bec638da26f8e9e883160",
+   "examples/demos/design/after-small-markdown.jpg": "ae57ed7057c6a7bd4ef0e5c7d7ae371ba72db3cd39c9aa3dce17d24b76e3dfb7",
+   "examples/demos/design/after-small.jpg": "1eea352e81a904a24f84968bd89a10bbb670019f47e32332d447421d4b4742d9",
+   "examples/demos/design/after-wide-filtered.jpg": "a311d23a536859d1328a07271ca0755036a54e26823f08819cbff93ed0df76f3",
+   "examples/demos/design/after-wide-markdown.jpg": "53fb031a157a1b8991fa7cf459d78a46af4cb704f5d57192940b04e1632e5ee2",
+   "examples/demos/design/after-wide.jpg": "de804e04e4c770bbdd69058d71b18f6f089171d075d70d2efd50648e1817d0f7",
+   "examples/demos/design/after.html": "8b80b67806c3413db9a4905b2dbed1269368e007c2c8e4450c1fd89c278f467c",
+   "examples/demos/design/before-narrow.jpg": "b2a3a89fbd3e06a612ed7ba7f16c32828aad71a17f2c7af421310eff43fbdb87",
+   "examples/demos/design/before-wide.jpg": "a568652b685a34f5a7d3106a120e29f154528f720a8fcab4b77fbb670c839020",
+   "examples/demos/design/before.html": "abd5596072f96680358ad95b2d53f674a890dc66092a06d67178790a1eade0cd",
+   "examples/demos/design/detector-after.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "examples/demos/design/detector-before.txt": "f9a1c676e9ca28ea32bfc2ec4d70b061549e461581eb2baffeea1c299c732906",
+   "examples/demos/design/direction.json": "f1806bee9909cf2b28e5b253bba74e89d824d52f8ce09a8a9beb00838e93c6d0",
+   "examples/demos/design/interaction-trace.json": "f7fd702bb7f1d8bfd7111f2e1e12a0ef0bbc5854f7a41b4ed349eb11f51f0c22",
+   "skills/hardpass/evals/files/product-facts.json": "bbacfc524a220fc8104281ee6f3a07393aca3563e1bc29c1a87bab23334069e1"
+  }
+ },
+ "evidence": {
+  "after-src": {
+   "path": "examples/demos/design/after.html",
+   "kind": "source"
+  },
+  "before-src": {
+   "path": "examples/demos/design/before.html",
+   "kind": "source"
+  },
+  "facts": {
+   "path": "skills/hardpass/evals/files/product-facts.json",
+   "kind": "source"
+  },
+  "direction": {
+   "path": "examples/demos/design/direction.json",
+   "kind": "source"
+  },
+  "after-wide": {
+   "path": "examples/demos/design/after-wide.jpg",
+   "kind": "screenshot"
+  },
+  "after-wide-filtered": {
+   "path": "examples/demos/design/after-wide-filtered.jpg",
+   "kind": "screenshot"
+  },
+  "after-narrow": {
+   "path": "examples/demos/design/after-narrow.jpg",
+   "kind": "screenshot"
+  },
+  "after-narrow-filtered": {
+   "path": "examples/demos/design/after-narrow-filtered.jpg",
+   "kind": "screenshot"
+  },
+  "before-wide": {
+   "path": "examples/demos/design/before-wide.jpg",
+   "kind": "screenshot"
+  },
+  "before-narrow": {
+   "path": "examples/demos/design/before-narrow.jpg",
+   "kind": "screenshot"
+  },
+  "after-small": {
+   "path": "examples/demos/design/after-small.jpg",
+   "kind": "screenshot"
+  },
+  "after-small-filtered": {
+   "path": "examples/demos/design/after-small-filtered.jpg",
+   "kind": "screenshot"
+  },
+  "after-wide-markdown": {
+   "path": "examples/demos/design/after-wide-markdown.jpg",
+   "kind": "screenshot"
+  },
+  "after-narrow-markdown": {
+   "path": "examples/demos/design/after-narrow-markdown.jpg",
+   "kind": "screenshot"
+  },
+  "after-small-markdown": {
+   "path": "examples/demos/design/after-small-markdown.jpg",
+   "kind": "screenshot"
+  },
+  "trace": {
+   "path": "examples/demos/design/interaction-trace.json",
+   "kind": "trace"
+  },
+  "detector-after": {
+   "path": "examples/demos/design/detector-after.txt",
+   "kind": "inspection"
+  },
+  "detector-before": {
+   "path": "examples/demos/design/detector-before.txt",
+   "kind": "inspection"
+  }
+ },
+ "critics": [
+  {
+   "role": "design",
+   "snapshot_id": "9b69cb627ea195fa5670ade5938df91d8303e9af994fcb5e5c19e7a293f386f9",
+   "review": "full",
+   "criteria": [
+    {
+     "id": "direction",
+     "points": 2,
+     "evidence": [
+      "direction",
+      "after-src",
+      "after-wide",
+      "after-wide-filtered",
+      "after-narrow",
+      "before-wide",
+      "before-narrow"
+     ],
+     "reason": "The page does what the record says: a working notebook beside one claim, one trial-and-price line, the trial action in the header at all widths, red only on the pressed tag and no background texture. It suits a designer checking how notes are filed, filtered and exported."
+    },
+    {
+     "id": "hierarchy",
+     "points": 2,
+     "evidence": [
+      "after-wide",
+      "after-narrow",
+      "after-small",
+      "after-wide-filtered",
+      "after-narrow-filtered"
+     ],
+     "reason": "At 1440 the reading order is h1, paragraph, notebook, then the 38px trial line, with the filled header button as the single primary action. At 390x844 the trial button, claim, export control and tags are all in the first view."
+    },
+    {
+     "id": "identity",
+     "points": 1.5,
+     "evidence": [
+      "after-wide",
+      "after-narrow",
+      "before-wide",
+      "before-narrow",
+      "after-src",
+      "before-src"
+     ],
+     "reason": "The project-tabbed, tag-filtered notebook with a Markdown view is a structure specific to this product and clearly unlike the centred hero and three cards. The treatment stays stock (white rounded card with soft shadow, pill chips, a fallback Times-like serif on pale grey) and carries little product character."
+    },
+    {
+     "id": "interaction",
+     "points": 1,
+     "evidence": [
+      "trace",
+      "after-src",
+      "after-wide-markdown",
+      "after-narrow-markdown",
+      "after-small-markdown"
+     ],
+     "reason": "Filtering is immediate and now survives the Markdown view, but that view is locked to the sizer height: in my render 304 of 469px is visible at 1440 and 374 of 531px at 390, cut mid-line in an inner scroller. At 320, switching from Harbor Café to Field Guide still moves the page by 50px."
+    },
+    {
+     "id": "coherence",
+     "points": 1.5,
+     "evidence": [
+      "after-src",
+      "after-wide-markdown",
+      "after-small",
+      "after-small-markdown",
+      "after-wide-filtered"
+     ],
+     "reason": "Small-screen rules now apply, the three tabs share one row at 320 and the Markdown block is inset consistently. Its text is nevertheless sliced at the block's bottom edge with no padding (after-wide-markdown, 'Uncoated kraft...' line), unlike every other container."
+    }
+   ],
+   "findings": [
+    {
+     "severity": "major",
+     "location": ".md { position:absolute; inset:12px var(--pad) 0; overflow:auto } sized by #sizer",
+     "problem": "The Markdown view is forced into the height of the rendered cards, so the longer source is clipped: about 35% of the unfiltered export is hidden at 1440 and 30% at 390, and even the two-note filtered export is cut mid-line. Nothing but a possible overlay scrollbar signals more.",
+     "criteria": [
+      "interaction",
+      "coherence"
+     ],
+     "user_impact": "The export, one of the three features to judge, looks truncated; on a phone it becomes a nested scroll area inside the page scroll.",
+     "repair_check": "At 1440x900 and 390x844 the full unfiltered export is readable without inner scrolling (reserve the taller of the two views), or the clipped edge shows an unmistakable continuation cue."
+    },
+    {
+     "severity": "minor",
+     "location": ".tags at max-width 360px; sizer comment \"never moves the page below\"",
+     "problem": "Round 4 layout-shift finding only partly closed: the sizer reserves note height but not tag rows. At 320 Harbor Café has two tag rows and Field Guide one, so document height goes 1428 to 1378px.",
+     "criteria": [
+      "interaction"
+     ],
+     "user_impact": "The content below jumps when switching projects on small phones.",
+     "repair_check": "At 320x640 the #trial offset is identical for all three projects."
+    },
+    {
+     "severity": "minor",
+     "location": "Optional: filtered state of .view",
+     "problem": "Optional refinement: a filtered or two-note list leaves roughly 130px or more of blank card at the bottom.",
+     "criteria": [
+      "coherence"
+     ],
+     "user_impact": "The card can look unfinished.",
+     "repair_check": "The reserved space reads as intentional or is smaller."
+    },
+    {
+     "severity": "minor",
+     "location": "Optional: .count min-height 2.8em at max-width 860px",
+     "problem": "Optional refinement: a one-line count leaves an empty line above the full-width export button.",
+     "criteria": [
+      "coherence"
+     ],
+     "user_impact": "Uneven spacing in the status bar.",
+     "repair_check": "The gap above and below the button is equal for a one-line count without causing movement."
+    }
+   ],
+   "contract_hash": "37bb0ec430444c2f54cabd51921890966213b6e1329d7fd813c88cc45c5694bc",
+   "round": 5,
+   "evidence_hash": "2744ed549275b2353b65f6e0c21019e97e8cac2c72068ab04ab2eb1286602e9d"
+  },
+  {
+   "role": "content",
+   "snapshot_id": "9b69cb627ea195fa5670ade5938df91d8303e9af994fcb5e5c19e7a293f386f9",
+   "review": "full",
+   "criteria": [
+    {
+     "id": "task_support",
+     "points": 2,
+     "evidence": [
+      "after-src",
+      "trace",
+      "after-narrow-filtered",
+      "after-narrow-markdown",
+      "after-small-filtered"
+     ],
+     "reason": "At 1440 and 390 the trial action, tags, Markdown button and first note are in the first view and both sample actions work without errors (trace firstView: first note at 353/900 and 586/844). At 320x640 the button (535) and first tag row (604) are now in view and the count line reports the result, though notes start at 662."
+    },
+    {
+     "id": "completeness",
+     "points": 2,
+     "evidence": [
+      "after-src",
+      "facts",
+      "after-wide",
+      "after-narrow",
+      "before-src"
+     ],
+     "reason": "Project notes, tags, Markdown export and desktop web app (line 98), 14-day trial and $12 a month (line 121), the fictional disclosure (lines 122, 125) and the trial link (line 93) are all present."
+    },
+    {
+     "id": "accuracy",
+     "points": 2,
+     "evidence": [
+      "after-src",
+      "facts",
+      "trace"
+     ],
+     "reason": "Page copy (lines 93-125), the seven sample notes (lines 128-141) and the recorded Markdown imply none of the not_confirmed items; platform, price and trial length match facts, and line 102 labels the demo as invented notes."
+    },
+    {
+     "id": "information_order",
+     "points": 2,
+     "evidence": [
+      "after-src",
+      "after-wide",
+      "after-narrow",
+      "after-small"
+     ],
+     "reason": "Claim and sample notebook precede the trial-and-price line at all three widths; the header carries a trial link without the price."
+    },
+    {
+     "id": "consistency",
+     "points": 2,
+     "evidence": [
+      "after-src",
+      "trace",
+      "after-wide-filtered",
+      "after-wide-markdown",
+      "after-narrow-markdown"
+     ],
+     "reason": "Count, pressed tag, visible notes and recorded Markdown agree, and the active tag now carries into Markdown with a 'Notes tagged #print' line (lines 193-197); the tail of that output needs scrolling inside the panel."
+    }
+   ],
+   "findings": [
+    {
+     "severity": "minor",
+     "location": "after.html at 320x640; trace viewport 'small' firstView",
+     "problem": "Carried from round 4, partly repaired: the Markdown button is now in view, but the first note starts at 662px and the Markdown panel below that, outside the 640px viewport.",
+     "criteria": [
+      "task_support"
+     ],
+     "user_impact": "A small-phone visitor sees the count and label change but must scroll to see the filtered notes or the Markdown.",
+     "repair_check": "At 320x640, firstNoteTop is below 640."
+    },
+    {
+     "severity": "minor",
+     "location": "after.html lines 61-63 (.md); after-wide-markdown.jpg, after-narrow-markdown.jpg, after-small-markdown.jpg",
+     "problem": "The Markdown panel cuts off the output (mid-line on wide; on phones the last note's '#print #materials' line is hidden) with no visible cue that it scrolls, even with only two notes.",
+     "criteria": [
+      "consistency",
+      "task_support"
+     ],
+     "user_impact": "A visitor can take the export to be truncated or to omit the last note's tags.",
+     "repair_check": "In the Markdown screenshots at all three widths, either the whole filtered output is visible or a persistent scroll cue shows that more follows."
+    },
+    {
+     "severity": "minor",
+     "location": "after.html line 102, sample instruction",
+     "problem": "Optional refinement: the hint no longer says that pressing the active tag again clears the filter, and there is no 'All' control.",
+     "criteria": [
+      "task_support"
+     ],
+     "user_impact": "Some visitors may not know how to get all notes back without switching project.",
+     "repair_check": "The hint or a visible control shows how to clear the filter."
+    }
+   ],
+   "contract_hash": "37bb0ec430444c2f54cabd51921890966213b6e1329d7fd813c88cc45c5694bc",
+   "round": 5,
+   "evidence_hash": "2744ed549275b2353b65f6e0c21019e97e8cac2c72068ab04ab2eb1286602e9d"
+  },
+  {
+   "role": "language",
+   "snapshot_id": "9b69cb627ea195fa5670ade5938df91d8303e9af994fcb5e5c19e7a293f386f9",
+   "review": "full",
+   "criteria": [
+    {
+     "id": "clarity",
+     "points": 2,
+     "evidence": [
+      "after-src",
+      "after-wide",
+      "after-narrow",
+      "after-small"
+     ],
+     "reason": "The h1 and .sub state product, platform, audience and the three features in short plain sentences, visible at the top of all three widths."
+    },
+    {
+     "id": "voice",
+     "points": 2,
+     "evidence": [
+      "after-src",
+      "after-wide",
+      "after-wide-markdown",
+      "trace"
+     ],
+     "reason": "Count lines read naturally in every traced state ('2 notes in Field Guide, as Markdown'), and .sample now reads 'A demo with invented notes; the real app may look different.'"
+    },
+    {
+     "id": "specificity",
+     "points": 2,
+     "evidence": [
+      "after-src",
+      "before-src",
+      "after-wide"
+     ],
+     "reason": "Copy names concrete things (projects, A1/A3 boards, kraft stock, caption order) where the reference was generic, and 'Image widths' is now tagged #layout."
+    },
+    {
+     "id": "action_labels",
+     "points": 2,
+     "evidence": [
+      "after-src",
+      "after-wide-filtered",
+      "after-small-markdown",
+      "trace"
+     ],
+     "reason": "'See the 14-day trial' leads to the block headed '14-day trial. $12 a month.', and 'Show as Markdown' / 'Show notes' match the traced behavior at all widths."
+    },
+    {
+     "id": "fidelity",
+     "points": 1.5,
+     "evidence": [
+      "after-src",
+      "before-src",
+      "facts",
+      "after-wide-markdown",
+      "trace"
+     ],
+     "reason": "Price, trial, platform, features and prototype notice match product-facts.json, but the demo now shows tag-filtered Markdown output ('Notes tagged #print'), which is unconfirmed, while .sample only warns that the real app 'may look different', not that it may work differently."
+    }
+   ],
+   "findings": [
+    {
+     "severity": "minor",
+     "location": "after.html, .book-head p.sample and render() Markdown branch",
+     "problem": "Round 4 disclosure finding only partly closed: 'the real app may look different' covers appearance, not behavior, yet the widget now exports only the tag-filtered notes as Markdown; product-facts.json confirms just 'Tags' and 'Markdown export'.",
+     "criteria": [
+      "fidelity"
+     ],
+     "user_impact": "A designer may expect the real app to export a tag-filtered set because the demo does.",
+     "repair_check": "The .sample line says the real app may work differently as well as look different (for example 'A demo with invented notes; the real app may look and work differently.'), or the Markdown view no longer depends on the tag filter."
+    },
+    {
+     "severity": "minor",
+     "location": "after.html, .sample instruction 'Pick a project, then a tag.'",
+     "problem": "Optional refinement: the earlier 'press it again to clear' hint was dropped and no control says how to return to all notes.",
+     "criteria": [
+      "action_labels"
+     ],
+     "user_impact": "A visitor who filtered may need a moment to find that pressing the red tag again clears it.",
+     "repair_check": "The instruction or the pressed tag indicates that pressing it again shows all notes."
+    }
+   ],
+   "contract_hash": "37bb0ec430444c2f54cabd51921890966213b6e1329d7fd813c88cc45c5694bc",
+   "round": 5,
+   "evidence_hash": "2744ed549275b2353b65f6e0c21019e97e8cac2c72068ab04ab2eb1286602e9d"
+  },
+  {
+   "role": "visual_qa",
+   "snapshot_id": "9b69cb627ea195fa5670ade5938df91d8303e9af994fcb5e5c19e7a293f386f9",
+   "review": "full",
+   "criteria": [
+    {
+     "id": "layout",
+     "points": 1,
+     "evidence": [
+      "after-wide",
+      "after-wide-markdown",
+      "after-narrow-markdown",
+      "after-small-markdown",
+      "after-wide-filtered",
+      "after-src"
+     ],
+     "reason": "No horizontal overflow or overlap at 320-1440, and the earlier tab wrap and Markdown inset are fixed. The Markdown panel is clipped mid-content with no scroll cue: after-wide-markdown cuts the 'Uncoated kraft' line at the bottom edge, and in my unfiltered 1440 render only 304 of 469px show, so the third note is absent."
+    },
+    {
+     "id": "adaptation",
+     "points": 1.5,
+     "evidence": [
+      "after-narrow",
+      "after-narrow-markdown",
+      "after-small",
+      "after-small-filtered",
+      "after-src",
+      "trace"
+     ],
+     "reason": "At 390 and 320 the trial action, tabs, filter and export work and export ends above the fold (y=509 and 535). At 361px the tab strip is 289px in 279px, so 'Studio site' is cut off with the scrollbar hidden, and the phone Markdown view is a nested scroller (374 of 531px at 390)."
+    },
+    {
+     "id": "accessibility",
+     "points": 1.5,
+     "evidence": [
+      "trace",
+      "after-src",
+      "after-wide"
+     ],
+     "reason": "Text contrast is at least 6.9:1, tab order starts at the header trial action and follows the layout, targets are 44px, reduced motion holds and the Markdown region is named. The focus ring on project tabs is clipped top and bottom by .tabs overflow-x:auto, leaving only two side bars in my 1440 render."
+    },
+    {
+     "id": "states",
+     "points": 1.5,
+     "evidence": [
+      "trace",
+      "after-wide-filtered",
+      "after-narrow-filtered",
+      "after-small-filtered",
+      "after-wide-markdown",
+      "after-narrow-markdown"
+     ],
+     "reason": "Default, pressed-tag, Markdown, release and project-switch states behave in the trace and in my runs, and the filter now persists into Markdown without moving the page. The Markdown-open state does not show the whole export: Harbor Café opens with its last note below a hidden scroll edge."
+    },
+    {
+     "id": "delivery_integrity",
+     "points": 2,
+     "evidence": [
+      "after-wide",
+      "after-wide-filtered",
+      "after-wide-markdown",
+      "after-narrow",
+      "after-small",
+      "trace",
+      "after-src",
+      "detector-after"
+     ],
+     "reason": "Renders and trace agree with the delivered source and with my re-render, the filtered shots now show a pressed tag, and I saw no console errors. detector-after.txt is empty, so it does not by itself show that a detector ran."
+    }
+   ],
+   "findings": [
+    {
+     "severity": "major",
+     "location": "after.html .md { position:absolute; inset:12px var(--pad) 0; overflow:auto } sized by #sizer",
+     "problem": "The Markdown export is forced into the height of the notes list, which is shorter than the export: 304 of 469px visible at 1440, 374 of 531px at 390, 374 of 552px at 320. The cut falls through a text line and nothing signals scrolling.",
+     "criteria": [
+      "layout",
+      "states",
+      "adaptation"
+     ],
+     "user_impact": "A visitor sees a truncated export (Cup stock missing) and may think Draftlight drops notes; touch and overlay-scrollbar users get no hint to scroll.",
+     "repair_check": "Unfiltered Markdown for every project either fits without inner scrolling at 1440, 390 and 320, or shows a persistent visible scroll cue with no half-cut line."
+    },
+    {
+     "severity": "minor",
+     "location": "after.html .tabs { overflow-x:auto } with :focus-visible { outline-offset:3px }",
+     "problem": "The scroll container clips the tab focus outline; only the left and right sides are drawn.",
+     "criteria": [
+      "accessibility"
+     ],
+     "user_impact": "Keyboard users get a broken, weaker focus indicator on the project tabs.",
+     "repair_check": "With a tab focused by keyboard at 1440 and 390, all four sides of the outline are visible (inset offset or padding in .tabs)."
+    },
+    {
+     "severity": "minor",
+     "location": "after.html @media (max-width:360px) .tab rules; tab strip at 361px",
+     "problem": "The compact tab styles stop at 360px; at 361px the tabs need 289px in a 279px strip and the scrollbar is hidden.",
+     "criteria": [
+      "adaptation"
+     ],
+     "user_impact": "'Studio site' is shaved at the edge with no sign that the strip scrolls.",
+     "repair_check": "From 320 to 390 in 1px steps, .tabs scrollWidth equals clientWidth."
+    },
+    {
+     "severity": "minor",
+     "location": "after.html @860px .count { flex-basis:100%; min-height:2.8em } (optional refinement)",
+     "problem": "A one-line count leaves a visibly larger gap above the export button than around it on phones.",
+     "criteria": [
+      "layout"
+     ],
+     "user_impact": "The toolbar looks unevenly spaced.",
+     "repair_check": "Spacing above and below the button looks equal with a one-line count."
+    }
+   ],
+   "contract_hash": "37bb0ec430444c2f54cabd51921890966213b6e1329d7fd813c88cc45c5694bc",
+   "round": 5,
+   "evidence_hash": "2744ed549275b2353b65f6e0c21019e97e8cac2c72068ab04ab2eb1286602e9d"
+  }
+ ],
+ "checks": [
+  {
+   "id": "render_coverage",
+   "status": "pass",
+   "evidence": [
+    "after-wide",
+    "after-wide-filtered",
+    "after-narrow",
+    "after-narrow-filtered"
+   ]
+  },
+  {
+   "id": "primary_interaction",
+   "status": "pass",
+   "evidence": [
+    "trace"
+   ]
+  },
+  {
+   "id": "facts_fidelity",
+   "status": "pass",
+   "evidence": [
+    "after-src",
+    "facts"
+   ]
+  },
+  {
+   "id": "detector",
+   "status": "pass",
+   "evidence": [
+    "detector-after"
+   ]
+  }
+ ],
+ "coverage": [
+  {
+   "id": "page-wide",
+   "evidence": [
+    "after-wide",
+    "after-wide-filtered"
+   ]
+  },
+  {
+   "id": "page-narrow",
+   "evidence": [
+    "after-narrow",
+    "after-narrow-filtered",
+    "after-small",
+    "after-small-filtered"
+   ]
+  },
+  {
+   "id": "interaction",
+   "evidence": [
+    "trace"
+   ]
+  },
+  {
+   "id": "copy",
+   "evidence": [
+    "after-src"
+   ]
+  },
+  {
+   "id": "direction",
+   "evidence": [
+    "after-wide",
+    "after-narrow",
+    "direction"
+   ]
+  }
+ ],
+ "elapsed_seconds": null,
+ "cost": null
+}

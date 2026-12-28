@@ -1,0 +1,98 @@
+{
+ "role": "design",
+ "snapshot_id": "81f3033bd1c449e3097aa426d297c19d4158c4337628b811062752f4bf1eb59b",
+ "review": "full",
+ "criteria": [
+  {
+   "id": "direction",
+   "points": 2,
+   "evidence": [
+    "direction",
+    "after-src",
+    "after-wide",
+    "after-wide-filtered",
+    "after-wide-markdown",
+    "after-narrow",
+    "before-wide",
+    "before-narrow"
+   ],
+   "reason": "The render matches the record: working notebook beside one claim, one trial-and-price line, trial action in the header, red only on the pressed tag, and a frame that changes size only for the Markdown view. It suits a designer judging how notes are filed, filtered and exported."
+  },
+  {
+   "id": "hierarchy",
+   "points": 2,
+   "evidence": [
+    "after-wide",
+    "after-narrow",
+    "after-small",
+    "after-wide-filtered",
+    "after-narrow-filtered",
+    "trace"
+   ],
+   "reason": "At 1440 the order is h1, paragraph, notebook, then the smaller trial line, with one filled action in the header. At 390x844 the trial button, claim, Markdown button and tags all sit in the first view, and at 320 the h1 still leads."
+  },
+  {
+   "id": "identity",
+   "points": 1.5,
+   "evidence": [
+    "after-wide",
+    "after-narrow",
+    "before-wide",
+    "before-narrow",
+    "after-src",
+    "before-src"
+   ],
+   "reason": "The project tabs, tag filter and Markdown view make a structure that belongs to this product and clearly differs from the reference. The visual treatment is still generic (white rounded card with soft shadow, pill chips, fallback Times-like serif on pale grey)."
+  },
+  {
+   "id": "interaction",
+   "points": 2,
+   "evidence": [
+    "trace",
+    "after-src",
+    "after-wide-markdown",
+    "after-narrow-markdown",
+    "after-small-markdown"
+   ],
+   "reason": "Filtering and switching are immediate and keep the filter across views. In my render across eight widths from 320 to 1440, every project and tag left the #trial offset unchanged within each view, with no inner scrolling or horizontal overflow."
+  },
+  {
+   "id": "coherence",
+   "points": 2,
+   "evidence": [
+    "after-src",
+    "after-wide-markdown",
+    "after-narrow-markdown",
+    "after-small-markdown",
+    "after-small",
+    "after-wide-filtered"
+   ],
+   "reason": "The Markdown block now shows its whole text with equal padding and insets, the narrow status bar has even spacing, and tabs and tags each hold one row at 320. Type roles, rules and pressed states are consistent across the captured states."
+  }
+ ],
+ "findings": [
+  {
+   "severity": "minor",
+   "location": ".book, .tag and --serif styling; whole first view",
+   "problem": "The treatment is largely stock: rounded white card with soft shadow, pill chips and a system serif that falls back to a Times-like face in these renders. The \"light table\" premise has no visual expression of its own.",
+   "criteria": [
+    "identity"
+   ],
+   "user_impact": "The page is competent but easy to confuse with other template-like product pages.",
+   "repair_check": "At least one treatment tied to designers' project notes (type, ruling or note form) is visible in the first view without external assets, and reads as specific in the rendered screenshots."
+  },
+  {
+   "severity": "minor",
+   "location": "Optional: .view with sizer, filtered, two-note and Markdown states",
+   "problem": "Optional refinement: the reserved height leaves a blank area at the bottom of the card, roughly 100-150px in the captured states.",
+   "criteria": [
+    "coherence"
+   ],
+   "user_impact": "The card can look slightly unfinished.",
+   "repair_check": "The reserved area reads as intentional or is smaller, with no movement below."
+  }
+ ],
+ "contract_hash": "37bb0ec430444c2f54cabd51921890966213b6e1329d7fd813c88cc45c5694bc",
+ "round": 6,
+ "evidence_hash": "2744ed549275b2353b65f6e0c21019e97e8cac2c72068ab04ab2eb1286602e9d"
+}

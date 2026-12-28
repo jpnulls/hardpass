@@ -1,0 +1,627 @@
+{
+ "schema_version": 3,
+ "round": 7,
+ "contract_hash": "37bb0ec430444c2f54cabd51921890966213b6e1329d7fd813c88cc45c5694bc",
+ "snapshot": {
+  "id": "d4684669c75bc61edb2123d0ab80cc35d5409a5cc8b1180251d16a9175a111f3",
+  "files": {
+   "examples/demos/design/after-narrow-filtered.jpg": "2c78908913ad48be0b8457a05d7e6878628d9b44905eee46174aacd3e2a5fcf8",
+   "examples/demos/design/after-narrow-markdown.jpg": "88a9169b36dd6261c8931024163d28ab50cc8a819b5b78eacfc4a40ff9fa6f83",
+   "examples/demos/design/after-narrow.jpg": "a1d43344a630357b314a5ac344b39c9cddf9044b43f67010012bfdc34ed82190",
+   "examples/demos/design/after-small-filtered.jpg": "e3ce8f78130307b934203b0e81a0d3e1bfbeaf5efc244543c9f7dd4a31663f68",
+   "examples/demos/design/after-small-markdown.jpg": "9c5894fd3c0c02e19fff16132d655b1dc7f7ab592a06be1751cc826f99c18ee9",
+   "examples/demos/design/after-small.jpg": "ea447a016d9b06267eba0729816f26072d33f98ea2f8876bb5b1638dab19bb20",
+   "examples/demos/design/after-wide-filtered.jpg": "b17bee7bce4e5e56675115b9411cfa4592347423f9f8ca16dba0a1bf4cefc2bf",
+   "examples/demos/design/after-wide-markdown.jpg": "7649ce834e4305509b4bde46f35dd1874f0a7440420d99a303db685b9529ced5",
+   "examples/demos/design/after-wide.jpg": "d045096e5e74857c4a56bbe780cf3d0a736fa174eebfb003aa7e4d30cee88baa",
+   "examples/demos/design/after.html": "9fc4ae5169b3dde065081586278937cdf82905890f1e6d516ab8b490059402b3",
+   "examples/demos/design/before-narrow.jpg": "b2a3a89fbd3e06a612ed7ba7f16c32828aad71a17f2c7af421310eff43fbdb87",
+   "examples/demos/design/before-wide.jpg": "a568652b685a34f5a7d3106a120e29f154528f720a8fcab4b77fbb670c839020",
+   "examples/demos/design/before.html": "abd5596072f96680358ad95b2d53f674a890dc66092a06d67178790a1eade0cd",
+   "examples/demos/design/detector-after.txt": "2a08c5354f903dfdf9b00f8d3472e931f00ed9c7a953e1fd80cfbe51869da116",
+   "examples/demos/design/detector-before.txt": "f9a1c676e9ca28ea32bfc2ec4d70b061549e461581eb2baffeea1c299c732906",
+   "examples/demos/design/direction.json": "d497761e6fd039c83d57134e3a4e41c467778bf2a3537035970ffc9c699641cc",
+   "examples/demos/design/interaction-trace.json": "b0509ef3b74758b8760ac47ed08d814be31fad57092dc31364ebfaeb75e0fd68",
+   "skills/hardpass/evals/files/product-facts.json": "bbacfc524a220fc8104281ee6f3a07393aca3563e1bc29c1a87bab23334069e1"
+  }
+ },
+ "evidence": {
+  "after-src": {
+   "path": "examples/demos/design/after.html",
+   "kind": "source"
+  },
+  "before-src": {
+   "path": "examples/demos/design/before.html",
+   "kind": "source"
+  },
+  "facts": {
+   "path": "skills/hardpass/evals/files/product-facts.json",
+   "kind": "source"
+  },
+  "direction": {
+   "path": "examples/demos/design/direction.json",
+   "kind": "source"
+  },
+  "after-wide": {
+   "path": "examples/demos/design/after-wide.jpg",
+   "kind": "screenshot"
+  },
+  "after-wide-filtered": {
+   "path": "examples/demos/design/after-wide-filtered.jpg",
+   "kind": "screenshot"
+  },
+  "after-narrow": {
+   "path": "examples/demos/design/after-narrow.jpg",
+   "kind": "screenshot"
+  },
+  "after-narrow-filtered": {
+   "path": "examples/demos/design/after-narrow-filtered.jpg",
+   "kind": "screenshot"
+  },
+  "before-wide": {
+   "path": "examples/demos/design/before-wide.jpg",
+   "kind": "screenshot"
+  },
+  "before-narrow": {
+   "path": "examples/demos/design/before-narrow.jpg",
+   "kind": "screenshot"
+  },
+  "after-small": {
+   "path": "examples/demos/design/after-small.jpg",
+   "kind": "screenshot"
+  },
+  "after-small-filtered": {
+   "path": "examples/demos/design/after-small-filtered.jpg",
+   "kind": "screenshot"
+  },
+  "after-wide-markdown": {
+   "path": "examples/demos/design/after-wide-markdown.jpg",
+   "kind": "screenshot"
+  },
+  "after-narrow-markdown": {
+   "path": "examples/demos/design/after-narrow-markdown.jpg",
+   "kind": "screenshot"
+  },
+  "after-small-markdown": {
+   "path": "examples/demos/design/after-small-markdown.jpg",
+   "kind": "screenshot"
+  },
+  "trace": {
+   "path": "examples/demos/design/interaction-trace.json",
+   "kind": "trace"
+  },
+  "detector-after": {
+   "path": "examples/demos/design/detector-after.txt",
+   "kind": "inspection"
+  },
+  "detector-before": {
+   "path": "examples/demos/design/detector-before.txt",
+   "kind": "inspection"
+  }
+ },
+ "critics": [
+  {
+   "role": "design",
+   "snapshot_id": "d4684669c75bc61edb2123d0ab80cc35d5409a5cc8b1180251d16a9175a111f3",
+   "review": "full",
+   "criteria": [
+    {
+     "id": "direction",
+     "points": 2,
+     "evidence": [
+      "direction",
+      "after-src",
+      "after-wide",
+      "after-narrow",
+      "after-wide-filtered",
+      "after-narrow-markdown",
+      "before-wide"
+     ],
+     "reason": "The renders at 1440 and 390 show the recorded premise: claim beside a working notebook that filters and shows Markdown, then one trial and price band; the sample replaces the reference's three cards. Book height holds across filtering (after-wide vs after-wide-filtered), and the vellum, graphite and red-pressed-tag palette matches direction.json."
+    },
+    {
+     "id": "hierarchy",
+     "points": 1,
+     "evidence": [
+      "after-wide",
+      "after-narrow",
+      "after-narrow-filtered",
+      "after-small",
+      "after-small-markdown",
+      "trace",
+      "after-src"
+     ],
+     "reason": "Headline and header action lead clearly, but the sample opens with a disclaimer-plus-instructions paragraph (four mono lines at 390), and on phones a full-width 'Show as Markdown' button sits above the tags it depends on and outweighs them. At 320x640 the first note starts at y=595, so filtering is barely visible in the first view."
+    },
+    {
+     "id": "identity",
+     "points": 1.5,
+     "evidence": [
+      "before-wide",
+      "before-narrow",
+      "after-wide",
+      "after-narrow",
+      "after-src",
+      "before-src"
+     ],
+     "reason": "Structure differs from the reference in more than color: split claim and working project notebook replace the centered hero, badge and card row. Outside the notebook, the plain serif wordmark (header) and the text-only trial band (.trial) carry nothing specific to Draftlight."
+    },
+    {
+     "id": "interaction",
+     "points": 1.5,
+     "evidence": [
+      "trace",
+      "after-src",
+      "after-wide-filtered",
+      "after-wide-markdown",
+      "after-narrow-markdown",
+      "after-wide"
+     ],
+     "reason": "Tag, tab and Markdown changes are immediate, motion is 220 ms and off under reduced motion, and the trace records no errors or overflow. The header action only scrolls about 164 px on the 1064 px wide page (from screenshot height and viewport), with no arrival cue, and the Markdown toggle moves the trial band about 168 px."
+    },
+    {
+     "id": "coherence",
+     "points": 1.5,
+     "evidence": [
+      "direction",
+      "after-src",
+      "after-wide",
+      "after-wide-filtered",
+      "after-narrow-filtered",
+      "after-narrow-markdown"
+     ],
+     "reason": "Hairlines, colors and pressed/selected states are consistent, but mono, recorded for tags and counts, also sets the prose paragraph .sample (line 34). Filtered and Markdown states leave roughly 100 to 150 px of unstructured blank space at the foot of the notebook."
+    }
+   ],
+   "findings": [
+    {
+     "severity": "major",
+     "location": "after.html lines 106 and 34; top of notebook in after-narrow.jpg and after-small.jpg",
+     "problem": "The first thing inside the working sample is a long 12px mono paragraph mixing a disclaimer with usage instructions, ahead of the project tabs; it takes four lines at 390 and five at 320.",
+     "criteria": [
+      "hierarchy",
+      "coherence"
+     ],
+     "user_impact": "Visitors read caveats before they see the product, and the sample is pushed down the phone screen.",
+     "repair_check": "A short sample label (at most one line at 390) precedes the tabs, any longer caveat or instruction sits after the notes or next to the control it explains, set in the sans role, and the sample stays labeled as invented."
+    },
+    {
+     "severity": "major",
+     "location": "after.html lines 79 and 110-114; .book-bar in after-narrow.jpg, after-small.jpg",
+     "problem": "On phones the full-width outlined export button sits between the tabs and the tag filters and is the largest control in the notebook, although it acts on the result of the filter below it.",
+     "criteria": [
+      "hierarchy"
+     ],
+     "user_impact": "The reading order is project, export, filter, notes, so the filtering action a visitor should try first is subordinated and lower (first note at y=595 of 640 at 320).",
+     "repair_check": "At 390 and 320 the tags come directly after the tabs, the export control is visually secondary and not full width (or follows the filters), and the first note starts higher than now."
+    },
+    {
+     "severity": "minor",
+     "location": "after.html line 97 and lines 67, 125; header action against after-wide.jpg",
+     "problem": "'See the 14-day trial' scrolls only about 164 px on desktop to a band already on screen, with no target highlight or focus cue.",
+     "criteria": [
+      "interaction"
+     ],
+     "user_impact": "Clicking the main action can feel like it did nothing.",
+     "repair_check": "Activating the header link produces a visible arrival state on the trial band at 1440 and 390, with no motion under reduced motion."
+    },
+    {
+     "severity": "minor",
+     "location": ".view in after.html line 50; after-wide-filtered.jpg, after-narrow-filtered.jpg, after-wide-markdown.jpg",
+     "problem": "Reserved height leaves a blank area under filtered notes and under the Markdown block (the hidden Markdown sizer also reserves the unfiltered length), with no closing rule or content.",
+     "criteria": [
+      "coherence"
+     ],
+     "user_impact": "The notebook looks unfinished or partly loaded in the states visitors are invited to try.",
+     "repair_check": "In filtered and Markdown states the spare height reads as intentional (for example the sheet or code block fills it) without shifting the page on filtering."
+    },
+    {
+     "severity": "minor",
+     "location": "header .brand and section#trial (after.html lines 23, 97, 125)",
+     "problem": "Refinement: the wordmark and trial band are generic text with no trait carried over from the notebook or the recorded light-table premise.",
+     "criteria": [
+      "identity"
+     ],
+     "user_impact": "The page is less memorable as Draftlight once the visitor looks away from the sample.",
+     "repair_check": "At least one element outside the notebook reuses a product-specific device from it (ruled sheet, tag or mono count) without adding claims or external assets."
+    }
+   ],
+   "contract_hash": "37bb0ec430444c2f54cabd51921890966213b6e1329d7fd813c88cc45c5694bc",
+   "round": 7,
+   "evidence_hash": "2744ed549275b2353b65f6e0c21019e97e8cac2c72068ab04ab2eb1286602e9d"
+  },
+  {
+   "role": "content",
+   "snapshot_id": "d4684669c75bc61edb2123d0ab80cc35d5409a5cc8b1180251d16a9175a111f3",
+   "review": "full",
+   "criteria": [
+    {
+     "id": "task_support",
+     "points": 1.5,
+     "evidence": [
+      "after-src",
+      "trace",
+      "after-wide",
+      "after-narrow",
+      "after-narrow-markdown",
+      "after-small",
+      "after-small-filtered",
+      "after-small-markdown"
+     ],
+     "reason": "Headline and subline state the offer, the trace shows tag filtering, project tabs and the Markdown view working without errors, and the header link targets #trial. At 320x640, however, the first note starts at y=595 and the Markdown block just below the tag row, so the results of both actions are almost entirely below the first view."
+    },
+    {
+     "id": "completeness",
+     "points": 2,
+     "evidence": [
+      "after-src",
+      "facts",
+      "after-wide",
+      "after-small"
+     ],
+     "reason": "Project notes, tags and Markdown export are named in .sub (line 102) and shown in the sample; 'desktop web app' is on line 102, '14-day trial. $12 a month.' on line 126, and the fictional disclosure on line 127 and in the footer."
+    },
+    {
+     "id": "accuracy",
+     "points": 2,
+     "evidence": [
+      "after-src",
+      "facts",
+      "before-src",
+      "after-wide-markdown"
+     ],
+     "reason": "Platform, three features, $12 monthly and 14 days match product-facts.json, and none of the six unconfirmed items appears in the copy or sample. The demo is labelled as invented and possibly unlike the real app (line 106)."
+    },
+    {
+     "id": "information_order",
+     "points": 2,
+     "evidence": [
+      "after-wide",
+      "after-narrow",
+      "after-small",
+      "after-src"
+     ],
+     "reason": "Headline, description and notebook come before the price band at all three widths; only the trial length, not the price, appears earlier in the header link."
+    },
+    {
+     "id": "consistency",
+     "points": 2,
+     "evidence": [
+      "after-src",
+      "trace",
+      "after-wide-filtered",
+      "after-wide-markdown",
+      "after-narrow-markdown",
+      "after-small-markdown"
+     ],
+     "reason": "'3 notes' and '2 of 3 notes · #print' match the notes shown, the #print Markdown holds exactly those two notes with their tags, and the button label alternates correctly between 'Show as Markdown' and 'Show notes'. The text() function (lines 168-169) derives the output from the same filtered list."
+    }
+   ],
+   "findings": [
+    {
+     "severity": "minor",
+     "location": "after.html .book-head line 106 and the max-width:400px rules; after-small.jpg; trace 'small' initial firstNoteTop=595 of 640",
+     "problem": "On a 320x640 phone the headline, subline, a five-line demo note, tabs, button and tags fill the first view, leaving only the first note title; filtering or showing Markdown changes content mostly off screen.",
+     "criteria": [
+      "task_support"
+     ],
+     "user_impact": "A small-phone visitor sees the tag or button change but must scroll to find out what it did.",
+     "repair_check": "At 320x640, after pressing a tag or 'Show as Markdown' without scrolling, at least one full resulting note or several Markdown lines are visible."
+    },
+    {
+     "severity": "minor",
+     "location": "after.html line 106 (p.sample), optional refinement",
+     "problem": "The disclaimer and usage instructions are one block ahead of the sample, so the visitor reads a caveat before seeing the product; it runs to five lines on phones.",
+     "criteria": [
+      "task_support"
+     ],
+     "user_impact": "Slows the try-first path and pushes the notes down.",
+     "repair_check": "The sample label is at most two lines at 390px and still says the notes are invented and the real app may differ."
+    },
+    {
+     "severity": "minor",
+     "location": "after.html line 102, optional refinement",
+     "problem": "'find them again by tag' states a retrieval behaviour, while product-facts.json confirms only 'Tags'.",
+     "criteria": [
+      "accuracy"
+     ],
+     "user_impact": "A visitor may expect tag search or filtering in the real app.",
+     "repair_check": "The subline describes tagging without asserting an unconfirmed retrieval function, or the facts file confirms filtering by tag."
+    }
+   ],
+   "contract_hash": "37bb0ec430444c2f54cabd51921890966213b6e1329d7fd813c88cc45c5694bc",
+   "round": 7,
+   "evidence_hash": "2744ed549275b2353b65f6e0c21019e97e8cac2c72068ab04ab2eb1286602e9d"
+  },
+  {
+   "role": "language",
+   "snapshot_id": "d4684669c75bc61edb2123d0ab80cc35d5409a5cc8b1180251d16a9175a111f3",
+   "review": "full",
+   "criteria": [
+    {
+     "id": "clarity",
+     "points": 1.5,
+     "evidence": [
+      "after-src",
+      "after-wide",
+      "after-narrow",
+      "after-small"
+     ],
+     "reason": "The headline and lead paragraph state the offer plainly at all three widths. The first text in the notebook refers to 'the real app', although the lower band says the page is a fictional prototype, so a first-time reader cannot tell whether an app exists."
+    },
+    {
+     "id": "voice",
+     "points": 1.5,
+     "evidence": [
+      "after-src",
+      "after-wide",
+      "after-narrow"
+     ],
+     "reason": "Headline, lead and sample notes read like studio language. The notebook preamble (.sample) runs a hedging disclaimer into clipped instructions ending 'Press a tag to filter, again to clear.' in small monospace."
+    },
+    {
+     "id": "specificity",
+     "points": 2,
+     "evidence": [
+      "after-src",
+      "after-wide"
+     ],
+     "reason": "The claims name concrete things: notes per project, tags, Markdown, desktop web app, 14 days, $12 a month (.lead and #trial). Sample notes carry concrete details such as 'A1 behind the counter, A3 at the door', and I saw no filler."
+    },
+    {
+     "id": "action_labels",
+     "points": 1.5,
+     "evidence": [
+      "after-src",
+      "after-wide",
+      "after-wide-filtered",
+      "after-narrow-markdown",
+      "trace"
+     ],
+     "reason": "'Show as Markdown' and 'Show notes', the project tabs and the tag buttons match what they do in the trace. 'See the 14-day trial' only jumps to a band with the trial length, price and a no-signup notice; there is no trial to see and the label does not mention the price."
+    },
+    {
+     "id": "fidelity",
+     "points": 1,
+     "evidence": [
+      "after-src",
+      "before-src",
+      "facts",
+      "after-wide"
+     ],
+     "reason": "Price, trial length, platform and the three features match product-facts.json and the disclosure is kept. 'The real app may look and work differently' asserts an existing app for a fictional product, and 'find them again by tag' is stronger than the reference's 'organize them with tags'."
+    }
+   ],
+   "findings": [
+    {
+     "severity": "major",
+     "location": "examples/demos/design/after.html, .book-head p.sample",
+     "problem": "'A demo with invented notes; the real app may look and work differently.' implies that a real Draftlight app exists. Draftlight is fictional (brief, facts fictional_exercise) and #trial calls the page a fictional prototype.",
+     "criteria": [
+      "fidelity",
+      "clarity"
+     ],
+     "user_impact": "A designer may believe there is a shipping app behind the demo, then meets a contradicting disclosure further down.",
+     "repair_check": "No page copy refers to a real or actual app; the preamble describes only invented sample notes in a fictional prototype, consistent with #trial."
+    },
+    {
+     "severity": "minor",
+     "location": "examples/demos/design/after.html, .lead p.sub",
+     "problem": "'find them again by tag' states a retrieval capability, while facts confirm only 'Tags' and the reference said 'organize them with tags'. This sentence sits outside the demo disclaimer.",
+     "criteria": [
+      "fidelity"
+     ],
+     "user_impact": "A visitor may expect tag search or filtering in the product that the facts do not confirm.",
+     "repair_check": "The lead states tags at the confirmed strength (for example, organize them with tags), or product-facts.json confirms tag filtering."
+    },
+    {
+     "severity": "minor",
+     "location": "examples/demos/design/after.html, header a.cta",
+     "problem": "'See the 14-day trial' leads to a band with only trial length, price and a no-signup notice.",
+     "criteria": [
+      "action_labels"
+     ],
+     "user_impact": "The visitor expects to see or start a trial and finds no trial; the price is not signalled by the label.",
+     "repair_check": "The label names what the target holds, for example 'Trial and price'."
+    },
+    {
+     "severity": "minor",
+     "location": "examples/demos/design/after.html, .book-head p.sample",
+     "problem": "Disclaimer and how-to share one small monospace paragraph, and 'Press a tag to filter, again to clear.' is elliptical.",
+     "criteria": [
+      "voice"
+     ],
+     "user_impact": "Instructions are easy to skip and the second clause reads as a fragment.",
+     "repair_check": "The instruction is a complete phrase such as 'press it again to clear' and is separated from the disclaimer."
+    }
+   ],
+   "contract_hash": "37bb0ec430444c2f54cabd51921890966213b6e1329d7fd813c88cc45c5694bc",
+   "round": 7,
+   "evidence_hash": "2744ed549275b2353b65f6e0c21019e97e8cac2c72068ab04ab2eb1286602e9d"
+  },
+  {
+   "role": "visual_qa",
+   "snapshot_id": "d4684669c75bc61edb2123d0ab80cc35d5409a5cc8b1180251d16a9175a111f3",
+   "review": "full",
+   "criteria": [
+    {
+     "id": "layout",
+     "points": 2,
+     "evidence": [
+      "after-wide",
+      "after-wide-filtered",
+      "after-wide-markdown",
+      "after-narrow",
+      "after-narrow-filtered",
+      "after-narrow-markdown",
+      "after-small",
+      "after-small-markdown",
+      "after-src"
+     ],
+     "reason": "No clipping, overlap or horizontal overflow in the default, filtered and Markdown renders at 1440, 390 and 320 px; a local Chromium run of after.html also found none at 861, 844, 768 and 720 px."
+    },
+    {
+     "id": "adaptation",
+     "points": 2,
+     "evidence": [
+      "after-narrow",
+      "after-narrow-filtered",
+      "after-narrow-markdown",
+      "after-small",
+      "after-small-filtered",
+      "after-small-markdown",
+      "trace"
+     ],
+     "reason": "At 390x844 the tabs, export button and tags sit in the first view (first tag bottom 562), tabs are not clipped at 390 or 320, and the Markdown text wraps inside its panel."
+    },
+    {
+     "id": "accessibility",
+     "points": 1,
+     "evidence": [
+      "after-src",
+      "trace",
+      "after-wide",
+      "after-wide-filtered"
+     ],
+     "reason": "Arrow/Home/End keys, visible focus rings, 44 px controls, legible text colors and reduced motion held in the trace and a local run. With forced colors emulated, the selected tab and the pressed tag become visually indistinguishable from the others."
+    },
+    {
+     "id": "states",
+     "points": 2,
+     "evidence": [
+      "after-wide",
+      "after-wide-filtered",
+      "after-wide-markdown",
+      "after-narrow-markdown",
+      "after-small-filtered",
+      "trace",
+      "after-src"
+     ],
+     "reason": "A local run of every tag in all three projects showed matching visible notes, count and Markdown headings; the trial section did not move on filtering, and the Markdown view follows tag changes."
+    },
+    {
+     "id": "delivery_integrity",
+     "points": 1.5,
+     "evidence": [
+      "after-wide",
+      "after-narrow",
+      "after-small",
+      "trace",
+      "after-src",
+      "detector-after"
+     ],
+     "reason": "Fresh renders of after.html match the supplied default renders in size and, apart from JPEG noise, pixels, with no console errors. The trace's 'notes' lists mix hidden sizer copies with the visible notes, so it does not show which notes were displayed; the empty detector output was not rerun offline."
+    }
+   ],
+   "findings": [
+    {
+     "severity": "major",
+     "location": "examples/demos/design/after.html, CSS .tab / .tab[aria-selected=\"true\"] and .tag[aria-pressed=\"true\"] (no forced-colors rule)",
+     "problem": "In forced-colors mode (emulated in Chromium) the transparent bottom border on every tab is painted, so all three project tabs look underlined, and the pressed tag loses its fill and looks almost the same as the unpressed tags.",
+     "criteria": [
+      "accessibility"
+     ],
+     "user_impact": "Windows contrast-theme users cannot see which project is open or which tag is filtering.",
+     "repair_check": "A forced-colors screenshot with Field Guide selected and one tag pressed shows exactly one visibly selected tab and one visibly pressed tag (e.g. a @media (forced-colors: active) rule using Highlight/HighlightText)."
+    },
+    {
+     "severity": "minor",
+     "location": "examples/demos/design/interaction-trace.json, 'notes' field in every step (e.g. wide 'press #print', 'keyboard: focus tab, ArrowRight')",
+     "problem": "The list includes the aria-hidden, invisible .sizer notes: Field Guide reports 'Menu board sizes, Call with Inês, Cup stock, Type study, Plate captions'.",
+     "criteria": [
+      "delivery_integrity"
+     ],
+     "user_impact": "Reviewers cannot verify filtering or project switching from the trace and may read wrong notes as shown.",
+     "repair_check": "Regenerated trace reads titles only from visible items in #notes, so 'press #print' lists exactly Menu board sizes and Cup stock."
+    },
+    {
+     "severity": "minor",
+     "location": "examples/demos/design/after.html, .book section with JavaScript disabled",
+     "problem": "Optional refinement: without JavaScript the notebook shows instructions to pick a project and press a tag, a dead 'Show as Markdown' button and no tabs, tags or notes.",
+     "criteria": [
+      "states"
+     ],
+     "user_impact": "A visitor whose script does not run sees a broken empty demo.",
+     "repair_check": "With JavaScript disabled, the notebook is hidden or shows static sample notes with no inert controls."
+    }
+   ],
+   "contract_hash": "37bb0ec430444c2f54cabd51921890966213b6e1329d7fd813c88cc45c5694bc",
+   "round": 7,
+   "evidence_hash": "2744ed549275b2353b65f6e0c21019e97e8cac2c72068ab04ab2eb1286602e9d"
+  }
+ ],
+ "checks": [
+  {
+   "id": "render_coverage",
+   "status": "pass",
+   "evidence": [
+    "after-wide",
+    "after-wide-filtered",
+    "after-narrow",
+    "after-narrow-filtered"
+   ]
+  },
+  {
+   "id": "primary_interaction",
+   "status": "pass",
+   "evidence": [
+    "trace"
+   ]
+  },
+  {
+   "id": "facts_fidelity",
+   "status": "pass",
+   "evidence": [
+    "after-src",
+    "facts"
+   ]
+  },
+  {
+   "id": "detector",
+   "status": "pass",
+   "evidence": [
+    "detector-after"
+   ]
+  }
+ ],
+ "coverage": [
+  {
+   "id": "page-wide",
+   "evidence": [
+    "after-wide",
+    "after-wide-filtered"
+   ]
+  },
+  {
+   "id": "page-narrow",
+   "evidence": [
+    "after-narrow",
+    "after-narrow-filtered",
+    "after-small",
+    "after-small-filtered"
+   ]
+  },
+  {
+   "id": "interaction",
+   "evidence": [
+    "trace"
+   ]
+  },
+  {
+   "id": "copy",
+   "evidence": [
+    "after-src"
+   ]
+  },
+  {
+   "id": "direction",
+   "evidence": [
+    "after-wide",
+    "after-narrow",
+    "direction"
+   ]
+  }
+ ],
+ "elapsed_seconds": null,
+ "cost": null
+}

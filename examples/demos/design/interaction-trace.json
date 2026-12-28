@@ -2,8 +2,11 @@
  {
   "viewport": "wide",
   "step": "initial",
-  "count": "3 notes in Harbor Café",
+  "count": "3 notes",
   "notes": [
+   "Menu board sizes",
+   "Call with Inês",
+   "Cup stock",
    "Menu board sizes",
    "Call with Inês",
    "Cup stock"
@@ -12,23 +15,27 @@
   "pressed": [],
   "selectedTab": "Harbor Café",
   "markdownShown": false,
-  "exportLabel": "Show project as Markdown",
+  "exportLabel": "Show as Markdown",
   "tabsClipped": false,
   "pageWidth": 1440,
   "overflowX": false,
   "errors": [],
   "firstView": {
    "viewportHeight": 900,
-   "firstTagBottom": 285,
-   "exportButtonBottom": 352,
-   "firstNoteTop": 367
+   "trialActionBottom": 60,
+   "firstTagBottom": 345,
+   "exportButtonBottom": 276,
+   "firstNoteTop": 353
   }
  },
  {
   "viewport": "wide",
   "step": "press #print",
-  "count": "2 notes tagged #print in Harbor Café",
+  "count": "2 of 3 notes · #print",
   "notes": [
+   "Menu board sizes",
+   "Call with Inês",
+   "Cup stock",
    "Menu board sizes",
    "Cup stock"
   ],
@@ -38,18 +45,68 @@
   ],
   "selectedTab": "Harbor Café",
   "markdownShown": false,
-  "exportLabel": "Show project as Markdown",
+  "exportLabel": "Show as Markdown",
   "tabsClipped": false,
   "pageWidth": 1440,
   "overflowX": false,
   "errors": [],
-  "exportButtonShiftPx": 0
+  "trialSectionShiftPx": 0
  },
  {
   "viewport": "wide",
   "step": "show markdown",
-  "count": "All 3 notes in Harbor Café, as Markdown",
+  "count": "2 of 3 notes · #print",
   "notes": [
+   "Menu board sizes",
+   "Call with Inês",
+   "Cup stock",
+   "Menu board sizes",
+   "Cup stock"
+  ],
+  "notesVisible": false,
+  "pressed": [
+   "#print"
+  ],
+  "selectedTab": "Harbor Café",
+  "markdownShown": true,
+  "exportLabel": "Show notes",
+  "tabsClipped": false,
+  "pageWidth": 1440,
+  "overflowX": false,
+  "errors": [],
+  "markdown": "# Harbor Café\n\nNotes tagged #print\n\n## Menu board sizes\n\nA1 behind the counter, A3 at the door. Owner wants prices readable from the queue.\n\n#print #client\n\n## Cup stock\n\nUncoated kraft prints cleanly in one ink. Ask the printer for a drawdown.\n\n#print #materials\n"
+ },
+ {
+  "viewport": "wide",
+  "step": "press #client while Markdown is shown",
+  "count": "2 of 3 notes · #client",
+  "notes": [
+   "Menu board sizes",
+   "Call with Inês",
+   "Cup stock",
+   "Menu board sizes",
+   "Call with Inês"
+  ],
+  "notesVisible": false,
+  "pressed": [
+   "#client"
+  ],
+  "selectedTab": "Harbor Café",
+  "markdownShown": true,
+  "exportLabel": "Show notes",
+  "tabsClipped": false,
+  "pageWidth": 1440,
+  "overflowX": false,
+  "errors": []
+ },
+ {
+  "viewport": "wide",
+  "step": "release #client",
+  "count": "3 notes",
+  "notes": [
+   "Menu board sizes",
+   "Call with Inês",
+   "Cup stock",
    "Menu board sizes",
    "Call with Inês",
    "Cup stock"
@@ -62,61 +119,24 @@
   "tabsClipped": false,
   "pageWidth": 1440,
   "overflowX": false,
-  "errors": [],
-  "markdown": "# Harbor Café\n\n## Menu board sizes\n\nA1 behind the counter, A3 at the door. Owner wants prices readable from the queue.\n\n#print #client\n\n## Call with Inês\n\nKeep the gull mark. Drop the script face on the takeaway cups.\n\n#client\n\n## Cup stock\n\nUncoated kraft prints cleanly in one ink. Ask the printer for a drawdown.\n\n#print #materials\n"
- },
- {
-  "viewport": "wide",
-  "step": "press #client while Markdown is shown",
-  "count": "2 notes tagged #client in Harbor Café",
-  "notes": [
-   "Menu board sizes",
-   "Call with Inês"
-  ],
-  "notesVisible": true,
-  "pressed": [
-   "#client"
-  ],
-  "selectedTab": "Harbor Café",
-  "markdownShown": false,
-  "exportLabel": "Show project as Markdown",
-  "tabsClipped": false,
-  "pageWidth": 1440,
-  "overflowX": false,
-  "errors": []
- },
- {
-  "viewport": "wide",
-  "step": "release #client",
-  "count": "3 notes in Harbor Café",
-  "notes": [
-   "Menu board sizes",
-   "Call with Inês",
-   "Cup stock"
-  ],
-  "notesVisible": true,
-  "pressed": [],
-  "selectedTab": "Harbor Café",
-  "markdownShown": false,
-  "exportLabel": "Show project as Markdown",
-  "tabsClipped": false,
-  "pageWidth": 1440,
-  "overflowX": false,
   "errors": []
  },
  {
   "viewport": "wide",
   "step": "keyboard: focus tab, ArrowRight",
-  "count": "2 notes in Field Guide",
+  "count": "2 notes",
   "notes": [
+   "Menu board sizes",
+   "Call with Inês",
+   "Cup stock",
    "Type study",
    "Plate captions"
   ],
-  "notesVisible": true,
+  "notesVisible": false,
   "pressed": [],
   "selectedTab": "Field Guide",
-  "markdownShown": false,
-  "exportLabel": "Show project as Markdown",
+  "markdownShown": true,
+  "exportLabel": "Show notes",
   "tabsClipped": false,
   "pageWidth": 1440,
   "overflowX": false,
@@ -125,9 +145,33 @@
  },
  {
   "viewport": "wide",
-  "step": "keyboard: Tab to first tag, Enter",
-  "count": "1 note tagged #type in Field Guide",
+  "step": "keyboard: Tab to the Markdown button, Enter (back to notes)",
+  "count": "2 notes",
   "notes": [
+   "Menu board sizes",
+   "Call with Inês",
+   "Cup stock",
+   "Type study",
+   "Plate captions"
+  ],
+  "notesVisible": true,
+  "pressed": [],
+  "selectedTab": "Field Guide",
+  "markdownShown": false,
+  "exportLabel": "Show as Markdown",
+  "tabsClipped": false,
+  "pageWidth": 1440,
+  "overflowX": false,
+  "errors": []
+ },
+ {
+  "viewport": "wide",
+  "step": "keyboard: Tab to first tag, Enter",
+  "count": "1 of 2 notes · #type",
+  "notes": [
+   "Menu board sizes",
+   "Call with Inês",
+   "Cup stock",
    "Type study"
   ],
   "notesVisible": true,
@@ -136,17 +180,28 @@
   ],
   "selectedTab": "Field Guide",
   "markdownShown": false,
-  "exportLabel": "Show project as Markdown",
+  "exportLabel": "Show as Markdown",
   "tabsClipped": false,
   "pageWidth": 1440,
   "overflowX": false,
-  "errors": []
+  "errors": [],
+  "tabOrder": [
+   "See the 14-day trial",
+   "Field Guide",
+   "Show as Markdown",
+   "#type",
+   "#client",
+   "#writing"
+  ]
  },
  {
   "viewport": "wide",
   "step": "keyboard: End on tabs",
-  "count": "2 notes in Studio site",
+  "count": "2 notes",
   "notes": [
+   "Menu board sizes",
+   "Call with Inês",
+   "Cup stock",
    "Case study order",
    "Image widths"
   ],
@@ -154,7 +209,7 @@
   "pressed": [],
   "selectedTab": "Studio site",
   "markdownShown": false,
-  "exportLabel": "Show project as Markdown",
+  "exportLabel": "Show as Markdown",
   "tabsClipped": false,
   "pageWidth": 1440,
   "overflowX": false,
@@ -173,8 +228,11 @@
  {
   "viewport": "narrow",
   "step": "initial",
-  "count": "3 notes in Harbor Café",
+  "count": "3 notes",
   "notes": [
+   "Menu board sizes",
+   "Call with Inês",
+   "Cup stock",
    "Menu board sizes",
    "Call with Inês",
    "Cup stock"
@@ -183,23 +241,27 @@
   "pressed": [],
   "selectedTab": "Harbor Café",
   "markdownShown": false,
-  "exportLabel": "Show project as Markdown",
+  "exportLabel": "Show as Markdown",
   "tabsClipped": false,
   "pageWidth": 390,
   "overflowX": false,
   "errors": [],
   "firstView": {
    "viewportHeight": 844,
-   "firstTagBottom": 475,
-   "exportButtonBottom": 583,
-   "firstNoteTop": 598
+   "trialActionBottom": 60,
+   "firstTagBottom": 562,
+   "exportButtonBottom": 493,
+   "firstNoteTop": 570
   }
  },
  {
   "viewport": "narrow",
   "step": "press #print",
-  "count": "2 notes tagged #print in Harbor Café",
+  "count": "2 of 3 notes · #print",
   "notes": [
+   "Menu board sizes",
+   "Call with Inês",
+   "Cup stock",
    "Menu board sizes",
    "Cup stock"
   ],
@@ -209,18 +271,68 @@
   ],
   "selectedTab": "Harbor Café",
   "markdownShown": false,
-  "exportLabel": "Show project as Markdown",
+  "exportLabel": "Show as Markdown",
   "tabsClipped": false,
   "pageWidth": 390,
   "overflowX": false,
   "errors": [],
-  "exportButtonShiftPx": 0
+  "trialSectionShiftPx": 0
  },
  {
   "viewport": "narrow",
   "step": "show markdown",
-  "count": "All 3 notes in Harbor Café, as Markdown",
+  "count": "2 of 3 notes · #print",
   "notes": [
+   "Menu board sizes",
+   "Call with Inês",
+   "Cup stock",
+   "Menu board sizes",
+   "Cup stock"
+  ],
+  "notesVisible": false,
+  "pressed": [
+   "#print"
+  ],
+  "selectedTab": "Harbor Café",
+  "markdownShown": true,
+  "exportLabel": "Show notes",
+  "tabsClipped": false,
+  "pageWidth": 390,
+  "overflowX": false,
+  "errors": [],
+  "markdown": "# Harbor Café\n\nNotes tagged #print\n\n## Menu board sizes\n\nA1 behind the counter, A3 at the door. Owner wants prices readable from the queue.\n\n#print #client\n\n## Cup stock\n\nUncoated kraft prints cleanly in one ink. Ask the printer for a drawdown.\n\n#print #materials\n"
+ },
+ {
+  "viewport": "narrow",
+  "step": "press #client while Markdown is shown",
+  "count": "2 of 3 notes · #client",
+  "notes": [
+   "Menu board sizes",
+   "Call with Inês",
+   "Cup stock",
+   "Menu board sizes",
+   "Call with Inês"
+  ],
+  "notesVisible": false,
+  "pressed": [
+   "#client"
+  ],
+  "selectedTab": "Harbor Café",
+  "markdownShown": true,
+  "exportLabel": "Show notes",
+  "tabsClipped": false,
+  "pageWidth": 390,
+  "overflowX": false,
+  "errors": []
+ },
+ {
+  "viewport": "narrow",
+  "step": "release #client",
+  "count": "3 notes",
+  "notes": [
+   "Menu board sizes",
+   "Call with Inês",
+   "Cup stock",
    "Menu board sizes",
    "Call with Inês",
    "Cup stock"
@@ -233,61 +345,24 @@
   "tabsClipped": false,
   "pageWidth": 390,
   "overflowX": false,
-  "errors": [],
-  "markdown": "# Harbor Café\n\n## Menu board sizes\n\nA1 behind the counter, A3 at the door. Owner wants prices readable from the queue.\n\n#print #client\n\n## Call with Inês\n\nKeep the gull mark. Drop the script face on the takeaway cups.\n\n#client\n\n## Cup stock\n\nUncoated kraft prints cleanly in one ink. Ask the printer for a drawdown.\n\n#print #materials\n"
- },
- {
-  "viewport": "narrow",
-  "step": "press #client while Markdown is shown",
-  "count": "2 notes tagged #client in Harbor Café",
-  "notes": [
-   "Menu board sizes",
-   "Call with Inês"
-  ],
-  "notesVisible": true,
-  "pressed": [
-   "#client"
-  ],
-  "selectedTab": "Harbor Café",
-  "markdownShown": false,
-  "exportLabel": "Show project as Markdown",
-  "tabsClipped": false,
-  "pageWidth": 390,
-  "overflowX": false,
-  "errors": []
- },
- {
-  "viewport": "narrow",
-  "step": "release #client",
-  "count": "3 notes in Harbor Café",
-  "notes": [
-   "Menu board sizes",
-   "Call with Inês",
-   "Cup stock"
-  ],
-  "notesVisible": true,
-  "pressed": [],
-  "selectedTab": "Harbor Café",
-  "markdownShown": false,
-  "exportLabel": "Show project as Markdown",
-  "tabsClipped": false,
-  "pageWidth": 390,
-  "overflowX": false,
   "errors": []
  },
  {
   "viewport": "narrow",
   "step": "keyboard: focus tab, ArrowRight",
-  "count": "2 notes in Field Guide",
+  "count": "2 notes",
   "notes": [
+   "Menu board sizes",
+   "Call with Inês",
+   "Cup stock",
    "Type study",
    "Plate captions"
   ],
-  "notesVisible": true,
+  "notesVisible": false,
   "pressed": [],
   "selectedTab": "Field Guide",
-  "markdownShown": false,
-  "exportLabel": "Show project as Markdown",
+  "markdownShown": true,
+  "exportLabel": "Show notes",
   "tabsClipped": false,
   "pageWidth": 390,
   "overflowX": false,
@@ -296,9 +371,33 @@
  },
  {
   "viewport": "narrow",
-  "step": "keyboard: Tab to first tag, Enter",
-  "count": "1 note tagged #type in Field Guide",
+  "step": "keyboard: Tab to the Markdown button, Enter (back to notes)",
+  "count": "2 notes",
   "notes": [
+   "Menu board sizes",
+   "Call with Inês",
+   "Cup stock",
+   "Type study",
+   "Plate captions"
+  ],
+  "notesVisible": true,
+  "pressed": [],
+  "selectedTab": "Field Guide",
+  "markdownShown": false,
+  "exportLabel": "Show as Markdown",
+  "tabsClipped": false,
+  "pageWidth": 390,
+  "overflowX": false,
+  "errors": []
+ },
+ {
+  "viewport": "narrow",
+  "step": "keyboard: Tab to first tag, Enter",
+  "count": "1 of 2 notes · #type",
+  "notes": [
+   "Menu board sizes",
+   "Call with Inês",
+   "Cup stock",
    "Type study"
   ],
   "notesVisible": true,
@@ -307,17 +406,28 @@
   ],
   "selectedTab": "Field Guide",
   "markdownShown": false,
-  "exportLabel": "Show project as Markdown",
+  "exportLabel": "Show as Markdown",
   "tabsClipped": false,
   "pageWidth": 390,
   "overflowX": false,
-  "errors": []
+  "errors": [],
+  "tabOrder": [
+   "See the 14-day trial",
+   "Field Guide",
+   "Show as Markdown",
+   "#type",
+   "#client",
+   "#writing"
+  ]
  },
  {
   "viewport": "narrow",
   "step": "keyboard: End on tabs",
-  "count": "2 notes in Studio site",
+  "count": "2 notes",
   "notes": [
+   "Menu board sizes",
+   "Call with Inês",
+   "Cup stock",
    "Case study order",
    "Image widths"
   ],
@@ -325,7 +435,7 @@
   "pressed": [],
   "selectedTab": "Studio site",
   "markdownShown": false,
-  "exportLabel": "Show project as Markdown",
+  "exportLabel": "Show as Markdown",
   "tabsClipped": false,
   "pageWidth": 390,
   "overflowX": false,
@@ -344,8 +454,11 @@
  {
   "viewport": "small",
   "step": "initial",
-  "count": "3 notes in Harbor Café",
+  "count": "3 notes",
   "notes": [
+   "Menu board sizes",
+   "Call with Inês",
+   "Cup stock",
    "Menu board sizes",
    "Call with Inês",
    "Cup stock"
@@ -354,23 +467,27 @@
   "pressed": [],
   "selectedTab": "Harbor Café",
   "markdownShown": false,
-  "exportLabel": "Show project as Markdown",
+  "exportLabel": "Show as Markdown",
   "tabsClipped": false,
   "pageWidth": 320,
   "overflowX": false,
   "errors": [],
   "firstView": {
    "viewportHeight": 640,
-   "firstTagBottom": 565,
-   "exportButtonBottom": 725,
-   "firstNoteTop": 740
+   "trialActionBottom": 60,
+   "firstTagBottom": 587,
+   "exportButtonBottom": 518,
+   "firstNoteTop": 595
   }
  },
  {
   "viewport": "small",
   "step": "press #print",
-  "count": "2 notes tagged #print in Harbor Café",
+  "count": "2 of 3 notes · #print",
   "notes": [
+   "Menu board sizes",
+   "Call with Inês",
+   "Cup stock",
    "Menu board sizes",
    "Cup stock"
   ],
@@ -380,18 +497,68 @@
   ],
   "selectedTab": "Harbor Café",
   "markdownShown": false,
-  "exportLabel": "Show project as Markdown",
+  "exportLabel": "Show as Markdown",
   "tabsClipped": false,
   "pageWidth": 320,
   "overflowX": false,
   "errors": [],
-  "exportButtonShiftPx": 0
+  "trialSectionShiftPx": 0
  },
  {
   "viewport": "small",
   "step": "show markdown",
-  "count": "All 3 notes in Harbor Café, as Markdown",
+  "count": "2 of 3 notes · #print",
   "notes": [
+   "Menu board sizes",
+   "Call with Inês",
+   "Cup stock",
+   "Menu board sizes",
+   "Cup stock"
+  ],
+  "notesVisible": false,
+  "pressed": [
+   "#print"
+  ],
+  "selectedTab": "Harbor Café",
+  "markdownShown": true,
+  "exportLabel": "Show notes",
+  "tabsClipped": false,
+  "pageWidth": 320,
+  "overflowX": false,
+  "errors": [],
+  "markdown": "# Harbor Café\n\nNotes tagged #print\n\n## Menu board sizes\n\nA1 behind the counter, A3 at the door. Owner wants prices readable from the queue.\n\n#print #client\n\n## Cup stock\n\nUncoated kraft prints cleanly in one ink. Ask the printer for a drawdown.\n\n#print #materials\n"
+ },
+ {
+  "viewport": "small",
+  "step": "press #client while Markdown is shown",
+  "count": "2 of 3 notes · #client",
+  "notes": [
+   "Menu board sizes",
+   "Call with Inês",
+   "Cup stock",
+   "Menu board sizes",
+   "Call with Inês"
+  ],
+  "notesVisible": false,
+  "pressed": [
+   "#client"
+  ],
+  "selectedTab": "Harbor Café",
+  "markdownShown": true,
+  "exportLabel": "Show notes",
+  "tabsClipped": false,
+  "pageWidth": 320,
+  "overflowX": false,
+  "errors": []
+ },
+ {
+  "viewport": "small",
+  "step": "release #client",
+  "count": "3 notes",
+  "notes": [
+   "Menu board sizes",
+   "Call with Inês",
+   "Cup stock",
    "Menu board sizes",
    "Call with Inês",
    "Cup stock"
@@ -404,61 +571,24 @@
   "tabsClipped": false,
   "pageWidth": 320,
   "overflowX": false,
-  "errors": [],
-  "markdown": "# Harbor Café\n\n## Menu board sizes\n\nA1 behind the counter, A3 at the door. Owner wants prices readable from the queue.\n\n#print #client\n\n## Call with Inês\n\nKeep the gull mark. Drop the script face on the takeaway cups.\n\n#client\n\n## Cup stock\n\nUncoated kraft prints cleanly in one ink. Ask the printer for a drawdown.\n\n#print #materials\n"
- },
- {
-  "viewport": "small",
-  "step": "press #client while Markdown is shown",
-  "count": "2 notes tagged #client in Harbor Café",
-  "notes": [
-   "Menu board sizes",
-   "Call with Inês"
-  ],
-  "notesVisible": true,
-  "pressed": [
-   "#client"
-  ],
-  "selectedTab": "Harbor Café",
-  "markdownShown": false,
-  "exportLabel": "Show project as Markdown",
-  "tabsClipped": false,
-  "pageWidth": 320,
-  "overflowX": false,
-  "errors": []
- },
- {
-  "viewport": "small",
-  "step": "release #client",
-  "count": "3 notes in Harbor Café",
-  "notes": [
-   "Menu board sizes",
-   "Call with Inês",
-   "Cup stock"
-  ],
-  "notesVisible": true,
-  "pressed": [],
-  "selectedTab": "Harbor Café",
-  "markdownShown": false,
-  "exportLabel": "Show project as Markdown",
-  "tabsClipped": false,
-  "pageWidth": 320,
-  "overflowX": false,
   "errors": []
  },
  {
   "viewport": "small",
   "step": "keyboard: focus tab, ArrowRight",
-  "count": "2 notes in Field Guide",
+  "count": "2 notes",
   "notes": [
+   "Menu board sizes",
+   "Call with Inês",
+   "Cup stock",
    "Type study",
    "Plate captions"
   ],
-  "notesVisible": true,
+  "notesVisible": false,
   "pressed": [],
   "selectedTab": "Field Guide",
-  "markdownShown": false,
-  "exportLabel": "Show project as Markdown",
+  "markdownShown": true,
+  "exportLabel": "Show notes",
   "tabsClipped": false,
   "pageWidth": 320,
   "overflowX": false,
@@ -467,9 +597,33 @@
  },
  {
   "viewport": "small",
-  "step": "keyboard: Tab to first tag, Enter",
-  "count": "1 note tagged #type in Field Guide",
+  "step": "keyboard: Tab to the Markdown button, Enter (back to notes)",
+  "count": "2 notes",
   "notes": [
+   "Menu board sizes",
+   "Call with Inês",
+   "Cup stock",
+   "Type study",
+   "Plate captions"
+  ],
+  "notesVisible": true,
+  "pressed": [],
+  "selectedTab": "Field Guide",
+  "markdownShown": false,
+  "exportLabel": "Show as Markdown",
+  "tabsClipped": false,
+  "pageWidth": 320,
+  "overflowX": false,
+  "errors": []
+ },
+ {
+  "viewport": "small",
+  "step": "keyboard: Tab to first tag, Enter",
+  "count": "1 of 2 notes · #type",
+  "notes": [
+   "Menu board sizes",
+   "Call with Inês",
+   "Cup stock",
    "Type study"
   ],
   "notesVisible": true,
@@ -478,17 +632,28 @@
   ],
   "selectedTab": "Field Guide",
   "markdownShown": false,
-  "exportLabel": "Show project as Markdown",
+  "exportLabel": "Show as Markdown",
   "tabsClipped": false,
   "pageWidth": 320,
   "overflowX": false,
-  "errors": []
+  "errors": [],
+  "tabOrder": [
+   "See the 14-day trial",
+   "Field Guide",
+   "Show as Markdown",
+   "#type",
+   "#client",
+   "#writing"
+  ]
  },
  {
   "viewport": "small",
   "step": "keyboard: End on tabs",
-  "count": "2 notes in Studio site",
+  "count": "2 notes",
   "notes": [
+   "Menu board sizes",
+   "Call with Inês",
+   "Cup stock",
    "Case study order",
    "Image widths"
   ],
@@ -496,7 +661,7 @@
   "pressed": [],
   "selectedTab": "Studio site",
   "markdownShown": false,
-  "exportLabel": "Show project as Markdown",
+  "exportLabel": "Show as Markdown",
   "tabsClipped": false,
   "pageWidth": 320,
   "overflowX": false,

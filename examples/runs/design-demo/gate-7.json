@@ -1,0 +1,25 @@
+{
+ "decision": "REVISE",
+ "round": 7,
+ "scores": {
+  "design": 7.5,
+  "content": 9.5,
+  "language": 7.5,
+  "visual_qa": 8.5
+ },
+ "underlying_decision": "REVISE",
+ "can_build_next": true,
+ "threshold": 9,
+ "reasons": [
+  "design below threshold",
+  "design: major: The first thing inside the working sample is a long 12px mono paragraph mixing a disclaimer with usage instructions, ahead of the project tabs; it takes four lines at 390 and five at 320.",
+  "design: major: On phones the full-width outlined export button sits between the tabs and the tag filters and is the largest control in the notebook, although it acts on the result of the filter below it.",
+  "language below threshold",
+  "language: major: 'A demo with invented notes; the real app may look and work differently.' implies that a real Draftlight app exists. Draftlight is fictional (brief, facts fictional_exercise) and #trial calls the page a fictional prototype.",
+  "visual_qa below threshold",
+  "visual_qa: major: In forced-colors mode (emulated in Chromium) the transparent bottom border on every tab is painted, so all three project tabs look underlined, and the pressed tag loses its fill and looks almost the same as the unpressed tags."
+ ],
+ "snapshot_id": "d4684669c75bc61edb2123d0ab80cc35d5409a5cc8b1180251d16a9175a111f3",
+ "contract_hash": "37bb0ec430444c2f54cabd51921890966213b6e1329d7fd813c88cc45c5694bc",
+ "warnings": []
+}

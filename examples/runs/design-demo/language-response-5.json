@@ -1,0 +1,87 @@
+{
+ "role": "language",
+ "snapshot_id": "9b69cb627ea195fa5670ade5938df91d8303e9af994fcb5e5c19e7a293f386f9",
+ "review": "full",
+ "criteria": [
+  {
+   "id": "clarity",
+   "points": 2,
+   "evidence": [
+    "after-src",
+    "after-wide",
+    "after-narrow",
+    "after-small"
+   ],
+   "reason": "The h1 and .sub state product, platform, audience and the three features in short plain sentences, visible at the top of all three widths."
+  },
+  {
+   "id": "voice",
+   "points": 2,
+   "evidence": [
+    "after-src",
+    "after-wide",
+    "after-wide-markdown",
+    "trace"
+   ],
+   "reason": "Count lines read naturally in every traced state ('2 notes in Field Guide, as Markdown'), and .sample now reads 'A demo with invented notes; the real app may look different.'"
+  },
+  {
+   "id": "specificity",
+   "points": 2,
+   "evidence": [
+    "after-src",
+    "before-src",
+    "after-wide"
+   ],
+   "reason": "Copy names concrete things (projects, A1/A3 boards, kraft stock, caption order) where the reference was generic, and 'Image widths' is now tagged #layout."
+  },
+  {
+   "id": "action_labels",
+   "points": 2,
+   "evidence": [
+    "after-src",
+    "after-wide-filtered",
+    "after-small-markdown",
+    "trace"
+   ],
+   "reason": "'See the 14-day trial' leads to the block headed '14-day trial. $12 a month.', and 'Show as Markdown' / 'Show notes' match the traced behavior at all widths."
+  },
+  {
+   "id": "fidelity",
+   "points": 1.5,
+   "evidence": [
+    "after-src",
+    "before-src",
+    "facts",
+    "after-wide-markdown",
+    "trace"
+   ],
+   "reason": "Price, trial, platform, features and prototype notice match product-facts.json, but the demo now shows tag-filtered Markdown output ('Notes tagged #print'), which is unconfirmed, while .sample only warns that the real app 'may look different', not that it may work differently."
+  }
+ ],
+ "findings": [
+  {
+   "severity": "minor",
+   "location": "after.html, .book-head p.sample and render() Markdown branch",
+   "problem": "Round 4 disclosure finding only partly closed: 'the real app may look different' covers appearance, not behavior, yet the widget now exports only the tag-filtered notes as Markdown; product-facts.json confirms just 'Tags' and 'Markdown export'.",
+   "criteria": [
+    "fidelity"
+   ],
+   "user_impact": "A designer may expect the real app to export a tag-filtered set because the demo does.",
+   "repair_check": "The .sample line says the real app may work differently as well as look different (for example 'A demo with invented notes; the real app may look and work differently.'), or the Markdown view no longer depends on the tag filter."
+  },
+  {
+   "severity": "minor",
+   "location": "after.html, .sample instruction 'Pick a project, then a tag.'",
+   "problem": "Optional refinement: the earlier 'press it again to clear' hint was dropped and no control says how to return to all notes.",
+   "criteria": [
+    "action_labels"
+   ],
+   "user_impact": "A visitor who filtered may need a moment to find that pressing the red tag again clears it.",
+   "repair_check": "The instruction or the pressed tag indicates that pressing it again shows all notes."
+  }
+ ],
+ "contract_hash": "37bb0ec430444c2f54cabd51921890966213b6e1329d7fd813c88cc45c5694bc",
+ "round": 5,
+ "evidence_hash": "2744ed549275b2353b65f6e0c21019e97e8cac2c72068ab04ab2eb1286602e9d"
+}

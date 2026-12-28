@@ -1,0 +1,103 @@
+{
+  "role": "content",
+  "snapshot_id": "d4684669c75bc61edb2123d0ab80cc35d5409a5cc8b1180251d16a9175a111f3",
+  "review": "full",
+  "criteria": [
+    {
+      "id": "task_support",
+      "points": 1.5,
+      "evidence": [
+        "after-src",
+        "trace",
+        "after-wide",
+        "after-narrow",
+        "after-narrow-markdown",
+        "after-small",
+        "after-small-filtered",
+        "after-small-markdown"
+      ],
+      "reason": "Headline and subline state the offer, the trace shows tag filtering, project tabs and the Markdown view working without errors, and the header link targets #trial. At 320x640, however, the first note starts at y=595 and the Markdown block just below the tag row, so the results of both actions are almost entirely below the first view."
+    },
+    {
+      "id": "completeness",
+      "points": 2,
+      "evidence": [
+        "after-src",
+        "facts",
+        "after-wide",
+        "after-small"
+      ],
+      "reason": "Project notes, tags and Markdown export are named in .sub (line 102) and shown in the sample; 'desktop web app' is on line 102, '14-day trial. $12 a month.' on line 126, and the fictional disclosure on line 127 and in the footer."
+    },
+    {
+      "id": "accuracy",
+      "points": 2,
+      "evidence": [
+        "after-src",
+        "facts",
+        "before-src",
+        "after-wide-markdown"
+      ],
+      "reason": "Platform, three features, $12 monthly and 14 days match product-facts.json, and none of the six unconfirmed items appears in the copy or sample. The demo is labelled as invented and possibly unlike the real app (line 106)."
+    },
+    {
+      "id": "information_order",
+      "points": 2,
+      "evidence": [
+        "after-wide",
+        "after-narrow",
+        "after-small",
+        "after-src"
+      ],
+      "reason": "Headline, description and notebook come before the price band at all three widths; only the trial length, not the price, appears earlier in the header link."
+    },
+    {
+      "id": "consistency",
+      "points": 2,
+      "evidence": [
+        "after-src",
+        "trace",
+        "after-wide-filtered",
+        "after-wide-markdown",
+        "after-narrow-markdown",
+        "after-small-markdown"
+      ],
+      "reason": "'3 notes' and '2 of 3 notes · #print' match the notes shown, the #print Markdown holds exactly those two notes with their tags, and the button label alternates correctly between 'Show as Markdown' and 'Show notes'. The text() function (lines 168-169) derives the output from the same filtered list."
+    }
+  ],
+  "findings": [
+    {
+      "severity": "minor",
+      "location": "after.html .book-head line 106 and the max-width:400px rules; after-small.jpg; trace 'small' initial firstNoteTop=595 of 640",
+      "problem": "On a 320x640 phone the headline, subline, a five-line demo note, tabs, button and tags fill the first view, leaving only the first note title; filtering or showing Markdown changes content mostly off screen.",
+      "criteria": [
+        "task_support"
+      ],
+      "user_impact": "A small-phone visitor sees the tag or button change but must scroll to find out what it did.",
+      "repair_check": "At 320x640, after pressing a tag or 'Show as Markdown' without scrolling, at least one full resulting note or several Markdown lines are visible."
+    },
+    {
+      "severity": "minor",
+      "location": "after.html line 106 (p.sample), optional refinement",
+      "problem": "The disclaimer and usage instructions are one block ahead of the sample, so the visitor reads a caveat before seeing the product; it runs to five lines on phones.",
+      "criteria": [
+        "task_support"
+      ],
+      "user_impact": "Slows the try-first path and pushes the notes down.",
+      "repair_check": "The sample label is at most two lines at 390px and still says the notes are invented and the real app may differ."
+    },
+    {
+      "severity": "minor",
+      "location": "after.html line 102, optional refinement",
+      "problem": "'find them again by tag' states a retrieval behaviour, while product-facts.json confirms only 'Tags'.",
+      "criteria": [
+        "accuracy"
+      ],
+      "user_impact": "A visitor may expect tag search or filtering in the real app.",
+      "repair_check": "The subline describes tagging without asserting an unconfirmed retrieval function, or the facts file confirms filtering by tag."
+    }
+  ],
+  "contract_hash": "37bb0ec430444c2f54cabd51921890966213b6e1329d7fd813c88cc45c5694bc",
+  "round": 7,
+  "evidence_hash": "2744ed549275b2353b65f6e0c21019e97e8cac2c72068ab04ab2eb1286602e9d"
+}

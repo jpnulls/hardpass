@@ -5,11 +5,11 @@ Four reviewed runs and their records, made on 27 December 2026. Each folder hold
 | Run | What was reviewed | Rounds | Last decision |
 | --- | --- | --- | --- |
 | [skill-3.0](skill-3.0) | The Hardpass 3.0.0 package itself | 4 | REVISE (Design 6.5, Content 8.5, Language 8, Verification 10) |
-| [design-demo](design-demo) | “Improve this” on a default landing page | 4 | REVISE (Design 6, Content 10, Language 8.5, Visual QA 7.5) |
+| [design-demo](design-demo) | “Improve this” on a default landing page | 7 | Round 6 PASS with the returning critics (9.5, 10, 10, 10); round 7 REVISE with four new critics on the same page (7.5, 9.5, 7.5, 8.5) |
 | [writing-demo](writing-demo) | “Improve this” on an English release note and a pt-BR notice | 4 | REVISE (Design 9.5, Content 10, Language 8.5, Verification 10) |
 | [site](site) | The public page, `docs/index.html` | 2 | BLOCKED (one criterion left unscored; Design 6, Content 7, Visual QA 7.5) |
 
-No run reached PASS. The session stopped after these rounds; that is a budget stop, not an acceptance.
+One run reached PASS once, and did not keep it under a new set of reviewers. The session stopped after these rounds; that is a budget stop, not an acceptance.
 
 ## How the runs were made
 
@@ -23,6 +23,21 @@ One controller (Claude Fable 5.2) built and repaired every candidate. Each round
 
 These three are recorded as lessons in [lessons.jsonl](lessons.jsonl) for the improvement procedure in `skills/hardpass/references/self-improvement.md`. None has been acted on.
 
+## Rounds 5 to 7 of the design demo: the same critics settle, new critics do not agree with them
+
+After round 4 the page was rebuilt with two specialist skills loaded (`emil-design` for motion and press feedback, `impeccable` for colour, bans and its detector), and each repair round went back to the critic that had reviewed that role.
+
+| Round | Reviewers | Design | Content | Language | Visual QA | Gate |
+| --- | --- | --- | --- | --- | --- | --- |
+| 4 | new set | 6 | 10 | 8.5 | 7.5 | REVISE |
+| 5 | same four as round 4 | 8 | 10 | 9.5 | 7.5 | REVISE |
+| 6 | same four | 9.5 | 10 | 10 | 10 | PASS |
+| 7 | four new, same page (only the detector record changed) | 7.5 | 9.5 | 7.5 | 8.5 | REVISE |
+
+Two round 7 majors reverse what earlier critics asked for: the demo notice wording that the round 5 Language critic requested, and the export button placed above the tags, which the round 4 Design critic requested. Round 7 also found things nobody had checked: forced-colours mode, and a trace that lists hidden sizing notes as if they were shown. Those are open.
+
+What this measures: on this page, replacing the reviewers moved a role's score by up to 2.5 points out of 10 with no change to the work. A bar of 9 on every role is inside that noise. The skill does not yet say how to settle it.
+
 ## Edits made after the last review
 
 These changes were made after round 4 (round 2 for the site) and have not been reviewed. The scores above do not cover them.
@@ -33,4 +48,4 @@ These changes were made after round 4 (round 2 for the site) and have not been r
 - `integrations.md`: a table that hands a stage to a specialist skill when the host has one installed (interaction craft, test-first change, diagnosis, code review, security review). Not yet exercised in a run.
 - `docs/index.html`: regenerated with the final decisions; on touch screens the comparison uses two buttons instead of a drag, because a vertical swipe moved the slider; wording corrected where reviewers found it inaccurate.
 
-The design and writing demo outputs are exactly the files reviewed in round 4.
+The writing demo output is exactly the file reviewed in round 4. The design demo output is exactly the file reviewed in rounds 6 and 7.

@@ -1,0 +1,118 @@
+{
+ "role": "visual_qa",
+ "snapshot_id": "9b69cb627ea195fa5670ade5938df91d8303e9af994fcb5e5c19e7a293f386f9",
+ "review": "full",
+ "criteria": [
+  {
+   "id": "layout",
+   "points": 1,
+   "evidence": [
+    "after-wide",
+    "after-wide-markdown",
+    "after-narrow-markdown",
+    "after-small-markdown",
+    "after-wide-filtered",
+    "after-src"
+   ],
+   "reason": "No horizontal overflow or overlap at 320-1440, and the earlier tab wrap and Markdown inset are fixed. The Markdown panel is clipped mid-content with no scroll cue: after-wide-markdown cuts the 'Uncoated kraft' line at the bottom edge, and in my unfiltered 1440 render only 304 of 469px show, so the third note is absent."
+  },
+  {
+   "id": "adaptation",
+   "points": 1.5,
+   "evidence": [
+    "after-narrow",
+    "after-narrow-markdown",
+    "after-small",
+    "after-small-filtered",
+    "after-src",
+    "trace"
+   ],
+   "reason": "At 390 and 320 the trial action, tabs, filter and export work and export ends above the fold (y=509 and 535). At 361px the tab strip is 289px in 279px, so 'Studio site' is cut off with the scrollbar hidden, and the phone Markdown view is a nested scroller (374 of 531px at 390)."
+  },
+  {
+   "id": "accessibility",
+   "points": 1.5,
+   "evidence": [
+    "trace",
+    "after-src",
+    "after-wide"
+   ],
+   "reason": "Text contrast is at least 6.9:1, tab order starts at the header trial action and follows the layout, targets are 44px, reduced motion holds and the Markdown region is named. The focus ring on project tabs is clipped top and bottom by .tabs overflow-x:auto, leaving only two side bars in my 1440 render."
+  },
+  {
+   "id": "states",
+   "points": 1.5,
+   "evidence": [
+    "trace",
+    "after-wide-filtered",
+    "after-narrow-filtered",
+    "after-small-filtered",
+    "after-wide-markdown",
+    "after-narrow-markdown"
+   ],
+   "reason": "Default, pressed-tag, Markdown, release and project-switch states behave in the trace and in my runs, and the filter now persists into Markdown without moving the page. The Markdown-open state does not show the whole export: Harbor Café opens with its last note below a hidden scroll edge."
+  },
+  {
+   "id": "delivery_integrity",
+   "points": 2,
+   "evidence": [
+    "after-wide",
+    "after-wide-filtered",
+    "after-wide-markdown",
+    "after-narrow",
+    "after-small",
+    "trace",
+    "after-src",
+    "detector-after"
+   ],
+   "reason": "Renders and trace agree with the delivered source and with my re-render, the filtered shots now show a pressed tag, and I saw no console errors. detector-after.txt is empty, so it does not by itself show that a detector ran."
+  }
+ ],
+ "findings": [
+  {
+   "severity": "major",
+   "location": "after.html .md { position:absolute; inset:12px var(--pad) 0; overflow:auto } sized by #sizer",
+   "problem": "The Markdown export is forced into the height of the notes list, which is shorter than the export: 304 of 469px visible at 1440, 374 of 531px at 390, 374 of 552px at 320. The cut falls through a text line and nothing signals scrolling.",
+   "criteria": [
+    "layout",
+    "states",
+    "adaptation"
+   ],
+   "user_impact": "A visitor sees a truncated export (Cup stock missing) and may think Draftlight drops notes; touch and overlay-scrollbar users get no hint to scroll.",
+   "repair_check": "Unfiltered Markdown for every project either fits without inner scrolling at 1440, 390 and 320, or shows a persistent visible scroll cue with no half-cut line."
+  },
+  {
+   "severity": "minor",
+   "location": "after.html .tabs { overflow-x:auto } with :focus-visible { outline-offset:3px }",
+   "problem": "The scroll container clips the tab focus outline; only the left and right sides are drawn.",
+   "criteria": [
+    "accessibility"
+   ],
+   "user_impact": "Keyboard users get a broken, weaker focus indicator on the project tabs.",
+   "repair_check": "With a tab focused by keyboard at 1440 and 390, all four sides of the outline are visible (inset offset or padding in .tabs)."
+  },
+  {
+   "severity": "minor",
+   "location": "after.html @media (max-width:360px) .tab rules; tab strip at 361px",
+   "problem": "The compact tab styles stop at 360px; at 361px the tabs need 289px in a 279px strip and the scrollbar is hidden.",
+   "criteria": [
+    "adaptation"
+   ],
+   "user_impact": "'Studio site' is shaved at the edge with no sign that the strip scrolls.",
+   "repair_check": "From 320 to 390 in 1px steps, .tabs scrollWidth equals clientWidth."
+  },
+  {
+   "severity": "minor",
+   "location": "after.html @860px .count { flex-basis:100%; min-height:2.8em } (optional refinement)",
+   "problem": "A one-line count leaves a visibly larger gap above the export button than around it on phones.",
+   "criteria": [
+    "layout"
+   ],
+   "user_impact": "The toolbar looks unevenly spaced.",
+   "repair_check": "Spacing above and below the button looks equal with a one-line count."
+  }
+ ],
+ "contract_hash": "37bb0ec430444c2f54cabd51921890966213b6e1329d7fd813c88cc45c5694bc",
+ "round": 5,
+ "evidence_hash": "2744ed549275b2353b65f6e0c21019e97e8cac2c72068ab04ab2eb1286602e9d"
+}

@@ -1,0 +1,110 @@
+{
+ "role": "visual_qa",
+ "snapshot_id": "d4684669c75bc61edb2123d0ab80cc35d5409a5cc8b1180251d16a9175a111f3",
+ "review": "full",
+ "criteria": [
+  {
+   "id": "layout",
+   "points": 2,
+   "evidence": [
+    "after-wide",
+    "after-wide-filtered",
+    "after-wide-markdown",
+    "after-narrow",
+    "after-narrow-filtered",
+    "after-narrow-markdown",
+    "after-small",
+    "after-small-markdown",
+    "after-src"
+   ],
+   "reason": "No clipping, overlap or horizontal overflow in the default, filtered and Markdown renders at 1440, 390 and 320 px; a local Chromium run of after.html also found none at 861, 844, 768 and 720 px."
+  },
+  {
+   "id": "adaptation",
+   "points": 2,
+   "evidence": [
+    "after-narrow",
+    "after-narrow-filtered",
+    "after-narrow-markdown",
+    "after-small",
+    "after-small-filtered",
+    "after-small-markdown",
+    "trace"
+   ],
+   "reason": "At 390x844 the tabs, export button and tags sit in the first view (first tag bottom 562), tabs are not clipped at 390 or 320, and the Markdown text wraps inside its panel."
+  },
+  {
+   "id": "accessibility",
+   "points": 1,
+   "evidence": [
+    "after-src",
+    "trace",
+    "after-wide",
+    "after-wide-filtered"
+   ],
+   "reason": "Arrow/Home/End keys, visible focus rings, 44 px controls, legible text colors and reduced motion held in the trace and a local run. With forced colors emulated, the selected tab and the pressed tag become visually indistinguishable from the others."
+  },
+  {
+   "id": "states",
+   "points": 2,
+   "evidence": [
+    "after-wide",
+    "after-wide-filtered",
+    "after-wide-markdown",
+    "after-narrow-markdown",
+    "after-small-filtered",
+    "trace",
+    "after-src"
+   ],
+   "reason": "A local run of every tag in all three projects showed matching visible notes, count and Markdown headings; the trial section did not move on filtering, and the Markdown view follows tag changes."
+  },
+  {
+   "id": "delivery_integrity",
+   "points": 1.5,
+   "evidence": [
+    "after-wide",
+    "after-narrow",
+    "after-small",
+    "trace",
+    "after-src",
+    "detector-after"
+   ],
+   "reason": "Fresh renders of after.html match the supplied default renders in size and, apart from JPEG noise, pixels, with no console errors. The trace's 'notes' lists mix hidden sizer copies with the visible notes, so it does not show which notes were displayed; the empty detector output was not rerun offline."
+  }
+ ],
+ "findings": [
+  {
+   "severity": "major",
+   "location": "examples/demos/design/after.html, CSS .tab / .tab[aria-selected=\"true\"] and .tag[aria-pressed=\"true\"] (no forced-colors rule)",
+   "problem": "In forced-colors mode (emulated in Chromium) the transparent bottom border on every tab is painted, so all three project tabs look underlined, and the pressed tag loses its fill and looks almost the same as the unpressed tags.",
+   "criteria": [
+    "accessibility"
+   ],
+   "user_impact": "Windows contrast-theme users cannot see which project is open or which tag is filtering.",
+   "repair_check": "A forced-colors screenshot with Field Guide selected and one tag pressed shows exactly one visibly selected tab and one visibly pressed tag (e.g. a @media (forced-colors: active) rule using Highlight/HighlightText)."
+  },
+  {
+   "severity": "minor",
+   "location": "examples/demos/design/interaction-trace.json, 'notes' field in every step (e.g. wide 'press #print', 'keyboard: focus tab, ArrowRight')",
+   "problem": "The list includes the aria-hidden, invisible .sizer notes: Field Guide reports 'Menu board sizes, Call with Inês, Cup stock, Type study, Plate captions'.",
+   "criteria": [
+    "delivery_integrity"
+   ],
+   "user_impact": "Reviewers cannot verify filtering or project switching from the trace and may read wrong notes as shown.",
+   "repair_check": "Regenerated trace reads titles only from visible items in #notes, so 'press #print' lists exactly Menu board sizes and Cup stock."
+  },
+  {
+   "severity": "minor",
+   "location": "examples/demos/design/after.html, .book section with JavaScript disabled",
+   "problem": "Optional refinement: without JavaScript the notebook shows instructions to pick a project and press a tag, a dead 'Show as Markdown' button and no tabs, tags or notes.",
+   "criteria": [
+    "states"
+   ],
+   "user_impact": "A visitor whose script does not run sees a broken empty demo.",
+   "repair_check": "With JavaScript disabled, the notebook is hidden or shows static sample notes with no inert controls."
+  }
+ ],
+ "contract_hash": "37bb0ec430444c2f54cabd51921890966213b6e1329d7fd813c88cc45c5694bc",
+ "round": 7,
+ "evidence_hash": "2744ed549275b2353b65f6e0c21019e97e8cac2c72068ab04ab2eb1286602e9d"
+}

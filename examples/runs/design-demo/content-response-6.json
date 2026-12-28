@@ -1,0 +1,69 @@
+{
+  "role": "content",
+  "snapshot_id": "81f3033bd1c449e3097aa426d297c19d4158c4337628b811062752f4bf1eb59b",
+  "review": "full",
+  "criteria": [
+    {
+      "id": "task_support",
+      "points": 2,
+      "evidence": [
+        "after-src",
+        "trace",
+        "after-narrow-markdown",
+        "after-small",
+        "after-small-markdown"
+      ],
+      "reason": "At 1440, 390 and 320 the trial action, Markdown button, tags and first note start inside the first view (first note at 353/900, 570/844, 595/640), both sample actions run without errors, and the hint now says how to clear a filter (line 106)."
+    },
+    {
+      "id": "completeness",
+      "points": 2,
+      "evidence": [
+        "after-src",
+        "facts",
+        "after-wide",
+        "after-narrow",
+        "before-src"
+      ],
+      "reason": "Project notes, tags, Markdown export and desktop web app (line 102), 14-day trial and $12 a month (line 126), the fictional disclosure (lines 127, 130) and the trial link (line 97) are all present."
+    },
+    {
+      "id": "accuracy",
+      "points": 2,
+      "evidence": [
+        "after-src",
+        "facts",
+        "trace"
+      ],
+      "reason": "Page copy (lines 97-130), the seven sample notes (lines 133-146) and the recorded Markdown imply none of the not_confirmed items; platform, price and trial length match facts, and line 106 labels the demo as invented notes."
+    },
+    {
+      "id": "information_order",
+      "points": 2,
+      "evidence": [
+        "after-src",
+        "after-wide",
+        "after-narrow",
+        "after-small"
+      ],
+      "reason": "The claim and sample notebook precede the trial-and-price line at all three widths; the header trial link names no price."
+    },
+    {
+      "id": "consistency",
+      "points": 2,
+      "evidence": [
+        "after-src",
+        "trace",
+        "after-wide-filtered",
+        "after-wide-markdown",
+        "after-narrow-markdown",
+        "after-small-markdown"
+      ],
+      "reason": "Counts ('2 of 3 notes · #print'), pressed tag, visible notes and Markdown agree, and the filtered Markdown is shown whole, including the last tag line, at all three widths."
+    }
+  ],
+  "findings": [],
+  "contract_hash": "37bb0ec430444c2f54cabd51921890966213b6e1329d7fd813c88cc45c5694bc",
+  "round": 6,
+  "evidence_hash": "2744ed549275b2353b65f6e0c21019e97e8cac2c72068ab04ab2eb1286602e9d"
+}

@@ -1,0 +1,130 @@
+{
+ "role": "design",
+ "snapshot_id": "d4684669c75bc61edb2123d0ab80cc35d5409a5cc8b1180251d16a9175a111f3",
+ "review": "full",
+ "criteria": [
+  {
+   "id": "direction",
+   "points": 2,
+   "evidence": [
+    "direction",
+    "after-src",
+    "after-wide",
+    "after-narrow",
+    "after-wide-filtered",
+    "after-narrow-markdown",
+    "before-wide"
+   ],
+   "reason": "The renders at 1440 and 390 show the recorded premise: claim beside a working notebook that filters and shows Markdown, then one trial and price band; the sample replaces the reference's three cards. Book height holds across filtering (after-wide vs after-wide-filtered), and the vellum, graphite and red-pressed-tag palette matches direction.json."
+  },
+  {
+   "id": "hierarchy",
+   "points": 1,
+   "evidence": [
+    "after-wide",
+    "after-narrow",
+    "after-narrow-filtered",
+    "after-small",
+    "after-small-markdown",
+    "trace",
+    "after-src"
+   ],
+   "reason": "Headline and header action lead clearly, but the sample opens with a disclaimer-plus-instructions paragraph (four mono lines at 390), and on phones a full-width 'Show as Markdown' button sits above the tags it depends on and outweighs them. At 320x640 the first note starts at y=595, so filtering is barely visible in the first view."
+  },
+  {
+   "id": "identity",
+   "points": 1.5,
+   "evidence": [
+    "before-wide",
+    "before-narrow",
+    "after-wide",
+    "after-narrow",
+    "after-src",
+    "before-src"
+   ],
+   "reason": "Structure differs from the reference in more than color: split claim and working project notebook replace the centered hero, badge and card row. Outside the notebook, the plain serif wordmark (header) and the text-only trial band (.trial) carry nothing specific to Draftlight."
+  },
+  {
+   "id": "interaction",
+   "points": 1.5,
+   "evidence": [
+    "trace",
+    "after-src",
+    "after-wide-filtered",
+    "after-wide-markdown",
+    "after-narrow-markdown",
+    "after-wide"
+   ],
+   "reason": "Tag, tab and Markdown changes are immediate, motion is 220 ms and off under reduced motion, and the trace records no errors or overflow. The header action only scrolls about 164 px on the 1064 px wide page (from screenshot height and viewport), with no arrival cue, and the Markdown toggle moves the trial band about 168 px."
+  },
+  {
+   "id": "coherence",
+   "points": 1.5,
+   "evidence": [
+    "direction",
+    "after-src",
+    "after-wide",
+    "after-wide-filtered",
+    "after-narrow-filtered",
+    "after-narrow-markdown"
+   ],
+   "reason": "Hairlines, colors and pressed/selected states are consistent, but mono, recorded for tags and counts, also sets the prose paragraph .sample (line 34). Filtered and Markdown states leave roughly 100 to 150 px of unstructured blank space at the foot of the notebook."
+  }
+ ],
+ "findings": [
+  {
+   "severity": "major",
+   "location": "after.html lines 106 and 34; top of notebook in after-narrow.jpg and after-small.jpg",
+   "problem": "The first thing inside the working sample is a long 12px mono paragraph mixing a disclaimer with usage instructions, ahead of the project tabs; it takes four lines at 390 and five at 320.",
+   "criteria": [
+    "hierarchy",
+    "coherence"
+   ],
+   "user_impact": "Visitors read caveats before they see the product, and the sample is pushed down the phone screen.",
+   "repair_check": "A short sample label (at most one line at 390) precedes the tabs, any longer caveat or instruction sits after the notes or next to the control it explains, set in the sans role, and the sample stays labeled as invented."
+  },
+  {
+   "severity": "major",
+   "location": "after.html lines 79 and 110-114; .book-bar in after-narrow.jpg, after-small.jpg",
+   "problem": "On phones the full-width outlined export button sits between the tabs and the tag filters and is the largest control in the notebook, although it acts on the result of the filter below it.",
+   "criteria": [
+    "hierarchy"
+   ],
+   "user_impact": "The reading order is project, export, filter, notes, so the filtering action a visitor should try first is subordinated and lower (first note at y=595 of 640 at 320).",
+   "repair_check": "At 390 and 320 the tags come directly after the tabs, the export control is visually secondary and not full width (or follows the filters), and the first note starts higher than now."
+  },
+  {
+   "severity": "minor",
+   "location": "after.html line 97 and lines 67, 125; header action against after-wide.jpg",
+   "problem": "'See the 14-day trial' scrolls only about 164 px on desktop to a band already on screen, with no target highlight or focus cue.",
+   "criteria": [
+    "interaction"
+   ],
+   "user_impact": "Clicking the main action can feel like it did nothing.",
+   "repair_check": "Activating the header link produces a visible arrival state on the trial band at 1440 and 390, with no motion under reduced motion."
+  },
+  {
+   "severity": "minor",
+   "location": ".view in after.html line 50; after-wide-filtered.jpg, after-narrow-filtered.jpg, after-wide-markdown.jpg",
+   "problem": "Reserved height leaves a blank area under filtered notes and under the Markdown block (the hidden Markdown sizer also reserves the unfiltered length), with no closing rule or content.",
+   "criteria": [
+    "coherence"
+   ],
+   "user_impact": "The notebook looks unfinished or partly loaded in the states visitors are invited to try.",
+   "repair_check": "In filtered and Markdown states the spare height reads as intentional (for example the sheet or code block fills it) without shifting the page on filtering."
+  },
+  {
+   "severity": "minor",
+   "location": "header .brand and section#trial (after.html lines 23, 97, 125)",
+   "problem": "Refinement: the wordmark and trial band are generic text with no trait carried over from the notebook or the recorded light-table premise.",
+   "criteria": [
+    "identity"
+   ],
+   "user_impact": "The page is less memorable as Draftlight once the visitor looks away from the sample.",
+   "repair_check": "At least one element outside the notebook reuses a product-specific device from it (ruled sheet, tag or mono count) without adding claims or external assets."
+  }
+ ],
+ "contract_hash": "37bb0ec430444c2f54cabd51921890966213b6e1329d7fd813c88cc45c5694bc",
+ "round": 7,
+ "evidence_hash": "2744ed549275b2353b65f6e0c21019e97e8cac2c72068ab04ab2eb1286602e9d"
+}

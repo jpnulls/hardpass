@@ -1,0 +1,100 @@
+{
+  "role": "content",
+  "snapshot_id": "9b69cb627ea195fa5670ade5938df91d8303e9af994fcb5e5c19e7a293f386f9",
+  "review": "full",
+  "criteria": [
+    {
+      "id": "task_support",
+      "points": 2,
+      "evidence": [
+        "after-src",
+        "trace",
+        "after-narrow-filtered",
+        "after-narrow-markdown",
+        "after-small-filtered"
+      ],
+      "reason": "At 1440 and 390 the trial action, tags, Markdown button and first note are in the first view and both sample actions work without errors (trace firstView: first note at 353/900 and 586/844). At 320x640 the button (535) and first tag row (604) are now in view and the count line reports the result, though notes start at 662."
+    },
+    {
+      "id": "completeness",
+      "points": 2,
+      "evidence": [
+        "after-src",
+        "facts",
+        "after-wide",
+        "after-narrow",
+        "before-src"
+      ],
+      "reason": "Project notes, tags, Markdown export and desktop web app (line 98), 14-day trial and $12 a month (line 121), the fictional disclosure (lines 122, 125) and the trial link (line 93) are all present."
+    },
+    {
+      "id": "accuracy",
+      "points": 2,
+      "evidence": [
+        "after-src",
+        "facts",
+        "trace"
+      ],
+      "reason": "Page copy (lines 93-125), the seven sample notes (lines 128-141) and the recorded Markdown imply none of the not_confirmed items; platform, price and trial length match facts, and line 102 labels the demo as invented notes."
+    },
+    {
+      "id": "information_order",
+      "points": 2,
+      "evidence": [
+        "after-src",
+        "after-wide",
+        "after-narrow",
+        "after-small"
+      ],
+      "reason": "Claim and sample notebook precede the trial-and-price line at all three widths; the header carries a trial link without the price."
+    },
+    {
+      "id": "consistency",
+      "points": 2,
+      "evidence": [
+        "after-src",
+        "trace",
+        "after-wide-filtered",
+        "after-wide-markdown",
+        "after-narrow-markdown"
+      ],
+      "reason": "Count, pressed tag, visible notes and recorded Markdown agree, and the active tag now carries into Markdown with a 'Notes tagged #print' line (lines 193-197); the tail of that output needs scrolling inside the panel."
+    }
+  ],
+  "findings": [
+    {
+      "severity": "minor",
+      "location": "after.html at 320x640; trace viewport 'small' firstView",
+      "problem": "Carried from round 4, partly repaired: the Markdown button is now in view, but the first note starts at 662px and the Markdown panel below that, outside the 640px viewport.",
+      "criteria": [
+        "task_support"
+      ],
+      "user_impact": "A small-phone visitor sees the count and label change but must scroll to see the filtered notes or the Markdown.",
+      "repair_check": "At 320x640, firstNoteTop is below 640."
+    },
+    {
+      "severity": "minor",
+      "location": "after.html lines 61-63 (.md); after-wide-markdown.jpg, after-narrow-markdown.jpg, after-small-markdown.jpg",
+      "problem": "The Markdown panel cuts off the output (mid-line on wide; on phones the last note's '#print #materials' line is hidden) with no visible cue that it scrolls, even with only two notes.",
+      "criteria": [
+        "consistency",
+        "task_support"
+      ],
+      "user_impact": "A visitor can take the export to be truncated or to omit the last note's tags.",
+      "repair_check": "In the Markdown screenshots at all three widths, either the whole filtered output is visible or a persistent scroll cue shows that more follows."
+    },
+    {
+      "severity": "minor",
+      "location": "after.html line 102, sample instruction",
+      "problem": "Optional refinement: the hint no longer says that pressing the active tag again clears the filter, and there is no 'All' control.",
+      "criteria": [
+        "task_support"
+      ],
+      "user_impact": "Some visitors may not know how to get all notes back without switching project.",
+      "repair_check": "The hint or a visible control shows how to clear the filter."
+    }
+  ],
+  "contract_hash": "37bb0ec430444c2f54cabd51921890966213b6e1329d7fd813c88cc45c5694bc",
+  "round": 5,
+  "evidence_hash": "2744ed549275b2353b65f6e0c21019e97e8cac2c72068ab04ab2eb1286602e9d"
+}

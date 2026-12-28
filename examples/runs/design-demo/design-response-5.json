@@ -1,0 +1,116 @@
+{
+ "role": "design",
+ "snapshot_id": "9b69cb627ea195fa5670ade5938df91d8303e9af994fcb5e5c19e7a293f386f9",
+ "review": "full",
+ "criteria": [
+  {
+   "id": "direction",
+   "points": 2,
+   "evidence": [
+    "direction",
+    "after-src",
+    "after-wide",
+    "after-wide-filtered",
+    "after-narrow",
+    "before-wide",
+    "before-narrow"
+   ],
+   "reason": "The page does what the record says: a working notebook beside one claim, one trial-and-price line, the trial action in the header at all widths, red only on the pressed tag and no background texture. It suits a designer checking how notes are filed, filtered and exported."
+  },
+  {
+   "id": "hierarchy",
+   "points": 2,
+   "evidence": [
+    "after-wide",
+    "after-narrow",
+    "after-small",
+    "after-wide-filtered",
+    "after-narrow-filtered"
+   ],
+   "reason": "At 1440 the reading order is h1, paragraph, notebook, then the 38px trial line, with the filled header button as the single primary action. At 390x844 the trial button, claim, export control and tags are all in the first view."
+  },
+  {
+   "id": "identity",
+   "points": 1.5,
+   "evidence": [
+    "after-wide",
+    "after-narrow",
+    "before-wide",
+    "before-narrow",
+    "after-src",
+    "before-src"
+   ],
+   "reason": "The project-tabbed, tag-filtered notebook with a Markdown view is a structure specific to this product and clearly unlike the centred hero and three cards. The treatment stays stock (white rounded card with soft shadow, pill chips, a fallback Times-like serif on pale grey) and carries little product character."
+  },
+  {
+   "id": "interaction",
+   "points": 1,
+   "evidence": [
+    "trace",
+    "after-src",
+    "after-wide-markdown",
+    "after-narrow-markdown",
+    "after-small-markdown"
+   ],
+   "reason": "Filtering is immediate and now survives the Markdown view, but that view is locked to the sizer height: in my render 304 of 469px is visible at 1440 and 374 of 531px at 390, cut mid-line in an inner scroller. At 320, switching from Harbor Café to Field Guide still moves the page by 50px."
+  },
+  {
+   "id": "coherence",
+   "points": 1.5,
+   "evidence": [
+    "after-src",
+    "after-wide-markdown",
+    "after-small",
+    "after-small-markdown",
+    "after-wide-filtered"
+   ],
+   "reason": "Small-screen rules now apply, the three tabs share one row at 320 and the Markdown block is inset consistently. Its text is nevertheless sliced at the block's bottom edge with no padding (after-wide-markdown, 'Uncoated kraft...' line), unlike every other container."
+  }
+ ],
+ "findings": [
+  {
+   "severity": "major",
+   "location": ".md { position:absolute; inset:12px var(--pad) 0; overflow:auto } sized by #sizer",
+   "problem": "The Markdown view is forced into the height of the rendered cards, so the longer source is clipped: about 35% of the unfiltered export is hidden at 1440 and 30% at 390, and even the two-note filtered export is cut mid-line. Nothing but a possible overlay scrollbar signals more.",
+   "criteria": [
+    "interaction",
+    "coherence"
+   ],
+   "user_impact": "The export, one of the three features to judge, looks truncated; on a phone it becomes a nested scroll area inside the page scroll.",
+   "repair_check": "At 1440x900 and 390x844 the full unfiltered export is readable without inner scrolling (reserve the taller of the two views), or the clipped edge shows an unmistakable continuation cue."
+  },
+  {
+   "severity": "minor",
+   "location": ".tags at max-width 360px; sizer comment \"never moves the page below\"",
+   "problem": "Round 4 layout-shift finding only partly closed: the sizer reserves note height but not tag rows. At 320 Harbor Café has two tag rows and Field Guide one, so document height goes 1428 to 1378px.",
+   "criteria": [
+    "interaction"
+   ],
+   "user_impact": "The content below jumps when switching projects on small phones.",
+   "repair_check": "At 320x640 the #trial offset is identical for all three projects."
+  },
+  {
+   "severity": "minor",
+   "location": "Optional: filtered state of .view",
+   "problem": "Optional refinement: a filtered or two-note list leaves roughly 130px or more of blank card at the bottom.",
+   "criteria": [
+    "coherence"
+   ],
+   "user_impact": "The card can look unfinished.",
+   "repair_check": "The reserved space reads as intentional or is smaller."
+  },
+  {
+   "severity": "minor",
+   "location": "Optional: .count min-height 2.8em at max-width 860px",
+   "problem": "Optional refinement: a one-line count leaves an empty line above the full-width export button.",
+   "criteria": [
+    "coherence"
+   ],
+   "user_impact": "Uneven spacing in the status bar.",
+   "repair_check": "The gap above and below the button is equal for a one-line count without causing movement."
+  }
+ ],
+ "contract_hash": "37bb0ec430444c2f54cabd51921890966213b6e1329d7fd813c88cc45c5694bc",
+ "round": 5,
+ "evidence_hash": "2744ed549275b2353b65f6e0c21019e97e8cac2c72068ab04ab2eb1286602e9d"
+}

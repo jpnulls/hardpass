@@ -1,0 +1,106 @@
+{
+ "role": "language",
+ "snapshot_id": "d4684669c75bc61edb2123d0ab80cc35d5409a5cc8b1180251d16a9175a111f3",
+ "review": "full",
+ "criteria": [
+  {
+   "id": "clarity",
+   "points": 1.5,
+   "evidence": [
+    "after-src",
+    "after-wide",
+    "after-narrow",
+    "after-small"
+   ],
+   "reason": "The headline and lead paragraph state the offer plainly at all three widths. The first text in the notebook refers to 'the real app', although the lower band says the page is a fictional prototype, so a first-time reader cannot tell whether an app exists."
+  },
+  {
+   "id": "voice",
+   "points": 1.5,
+   "evidence": [
+    "after-src",
+    "after-wide",
+    "after-narrow"
+   ],
+   "reason": "Headline, lead and sample notes read like studio language. The notebook preamble (.sample) runs a hedging disclaimer into clipped instructions ending 'Press a tag to filter, again to clear.' in small monospace."
+  },
+  {
+   "id": "specificity",
+   "points": 2,
+   "evidence": [
+    "after-src",
+    "after-wide"
+   ],
+   "reason": "The claims name concrete things: notes per project, tags, Markdown, desktop web app, 14 days, $12 a month (.lead and #trial). Sample notes carry concrete details such as 'A1 behind the counter, A3 at the door', and I saw no filler."
+  },
+  {
+   "id": "action_labels",
+   "points": 1.5,
+   "evidence": [
+    "after-src",
+    "after-wide",
+    "after-wide-filtered",
+    "after-narrow-markdown",
+    "trace"
+   ],
+   "reason": "'Show as Markdown' and 'Show notes', the project tabs and the tag buttons match what they do in the trace. 'See the 14-day trial' only jumps to a band with the trial length, price and a no-signup notice; there is no trial to see and the label does not mention the price."
+  },
+  {
+   "id": "fidelity",
+   "points": 1,
+   "evidence": [
+    "after-src",
+    "before-src",
+    "facts",
+    "after-wide"
+   ],
+   "reason": "Price, trial length, platform and the three features match product-facts.json and the disclosure is kept. 'The real app may look and work differently' asserts an existing app for a fictional product, and 'find them again by tag' is stronger than the reference's 'organize them with tags'."
+  }
+ ],
+ "findings": [
+  {
+   "severity": "major",
+   "location": "examples/demos/design/after.html, .book-head p.sample",
+   "problem": "'A demo with invented notes; the real app may look and work differently.' implies that a real Draftlight app exists. Draftlight is fictional (brief, facts fictional_exercise) and #trial calls the page a fictional prototype.",
+   "criteria": [
+    "fidelity",
+    "clarity"
+   ],
+   "user_impact": "A designer may believe there is a shipping app behind the demo, then meets a contradicting disclosure further down.",
+   "repair_check": "No page copy refers to a real or actual app; the preamble describes only invented sample notes in a fictional prototype, consistent with #trial."
+  },
+  {
+   "severity": "minor",
+   "location": "examples/demos/design/after.html, .lead p.sub",
+   "problem": "'find them again by tag' states a retrieval capability, while facts confirm only 'Tags' and the reference said 'organize them with tags'. This sentence sits outside the demo disclaimer.",
+   "criteria": [
+    "fidelity"
+   ],
+   "user_impact": "A visitor may expect tag search or filtering in the product that the facts do not confirm.",
+   "repair_check": "The lead states tags at the confirmed strength (for example, organize them with tags), or product-facts.json confirms tag filtering."
+  },
+  {
+   "severity": "minor",
+   "location": "examples/demos/design/after.html, header a.cta",
+   "problem": "'See the 14-day trial' leads to a band with only trial length, price and a no-signup notice.",
+   "criteria": [
+    "action_labels"
+   ],
+   "user_impact": "The visitor expects to see or start a trial and finds no trial; the price is not signalled by the label.",
+   "repair_check": "The label names what the target holds, for example 'Trial and price'."
+  },
+  {
+   "severity": "minor",
+   "location": "examples/demos/design/after.html, .book-head p.sample",
+   "problem": "Disclaimer and how-to share one small monospace paragraph, and 'Press a tag to filter, again to clear.' is elliptical.",
+   "criteria": [
+    "voice"
+   ],
+   "user_impact": "Instructions are easy to skip and the second clause reads as a fragment.",
+   "repair_check": "The instruction is a complete phrase such as 'press it again to clear' and is separated from the disclaimer."
+  }
+ ],
+ "contract_hash": "37bb0ec430444c2f54cabd51921890966213b6e1329d7fd813c88cc45c5694bc",
+ "round": 7,
+ "evidence_hash": "2744ed549275b2353b65f6e0c21019e97e8cac2c72068ab04ab2eb1286602e9d"
+}

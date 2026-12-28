@@ -1,0 +1,22 @@
+{
+ "decision": "REVISE",
+ "round": 5,
+ "scores": {
+  "design": 8.0,
+  "content": 10,
+  "language": 9.5,
+  "visual_qa": 7.5
+ },
+ "underlying_decision": "REVISE",
+ "can_build_next": true,
+ "threshold": 9,
+ "reasons": [
+  "design below threshold",
+  "design: major: The Markdown view is forced into the height of the rendered cards, so the longer source is clipped: about 35% of the unfiltered export is hidden at 1440 and 30% at 390, and even the two-note filtered export is cut mid-line. Nothing but a possible overlay scrollbar signals more.",
+  "visual_qa below threshold",
+  "visual_qa: major: The Markdown export is forced into the height of the notes list, which is shorter than the export: 304 of 469px visible at 1440, 374 of 531px at 390, 374 of 552px at 320. The cut falls through a text line and nothing signals scrolling."
+ ],
+ "snapshot_id": "9b69cb627ea195fa5670ade5938df91d8303e9af994fcb5e5c19e7a293f386f9",
+ "contract_hash": "37bb0ec430444c2f54cabd51921890966213b6e1329d7fd813c88cc45c5694bc",
+ "warnings": []
+}

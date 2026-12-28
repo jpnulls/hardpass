@@ -1,0 +1,86 @@
+{
+ "role": "visual_qa",
+ "snapshot_id": "81f3033bd1c449e3097aa426d297c19d4158c4337628b811062752f4bf1eb59b",
+ "review": "full",
+ "criteria": [
+  {
+   "id": "layout",
+   "points": 2,
+   "evidence": [
+    "after-wide",
+    "after-wide-filtered",
+    "after-wide-markdown",
+    "after-narrow-markdown",
+    "after-small-markdown",
+    "after-src"
+   ],
+   "reason": "No clipping, overlap or horizontal overflow in the 1440, 390 and 320 renders; every Markdown block ends at '#print #materials' inside the card. My run of all projects and tags at 1440, 861, 390 and 320 found no inner clipping."
+  },
+  {
+   "id": "adaptation",
+   "points": 2,
+   "evidence": [
+    "after-narrow",
+    "after-narrow-filtered",
+    "after-narrow-markdown",
+    "after-small",
+    "after-small-filtered",
+    "after-small-markdown",
+    "trace"
+   ],
+   "reason": "At 390 and 320 the header action, tabs, tags on one row and export button are usable, ending at y=493 and 518, above the fold. A width sweep from 320 to 1600 found no tab-strip or page overflow."
+  },
+  {
+   "id": "accessibility",
+   "points": 2,
+   "evidence": [
+    "trace",
+    "after-src",
+    "after-wide-filtered"
+   ],
+   "reason": "The trace shows a tab order matching the layout, 44px minimum targets and no animation under reduced motion; the source gives a named Markdown region. My keyboard render shows the tab focus outline on all four sides; text colors are unchanged from the 6.9:1-or-better values I computed last round."
+  },
+  {
+   "id": "states",
+   "points": 2,
+   "evidence": [
+    "trace",
+    "after-wide-filtered",
+    "after-wide-markdown",
+    "after-narrow-filtered",
+    "after-narrow-markdown",
+    "after-small-markdown"
+   ],
+   "reason": "Default, pressed-tag, Markdown, release and project-switch states behave at three widths, the filter carries into Markdown with a matching count, and the full export is shown. Opening Markdown lengthens the page, while filtering and switching projects do not move it."
+  },
+  {
+   "id": "delivery_integrity",
+   "points": 2,
+   "evidence": [
+    "after-wide",
+    "after-wide-markdown",
+    "after-narrow",
+    "after-small",
+    "trace",
+    "after-src",
+    "detector-after"
+   ],
+   "reason": "Renders and trace agree with the delivered source and with my re-run (same button positions, no console errors). detector-after.txt is empty, so it does not by itself show that a detector ran."
+  }
+ ],
+ "findings": [
+  {
+   "severity": "minor",
+   "location": "after.html notebook at 320x640: tags sit between the Markdown button and the .md block",
+   "problem": "Optional refinement: after pressing 'Show as Markdown' on the smallest phone, only the top few lines of the block are inside the first view.",
+   "criteria": [
+    "adaptation"
+   ],
+   "user_impact": "The visitor scrolls once to read the export.",
+   "repair_check": "At 320x640 the first Markdown lines are clearly visible after the button press without scrolling."
+  }
+ ],
+ "contract_hash": "37bb0ec430444c2f54cabd51921890966213b6e1329d7fd813c88cc45c5694bc",
+ "round": 6,
+ "evidence_hash": "2744ed549275b2353b65f6e0c21019e97e8cac2c72068ab04ab2eb1286602e9d"
+}

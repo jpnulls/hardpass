@@ -1,0 +1,66 @@
+{
+ "role": "language",
+ "snapshot_id": "81f3033bd1c449e3097aa426d297c19d4158c4337628b811062752f4bf1eb59b",
+ "review": "full",
+ "criteria": [
+  {
+   "id": "clarity",
+   "points": 2,
+   "evidence": [
+    "after-src",
+    "after-wide",
+    "after-narrow",
+    "after-small"
+   ],
+   "reason": "The h1 and .sub state product, platform, audience and the three features in short plain sentences, visible at the top of all three widths."
+  },
+  {
+   "id": "voice",
+   "points": 2,
+   "evidence": [
+    "after-src",
+    "after-wide-filtered",
+    "after-small-markdown",
+    "trace"
+   ],
+   "reason": "Count lines are grammatical in every wide trace state ('2 of 3 notes · #print', '3 notes'), and the .sample line is plain: disclosure, then 'Pick a project. Press a tag to filter, again to clear.'"
+  },
+  {
+   "id": "specificity",
+   "points": 2,
+   "evidence": [
+    "after-src",
+    "before-src",
+    "after-wide"
+   ],
+   "reason": "Copy names concrete things (projects, A1/A3 boards, kraft stock, caption order, two image widths) where before.html was generic, with fitting sample tags."
+  },
+  {
+   "id": "action_labels",
+   "points": 2,
+   "evidence": [
+    "after-src",
+    "after-wide-filtered",
+    "after-wide-markdown",
+    "trace"
+   ],
+   "reason": "'See the 14-day trial' leads to the '14-day trial. $12 a month.' block, 'Show as Markdown' / 'Show notes' match traced behavior, and the instruction now says pressing a tag again clears it."
+  },
+  {
+   "id": "fidelity",
+   "points": 2,
+   "evidence": [
+    "after-src",
+    "before-src",
+    "facts",
+    "after-wide-markdown",
+    "trace"
+   ],
+   "reason": "Price, trial, platform, features and prototype notice match product-facts.json, and .sample now says the real app 'may look and work differently', which covers the demo's tag-filtered Markdown view."
+  }
+ ],
+ "findings": [],
+ "contract_hash": "37bb0ec430444c2f54cabd51921890966213b6e1329d7fd813c88cc45c5694bc",
+ "round": 6,
+ "evidence_hash": "2744ed549275b2353b65f6e0c21019e97e8cac2c72068ab04ab2eb1286602e9d"
+}

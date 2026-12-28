@@ -1,0 +1,71 @@
+{
+  "role": "content",
+  "snapshot_id": "d856ddc838a57f96ac70a54513a5e05cae478a044a9be1d699746822f167edee",
+  "review": "full",
+  "criteria": [
+    {
+      "id": "task_support",
+      "points": 2,
+      "evidence": [
+        "after-src",
+        "trace",
+        "after-wide-markdown",
+        "after-narrow",
+        "after-narrow-markdown",
+        "after-small-filtered",
+        "after-small-markdown"
+      ],
+      "reason": "The offer is stated in the headline and subline, tag filtering, project tabs and Markdown work without errors in the trace, and 'Trial and price' targets #trial. Results begin in the first view at 390x844 and 1440x900, and at 320x640 the first note's title and body or the first Markdown lines are now visible."
+    },
+    {
+      "id": "completeness",
+      "points": 2,
+      "evidence": [
+        "after-src",
+        "facts",
+        "after-wide",
+        "after-small"
+      ],
+      "reason": "Project notes, tags and Markdown export (line 111), desktop web app (line 111), 14-day trial and $12 a month (line 137) and the fictional disclosure (line 138 and footer) are all present."
+    },
+    {
+      "id": "accuracy",
+      "points": 2,
+      "evidence": [
+        "after-src",
+        "facts",
+        "before-src",
+        "direction"
+      ],
+      "reason": "Every product fact matches product-facts.json and no unconfirmed item appears; the subline now says 'tag them' instead of asserting retrieval. The sample is labelled 'Mock-up with invented notes' (line 115)."
+    },
+    {
+      "id": "information_order",
+      "points": 2,
+      "evidence": [
+        "after-wide",
+        "after-narrow",
+        "after-small",
+        "after-src"
+      ],
+      "reason": "Headline, description and notebook precede the price band at all three widths; the header link says 'Trial and price' without giving a figure."
+    },
+    {
+      "id": "consistency",
+      "points": 2,
+      "evidence": [
+        "after-src",
+        "trace",
+        "after-wide-filtered",
+        "after-wide-markdown",
+        "after-narrow-markdown",
+        "after-small-markdown"
+      ],
+      "reason": "'3 notes' and '2 of 3 · #print' match the notes shown, the #print Markdown contains exactly those two notes and their tags, and the button label alternates with the view."
+    }
+  ],
+  "findings": [],
+  "contract_hash": "cc8430d322647069dc043f14f9059b16fdd0802875f1f00da7c569712f5f9051",
+  "round": 8,
+  "evidence_hash": "67b7833e3a2874c749f01693b0a180fa0dc1785d8f34825aea0cf730efa80b33"
+}

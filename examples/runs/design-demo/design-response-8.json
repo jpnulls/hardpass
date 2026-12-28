@@ -1,0 +1,151 @@
+{
+ "role": "design",
+ "snapshot_id": "d856ddc838a57f96ac70a54513a5e05cae478a044a9be1d699746822f167edee",
+ "review": "full",
+ "criteria": [
+  {
+   "id": "direction",
+   "points": 1.5,
+   "evidence": [
+    "direction",
+    "after-src",
+    "after-wide",
+    "after-narrow",
+    "after-wide-filtered",
+    "after-narrow-markdown",
+    "before-wide"
+   ],
+   "reason": "The renders at 1440 and 390 implement the premise: claim beside a working notebook replacing the reference's cards, then one trial and price band, with filtering leaving book height unchanged. However, the new .trial:target highlight puts the red mark color on the trial heading, although direction.json limits red to the pressed tag."
+  },
+  {
+   "id": "hierarchy",
+   "points": 2,
+   "evidence": [
+    "after-wide",
+    "after-narrow",
+    "after-narrow-filtered",
+    "after-small",
+    "after-small-markdown",
+    "trace"
+   ],
+   "reason": "Headline and header action lead, then a one-line sample label, tabs, compact export button, tags and notes. The first note starts at y=533 at 390 and 320 (trace), and filtering and Markdown are reachable in the first view at 390x844."
+  },
+  {
+   "id": "identity",
+   "points": 2,
+   "evidence": [
+    "before-wide",
+    "before-narrow",
+    "before-src",
+    "after-wide",
+    "after-narrow",
+    "after-src"
+   ],
+   "reason": "A split claim and working project notebook with tabs, tags and Markdown view replaces the reference's centered hero, badge and three cards, so the difference is structural and product-specific, not only color."
+  },
+  {
+   "id": "interaction",
+   "points": 2,
+   "evidence": [
+    "trace",
+    "after-src",
+    "after-wide-filtered",
+    "after-wide-markdown",
+    "after-narrow-markdown"
+   ],
+   "reason": "Tag, tab, keyboard and Markdown changes are immediate with no errors or overflow in the trace, motion is off under reduced motion, and filtering shifts the trial band 0 px. The header link now says what it opens and highlights the heading on arrival (.trial:target in source; not captured in a screenshot)."
+  },
+  {
+   "id": "coherence",
+   "points": 1.5,
+   "evidence": [
+    "direction",
+    "after-src",
+    "after-narrow",
+    "after-small-filtered",
+    "after-wide-forced-colors",
+    "after-narrow-forced-colors"
+   ],
+   "reason": "Rules, states and spacing are consistent, but .sample and .hint set reading sentences in mono, which direction.json reserves for tags and counts. The forced-colors screenshots show a faded #print label, but a local Chromium render of after.html settles to black on white with a 3 px border, so those captures were taken mid-transition and are not scored against the page."
+  }
+ ],
+ "findings": [
+  {
+   "severity": "minor",
+   "kind": "defect",
+   "location": "after.html .sample and .hint rules; notebook top and under the tags in after-narrow.jpg",
+   "problem": "The sample label and the filter instruction are full phrases set in 12px mono, while direction.json type_roles assigns sans to reading and mono to tags and counts.",
+   "criteria": [
+    "coherence"
+   ],
+   "evidence": [
+    "direction",
+    "after-src",
+    "after-narrow"
+   ],
+   "user_impact": "The instruction looks like metadata and the recorded type system is not followed.",
+   "repair_check": "getComputedStyle of .sample and .hint returns the sans font stack, or direction.json type_roles records this use of mono."
+  },
+  {
+   "severity": "minor",
+   "kind": "defect",
+   "location": "after.html .trial:target h2 and @keyframes arrive",
+   "problem": "The arrival highlight uses the red mark color (oklch 46% 0.17 20 at .16) on the trial heading; direction.json palette_role says red pencil only on the pressed tag.",
+   "criteria": [
+    "direction"
+   ],
+   "evidence": [
+    "direction",
+    "after-src"
+   ],
+   "user_impact": "Red no longer means only an active filter, and the page departs from its recorded palette rule.",
+   "repair_check": "Activating 'Trial and price' shows an arrival cue in a neutral or otherwise non-mark color, or palette_role records the exception."
+  },
+  {
+   "severity": "minor",
+   "kind": "preference",
+   "location": ".view reserved height; after-wide-filtered.jpg, after-narrow-filtered.jpg",
+   "problem": "Filtered and Markdown states leave blank space at the foot of the notebook; this follows the no-shift rule, but I would let the sheet fill it.",
+   "criteria": [
+    "coherence"
+   ],
+   "evidence": [
+    "after-wide-filtered",
+    "after-narrow-filtered"
+   ],
+   "user_impact": "The notebook can look slightly unfinished when filtered.",
+   "repair_check": "Spare height reads as part of the sheet, with filtering still shifting nothing below."
+  },
+  {
+   "severity": "minor",
+   "kind": "preference",
+   "location": "header .brand and section#trial",
+   "problem": "The wordmark and trial band carry no device from the notebook.",
+   "criteria": [
+    "identity"
+   ],
+   "evidence": [
+    "after-wide"
+   ],
+   "user_impact": "The page is a little less memorable outside the sample.",
+   "repair_check": "One element outside the notebook reuses a notebook device without new claims or assets."
+  },
+  {
+   "severity": "minor",
+   "kind": "preference",
+   "location": ".count at 320; after-small-filtered.jpg",
+   "problem": "The filtered count wraps after the separator into '2 of 3 ·' and '#print'.",
+   "criteria": [
+    "coherence"
+   ],
+   "evidence": [
+    "after-small-filtered"
+   ],
+   "user_impact": "The status reads as two fragments on the smallest phones.",
+   "repair_check": "At 320 the filtered count is on one line or breaks without a trailing separator."
+  }
+ ],
+ "contract_hash": "cc8430d322647069dc043f14f9059b16fdd0802875f1f00da7c569712f5f9051",
+ "round": 8,
+ "evidence_hash": "67b7833e3a2874c749f01693b0a180fa0dc1785d8f34825aea0cf730efa80b33"
+}

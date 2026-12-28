@@ -1,0 +1,25 @@
+{
+  "id": "d856ddc838a57f96ac70a54513a5e05cae478a044a9be1d699746822f167edee",
+  "files": {
+    "examples/demos/design/after-narrow-filtered.jpg": "356dc2a50f7e4db9650e57437d215bc55bac4cdd1c00da8bcf718c9a6dcc231c",
+    "examples/demos/design/after-narrow-forced-colors.jpg": "d4f4e44412df5c045297094ff89cb7a31514038fd7465a8fed5588563e6248fd",
+    "examples/demos/design/after-narrow-markdown.jpg": "d69b4c73df8bc85ddb6918aacc347f74f2fa3024d67813162ac2e923dba316ea",
+    "examples/demos/design/after-narrow.jpg": "e2d174fd560a74d4fea91c6936f34baa31f4e879c9063354b285696c60997b55",
+    "examples/demos/design/after-small-filtered.jpg": "fd41a12c58cc3e8280b00b157b739d8839dc09065128c03d4b3e1d48feb9a694",
+    "examples/demos/design/after-small-markdown.jpg": "2e40e9e2995bf0c56bba002c38d1a4a477397b2e1dac1e07bf300f2502eab3f5",
+    "examples/demos/design/after-small.jpg": "2e9e0d9f4d5963d57f573a1838935bbdfb164d3640ba3d2a37a1876d082938c2",
+    "examples/demos/design/after-wide-filtered.jpg": "8e86a97955496603642a2b49723fd363c8e81820285f8357d96d6e8a7b178905",
+    "examples/demos/design/after-wide-forced-colors.jpg": "73c2f7ad8ac7f081f816eed01ab651386fb99d2574ca61abcdee05f91d15b20c",
+    "examples/demos/design/after-wide-markdown.jpg": "46ca07e719785ab981c78acb5e2850e986c103eb9df8955be3e3153a67184eea",
+    "examples/demos/design/after-wide.jpg": "f1473fb7ac903c05faa52831d60180d78c122fe0c53f95709913bd98028dd2c8",
+    "examples/demos/design/after.html": "af27074cfa583b92631f5e9a01dd0d5489d55bce5de53811a247affc0fa50f70",
+    "examples/demos/design/before-narrow.jpg": "b2a3a89fbd3e06a612ed7ba7f16c32828aad71a17f2c7af421310eff43fbdb87",
+    "examples/demos/design/before-wide.jpg": "a568652b685a34f5a7d3106a120e29f154528f720a8fcab4b77fbb670c839020",
+    "examples/demos/design/before.html": "abd5596072f96680358ad95b2d53f674a890dc66092a06d67178790a1eade0cd",
+    "examples/demos/design/detector-after.txt": "2a08c5354f903dfdf9b00f8d3472e931f00ed9c7a953e1fd80cfbe51869da116",
+    "examples/demos/design/detector-before.txt": "f9a1c676e9ca28ea32bfc2ec4d70b061549e461581eb2baffeea1c299c732906",
+    "examples/demos/design/direction.json": "d497761e6fd039c83d57134e3a4e41c467778bf2a3537035970ffc9c699641cc",
+    "examples/demos/design/interaction-trace.json": "d85dfef58298daf5ee998a38f8d6ea2507829cfac59246e4c7bad56d02281742",
+    "skills/hardpass/evals/files/product-facts.json": "bbacfc524a220fc8104281ee6f3a07393aca3563e1bc29c1a87bab23334069e1"
+  }
+}

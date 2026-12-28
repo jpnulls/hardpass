@@ -1,0 +1,17 @@
+{
+ "decision": "PASS",
+ "round": 8,
+ "scores": {
+  "design": 9.0,
+  "content": 10,
+  "language": 10,
+  "visual_qa": 9.5
+ },
+ "underlying_decision": "PASS",
+ "can_build_next": false,
+ "threshold": 9,
+ "reasons": [],
+ "snapshot_id": "d856ddc838a57f96ac70a54513a5e05cae478a044a9be1d699746822f167edee",
+ "contract_hash": "cc8430d322647069dc043f14f9059b16fdd0802875f1f00da7c569712f5f9051",
+ "warnings": []
+}

@@ -207,3 +207,17 @@ This is **post-run record validation**, not provider spend enforcement. Before u
 Schema 1 remains readable with a warning that primary-output inclusion, declared coverage, typed check evidence, and recorded budgets are not enforced. Schema 2 preserves those checks. Both older schemas warn that criterion meanings and captured command receipts are not enforced. New runs use schema 3; migrating an active run requires a deliberate revised contract, required capture, and fresh affected reviews. Changing the version field alone does not upgrade its evidence.
 
 The verifier cannot establish source truth, artistic quality, actual listening, agent independence, completeness of undeclared requirements, or comprehensive dependency coverage. Keep those duties in the coordinator and relevant critics. For speed claims, compare equivalent tasks and accepted coverage, measure build/evidence/review/repair/total time, and include failures and blocked runs.
+
+## Defect-bound scores
+
+Optional, schema 3. Set `"defect_bound_scores": true` in the contract when reviewers may change between rounds or when the final review uses fresh contexts.
+
+With the field on, the verifier requires:
+
+- Every finding has `kind`: `defect` or `preference`.
+- A `defect` has a non-empty `repair_check` and an `evidence` list of IDs from the evidence map. A `preference` has severity `minor`.
+- A criterion scored below 2 is named by at least one `defect` finding of that role. Otherwise the review is INVALID.
+- Each `blocker` or `major` defect has an entry in the report's `finding_checks`: `{"role", "finding" (its index in that role's findings), "status": "reproduced" | "not_reproduced", "evidence": [...], "note"}`. Without an entry, or with `not_reproduced`, the decision is BLOCKED and the finding returns to its critic.
+
+The verifier cannot tell whether a finding marked `defect` is one. That judgment is the controller's reproduction, and it is recorded where a reader can check it. A reproduced defect still fails the gate; this field removes unsupported deductions, not real ones.
+

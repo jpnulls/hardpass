@@ -1,0 +1,128 @@
+{
+ "role": "visual_qa",
+ "snapshot_id": "d856ddc838a57f96ac70a54513a5e05cae478a044a9be1d699746822f167edee",
+ "review": "full",
+ "criteria": [
+  {
+   "id": "layout",
+   "points": 2,
+   "evidence": [
+    "after-wide",
+    "after-wide-filtered",
+    "after-wide-markdown",
+    "after-narrow",
+    "after-narrow-filtered",
+    "after-narrow-markdown",
+    "after-small",
+    "after-small-markdown",
+    "after-src"
+   ],
+   "reason": "No clipping, overlap or horizontal overflow in the default, filtered and Markdown renders at 1440, 390 and 320 px; a local Chromium run also found no page overflow at 861, 844, 768, 720 and 280 px."
+  },
+  {
+   "id": "adaptation",
+   "points": 2,
+   "evidence": [
+    "after-narrow",
+    "after-narrow-filtered",
+    "after-narrow-markdown",
+    "after-small",
+    "after-small-markdown",
+    "trace"
+   ],
+   "reason": "At 390 and 320 px the three tabs, the count with its export button, and the tags are usable and unclipped above the notes, and Markdown wraps inside its panel."
+  },
+  {
+   "id": "accessibility",
+   "points": 2,
+   "evidence": [
+    "after-src",
+    "trace",
+    "after-wide",
+    "after-wide-filtered",
+    "after-wide-forced-colors",
+    "after-narrow-forced-colors"
+   ],
+   "reason": "Keyboard order, arrow/Home/End, focus rings, 44 px controls and reduced motion held. A local forced-colours viewport render after transitions shows one underlined bold tab and one bold, thick-bordered pressed tag with readable text."
+  },
+  {
+   "id": "states",
+   "points": 2,
+   "evidence": [
+    "after-wide",
+    "after-wide-filtered",
+    "after-wide-markdown",
+    "after-narrow-markdown",
+    "after-small",
+    "trace",
+    "after-src"
+   ],
+   "reason": "A local run of every tag in all three projects showed matching visible notes, counts and Markdown headings, with no page movement on filtering at 320 px and above."
+  },
+  {
+   "id": "delivery_integrity",
+   "points": 1.5,
+   "evidence": [
+    "after-wide",
+    "after-narrow",
+    "after-small",
+    "after-wide-forced-colors",
+    "after-narrow-forced-colors",
+    "trace",
+    "after-src",
+    "detector-after"
+   ],
+   "reason": "Default renders match fresh captures apart from JPEG noise, the trace now lists only shown notes, and no console errors appeared. Both forced-colours JPEGs show a red-filled pressed tag that the page does not paint at rest, with barely readable text in the narrow one; the detector was not rerun offline."
+  }
+ ],
+ "findings": [
+  {
+   "kind": "defect",
+   "severity": "minor",
+   "location": "examples/demos/design/after-wide-forced-colors.jpg and after-narrow-forced-colors.jpg, pressed #print tag",
+   "problem": "The supplied captures do not show the delivered forced-colours state: the pressed tag is pink/red (nearly illegible '#print' in the narrow one), whereas a settled viewport screenshot of after.html paints it white with black bold text. In a local run, a full-page capture under emulated forced colours brought the author red back, and the supplied mid-tones suggest capture during the .16s transition.",
+   "criteria": [
+    "delivery_integrity"
+   ],
+   "evidence": [
+    "after-wide-forced-colors",
+    "after-narrow-forced-colors",
+    "after-src"
+   ],
+   "user_impact": "Reviewers see an unreadable state that users do not get, and cannot confirm the forced-colours repair from the images.",
+   "repair_check": "Recapture after at least 500 ms with a viewport (not full-page) screenshot under forced_colors='active'; the pressed tag pixel inside the border is white (255,255,255) and '#print' is black."
+  },
+  {
+   "kind": "defect",
+   "severity": "minor",
+   "location": "examples/demos/design/after.html, .book section with JavaScript disabled (#export, p.hint)",
+   "problem": "A noscript notice was added, but the dead 'Show as Markdown' button and the 'Press a tag to filter' instruction still show although there are no tags.",
+   "criteria": [
+    "states"
+   ],
+   "evidence": [
+    "after-src"
+   ],
+   "user_impact": "A visitor without script gets an inert control and an instruction that cannot be followed.",
+   "repair_check": "Load after.html with JavaScript disabled: no 'Show as Markdown' button and no tag instruction is visible."
+  },
+  {
+   "kind": "defect",
+   "severity": "minor",
+   "location": "examples/demos/design/after.html, .trial:target h2 and @keyframes arrive",
+   "problem": "Following 'Trial and price' flashes the red mark colour behind the trial heading for 1.2s, but direction.json says 'red pencil only on the pressed tag' and its motion_role does not include this animation.",
+   "criteria": [
+    "states"
+   ],
+   "evidence": [
+    "after-src",
+    "direction"
+   ],
+   "user_impact": "The delivered page and its recorded direction disagree about what red and motion mean.",
+   "repair_check": "Either activate the header link and see no red-tinted heading, or direction.json palette_role and motion_role name the arrival highlight."
+  }
+ ],
+ "contract_hash": "cc8430d322647069dc043f14f9059b16fdd0802875f1f00da7c569712f5f9051",
+ "round": 8,
+ "evidence_hash": "67b7833e3a2874c749f01693b0a180fa0dc1785d8f34825aea0cf730efa80b33"
+}

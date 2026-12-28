@@ -36,12 +36,13 @@
   .tab { min-height: 44px; padding: 0 14px; white-space: nowrap; flex: none; border: 0; border-bottom: 2px solid transparent; border-radius: 6px 6px 0 0; background: transparent; color: var(--soft); font: 500 15px var(--sans); cursor: pointer; transition: transform .16s var(--ease-out), background-color .16s ease, color .16s ease, border-color .16s ease; }
   .tab:focus-visible { outline-offset: -2px; }
   .tab[aria-selected="true"] { color: var(--ink); border-bottom-color: var(--ink); }
-  .book-bar { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px 12px; padding: 10px var(--pad); border-bottom: 1px solid var(--rule); background: var(--paper); }
-  .count { flex: 1 1 14ch; font: 13px/1.4 var(--mono); color: var(--soft); }
+  .book-bar { display: flex; justify-content: space-between; align-items: center; gap: 8px 12px; padding: 10px var(--pad); border-bottom: 1px solid var(--rule); background: var(--paper); }
+  .count { flex: 1 1 0; min-width: 0; font: 13px/1.4 var(--mono); color: var(--soft); }
   .export { min-height: 44px; padding: 0 16px; white-space: nowrap; flex: none; border: 1px solid var(--ink); border-radius: 8px; background: var(--sheet); color: var(--ink); font: 600 15px var(--sans); cursor: pointer; transition: transform .16s var(--ease-out), background-color .16s ease; }
   .tags { display: flex; flex-wrap: wrap; gap: 8px; padding: 14px var(--pad) 4px; }
   .tag { min-height: 44px; padding: 0 14px; border: 1px solid var(--rule); border-radius: 999px; background: transparent; color: var(--ink); font: 14px var(--mono); cursor: pointer; transition: transform .16s var(--ease-out), background-color .16s ease, border-color .16s ease, color .16s ease; }
   .tag[aria-pressed="true"] { background: var(--mark); border-color: var(--mark); color: var(--sheet); }
+  .hint { margin: 0; padding: 6px var(--pad) 0; font: 12px/1.4 var(--mono); color: var(--soft); }
   @media (hover: hover) and (pointer: fine) {
     .tab:hover { color: var(--ink); background: var(--paper); } .tag:not([aria-pressed="true"]):hover { border-color: var(--ink); }
     .export:hover { background: var(--paper); } .cta:hover { background: oklch(30% 0.015 250); }
@@ -65,6 +66,8 @@
   [hidden] { display: none !important; }
 
   .trial { border-top: 1px solid var(--ink); padding: 48px 0 72px; scroll-margin-top: 16px; }
+  .trial:target h2 { animation: arrive 1.2s var(--ease-out); }
+  @keyframes arrive { from { background: oklch(46% 0.17 20 / .16); } to { background: transparent; } }
   .trial h2 { font: 500 clamp(26px, 3.2vw, 38px)/1.15 var(--serif); letter-spacing: -.01em; margin: 0; }
   .trial p { margin: 14px 0 0; color: var(--soft); max-width: 52ch; }
   footer { border-top: 1px solid var(--rule); padding: 20px 0 36px; color: var(--soft); font-size: 14px; }
@@ -75,8 +78,8 @@
     h1 { margin-bottom: 12px; }
     .sub { font-size: 17px; }
     .tab { padding: 0 9px; font-size: 14px; }
-    .count { flex-basis: 100%; }
-    .export { flex: 1 1 100%; }
+    .count { font-size: 12px; }
+    .export { padding: 0 12px; font-weight: 500; }
   }
   @media (max-width: 400px) {
     .tab { padding: 0 7px; font-size: 13px; }
@@ -87,6 +90,12 @@
     :root { --pad: 12px; }
     .page { width: calc(100% - 32px); }
   }
+  @media (forced-colors: active) {
+    /* State is carried by line weight and type weight, which survive any forced palette. */
+    .tab { border-bottom: 3px solid Canvas; } .tab[aria-selected="true"] { border-bottom-color: ButtonText; font-weight: 700; }
+    .tag[aria-pressed="true"] { border: 3px solid ButtonText; font-weight: 700; }
+    .md { border: 1px solid CanvasText; }
+  }
   @media (prefers-reduced-motion: reduce) {
     *, *::before, *::after { animation: none !important; transition: none !important; }
   }
@@ -94,16 +103,16 @@
 </head>
 <body>
 <div class="page">
-  <header><span class="brand">Draftlight</span><a class="cta" href="#trial">See the 14-day trial</a></header>
+  <header><span class="brand">Draftlight</span><a class="cta" href="#trial">Trial and price</a></header>
   <main>
     <section class="lead">
       <div class="say">
         <h1>Every project keeps its own notes.</h1>
-        <p class="sub">Draftlight is a desktop web app for independent designers. Write notes inside the project they belong to, find them again by tag, and export them as Markdown.</p>
+        <p class="sub">Draftlight is a desktop web app for independent designers. Write notes inside the project they belong to, tag them, and export them as Markdown.</p>
       </div>
         <section class="book" aria-label="Sample notebook">
           <div class="book-head">
-            <p class="sample">A demo with invented notes; the real app may look and work differently. Pick a project. Press a tag to filter, again to clear.</p>
+            <p class="sample">Mock-up with invented notes</p>
             <div class="tabs" role="tablist" aria-label="Sample projects"></div>
           </div>
           <div id="panel" role="tabpanel">
@@ -112,6 +121,8 @@
               <button class="export" id="export" type="button">Show as Markdown</button>
             </div>
             <div class="tags" role="group" aria-label="Filter this project by tag"></div>
+            <p class="hint">Press a tag to filter. Press it again to clear.</p>
+            <noscript><p class="hint">This sample needs JavaScript to show its notes.</p></noscript>
             <div class="view">
               <ul class="notes sizer" id="sizer" aria-hidden="true"></ul>
               <div class="md sizer" id="md-sizer" aria-hidden="true" hidden><pre></pre></div>
@@ -203,7 +214,7 @@
     md.firstChild.textContent = text(project, notes, tag);
     exportBtn.textContent = asMarkdown ? "Show notes" : "Show as Markdown";
     const total = projects[project].length;
-    count.textContent = tag ? notes.length + " of " + total + " notes · #" + tag : total + " notes";
+    count.textContent = tag ? notes.length + " of " + total + " · #" + tag : total + " notes";
   }
   tabs.addEventListener("keydown", e => {
     const i = names.indexOf(project);

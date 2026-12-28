@@ -2,6 +2,9 @@
 
 ## 3.0.0 · Hardpass · 2026-12-27 (America/Sao_Paulo)
 
+- Defect-bound scores (`defect_bound_scores`): a score may drop only for a finding marked as a reproducible defect; preferences are always minor; the controller records a reproduction for each serious defect. Added after the same page passed with one set of critics and failed with another.
+- Repair rounds return to the same critic for each role; fresh contexts are for the final review.
+- Installed specialist skills are handed the stage they cover (interaction craft, test-first change, diagnosis, code review, security review).
 - Renamed the skill to **Hardpass**, invoked as `hardpass`, in its own repository. The package is `skills/hardpass`. Runs saved under `.proofcraft/` or `.gauntlet/` remain resumable. Earlier entries below keep the names in use when they were written.
 - “Improve this” with an attached artifact now starts without questions. The audience, purpose and constraints are read from the artifact and recorded as assumptions. Delivery is the artifact and the usual compact receipt, with the assumptions and main changes in at most five lines of it.
 - Added a writing direction with preserve, evolve and explore modes. In evolve and explore, a text is rebuilt around the reader before it is polished, and rewrites should not converge on one voice. Text is worked and judged in its own language.

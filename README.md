@@ -12,7 +12,7 @@ Hand it a draft, a page, a diff or a plan and say “improve this”. It reads t
 
 ## Status
 
-Version 3.0.0 was put through its own gate before publication. After four review rounds it has **not passed**: the last recorded decision is REVISE, with Verification at 10 and Design, Content and Language below the bar of 9. The open findings, every round's reviews and the edits made after the last review are in [examples/runs](examples/runs/README.md). The behaviors added in 3.0.0 are covered by verifier tests and replays; evaluation scenarios 9 to 12 have not been run with a model.
+Version 3.0.0 was put through its own gate before publication. The package itself has **not passed**: after four review rounds its last decision is REVISE, with Verification at 10 and Design, Content and Language below the bar of 9. One of its demos, the design page, reached PASS in round 8. The open findings, every round's reviews and the edits made after the last review are in [examples/runs](examples/runs/README.md). The behaviors added in 3.0.0 are covered by verifier tests and replays; evaluation scenarios 9 to 12 have not been run with a model.
 
 ## Where it came from
 

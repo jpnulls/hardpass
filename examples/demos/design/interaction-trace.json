@@ -6,9 +6,6 @@
   "notes": [
    "Menu board sizes",
    "Call with Inês",
-   "Cup stock",
-   "Menu board sizes",
-   "Call with Inês",
    "Cup stock"
   ],
   "notesVisible": true,
@@ -23,19 +20,16 @@
   "firstView": {
    "viewportHeight": 900,
    "trialActionBottom": 60,
-   "firstTagBottom": 345,
-   "exportButtonBottom": 276,
-   "firstNoteTop": 353
+   "firstTagBottom": 328,
+   "exportButtonBottom": 259,
+   "firstNoteTop": 359
   }
  },
  {
   "viewport": "wide",
   "step": "press #print",
-  "count": "2 of 3 notes · #print",
+  "count": "2 of 3 · #print",
   "notes": [
-   "Menu board sizes",
-   "Call with Inês",
-   "Cup stock",
    "Menu board sizes",
    "Cup stock"
   ],
@@ -55,11 +49,8 @@
  {
   "viewport": "wide",
   "step": "show markdown",
-  "count": "2 of 3 notes · #print",
+  "count": "2 of 3 · #print",
   "notes": [
-   "Menu board sizes",
-   "Call with Inês",
-   "Cup stock",
    "Menu board sizes",
    "Cup stock"
   ],
@@ -79,11 +70,8 @@
  {
   "viewport": "wide",
   "step": "press #client while Markdown is shown",
-  "count": "2 of 3 notes · #client",
+  "count": "2 of 3 · #client",
   "notes": [
-   "Menu board sizes",
-   "Call with Inês",
-   "Cup stock",
    "Menu board sizes",
    "Call with Inês"
   ],
@@ -106,9 +94,6 @@
   "notes": [
    "Menu board sizes",
    "Call with Inês",
-   "Cup stock",
-   "Menu board sizes",
-   "Call with Inês",
    "Cup stock"
   ],
   "notesVisible": false,
@@ -126,9 +111,6 @@
   "step": "keyboard: focus tab, ArrowRight",
   "count": "2 notes",
   "notes": [
-   "Menu board sizes",
-   "Call with Inês",
-   "Cup stock",
    "Type study",
    "Plate captions"
   ],
@@ -148,9 +130,6 @@
   "step": "keyboard: Tab to the Markdown button, Enter (back to notes)",
   "count": "2 notes",
   "notes": [
-   "Menu board sizes",
-   "Call with Inês",
-   "Cup stock",
    "Type study",
    "Plate captions"
   ],
@@ -167,11 +146,8 @@
  {
   "viewport": "wide",
   "step": "keyboard: Tab to first tag, Enter",
-  "count": "1 of 2 notes · #type",
+  "count": "1 of 2 · #type",
   "notes": [
-   "Menu board sizes",
-   "Call with Inês",
-   "Cup stock",
    "Type study"
   ],
   "notesVisible": true,
@@ -186,7 +162,7 @@
   "overflowX": false,
   "errors": [],
   "tabOrder": [
-   "See the 14-day trial",
+   "Trial and price",
    "Field Guide",
    "Show as Markdown",
    "#type",
@@ -199,9 +175,6 @@
   "step": "keyboard: End on tabs",
   "count": "2 notes",
   "notes": [
-   "Menu board sizes",
-   "Call with Inês",
-   "Cup stock",
    "Case study order",
    "Image widths"
   ],
@@ -222,6 +195,23 @@
  },
  {
   "viewport": "wide",
+  "step": "forced colours",
+  "unselectedTabBorder": "rgb(255, 255, 255)",
+  "selectedTabBorder": "rgb(0, 0, 0)",
+  "tabBackground": "rgb(255, 255, 255)",
+  "pressedTag": {
+   "borderWidth": "3px",
+   "fontWeight": "700"
+  },
+  "unpressedTag": {
+   "borderWidth": "1px",
+   "fontWeight": "400"
+  },
+  "selectedTabWeight": "700",
+  "unselectedTabWeight": "500"
+ },
+ {
+  "viewport": "wide",
   "step": "reduced motion",
   "noteAnimation": "none"
  },
@@ -230,9 +220,6 @@
   "step": "initial",
   "count": "3 notes",
   "notes": [
-   "Menu board sizes",
-   "Call with Inês",
-   "Cup stock",
    "Menu board sizes",
    "Call with Inês",
    "Cup stock"
@@ -249,19 +236,16 @@
   "firstView": {
    "viewportHeight": 844,
    "trialActionBottom": 60,
-   "firstTagBottom": 562,
-   "exportButtonBottom": 493,
-   "firstNoteTop": 570
+   "firstTagBottom": 486,
+   "exportButtonBottom": 417,
+   "firstNoteTop": 533
   }
  },
  {
   "viewport": "narrow",
   "step": "press #print",
-  "count": "2 of 3 notes · #print",
+  "count": "2 of 3 · #print",
   "notes": [
-   "Menu board sizes",
-   "Call with Inês",
-   "Cup stock",
    "Menu board sizes",
    "Cup stock"
   ],
@@ -281,11 +265,8 @@
  {
   "viewport": "narrow",
   "step": "show markdown",
-  "count": "2 of 3 notes · #print",
+  "count": "2 of 3 · #print",
   "notes": [
-   "Menu board sizes",
-   "Call with Inês",
-   "Cup stock",
    "Menu board sizes",
    "Cup stock"
   ],
@@ -305,11 +286,8 @@
  {
   "viewport": "narrow",
   "step": "press #client while Markdown is shown",
-  "count": "2 of 3 notes · #client",
+  "count": "2 of 3 · #client",
   "notes": [
-   "Menu board sizes",
-   "Call with Inês",
-   "Cup stock",
    "Menu board sizes",
    "Call with Inês"
   ],
@@ -332,9 +310,6 @@
   "notes": [
    "Menu board sizes",
    "Call with Inês",
-   "Cup stock",
-   "Menu board sizes",
-   "Call with Inês",
    "Cup stock"
   ],
   "notesVisible": false,
@@ -352,9 +327,6 @@
   "step": "keyboard: focus tab, ArrowRight",
   "count": "2 notes",
   "notes": [
-   "Menu board sizes",
-   "Call with Inês",
-   "Cup stock",
    "Type study",
    "Plate captions"
   ],
@@ -374,9 +346,6 @@
   "step": "keyboard: Tab to the Markdown button, Enter (back to notes)",
   "count": "2 notes",
   "notes": [
-   "Menu board sizes",
-   "Call with Inês",
-   "Cup stock",
    "Type study",
    "Plate captions"
   ],
@@ -393,11 +362,8 @@
  {
   "viewport": "narrow",
   "step": "keyboard: Tab to first tag, Enter",
-  "count": "1 of 2 notes · #type",
+  "count": "1 of 2 · #type",
   "notes": [
-   "Menu board sizes",
-   "Call with Inês",
-   "Cup stock",
    "Type study"
   ],
   "notesVisible": true,
@@ -412,7 +378,7 @@
   "overflowX": false,
   "errors": [],
   "tabOrder": [
-   "See the 14-day trial",
+   "Trial and price",
    "Field Guide",
    "Show as Markdown",
    "#type",
@@ -425,9 +391,6 @@
   "step": "keyboard: End on tabs",
   "count": "2 notes",
   "notes": [
-   "Menu board sizes",
-   "Call with Inês",
-   "Cup stock",
    "Case study order",
    "Image widths"
   ],
@@ -448,6 +411,23 @@
  },
  {
   "viewport": "narrow",
+  "step": "forced colours",
+  "unselectedTabBorder": "rgb(255, 255, 255)",
+  "selectedTabBorder": "rgb(0, 0, 0)",
+  "tabBackground": "rgb(255, 255, 255)",
+  "pressedTag": {
+   "borderWidth": "3px",
+   "fontWeight": "700"
+  },
+  "unpressedTag": {
+   "borderWidth": "1px",
+   "fontWeight": "400"
+  },
+  "selectedTabWeight": "700",
+  "unselectedTabWeight": "500"
+ },
+ {
+  "viewport": "narrow",
   "step": "reduced motion",
   "noteAnimation": "none"
  },
@@ -456,9 +436,6 @@
   "step": "initial",
   "count": "3 notes",
   "notes": [
-   "Menu board sizes",
-   "Call with Inês",
-   "Cup stock",
    "Menu board sizes",
    "Call with Inês",
    "Cup stock"
@@ -475,19 +452,16 @@
   "firstView": {
    "viewportHeight": 640,
    "trialActionBottom": 60,
-   "firstTagBottom": 587,
-   "exportButtonBottom": 518,
-   "firstNoteTop": 595
+   "firstTagBottom": 486,
+   "exportButtonBottom": 417,
+   "firstNoteTop": 533
   }
  },
  {
   "viewport": "small",
   "step": "press #print",
-  "count": "2 of 3 notes · #print",
+  "count": "2 of 3 · #print",
   "notes": [
-   "Menu board sizes",
-   "Call with Inês",
-   "Cup stock",
    "Menu board sizes",
    "Cup stock"
   ],
@@ -507,11 +481,8 @@
  {
   "viewport": "small",
   "step": "show markdown",
-  "count": "2 of 3 notes · #print",
+  "count": "2 of 3 · #print",
   "notes": [
-   "Menu board sizes",
-   "Call with Inês",
-   "Cup stock",
    "Menu board sizes",
    "Cup stock"
   ],
@@ -531,11 +502,8 @@
  {
   "viewport": "small",
   "step": "press #client while Markdown is shown",
-  "count": "2 of 3 notes · #client",
+  "count": "2 of 3 · #client",
   "notes": [
-   "Menu board sizes",
-   "Call with Inês",
-   "Cup stock",
    "Menu board sizes",
    "Call with Inês"
   ],
@@ -558,9 +526,6 @@
   "notes": [
    "Menu board sizes",
    "Call with Inês",
-   "Cup stock",
-   "Menu board sizes",
-   "Call with Inês",
    "Cup stock"
   ],
   "notesVisible": false,
@@ -578,9 +543,6 @@
   "step": "keyboard: focus tab, ArrowRight",
   "count": "2 notes",
   "notes": [
-   "Menu board sizes",
-   "Call with Inês",
-   "Cup stock",
    "Type study",
    "Plate captions"
   ],
@@ -600,9 +562,6 @@
   "step": "keyboard: Tab to the Markdown button, Enter (back to notes)",
   "count": "2 notes",
   "notes": [
-   "Menu board sizes",
-   "Call with Inês",
-   "Cup stock",
    "Type study",
    "Plate captions"
   ],
@@ -619,11 +578,8 @@
  {
   "viewport": "small",
   "step": "keyboard: Tab to first tag, Enter",
-  "count": "1 of 2 notes · #type",
+  "count": "1 of 2 · #type",
   "notes": [
-   "Menu board sizes",
-   "Call with Inês",
-   "Cup stock",
    "Type study"
   ],
   "notesVisible": true,
@@ -638,7 +594,7 @@
   "overflowX": false,
   "errors": [],
   "tabOrder": [
-   "See the 14-day trial",
+   "Trial and price",
    "Field Guide",
    "Show as Markdown",
    "#type",
@@ -651,9 +607,6 @@
   "step": "keyboard: End on tabs",
   "count": "2 notes",
   "notes": [
-   "Menu board sizes",
-   "Call with Inês",
-   "Cup stock",
    "Case study order",
    "Image widths"
   ],
@@ -671,6 +624,23 @@
   "viewport": "small",
   "step": "smallest link or button height px",
   "value": 44
+ },
+ {
+  "viewport": "small",
+  "step": "forced colours",
+  "unselectedTabBorder": "rgb(255, 255, 255)",
+  "selectedTabBorder": "rgb(0, 0, 0)",
+  "tabBackground": "rgb(255, 255, 255)",
+  "pressedTag": {
+   "borderWidth": "3px",
+   "fontWeight": "700"
+  },
+  "unpressedTag": {
+   "borderWidth": "1px",
+   "fontWeight": "400"
+  },
+  "selectedTabWeight": "700",
+  "unselectedTabWeight": "500"
  },
  {
   "viewport": "small",

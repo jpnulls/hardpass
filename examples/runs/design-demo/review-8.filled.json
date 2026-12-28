@@ -1,0 +1,627 @@
+{
+ "schema_version": 3,
+ "round": 8,
+ "contract_hash": "cc8430d322647069dc043f14f9059b16fdd0802875f1f00da7c569712f5f9051",
+ "snapshot": {
+  "id": "d856ddc838a57f96ac70a54513a5e05cae478a044a9be1d699746822f167edee",
+  "files": {
+   "examples/demos/design/after-narrow-filtered.jpg": "356dc2a50f7e4db9650e57437d215bc55bac4cdd1c00da8bcf718c9a6dcc231c",
+   "examples/demos/design/after-narrow-forced-colors.jpg": "d4f4e44412df5c045297094ff89cb7a31514038fd7465a8fed5588563e6248fd",
+   "examples/demos/design/after-narrow-markdown.jpg": "d69b4c73df8bc85ddb6918aacc347f74f2fa3024d67813162ac2e923dba316ea",
+   "examples/demos/design/after-narrow.jpg": "e2d174fd560a74d4fea91c6936f34baa31f4e879c9063354b285696c60997b55",
+   "examples/demos/design/after-small-filtered.jpg": "fd41a12c58cc3e8280b00b157b739d8839dc09065128c03d4b3e1d48feb9a694",
+   "examples/demos/design/after-small-markdown.jpg": "2e40e9e2995bf0c56bba002c38d1a4a477397b2e1dac1e07bf300f2502eab3f5",
+   "examples/demos/design/after-small.jpg": "2e9e0d9f4d5963d57f573a1838935bbdfb164d3640ba3d2a37a1876d082938c2",
+   "examples/demos/design/after-wide-filtered.jpg": "8e86a97955496603642a2b49723fd363c8e81820285f8357d96d6e8a7b178905",
+   "examples/demos/design/after-wide-forced-colors.jpg": "73c2f7ad8ac7f081f816eed01ab651386fb99d2574ca61abcdee05f91d15b20c",
+   "examples/demos/design/after-wide-markdown.jpg": "46ca07e719785ab981c78acb5e2850e986c103eb9df8955be3e3153a67184eea",
+   "examples/demos/design/after-wide.jpg": "f1473fb7ac903c05faa52831d60180d78c122fe0c53f95709913bd98028dd2c8",
+   "examples/demos/design/after.html": "af27074cfa583b92631f5e9a01dd0d5489d55bce5de53811a247affc0fa50f70",
+   "examples/demos/design/before-narrow.jpg": "b2a3a89fbd3e06a612ed7ba7f16c32828aad71a17f2c7af421310eff43fbdb87",
+   "examples/demos/design/before-wide.jpg": "a568652b685a34f5a7d3106a120e29f154528f720a8fcab4b77fbb670c839020",
+   "examples/demos/design/before.html": "abd5596072f96680358ad95b2d53f674a890dc66092a06d67178790a1eade0cd",
+   "examples/demos/design/detector-after.txt": "2a08c5354f903dfdf9b00f8d3472e931f00ed9c7a953e1fd80cfbe51869da116",
+   "examples/demos/design/detector-before.txt": "f9a1c676e9ca28ea32bfc2ec4d70b061549e461581eb2baffeea1c299c732906",
+   "examples/demos/design/direction.json": "d497761e6fd039c83d57134e3a4e41c467778bf2a3537035970ffc9c699641cc",
+   "examples/demos/design/interaction-trace.json": "d85dfef58298daf5ee998a38f8d6ea2507829cfac59246e4c7bad56d02281742",
+   "skills/hardpass/evals/files/product-facts.json": "bbacfc524a220fc8104281ee6f3a07393aca3563e1bc29c1a87bab23334069e1"
+  }
+ },
+ "evidence": {
+  "after-src": {
+   "path": "examples/demos/design/after.html",
+   "kind": "source"
+  },
+  "before-src": {
+   "path": "examples/demos/design/before.html",
+   "kind": "source"
+  },
+  "facts": {
+   "path": "skills/hardpass/evals/files/product-facts.json",
+   "kind": "source"
+  },
+  "direction": {
+   "path": "examples/demos/design/direction.json",
+   "kind": "source"
+  },
+  "after-wide": {
+   "path": "examples/demos/design/after-wide.jpg",
+   "kind": "screenshot"
+  },
+  "after-wide-filtered": {
+   "path": "examples/demos/design/after-wide-filtered.jpg",
+   "kind": "screenshot"
+  },
+  "after-narrow": {
+   "path": "examples/demos/design/after-narrow.jpg",
+   "kind": "screenshot"
+  },
+  "after-narrow-filtered": {
+   "path": "examples/demos/design/after-narrow-filtered.jpg",
+   "kind": "screenshot"
+  },
+  "before-wide": {
+   "path": "examples/demos/design/before-wide.jpg",
+   "kind": "screenshot"
+  },
+  "before-narrow": {
+   "path": "examples/demos/design/before-narrow.jpg",
+   "kind": "screenshot"
+  },
+  "after-small": {
+   "path": "examples/demos/design/after-small.jpg",
+   "kind": "screenshot"
+  },
+  "after-small-filtered": {
+   "path": "examples/demos/design/after-small-filtered.jpg",
+   "kind": "screenshot"
+  },
+  "after-wide-markdown": {
+   "path": "examples/demos/design/after-wide-markdown.jpg",
+   "kind": "screenshot"
+  },
+  "after-wide-forced-colors": {
+   "path": "examples/demos/design/after-wide-forced-colors.jpg",
+   "kind": "screenshot"
+  },
+  "after-narrow-forced-colors": {
+   "path": "examples/demos/design/after-narrow-forced-colors.jpg",
+   "kind": "screenshot"
+  },
+  "after-narrow-markdown": {
+   "path": "examples/demos/design/after-narrow-markdown.jpg",
+   "kind": "screenshot"
+  },
+  "after-small-markdown": {
+   "path": "examples/demos/design/after-small-markdown.jpg",
+   "kind": "screenshot"
+  },
+  "trace": {
+   "path": "examples/demos/design/interaction-trace.json",
+   "kind": "trace"
+  },
+  "detector-after": {
+   "path": "examples/demos/design/detector-after.txt",
+   "kind": "inspection"
+  },
+  "detector-before": {
+   "path": "examples/demos/design/detector-before.txt",
+   "kind": "inspection"
+  }
+ },
+ "critics": [
+  {
+   "role": "design",
+   "snapshot_id": "d856ddc838a57f96ac70a54513a5e05cae478a044a9be1d699746822f167edee",
+   "review": "full",
+   "criteria": [
+    {
+     "id": "direction",
+     "points": 1.5,
+     "evidence": [
+      "direction",
+      "after-src",
+      "after-wide",
+      "after-narrow",
+      "after-wide-filtered",
+      "after-narrow-markdown",
+      "before-wide"
+     ],
+     "reason": "The renders at 1440 and 390 implement the premise: claim beside a working notebook replacing the reference's cards, then one trial and price band, with filtering leaving book height unchanged. However, the new .trial:target highlight puts the red mark color on the trial heading, although direction.json limits red to the pressed tag."
+    },
+    {
+     "id": "hierarchy",
+     "points": 2,
+     "evidence": [
+      "after-wide",
+      "after-narrow",
+      "after-narrow-filtered",
+      "after-small",
+      "after-small-markdown",
+      "trace"
+     ],
+     "reason": "Headline and header action lead, then a one-line sample label, tabs, compact export button, tags and notes. The first note starts at y=533 at 390 and 320 (trace), and filtering and Markdown are reachable in the first view at 390x844."
+    },
+    {
+     "id": "identity",
+     "points": 2,
+     "evidence": [
+      "before-wide",
+      "before-narrow",
+      "before-src",
+      "after-wide",
+      "after-narrow",
+      "after-src"
+     ],
+     "reason": "A split claim and working project notebook with tabs, tags and Markdown view replaces the reference's centered hero, badge and three cards, so the difference is structural and product-specific, not only color."
+    },
+    {
+     "id": "interaction",
+     "points": 2,
+     "evidence": [
+      "trace",
+      "after-src",
+      "after-wide-filtered",
+      "after-wide-markdown",
+      "after-narrow-markdown"
+     ],
+     "reason": "Tag, tab, keyboard and Markdown changes are immediate with no errors or overflow in the trace, motion is off under reduced motion, and filtering shifts the trial band 0 px. The header link now says what it opens and highlights the heading on arrival (.trial:target in source; not captured in a screenshot)."
+    },
+    {
+     "id": "coherence",
+     "points": 1.5,
+     "evidence": [
+      "direction",
+      "after-src",
+      "after-narrow",
+      "after-small-filtered",
+      "after-wide-forced-colors",
+      "after-narrow-forced-colors"
+     ],
+     "reason": "Rules, states and spacing are consistent, but .sample and .hint set reading sentences in mono, which direction.json reserves for tags and counts. The forced-colors screenshots show a faded #print label, but a local Chromium render of after.html settles to black on white with a 3 px border, so those captures were taken mid-transition and are not scored against the page."
+    }
+   ],
+   "findings": [
+    {
+     "severity": "minor",
+     "kind": "defect",
+     "location": "after.html .sample and .hint rules; notebook top and under the tags in after-narrow.jpg",
+     "problem": "The sample label and the filter instruction are full phrases set in 12px mono, while direction.json type_roles assigns sans to reading and mono to tags and counts.",
+     "criteria": [
+      "coherence"
+     ],
+     "evidence": [
+      "direction",
+      "after-src",
+      "after-narrow"
+     ],
+     "user_impact": "The instruction looks like metadata and the recorded type system is not followed.",
+     "repair_check": "getComputedStyle of .sample and .hint returns the sans font stack, or direction.json type_roles records this use of mono."
+    },
+    {
+     "severity": "minor",
+     "kind": "defect",
+     "location": "after.html .trial:target h2 and @keyframes arrive",
+     "problem": "The arrival highlight uses the red mark color (oklch 46% 0.17 20 at .16) on the trial heading; direction.json palette_role says red pencil only on the pressed tag.",
+     "criteria": [
+      "direction"
+     ],
+     "evidence": [
+      "direction",
+      "after-src"
+     ],
+     "user_impact": "Red no longer means only an active filter, and the page departs from its recorded palette rule.",
+     "repair_check": "Activating 'Trial and price' shows an arrival cue in a neutral or otherwise non-mark color, or palette_role records the exception."
+    },
+    {
+     "severity": "minor",
+     "kind": "preference",
+     "location": ".view reserved height; after-wide-filtered.jpg, after-narrow-filtered.jpg",
+     "problem": "Filtered and Markdown states leave blank space at the foot of the notebook; this follows the no-shift rule, but I would let the sheet fill it.",
+     "criteria": [
+      "coherence"
+     ],
+     "evidence": [
+      "after-wide-filtered",
+      "after-narrow-filtered"
+     ],
+     "user_impact": "The notebook can look slightly unfinished when filtered.",
+     "repair_check": "Spare height reads as part of the sheet, with filtering still shifting nothing below."
+    },
+    {
+     "severity": "minor",
+     "kind": "preference",
+     "location": "header .brand and section#trial",
+     "problem": "The wordmark and trial band carry no device from the notebook.",
+     "criteria": [
+      "identity"
+     ],
+     "evidence": [
+      "after-wide"
+     ],
+     "user_impact": "The page is a little less memorable outside the sample.",
+     "repair_check": "One element outside the notebook reuses a notebook device without new claims or assets."
+    },
+    {
+     "severity": "minor",
+     "kind": "preference",
+     "location": ".count at 320; after-small-filtered.jpg",
+     "problem": "The filtered count wraps after the separator into '2 of 3 ·' and '#print'.",
+     "criteria": [
+      "coherence"
+     ],
+     "evidence": [
+      "after-small-filtered"
+     ],
+     "user_impact": "The status reads as two fragments on the smallest phones.",
+     "repair_check": "At 320 the filtered count is on one line or breaks without a trailing separator."
+    }
+   ],
+   "contract_hash": "cc8430d322647069dc043f14f9059b16fdd0802875f1f00da7c569712f5f9051",
+   "round": 8,
+   "evidence_hash": "67b7833e3a2874c749f01693b0a180fa0dc1785d8f34825aea0cf730efa80b33"
+  },
+  {
+   "role": "content",
+   "snapshot_id": "d856ddc838a57f96ac70a54513a5e05cae478a044a9be1d699746822f167edee",
+   "review": "full",
+   "criteria": [
+    {
+     "id": "task_support",
+     "points": 2,
+     "evidence": [
+      "after-src",
+      "trace",
+      "after-wide-markdown",
+      "after-narrow",
+      "after-narrow-markdown",
+      "after-small-filtered",
+      "after-small-markdown"
+     ],
+     "reason": "The offer is stated in the headline and subline, tag filtering, project tabs and Markdown work without errors in the trace, and 'Trial and price' targets #trial. Results begin in the first view at 390x844 and 1440x900, and at 320x640 the first note's title and body or the first Markdown lines are now visible."
+    },
+    {
+     "id": "completeness",
+     "points": 2,
+     "evidence": [
+      "after-src",
+      "facts",
+      "after-wide",
+      "after-small"
+     ],
+     "reason": "Project notes, tags and Markdown export (line 111), desktop web app (line 111), 14-day trial and $12 a month (line 137) and the fictional disclosure (line 138 and footer) are all present."
+    },
+    {
+     "id": "accuracy",
+     "points": 2,
+     "evidence": [
+      "after-src",
+      "facts",
+      "before-src",
+      "direction"
+     ],
+     "reason": "Every product fact matches product-facts.json and no unconfirmed item appears; the subline now says 'tag them' instead of asserting retrieval. The sample is labelled 'Mock-up with invented notes' (line 115)."
+    },
+    {
+     "id": "information_order",
+     "points": 2,
+     "evidence": [
+      "after-wide",
+      "after-narrow",
+      "after-small",
+      "after-src"
+     ],
+     "reason": "Headline, description and notebook precede the price band at all three widths; the header link says 'Trial and price' without giving a figure."
+    },
+    {
+     "id": "consistency",
+     "points": 2,
+     "evidence": [
+      "after-src",
+      "trace",
+      "after-wide-filtered",
+      "after-wide-markdown",
+      "after-narrow-markdown",
+      "after-small-markdown"
+     ],
+     "reason": "'3 notes' and '2 of 3 · #print' match the notes shown, the #print Markdown contains exactly those two notes and their tags, and the button label alternates with the view."
+    }
+   ],
+   "findings": [],
+   "contract_hash": "cc8430d322647069dc043f14f9059b16fdd0802875f1f00da7c569712f5f9051",
+   "round": 8,
+   "evidence_hash": "67b7833e3a2874c749f01693b0a180fa0dc1785d8f34825aea0cf730efa80b33"
+  },
+  {
+   "role": "language",
+   "snapshot_id": "d856ddc838a57f96ac70a54513a5e05cae478a044a9be1d699746822f167edee",
+   "review": "full",
+   "criteria": [
+    {
+     "id": "clarity",
+     "points": 2,
+     "evidence": [
+      "after-src",
+      "after-wide",
+      "after-small"
+     ],
+     "reason": "The headline and lead state what the product is, who it is for and what it does on first read at wide and 320 px widths, and the notebook is labeled 'Mock-up with invented notes', with no reference to a real app. The only lapse found is in the no-JavaScript state."
+    },
+    {
+     "id": "voice",
+     "points": 2,
+     "evidence": [
+      "after-src",
+      "after-wide",
+      "after-small"
+     ],
+     "reason": "The label is short and the instruction, now separate under the tags, reads 'Press a tag to filter. Press it again to clear.' Headline, lead and sample notes use plain studio wording."
+    },
+    {
+     "id": "specificity",
+     "points": 2,
+     "evidence": [
+      "after-src",
+      "after-wide"
+     ],
+     "reason": "The copy names notes per project, tags, Markdown, a desktop web app, 14 days and $12 a month (.lead, #trial), and sample notes carry concrete details; I saw no filler."
+    },
+    {
+     "id": "action_labels",
+     "points": 2,
+     "evidence": [
+      "after-src",
+      "after-wide",
+      "after-narrow-filtered",
+      "after-narrow-markdown",
+      "trace"
+     ],
+     "reason": "'Trial and price' names what #trial holds; 'Show as Markdown' and 'Show notes' switch as the trace records; project tabs and tag buttons match their effect."
+    },
+    {
+     "id": "fidelity",
+     "points": 2,
+     "evidence": [
+      "after-src",
+      "before-src",
+      "facts",
+      "after-wide"
+     ],
+     "reason": "The lead now says 'tag them', within the confirmed 'Tags' feature; platform, audience, Markdown export, $12 a month and the 14-day trial match product-facts.json, and the fictional disclosure is kept in #trial and the footer."
+    }
+   ],
+   "findings": [
+    {
+     "kind": "defect",
+     "severity": "minor",
+     "location": "examples/demos/design/after.html, .hint and the noscript .hint",
+     "problem": "With JavaScript off, the static hint still says 'Press a tag to filter. Press it again to clear.' although no tag buttons are generated.",
+     "criteria": [
+      "clarity"
+     ],
+     "evidence": [
+      "after-src"
+     ],
+     "user_impact": "A visitor without scripts is told to press controls that are not there, just above the note that the sample needs JavaScript.",
+     "repair_check": "Load after.html with JavaScript disabled: no instruction to press a tag is visible."
+    },
+    {
+     "kind": "preference",
+     "severity": "minor",
+     "location": "examples/demos/design/after.html, render(), count.textContent",
+     "problem": "The filtered count reads '2 of 3 · #print' and drops the noun that the unfiltered '3 notes' has.",
+     "criteria": [
+      "clarity"
+     ],
+     "user_impact": "The live announcement says slightly less about what is being counted.",
+     "repair_check": "The filtered count reads '2 of 3 notes · #print'."
+    }
+   ],
+   "contract_hash": "cc8430d322647069dc043f14f9059b16fdd0802875f1f00da7c569712f5f9051",
+   "round": 8,
+   "evidence_hash": "67b7833e3a2874c749f01693b0a180fa0dc1785d8f34825aea0cf730efa80b33"
+  },
+  {
+   "role": "visual_qa",
+   "snapshot_id": "d856ddc838a57f96ac70a54513a5e05cae478a044a9be1d699746822f167edee",
+   "review": "full",
+   "criteria": [
+    {
+     "id": "layout",
+     "points": 2,
+     "evidence": [
+      "after-wide",
+      "after-wide-filtered",
+      "after-wide-markdown",
+      "after-narrow",
+      "after-narrow-filtered",
+      "after-narrow-markdown",
+      "after-small",
+      "after-small-markdown",
+      "after-src"
+     ],
+     "reason": "No clipping, overlap or horizontal overflow in the default, filtered and Markdown renders at 1440, 390 and 320 px; a local Chromium run also found no page overflow at 861, 844, 768, 720 and 280 px."
+    },
+    {
+     "id": "adaptation",
+     "points": 2,
+     "evidence": [
+      "after-narrow",
+      "after-narrow-filtered",
+      "after-narrow-markdown",
+      "after-small",
+      "after-small-markdown",
+      "trace"
+     ],
+     "reason": "At 390 and 320 px the three tabs, the count with its export button, and the tags are usable and unclipped above the notes, and Markdown wraps inside its panel."
+    },
+    {
+     "id": "accessibility",
+     "points": 2,
+     "evidence": [
+      "after-src",
+      "trace",
+      "after-wide",
+      "after-wide-filtered",
+      "after-wide-forced-colors",
+      "after-narrow-forced-colors"
+     ],
+     "reason": "Keyboard order, arrow/Home/End, focus rings, 44 px controls and reduced motion held. A local forced-colours viewport render after transitions shows one underlined bold tab and one bold, thick-bordered pressed tag with readable text."
+    },
+    {
+     "id": "states",
+     "points": 2,
+     "evidence": [
+      "after-wide",
+      "after-wide-filtered",
+      "after-wide-markdown",
+      "after-narrow-markdown",
+      "after-small",
+      "trace",
+      "after-src"
+     ],
+     "reason": "A local run of every tag in all three projects showed matching visible notes, counts and Markdown headings, with no page movement on filtering at 320 px and above."
+    },
+    {
+     "id": "delivery_integrity",
+     "points": 1.5,
+     "evidence": [
+      "after-wide",
+      "after-narrow",
+      "after-small",
+      "after-wide-forced-colors",
+      "after-narrow-forced-colors",
+      "trace",
+      "after-src",
+      "detector-after"
+     ],
+     "reason": "Default renders match fresh captures apart from JPEG noise, the trace now lists only shown notes, and no console errors appeared. Both forced-colours JPEGs show a red-filled pressed tag that the page does not paint at rest, with barely readable text in the narrow one; the detector was not rerun offline."
+    }
+   ],
+   "findings": [
+    {
+     "kind": "defect",
+     "severity": "minor",
+     "location": "examples/demos/design/after-wide-forced-colors.jpg and after-narrow-forced-colors.jpg, pressed #print tag",
+     "problem": "The supplied captures do not show the delivered forced-colours state: the pressed tag is pink/red (nearly illegible '#print' in the narrow one), whereas a settled viewport screenshot of after.html paints it white with black bold text. In a local run, a full-page capture under emulated forced colours brought the author red back, and the supplied mid-tones suggest capture during the .16s transition.",
+     "criteria": [
+      "delivery_integrity"
+     ],
+     "evidence": [
+      "after-wide-forced-colors",
+      "after-narrow-forced-colors",
+      "after-src"
+     ],
+     "user_impact": "Reviewers see an unreadable state that users do not get, and cannot confirm the forced-colours repair from the images.",
+     "repair_check": "Recapture after at least 500 ms with a viewport (not full-page) screenshot under forced_colors='active'; the pressed tag pixel inside the border is white (255,255,255) and '#print' is black."
+    },
+    {
+     "kind": "defect",
+     "severity": "minor",
+     "location": "examples/demos/design/after.html, .book section with JavaScript disabled (#export, p.hint)",
+     "problem": "A noscript notice was added, but the dead 'Show as Markdown' button and the 'Press a tag to filter' instruction still show although there are no tags.",
+     "criteria": [
+      "states"
+     ],
+     "evidence": [
+      "after-src"
+     ],
+     "user_impact": "A visitor without script gets an inert control and an instruction that cannot be followed.",
+     "repair_check": "Load after.html with JavaScript disabled: no 'Show as Markdown' button and no tag instruction is visible."
+    },
+    {
+     "kind": "defect",
+     "severity": "minor",
+     "location": "examples/demos/design/after.html, .trial:target h2 and @keyframes arrive",
+     "problem": "Following 'Trial and price' flashes the red mark colour behind the trial heading for 1.2s, but direction.json says 'red pencil only on the pressed tag' and its motion_role does not include this animation.",
+     "criteria": [
+      "states"
+     ],
+     "evidence": [
+      "after-src",
+      "direction"
+     ],
+     "user_impact": "The delivered page and its recorded direction disagree about what red and motion mean.",
+     "repair_check": "Either activate the header link and see no red-tinted heading, or direction.json palette_role and motion_role name the arrival highlight."
+    }
+   ],
+   "contract_hash": "cc8430d322647069dc043f14f9059b16fdd0802875f1f00da7c569712f5f9051",
+   "round": 8,
+   "evidence_hash": "67b7833e3a2874c749f01693b0a180fa0dc1785d8f34825aea0cf730efa80b33"
+  }
+ ],
+ "checks": [
+  {
+   "id": "render_coverage",
+   "status": "pass",
+   "evidence": [
+    "after-wide",
+    "after-wide-filtered",
+    "after-narrow",
+    "after-narrow-filtered"
+   ]
+  },
+  {
+   "id": "primary_interaction",
+   "status": "pass",
+   "evidence": [
+    "trace"
+   ]
+  },
+  {
+   "id": "facts_fidelity",
+   "status": "pass",
+   "evidence": [
+    "after-src",
+    "facts"
+   ]
+  },
+  {
+   "id": "detector",
+   "status": "pass",
+   "evidence": [
+    "detector-after"
+   ]
+  }
+ ],
+ "coverage": [
+  {
+   "id": "page-wide",
+   "evidence": [
+    "after-wide",
+    "after-wide-filtered"
+   ]
+  },
+  {
+   "id": "page-narrow",
+   "evidence": [
+    "after-narrow",
+    "after-narrow-filtered",
+    "after-small",
+    "after-small-filtered"
+   ]
+  },
+  {
+   "id": "interaction",
+   "evidence": [
+    "trace"
+   ]
+  },
+  {
+   "id": "copy",
+   "evidence": [
+    "after-src"
+   ]
+  },
+  {
+   "id": "direction",
+   "evidence": [
+    "after-wide",
+    "after-narrow",
+    "direction"
+   ]
+  }
+ ],
+ "elapsed_seconds": null,
+ "cost": null
+}

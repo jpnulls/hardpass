@@ -1,0 +1,89 @@
+{
+ "role": "language",
+ "snapshot_id": "d856ddc838a57f96ac70a54513a5e05cae478a044a9be1d699746822f167edee",
+ "review": "full",
+ "criteria": [
+  {
+   "id": "clarity",
+   "points": 2,
+   "evidence": [
+    "after-src",
+    "after-wide",
+    "after-small"
+   ],
+   "reason": "The headline and lead state what the product is, who it is for and what it does on first read at wide and 320 px widths, and the notebook is labeled 'Mock-up with invented notes', with no reference to a real app. The only lapse found is in the no-JavaScript state."
+  },
+  {
+   "id": "voice",
+   "points": 2,
+   "evidence": [
+    "after-src",
+    "after-wide",
+    "after-small"
+   ],
+   "reason": "The label is short and the instruction, now separate under the tags, reads 'Press a tag to filter. Press it again to clear.' Headline, lead and sample notes use plain studio wording."
+  },
+  {
+   "id": "specificity",
+   "points": 2,
+   "evidence": [
+    "after-src",
+    "after-wide"
+   ],
+   "reason": "The copy names notes per project, tags, Markdown, a desktop web app, 14 days and $12 a month (.lead, #trial), and sample notes carry concrete details; I saw no filler."
+  },
+  {
+   "id": "action_labels",
+   "points": 2,
+   "evidence": [
+    "after-src",
+    "after-wide",
+    "after-narrow-filtered",
+    "after-narrow-markdown",
+    "trace"
+   ],
+   "reason": "'Trial and price' names what #trial holds; 'Show as Markdown' and 'Show notes' switch as the trace records; project tabs and tag buttons match their effect."
+  },
+  {
+   "id": "fidelity",
+   "points": 2,
+   "evidence": [
+    "after-src",
+    "before-src",
+    "facts",
+    "after-wide"
+   ],
+   "reason": "The lead now says 'tag them', within the confirmed 'Tags' feature; platform, audience, Markdown export, $12 a month and the 14-day trial match product-facts.json, and the fictional disclosure is kept in #trial and the footer."
+  }
+ ],
+ "findings": [
+  {
+   "kind": "defect",
+   "severity": "minor",
+   "location": "examples/demos/design/after.html, .hint and the noscript .hint",
+   "problem": "With JavaScript off, the static hint still says 'Press a tag to filter. Press it again to clear.' although no tag buttons are generated.",
+   "criteria": [
+    "clarity"
+   ],
+   "evidence": [
+    "after-src"
+   ],
+   "user_impact": "A visitor without scripts is told to press controls that are not there, just above the note that the sample needs JavaScript.",
+   "repair_check": "Load after.html with JavaScript disabled: no instruction to press a tag is visible."
+  },
+  {
+   "kind": "preference",
+   "severity": "minor",
+   "location": "examples/demos/design/after.html, render(), count.textContent",
+   "problem": "The filtered count reads '2 of 3 · #print' and drops the noun that the unfiltered '3 notes' has.",
+   "criteria": [
+    "clarity"
+   ],
+   "user_impact": "The live announcement says slightly less about what is being counted.",
+   "repair_check": "The filtered count reads '2 of 3 notes · #print'."
+  }
+ ],
+ "contract_hash": "cc8430d322647069dc043f14f9059b16fdd0802875f1f00da7c569712f5f9051",
+ "round": 8,
+ "evidence_hash": "67b7833e3a2874c749f01693b0a180fa0dc1785d8f34825aea0cf730efa80b33"
+}

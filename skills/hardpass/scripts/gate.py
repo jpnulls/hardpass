@@ -160,6 +160,9 @@ def validate_contract(contract):
     if "bind_reviews" in contract:
         require(contract["schema_version"] == 3 and type(contract["bind_reviews"]) is bool,
                 "bind_reviews requires a boolean in schema 3")
+    if "defect_bound_scores" in contract:
+        require(contract["schema_version"] == 3 and type(contract["defect_bound_scores"]) is bool,
+                "defect_bound_scores requires a boolean in schema 3")
     require(contract.get("visual_mode") in ("rendered", "text"),
             "visual_mode must be rendered or text")
     threshold = contract.get("threshold")
@@ -413,7 +416,7 @@ def critic_packet(contract, manifest, round_number, role, evidence):
         "run_id", "brief", "working_language", "task_profile", "visual_mode",
         "success_observations", "failure_examples", "deliverables", "deliverable_acceptance",
         "required_checks", "check_evidence_kinds", "time_limit_minutes", "cost_limit",
-        "sensitivity_checks"
+        "sensitivity_checks", "defect_bound_scores"
     ) if k in contract}
     packet["coverage"] = [item for item in contract["required_coverage"]
                           if role in item["review_roles"]]
@@ -426,6 +429,14 @@ def critic_packet(contract, manifest, round_number, role, evidence):
         "or null if unverified. Cite evidence IDs and give a reason for each. "
         "For each finding give severity (blocker, major or minor), location, problem, "
         "criteria IDs, user_impact and repair_check. Preserve IDs, hashes and round.")
+    if contract.get("defect_bound_scores"):
+        packet["instructions"] += (
+            " Give every finding a kind. A defect is something another person can "
+            "reproduce from the evidence: it breaks, is missing, is unreadable, or "
+            "contradicts the brief or a stated fact; give it evidence IDs and a "
+            "repair_check that can be run or observed. A preference is a choice you "
+            "would have made differently; it is always minor. Score a criterion below "
+            "2 only when one of your defect findings names it.")
     return packet
 
 
@@ -479,6 +490,19 @@ def check(root, contract, report):
         return {evidence[key]["kind"] for key in refs if key in evidence}
 
     evidence_hash = digest(evidence) if contract.get("bind_reviews") else None
+    confirmations = {}
+    if contract.get("defect_bound_scores"):
+        entries = report.get("finding_checks", [])
+        require(isinstance(entries, list), "finding_checks must be an array")
+        for entry in entries:
+            require(isinstance(entry, dict) and entry.get("role") in ROLES
+                    and type(entry.get("finding")) is int
+                    and entry.get("status") in ("reproduced", "not_reproduced"),
+                    "Invalid finding_checks entry")
+            nonempty(entry.get("note"), "finding_checks note")
+            refs = strings(entry.get("evidence"), "finding_checks evidence")
+            require(set(refs) <= set(evidence), "finding_checks cites unknown evidence")
+            confirmations[(entry["role"], entry["finding"])] = entry["status"]
     critics = report.get("critics")
     require(isinstance(critics, list) and len(critics) == 4,
             "Exactly four critic reviews are required")
@@ -540,7 +564,9 @@ def check(root, contract, report):
             failures.append(f"{role} below threshold")
         findings = critic.get("findings")
         require(isinstance(findings, list), "findings must be an array")
-        for finding in findings:
+        bound = bool(contract.get("defect_bound_scores"))
+        defended = set()
+        for number, finding in enumerate(findings):
             require(isinstance(finding, dict), "Finding must be an object")
             severity = finding.get("severity")
             require(severity in ("blocker", "major", "minor"), "Invalid finding severity")
@@ -552,8 +578,30 @@ def check(root, contract, report):
                 if severity in ("blocker", "major"):
                     require(not all(criterion_points[cid] == 2 for cid in affected),
                             f"{role} serious finding contradicts full affected criterion scores")
+            if bound:
+                kind = finding.get("kind")
+                require(kind in ("defect", "preference"),
+                        f"{role} finding {number} needs kind defect or preference")
+                if kind == "preference":
+                    require(severity == "minor", f"{role} finding {number}: a preference is minor")
+                else:
+                    nonempty(finding.get("repair_check"), "Defect repair_check")
+                    refs = strings(finding.get("evidence"), "Defect evidence")
+                    require(set(refs) <= set(evidence),
+                            f"{role} finding {number} cites unknown evidence")
+                    defended.update(affected)
+                    outcome = confirmations.get((role, number))
+                    if severity in ("blocker", "major"):
+                        if outcome is None:
+                            blocked.append(f"{role} finding {number} awaits a controller reproduction")
+                        elif outcome == "not_reproduced":
+                            blocked.append(f"{role} finding {number} was not reproduced: return it to its critic")
             if severity in ("blocker", "major"):
                 failures.append(f"{role}: {severity}: {finding['problem']}")
+        if bound:
+            for cid, value in criterion_points.items():
+                require(value is None or value == 2 or cid in defended,
+                        f"{role}.{cid} scored below 2 without a defect finding")
     checks = report.get("checks")
     require(isinstance(checks, list), "checks must be an array")
     checked, sensitivity, unlisted = set(), {}, []

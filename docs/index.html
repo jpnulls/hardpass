@@ -186,6 +186,7 @@
 
   <p class="status"><b>3 of 4</b> runs passed in the rounds shown. The site met the score threshold but failed review because the ledger showed three scores without a gate record. <a href="#check-order">See the verifier bug we fixed in 3.0.1</a>. These latest rounds were reviewed after the scoring rule changed mid-run (design from round 8, writing and the package from round 5); <a href="#limits">the limits</a> say how.</p>
 
+  <p class="status"><b>3.0.2</b> gives each critic a blank finding template. The <a href="https://github.com/jpnulls/hardpass/blob/main/skills/hardpass/scripts/test_packets.py">regression test</a> checks that a completed finding passes and a misspelled field still fails. It measures format compatibility only.</p>
   <section class="x" id="check-order" aria-labelledby="order-title">
     <div class="x-head">
       <div><p class="num">Replay · Hardpass 3.0.1</p><h2 id="order-title">Two checks disagreed. The last one won.</h2></div>
@@ -321,7 +322,7 @@
 
   <p class="status end">The site row shows <a href="https://github.com/jpnulls/hardpass/blob/main/examples/runs/site/gate-9.json">round 9</a>. This edition removes the three unverified scores and clarifies which findings require a check. Its own review is in the <a href="https://github.com/jpnulls/hardpass/tree/main/examples/runs/site">site records</a>.</p>
 
-  <footer><span>Hardpass 3.0.1 by Jeferson Propheta. Instructions CC BY 4.0, code MIT. Successor of JP Proofcraft and Gauntlet Loop.</span><span class="links"><a href="guide.html">Usage guide</a><a href="https://github.com/jpnulls/hardpass/blob/main/CHANGELOG.md">Changelog</a><a href="https://github.com/jpnulls/hardpass/tree/main/examples/runs">All run records</a></span></footer>
+  <footer><span>Hardpass 3.0.2 by Jeferson Propheta. Instructions CC BY 4.0, code MIT. Successor of JP Proofcraft and Gauntlet Loop.</span><span class="links"><a href="guide.html">Usage guide</a><a href="https://github.com/jpnulls/hardpass/blob/main/CHANGELOG.md">Changelog</a><a href="https://github.com/jpnulls/hardpass/tree/main/examples/runs">All run records</a></span></footer>
 </div>
 <script>
   document.querySelectorAll(".orderseg button").forEach(b => b.addEventListener("click", () => {

@@ -56,6 +56,8 @@ class PacketTests(unittest.TestCase):
         self.assertEqual(packet["brief"]["locale"], "es")
         self.assertEqual(packet["observations"], self.contract["criterion_observations"]["language"])
         self.assertEqual(packet["failure_examples"], self.contract["failure_examples"])
+        self.assertNotIn("kind", packet["finding_template"])
+        self.assertNotIn("evidence", packet["finding_template"])
         self.assertNotIn("threshold", packet)
         self.assertNotIn("critics", packet)
         self.assertNotIn("command_checks", packet)
@@ -66,6 +68,32 @@ class PacketTests(unittest.TestCase):
         self.assertEqual(form["round"], 1)
         self.assertEqual(form["evidence_hash"], gate.digest(self.report["evidence"]))
         self.assertTrue(all(item["points"] is None for item in form["criteria"]))
+
+    def test_finding_template_round_trips_through_the_verifier(self):
+        self.contract["defect_bound_scores"] = True
+        self.rehash_contract()
+        self.bind()
+        critic = self.report["critics"][0]
+        code, packet = self.packet(critic["role"])
+        self.assertEqual(code, 0)
+        self.assertEqual(packet["response"]["findings"], [])
+        finding = packet["finding_template"]
+        self.assertEqual(set(finding), {"severity", "location", "problem", "criteria",
+                                        "user_impact", "repair_check", "kind", "evidence"})
+        self.assertEqual(finding["criteria"], [])
+        self.assertEqual(finding["evidence"], [])
+        criterion = critic["criteria"][0]
+        criterion["points"] = 1.5
+        finding.update(severity="minor", location="artifact.txt", problem="Missing units",
+                       criteria=[criterion["id"]], user_impact="Unclear amount",
+                       repair_check="Check that units follow the amount", kind="defect",
+                       evidence=criterion["evidence"])
+        critic["findings"] = [finding]
+        self.report["finding_checks"] = [dict(role=critic["role"], finding=0, status="reproduced",
+                                              evidence=criterion["evidence"], note="Units absent")]
+        self.assert_decision("PASS", 0)
+        finding["criteria_ids"] = finding.pop("criteria")
+        self.assert_decision("INVALID", 2)
 
     def bind(self):
         for critic in self.report["critics"]:

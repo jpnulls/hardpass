@@ -1,5 +1,10 @@
 # Changelog
 
+## 3.0.2 · 2026-12-28
+
+- A critic read “criteria IDs” as a field named `criteria_ids`. The verifier requires `criteria`, so an otherwise useful review could fail validation. Each packet now includes a blank `finding_template` outside the response, with `kind` and `evidence` when defect-bound scoring is enabled.
+- Added a round-trip test through the CLI. Scoring, thresholds and validation rules are unchanged. Saved reports keep their original schema.
+
 ## 3.0.1 · 2026-12-28
 
 - The verifier now rejects duplicate checks for one defect, including conflicting checks in either order. Previously the last entry won and could cause a false PASS.

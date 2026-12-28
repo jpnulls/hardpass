@@ -1,6 +1,6 @@
 # Hardpass
 
-**By [Jeferson Propheta](https://github.com/jpnulls) · Version 3.0.1**
+**By [Jeferson Propheta](https://github.com/jpnulls) · Version 3.0.2**
 
 An agent skill that says a hard pass to work that only looks finished. It builds or improves a deliverable, checks it against a definition of done fixed before the work starts, and repairs it until the evidence passes.
 
@@ -12,7 +12,9 @@ Hand it a draft, a page, a diff or a plan and say “improve this”. It reads t
 
 ## Status
 
-In 3.0.1 the verifier rejects duplicate checks for a single defect. In 3.0.0, reversing two conflicting checks could turn a blocked review into a pass. [Regression test](skills/hardpass/scripts/test_defect_bound.py) · [Protocol](skills/hardpass/references/protocol.md#6-defect-bound-scores)
+In 3.0.2 each critic gets a blank finding template with the exact keys the verifier expects. A [command-line test](skills/hardpass/scripts/test_packets.py) submits a completed finding and checks that replacing `criteria` with `criteria_ids` still fails. This tests the format. We have no measured change in model accuracy or speed.
+
+In 3.0.1 the verifier started rejecting duplicate checks for a single defect. In 3.0.0, reversing two conflicting checks could turn a blocked review into a pass. [Regression test](skills/hardpass/scripts/test_defect_bound.py) · [Protocol](skills/hardpass/references/protocol.md#6-defect-bound-scores)
 
 The following review record covers 3.0.0. Each round's decision, the findings still open and what changed after each review are recorded in [examples/runs](examples/runs/README.md). Read the latest gate file there for the current status: this paragraph is part of what gets reviewed, so it cannot report the result of its own review. Verifier tests and replays cover what 3.0.0 added to the two scripts: known-bad receipts, defect-bound scores and the diff guard. The instruction-level additions (one-line improvement, writing direction, any-language work, the code-quality lens, diagnosis, self-improvement, same-critic repair rounds, the specialist-skill table) are not covered by those tests, and evaluation scenarios 9 to 12 have not been run with a model.
 

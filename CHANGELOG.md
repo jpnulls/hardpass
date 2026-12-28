@@ -1,5 +1,10 @@
 # Changelog
 
+## 3.0.1 · 2026-12-28
+
+- The verifier now rejects duplicate checks for one defect, including conflicting checks in either order. Previously the last entry won and could cause a false PASS.
+- In defect-bound reviews, a check must point to an existing defect. References to preferences, negative indices and missing findings now return INVALID. A single disputed defect still blocks the review.
+
 ## 3.0.0 · Hardpass · 2026-12-27 (America/Sao_Paulo)
 
 - Defect-bound scores (`defect_bound_scores`): a score may drop only for a finding marked as a reproducible defect; preferences are always minor; the controller records a reproduction for each serious defect. Added after the same page passed with one set of critics and failed with another.

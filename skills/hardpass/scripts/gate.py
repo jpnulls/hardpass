@@ -502,7 +502,9 @@ def check(root, contract, report):
             nonempty(entry.get("note"), "finding_checks note")
             refs = strings(entry.get("evidence"), "finding_checks evidence")
             require(set(refs) <= set(evidence), "finding_checks cites unknown evidence")
-            confirmations[(entry["role"], entry["finding"])] = entry["status"]
+            key = (entry["role"], entry["finding"])
+            require(key not in confirmations, f"Duplicate finding_checks entry for {key}")
+            confirmations[key] = entry["status"]
     critics = report.get("critics")
     require(isinstance(critics, list) and len(critics) == 4,
             "Exactly four critic reviews are required")
@@ -590,7 +592,7 @@ def check(root, contract, report):
                     require(set(refs) <= set(evidence),
                             f"{role} finding {number} cites unknown evidence")
                     defended.update(affected)
-                    outcome = confirmations.get((role, number))
+                    outcome = confirmations.pop((role, number), None)
                     if outcome == "not_reproduced":
                         blocked.append(f"{role} finding {number} was not reproduced: return it to its critic")
                     elif outcome is None and severity in ("blocker", "major"):
@@ -601,6 +603,7 @@ def check(root, contract, report):
             for cid, value in criterion_points.items():
                 require(value is None or value == 2 or cid in defended,
                         f"{role}.{cid} scored below 2 without a defect finding")
+    require(not confirmations, "Each finding_checks entry must reference an existing defect")
     checks = report.get("checks")
     require(isinstance(checks, list), "checks must be an array")
     checked, sensitivity, unlisted = set(), {}, []

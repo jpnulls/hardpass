@@ -91,6 +91,24 @@ class DefectBoundTests(unittest.TestCase):
         result = self.assert_decision("BLOCKED", 1)
         self.assertIn("return it to its critic", str(result))
 
+    def test_each_confirmation_must_identify_one_defect_unambiguously(self):
+        self.critic["criteria"][0]["points"] = 1.5
+        self.critic["findings"] = [self.finding(kind="defect", evidence=[self.ref]),
+                                   self.finding(kind="preference")]
+        check = dict(role=self.critic["role"], finding=0, status="reproduced",
+                     evidence=[self.ref], note="Line 1 lacks the total")
+        denied = dict(check, status="not_reproduced", note="Line 1 has the total")
+        for entries in ([denied, check], [check, denied], [check, check],
+                        [dict(check, finding=-1)], [dict(check, finding=1)],
+                        [dict(check, finding=2)]):
+            with self.subTest(entries=entries):
+                self.report["finding_checks"] = entries
+                self.assert_decision("INVALID", 2)
+        self.report["finding_checks"] = [denied]
+        self.assert_decision("BLOCKED", 1)
+        self.report["finding_checks"] = [check]
+        self.assert_decision("PASS", 0)
+
     def test_field_needs_schema_three_boolean(self):
         self.contract["defect_bound_scores"] = "yes"
         self.rehash_contract()

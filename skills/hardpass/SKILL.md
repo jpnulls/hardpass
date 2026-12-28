@@ -5,12 +5,12 @@ license: CC-BY-4.0 for instructions, MIT for scripts. See LICENSE.
 compatibility: Works without tools. Python 3.10+ enables the bundled verifier; a browser enables rendered review.
 metadata:
   author: Jeferson Propheta
-  version: "3.0.0"
+  version: "3.0.1"
 ---
 
 # Hardpass
 
-Author: **Jeferson Propheta** · Version: **3.0.0** · Invocation: **hardpass**
+Author: **Jeferson Propheta** · Version: **3.0.1** · Invocation: **hardpass**
 
 Follow the requested working language. Preserve the product locale, identifiers, approved copy and machine formats unless the brief changes them. When no language is specified, use the user’s language or the existing project convention. Produce the requested work, inspect it, repair observed defects, and finish with an honest result. AAA means exceptional fitness and craft within the agreed scope; it is not a certification. A numerical score does not establish popularity, correctness, or human preference by itself.
 

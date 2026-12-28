@@ -1,0 +1,69 @@
+{
+  "role": "visual_qa",
+  "snapshot_id": "033a13eb2d7369c58bd364734d0e2a758dc317e2772a8f0f34eb5db1106a4dbc",
+  "review": "full",
+  "criteria": [
+    {
+      "id": "layout",
+      "points": 2,
+      "evidence": [
+        "wide",
+        "narrow",
+        "small",
+        "trace"
+      ],
+      "reason": "At all three widths, the install command wraps beside Copy, the Site row has room for REVISE and the longer explanation below the ledger clears the replay heading. The trace records no horizontal overflow."
+    },
+    {
+      "id": "adaptation",
+      "points": 2,
+      "evidence": [
+        "narrow",
+        "small",
+        "narrow-order",
+        "small-order",
+        "trace"
+      ],
+      "reason": "At 390 and 320 px, the ledger places each run name above its scores and the replay labels each verdict with its version. Both image buttons work without dragging. The writing sample stacks Before above After."
+    },
+    {
+      "id": "accessibility",
+      "points": 2,
+      "evidence": [
+        "page-src",
+        "trace",
+        "wide-order",
+        "narrow-order",
+        "small-order"
+      ],
+      "reason": "Enter switches the finding. The focus outline around Major finding remains visible at each width. The switches are at least 44 px tall, both images have descriptive alt text and both verdict colors exceed 5.6 to 1 contrast on white. Reduced motion disables transitions and smooth scrolling."
+    },
+    {
+      "id": "states",
+      "points": 2,
+      "evidence": [
+        "wide",
+        "wide-handle",
+        "page-src",
+        "trace"
+      ],
+      "reason": "The wide captures show After and the split view. The trace records drag and ArrowRight at 1440 px. All three widths support both image buttons, switching to Portuguese and back to English, and an exact clipboard match. The copy handler announces success and restores Copy after 1.8 seconds."
+    },
+    {
+      "id": "delivery_integrity",
+      "points": 2,
+      "evidence": [
+        "page-src",
+        "wide",
+        "narrow",
+        "small",
+        "trace"
+      ],
+      "reason": "The trace and snapshot identify the same HTML by SHA-256. All three renders show 34 rounds and the Site result for round 9. The trace records 34 rounds, 33 gate results checked, 16 replay decisions and no errors at each width."
+    }
+  ],
+  "findings": [],
+  "contract_hash": "970c96b83d9a35dccfdba51bf4fc94585f1acb7d942c0009070fc33e0bd80a0b",
+  "round": 10,
+  "evidence_hash": "99d01ccdaaec2bdab74945af0040116718403a0c0a8160b00eb17b0644a19c84"
+}

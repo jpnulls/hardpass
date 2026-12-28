@@ -1,0 +1,95 @@
+{
+  "role": "content",
+  "snapshot_id": "2bef2bbdf118550bb40009fb2baf50054ba569b444b9d494a8a19323be86a496",
+  "review": "full",
+  "criteria": [
+    {
+      "id": "task_support",
+      "points": 2,
+      "evidence": [
+        "page-src",
+        "wide",
+        "narrow",
+        "small",
+        "trace",
+        "readme"
+      ],
+      "reason": "The opening explains the fixed criteria and four reviews. Copy returned the README install command at all three widths. A sample request follows the command, and the report link names the false-pass template."
+    },
+    {
+      "id": "completeness",
+      "points": 2,
+      "evidence": [
+        "page-src",
+        "trace",
+        "wide-handle",
+        "small-order",
+        "narrow-order",
+        "wide-order"
+      ],
+      "reason": "The page covers all four runs, the method, its limits and how to contribute. The trace records both comparison buttons, the wide-screen drag and arrow key, both languages and keyboard selection of the two replay cases."
+    },
+    {
+      "id": "accuracy",
+      "points": 1,
+      "evidence": [
+        "page-src",
+        "trace",
+        "run-notes",
+        "gate-design",
+        "gate-writing",
+        "gate-skill",
+        "gate-site",
+        "order-outcomes",
+        "order-readme",
+        "order-replay"
+      ],
+      "reason": "The 32 recorded decisions and their scores match the ledger. All 16 replay outcomes match the two versions and both controls, including the confirmed major error that still requires repair. The remaining ledger row supplies three scores without a gate record."
+    },
+    {
+      "id": "information_order",
+      "points": 2,
+      "evidence": [
+        "page-src",
+        "wide",
+        "narrow",
+        "run-notes"
+      ],
+      "reason": "The ledger exposes earlier rounds directly below the four results. A nearby note identifies the previous site edition. The replay, limits and examples of missed defects precede the request for help."
+    },
+    {
+      "id": "consistency",
+      "points": 2,
+      "evidence": [
+        "page-src",
+        "readme",
+        "run-notes",
+        "en-after",
+        "pt-after",
+        "order-readme"
+      ],
+      "reason": "The page distinguishes the 3.0.0 review history from the 3.0.1 verifier fix. The install and repository names match the README. The English key change and benchmark, and the Portuguese date, hours and extension, match the supplied texts."
+    }
+  ],
+  "findings": [
+    {
+      "kind": "defect",
+      "severity": "major",
+      "location": "Recorded runs, Every round of every run, Hardpass 3.0 round 1",
+      "criteria": [
+        "accuracy"
+      ],
+      "evidence": [
+        "page-src",
+        "run-notes",
+        "trace"
+      ],
+      "problem": "The ledger presents scores as verifier records. Round 1 lists Design 6.5, Language 7.0 and Verification 8.5 alongside NO GATE. The run notes confirm that one review never returned. The snapshot starts the package gates at round 2, and the trace checks only 32 gate results across 33 rows. The same three scores appear in the previous edition.",
+      "user_impact": "A reader auditing the failed rounds cannot trace these three numbers to a recorded gate as the brief requires. The NO GATE label explains the missing decision but leaves the scores looking verified.",
+      "repair_check": "Expand the ledger. Keep round 1, its missing-review explanation and NO GATE. Show no numeric scores for that row. Check all remaining numeric score cells against the 32 recorded gate results and retain all 33 rounds."
+    }
+  ],
+  "contract_hash": "970c96b83d9a35dccfdba51bf4fc94585f1acb7d942c0009070fc33e0bd80a0b",
+  "round": 9,
+  "evidence_hash": "918ff342926bb65776992ae05450f686f55ea340cf932d821d620c5741bb6b06"
+}

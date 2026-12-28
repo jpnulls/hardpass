@@ -13,7 +13,11 @@ The package and both demos stand at PASS in their latest round. The page's decis
 
 ## How the runs were made
 
-One controller (Claude Fable 5.2) built and repaired every candidate. Each round, four new subagents (Claude Sonnet) each received one role, the bound packet and the evidence map, and wrote one response file. They were told not to read other reviews or earlier scores; one site reviewer reported that it did open records of the other runs, and says so in its response. The verifier binds each response to the contract, round, snapshot and evidence map. It cannot show who wrote a response.
+The following description covers the original runs through site round 8. One controller (Claude Fable 5.2) built and repaired those candidates. Each round, four new subagents (Claude Sonnet) each received one role, the bound packet and the evidence map, and wrote one response file. They were told not to read other reviews or earlier scores; one site reviewer reported that it did open records of the other runs, and says so in its response. The verifier binds each response to the contract, round, snapshot and evidence map. It cannot show who wrote a response.
+
+## Site update for 3.0.1
+
+Starting with site round 9, Codex used the existing site contract and separate, role-specific agent contexts. The page reports the previous edition’s result. The new [check-order replay](../check-order) uses synthetic review records with both published verifiers. Its decisions are independent of the page reviews.
 
 ## What went wrong in the process
 

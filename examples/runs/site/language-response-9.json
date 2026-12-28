@@ -1,0 +1,90 @@
+{
+  "role": "language",
+  "snapshot_id": "2bef2bbdf118550bb40009fb2baf50054ba569b444b9d494a8a19323be86a496",
+  "review": "full",
+  "criteria": [
+    {
+      "id": "clarity",
+      "points": 1.5,
+      "evidence": [
+        "page-src",
+        "wide",
+        "order-readme",
+        "order-outcomes"
+      ],
+      "reason": "The opening explains how to start and what PASS means. The replay and Limits give different instructions about checking a minor finding."
+    },
+    {
+      "id": "voice",
+      "points": 2,
+      "evidence": [
+        "page-src",
+        "wide",
+        "narrow",
+        "readme"
+      ],
+      "reason": "The page tells developers what to hand the agent and acknowledges that all four critics can be wrong together. It asks for a concrete false pass and makes no promise of better results."
+    },
+    {
+      "id": "specificity",
+      "points": 2,
+      "evidence": [
+        "page-src",
+        "order-outcomes",
+        "order-replay",
+        "gate-design",
+        "gate-writing",
+        "gate-skill",
+        "gate-site",
+        "trace"
+      ],
+      "reason": "The replay names the two versions and shows all 16 decisions, including the single-check controls. The ledger identifies the site scores as belonging to the previous edition and gives the recorded round for each run."
+    },
+    {
+      "id": "action_labels",
+      "points": 2,
+      "evidence": [
+        "page-src",
+        "wide-order",
+        "small-order",
+        "trace",
+        "order-readme"
+      ],
+      "reason": "Copy sits beside the install command. Minor finding and Major finding select the cases they name, and the trace records keyboard switching at all three widths. Report a false pass links to the matching issue template."
+    },
+    {
+      "id": "fidelity",
+      "points": 2,
+      "evidence": [
+        "page-src",
+        "run-notes",
+        "order-readme",
+        "en-after",
+        "pt-after"
+      ],
+      "reason": "The design summary preserves the reversal over the demo notice. The writing summary keeps the disagreement over the deleted line open and minor. The replay distinguishes a preference about spelling out five from a wrong total of six."
+    }
+  ],
+  "findings": [
+    {
+      "kind": "defect",
+      "severity": "minor",
+      "location": "docs/index.html, #check-order and the last item under #limits",
+      "criteria": [
+        "clarity"
+      ],
+      "evidence": [
+        "page-src",
+        "wide",
+        "order-readme",
+        "order-outcomes"
+      ],
+      "problem": "The replay tells the controller to submit one check per defect after resolving a conflict. Its default case shows a check on a minor finding. Limits then says the controller “rechecks only the serious ones.” The wording leaves out when a minor finding can have a check.",
+      "user_impact": "A developer cannot tell whether to keep a resolved check on a minor finding or omit it. The replay shows that a disputed minor check alone can block the review.",
+      "repair_check": "Read Limits with Minor finding selected. Confirm that the text distinguishes mandatory checks on serious defects from optional checks on minor ones and explains that a disputed check at either severity blocks the review."
+    }
+  ],
+  "contract_hash": "970c96b83d9a35dccfdba51bf4fc94585f1acb7d942c0009070fc33e0bd80a0b",
+  "round": 9,
+  "evidence_hash": "918ff342926bb65776992ae05450f686f55ea340cf932d821d620c5741bb6b06"
+}

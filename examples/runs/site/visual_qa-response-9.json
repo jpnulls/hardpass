@@ -1,0 +1,69 @@
+{
+  "role": "visual_qa",
+  "snapshot_id": "2bef2bbdf118550bb40009fb2baf50054ba569b444b9d494a8a19323be86a496",
+  "review": "full",
+  "criteria": [
+    {
+      "id": "layout",
+      "points": 2,
+      "evidence": [
+        "wide",
+        "narrow",
+        "small",
+        "trace"
+      ],
+      "reason": "The install command wraps within its box and leaves Copy visible. Headings, scores and footer links fit at all three widths. The trace reports no horizontal overflow."
+    },
+    {
+      "id": "adaptation",
+      "points": 2,
+      "evidence": [
+        "narrow",
+        "small",
+        "narrow-order",
+        "small-order",
+        "trace"
+      ],
+      "reason": "At 390 and 320 px the ledger labels each run above its scores. The replay pairs each verdict with its version, the writing panels stack in reading order and both comparison buttons work without dragging."
+    },
+    {
+      "id": "accessibility",
+      "points": 2,
+      "evidence": [
+        "page-src",
+        "trace",
+        "wide-order",
+        "narrow-order",
+        "small-order"
+      ],
+      "reason": "Enter switches findings and the blue focus outline stays visible on Major finding. The switches have 44 px minimum heights. Both screenshots have descriptive alt text. Both verdict colors exceed 5.6 to 1 contrast on white. Reduced motion disables transitions and smooth scrolling."
+    },
+    {
+      "id": "states",
+      "points": 2,
+      "evidence": [
+        "wide",
+        "wide-handle",
+        "page-src",
+        "trace"
+      ],
+      "reason": "The wide views show the After endpoint and a split view. The trace records pointer drag and ArrowRight on desktop, both image buttons, Portuguese then English, and an exact clipboard match at each width. The copy handler announces success and restores the label after 1.8 seconds."
+    },
+    {
+      "id": "delivery_integrity",
+      "points": 2,
+      "evidence": [
+        "page-src",
+        "wide",
+        "narrow",
+        "small",
+        "trace"
+      ],
+      "reason": "The page hash matches the trace and the snapshot. The three full renders show the new replay in the same position as the source. Each trace records 33 rounds, 16 replay decisions and zero errors."
+    }
+  ],
+  "findings": [],
+  "contract_hash": "970c96b83d9a35dccfdba51bf4fc94585f1acb7d942c0009070fc33e0bd80a0b",
+  "round": 9,
+  "evidence_hash": "918ff342926bb65776992ae05450f686f55ea340cf932d821d620c5741bb6b06"
+}

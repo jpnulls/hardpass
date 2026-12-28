@@ -1,0 +1,82 @@
+{
+  "page-src": {
+    "path": "docs/index.html",
+    "kind": "source"
+  },
+  "readme": {
+    "path": "README.md",
+    "kind": "source"
+  },
+  "wide": {
+    "path": "examples/runs/site/r9-wide.jpg",
+    "kind": "screenshot"
+  },
+  "narrow": {
+    "path": "examples/runs/site/r9-narrow.jpg",
+    "kind": "screenshot"
+  },
+  "small": {
+    "path": "examples/runs/site/r9-small.jpg",
+    "kind": "screenshot"
+  },
+  "wide-handle": {
+    "path": "examples/runs/site/r9-handle.jpg",
+    "kind": "screenshot"
+  },
+  "trace": {
+    "path": "examples/runs/site/r9-trace.json",
+    "kind": "trace"
+  },
+  "run-notes": {
+    "path": "examples/runs/README.md",
+    "kind": "source"
+  },
+  "gate-design": {
+    "path": "examples/runs/design-demo/gate-8.json",
+    "kind": "inspection"
+  },
+  "gate-writing": {
+    "path": "examples/runs/writing-demo/gate-5.json",
+    "kind": "inspection"
+  },
+  "gate-skill": {
+    "path": "examples/runs/skill-3.0/gate-12.json",
+    "kind": "inspection"
+  },
+  "gate-site": {
+    "path": "examples/runs/site/gate-8.json",
+    "kind": "inspection"
+  },
+  "en-after": {
+    "path": "examples/demos/writing/release-note-after.md",
+    "kind": "source"
+  },
+  "pt-after": {
+    "path": "examples/demos/writing/aviso-after.txt",
+    "kind": "source"
+  },
+  "wide-order": {
+    "path": "examples/runs/site/r9-wide-order.png",
+    "kind": "screenshot"
+  },
+  "small-order": {
+    "path": "examples/runs/site/r9-small-order.png",
+    "kind": "screenshot"
+  },
+  "narrow-order": {
+    "path": "examples/runs/site/r9-narrow-order.png",
+    "kind": "screenshot"
+  },
+  "order-outcomes": {
+    "path": "examples/check-order/results.json",
+    "kind": "inspection"
+  },
+  "order-replay": {
+    "path": "examples/check-order/replay.py",
+    "kind": "source"
+  },
+  "order-readme": {
+    "path": "examples/check-order/README.md",
+    "kind": "source"
+  }
+}

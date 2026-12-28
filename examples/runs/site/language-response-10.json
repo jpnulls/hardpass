@@ -1,0 +1,73 @@
+{
+  "role": "language",
+  "snapshot_id": "033a13eb2d7369c58bd364734d0e2a758dc317e2772a8f0f34eb5db1106a4dbc",
+  "review": "full",
+  "criteria": [
+    {
+      "id": "clarity",
+      "points": 2,
+      "evidence": [
+        "page-src",
+        "wide",
+        "narrow-order",
+        "order-outcomes"
+      ],
+      "reason": "The opening explains what to give the agent and when it reports PASS. The replay now says each defect can have at most one check. Limits makes checks mandatory for major findings and blockers, optional for minor findings. Both tables show that a disputed check alone blocks review."
+    },
+    {
+      "id": "voice",
+      "points": 2,
+      "evidence": [
+        "page-src",
+        "wide",
+        "small",
+        "readme"
+      ],
+      "reason": "The page names the failed site review beside the results and tells readers that all four critics can be wrong together. The invitation to contribute asks for a task that passed when it should have failed."
+    },
+    {
+      "id": "specificity",
+      "points": 2,
+      "evidence": [
+        "page-src",
+        "gate-design",
+        "gate-writing",
+        "gate-skill",
+        "gate-site",
+        "run-notes",
+        "order-outcomes",
+        "trace"
+      ],
+      "reason": "Three of the four displayed rounds passed. The page identifies the three unverified scores behind the site failure and leaves the missing gate decision visible. The replay shows the recorded outcomes for both versions and both severities."
+    },
+    {
+      "id": "action_labels",
+      "points": 2,
+      "evidence": [
+        "page-src",
+        "wide",
+        "wide-order",
+        "narrow-order",
+        "trace"
+      ],
+      "reason": "Copy sits next to the install command. Minor finding and Major finding select the cases they name. The trace records keyboard switching at all three widths. The round 9 link targets that decision, and Report a false pass opens the corresponding issue form."
+    },
+    {
+      "id": "fidelity",
+      "points": 2,
+      "evidence": [
+        "page-src",
+        "gate-site",
+        "run-notes",
+        "order-readme",
+        "en-after",
+        "pt-after"
+      ],
+      "reason": "The site summary explains why round 9 required revision despite meeting the score threshold. The writing example keeps the disagreement about the deleted line open and minor. The replay distinguishes the spelling preference from the incorrect total."
+    }
+  ],
+  "findings": [],
+  "contract_hash": "970c96b83d9a35dccfdba51bf4fc94585f1acb7d942c0009070fc33e0bd80a0b",
+  "round": 10,
+  "evidence_hash": "99d01ccdaaec2bdab74945af0040116718403a0c0a8160b00eb17b0644a19c84"
+}

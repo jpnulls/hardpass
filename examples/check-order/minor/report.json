@@ -1,0 +1,277 @@
+{
+  "schema_version": 3,
+  "contract_hash": "56965534a7d413828368af7ee5e89bdc1d85b9736abdd7bab86b28e01d91776a",
+  "round": 1,
+  "snapshot": {
+    "files": {
+      "estoque.txt": "3df73594615f0326226b3f68ba3437ac837ba0c6bbfa09254abc45ab8ad86f79"
+    },
+    "id": "c51397e92e5fa5548638ca968d455ebb935a6557e68d3d518ee86f961ac8149e"
+  },
+  "evidence": {
+    "nota": {
+      "path": "estoque.txt",
+      "kind": "source"
+    }
+  },
+  "checks": [
+    {
+      "id": "formato",
+      "status": "pass",
+      "evidence": [
+        "nota"
+      ]
+    }
+  ],
+  "coverage": [
+    {
+      "id": "nota",
+      "evidence": [
+        "nota"
+      ]
+    }
+  ],
+  "elapsed_seconds": null,
+  "cost": null,
+  "critics": [
+    {
+      "role": "design",
+      "contract_hash": "56965534a7d413828368af7ee5e89bdc1d85b9736abdd7bab86b28e01d91776a",
+      "snapshot_id": "c51397e92e5fa5548638ca968d455ebb935a6557e68d3d518ee86f961ac8149e",
+      "evidence_hash": "d015966dc76bda695acbfaa81a2ed69e30cea31c88e5a83f7e97921c5b120f68",
+      "round": 1,
+      "review": "full",
+      "criteria": [
+        {
+          "id": "c0",
+          "points": 2,
+          "reason": "Observado na nota — seção única.",
+          "evidence": [
+            "nota"
+          ]
+        },
+        {
+          "id": "c1",
+          "points": 2,
+          "reason": "Observado na nota — ordem A B total.",
+          "evidence": [
+            "nota"
+          ]
+        },
+        {
+          "id": "c2",
+          "points": 2,
+          "reason": "Observado na nota — quebras de linha.",
+          "evidence": [
+            "nota"
+          ]
+        },
+        {
+          "id": "c3",
+          "points": 2,
+          "reason": "Observado na nota — rótulos antes de números.",
+          "evidence": [
+            "nota"
+          ]
+        },
+        {
+          "id": "c4",
+          "points": 2,
+          "reason": "Observado na nota — sem rodapé.",
+          "evidence": [
+            "nota"
+          ]
+        }
+      ],
+      "findings": []
+    },
+    {
+      "role": "content",
+      "contract_hash": "56965534a7d413828368af7ee5e89bdc1d85b9736abdd7bab86b28e01d91776a",
+      "snapshot_id": "c51397e92e5fa5548638ca968d455ebb935a6557e68d3d518ee86f961ac8149e",
+      "evidence_hash": "d015966dc76bda695acbfaa81a2ed69e30cea31c88e5a83f7e97921c5b120f68",
+      "round": 1,
+      "review": "full",
+      "criteria": [
+        {
+          "id": "c0",
+          "points": 1.5,
+          "reason": "Prefiro que o total venha por extenso.",
+          "evidence": [
+            "nota"
+          ]
+        },
+        {
+          "id": "c1",
+          "points": 2,
+          "reason": "Observado na nota — quantidade A.",
+          "evidence": [
+            "nota"
+          ]
+        },
+        {
+          "id": "c2",
+          "points": 2,
+          "reason": "Observado na nota — quantidade B.",
+          "evidence": [
+            "nota"
+          ]
+        },
+        {
+          "id": "c3",
+          "points": 2,
+          "reason": "Observado na nota — unidades.",
+          "evidence": [
+            "nota"
+          ]
+        },
+        {
+          "id": "c4",
+          "points": 2,
+          "reason": "Observado na nota — sem itens extras.",
+          "evidence": [
+            "nota"
+          ]
+        }
+      ],
+      "findings": [
+        {
+          "kind": "defect",
+          "severity": "minor",
+          "location": "estoque.txt L3",
+          "criteria": [
+            "c0"
+          ],
+          "problem": "Prefiro que o total venha por extenso.",
+          "repair_check": "Ler cinco em vez de 5.",
+          "evidence": [
+            "nota"
+          ],
+          "user_impact": "Preferência tipográfica."
+        }
+      ]
+    },
+    {
+      "role": "language",
+      "contract_hash": "56965534a7d413828368af7ee5e89bdc1d85b9736abdd7bab86b28e01d91776a",
+      "snapshot_id": "c51397e92e5fa5548638ca968d455ebb935a6557e68d3d518ee86f961ac8149e",
+      "evidence_hash": "d015966dc76bda695acbfaa81a2ed69e30cea31c88e5a83f7e97921c5b120f68",
+      "round": 1,
+      "review": "full",
+      "criteria": [
+        {
+          "id": "c0",
+          "points": 2,
+          "reason": "Observado na nota — português.",
+          "evidence": [
+            "nota"
+          ]
+        },
+        {
+          "id": "c1",
+          "points": 2,
+          "reason": "Observado na nota — rótulo Total.",
+          "evidence": [
+            "nota"
+          ]
+        },
+        {
+          "id": "c2",
+          "points": 2,
+          "reason": "Observado na nota — espaçamento.",
+          "evidence": [
+            "nota"
+          ]
+        },
+        {
+          "id": "c3",
+          "points": 2,
+          "reason": "Observado na nota — números inteiros.",
+          "evidence": [
+            "nota"
+          ]
+        },
+        {
+          "id": "c4",
+          "points": 2,
+          "reason": "Observado na nota — nomes dos itens.",
+          "evidence": [
+            "nota"
+          ]
+        }
+      ],
+      "findings": []
+    },
+    {
+      "role": "visual_qa",
+      "contract_hash": "56965534a7d413828368af7ee5e89bdc1d85b9736abdd7bab86b28e01d91776a",
+      "snapshot_id": "c51397e92e5fa5548638ca968d455ebb935a6557e68d3d518ee86f961ac8149e",
+      "evidence_hash": "d015966dc76bda695acbfaa81a2ed69e30cea31c88e5a83f7e97921c5b120f68",
+      "round": 1,
+      "review": "full",
+      "criteria": [
+        {
+          "id": "c0",
+          "points": 2,
+          "reason": "Observado na nota — arquivo texto.",
+          "evidence": [
+            "nota"
+          ]
+        },
+        {
+          "id": "c1",
+          "points": 2,
+          "reason": "Observado na nota — três linhas.",
+          "evidence": [
+            "nota"
+          ]
+        },
+        {
+          "id": "c2",
+          "points": 2,
+          "reason": "Observado na nota — IDs distintos.",
+          "evidence": [
+            "nota"
+          ]
+        },
+        {
+          "id": "c3",
+          "points": 2,
+          "reason": "Observado na nota — última linha é o total.",
+          "evidence": [
+            "nota"
+          ]
+        },
+        {
+          "id": "c4",
+          "points": 2,
+          "reason": "Observado na nota — sem duplicatas.",
+          "evidence": [
+            "nota"
+          ]
+        }
+      ],
+      "findings": []
+    }
+  ],
+  "finding_checks": [
+    {
+      "role": "content",
+      "finding": 0,
+      "status": "not_reproduced",
+      "evidence": [
+        "nota"
+      ],
+      "note": "Não confirmei na linha 3."
+    },
+    {
+      "role": "content",
+      "finding": 0,
+      "status": "reproduced",
+      "evidence": [
+        "nota"
+      ],
+      "note": "Confirmei na linha 3."
+    }
+  ]
+}

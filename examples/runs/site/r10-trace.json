@@ -1,0 +1,42 @@
+{
+  "sourceSHA256": "c799d6c5bf59dbf367d910d01c9faea7309e72d3d96f8a34e6ecd02ede3e8d2a",
+  "engine": "141.0.7390.37",
+  "widths": {
+    "320": {
+      "errors": [],
+      "overflow": false,
+      "rounds": 34,
+      "gateResultsChecked": 33,
+      "copy": "clipboard identical",
+      "replayDecisions": 16,
+      "keyboard": "Enter toggled the two findings",
+      "comparison": "both buttons, no drag",
+      "text": "pt then en",
+      "reducedMotion": true
+    },
+    "390": {
+      "errors": [],
+      "overflow": false,
+      "rounds": 34,
+      "gateResultsChecked": 33,
+      "copy": "clipboard identical",
+      "replayDecisions": 16,
+      "keyboard": "Enter toggled the two findings",
+      "comparison": "both buttons, no drag",
+      "text": "pt then en",
+      "reducedMotion": true
+    },
+    "1440": {
+      "errors": [],
+      "overflow": false,
+      "rounds": 34,
+      "gateResultsChecked": 33,
+      "copy": "clipboard identical",
+      "replayDecisions": 16,
+      "keyboard": "Enter toggled the two findings",
+      "comparison": "both buttons, pointer drag and ArrowRight",
+      "text": "pt then en",
+      "reducedMotion": true
+    }
+  }
+}

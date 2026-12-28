@@ -1,0 +1,553 @@
+{
+  "schema_version": 3,
+  "round": 9,
+  "contract_hash": "970c96b83d9a35dccfdba51bf4fc94585f1acb7d942c0009070fc33e0bd80a0b",
+  "snapshot": {
+    "id": "2bef2bbdf118550bb40009fb2baf50054ba569b444b9d494a8a19323be86a496",
+    "files": {
+      "README.md": "57d05e484cab2ffe9e48433f8b6dd022dca726b2185a6de8b5977e7e9f940c5c",
+      "docs/assets/demos/after-phone.jpg": "ccbc8c06061f39e404fcde5772616952eb05602e152bedc04a10c77c166420ea",
+      "docs/assets/demos/after-view.jpg": "9d96059dcf0e8a8890e81537fe919eb4f049e6dd5498a8b2e7834f88b52efbaf",
+      "docs/assets/demos/before-phone.jpg": "d6b675903861522ca1f563b591e034fbd2f8fe83b838d4810970e663d41cc9aa",
+      "docs/assets/demos/before-view.jpg": "203710b615e34468a16aa7e80ace6b9540edfaf96a0e46a93ad0575fd40ae424",
+      "docs/index.html": "b8bd8e7183603cd64bc7cba9c5e80b57795eec9a4494ae2fefdf23127ff9af1a",
+      "examples/check-order/README.md": "f3d15b4729e0bbdf3748768194321a11d26a00cdda2b1af717ac5e390f596908",
+      "examples/check-order/contract.json": "edf81c2a461b00b7203f0abfcf1beed7f68aafc93f67538c63681fe740081179",
+      "examples/check-order/major/estoque.txt": "7552783f2c9f10352fcd5bd4c595aeb278e80a2559be1d8407377b97623991c9",
+      "examples/check-order/major/report.json": "7c8791e8a681844dabd1cf017a4fa0120f4d9ea65c957c3125e4822745b8da84",
+      "examples/check-order/minor/estoque.txt": "3df73594615f0326226b3f68ba3437ac837ba0c6bbfa09254abc45ab8ad86f79",
+      "examples/check-order/minor/report.json": "879d935f926479a999df4ac071a621cee8ffcf8a568c04d92b7a204d9b35eb51",
+      "examples/check-order/replay.py": "e4b025ef2fb5c6f0441a4efd4ef603e362df117ac5c1b31439bc389fa0e49faf",
+      "examples/check-order/results.json": "552db267dd8afb2a68262b078ab966890c8086239cd6099de33287eb8ea0745d",
+      "examples/demos/writing/aviso-after.txt": "5ba30343340df15940fdf221cdc34f2a3b1c2fa07de6d644a65cc0f67e4d1559",
+      "examples/demos/writing/release-note-after.md": "5b074511caf99239dbd9d9e6c247fe1fae1b00309051b91dbb50048289fc0f8c",
+      "examples/runs/README.md": "207113fd8f41dd991589dd8eff70f78090c7a8732c2ccf3dd94f0f08f91adbc9",
+      "examples/runs/design-demo/gate-1.json": "e5fadff8adb61975ce04a9399315c658224cea3483d7fc9b41988e78dab55153",
+      "examples/runs/design-demo/gate-2.json": "bba7ab3bc4db5aecdcb9ce3177df8c5c5414e88fc7aff77aac12665b12bc95ed",
+      "examples/runs/design-demo/gate-3.json": "9f54e2ea1c0764c36dfae35a2cf2cbfd381930448f696f2a5677ade537ce5083",
+      "examples/runs/design-demo/gate-4.json": "b78650aea7bf1123ed35cb97c373a0816c8de3b168c7b7fe20580719d7ba93c6",
+      "examples/runs/design-demo/gate-5.json": "7d5976bc1dc1df717244bd5b7ba6411257a759ad53e073869a86683b2c15c9cd",
+      "examples/runs/design-demo/gate-6.json": "b982eb0223912ffe71c6c4cf87f8ef0c5d0e37c823d66b1b909cd95606557f52",
+      "examples/runs/design-demo/gate-7.json": "5f1923695ee9d75807cc0bae9d5cc84785cd1befb56c9754e0263f9fdf8a51ec",
+      "examples/runs/design-demo/gate-8.json": "f779840eafcc6dbb6550fab55cf27bd4922d7150984e61c09393d35a2e544a2e",
+      "examples/runs/site/gate-1.json": "151c635908907d705d0bcac45fbf4348592622ef347f21a14d426d9b257edb26",
+      "examples/runs/site/gate-2.json": "6e916f78308bfc1d3f05c974809dca39c31b6fbc7114826d25c694303ebfac8e",
+      "examples/runs/site/gate-3.json": "43473b552334f22af3029aa7b4594066ed4723136dc64b73015a3b43326cf912",
+      "examples/runs/site/gate-4.json": "242893c2cc16aefc96c122308761535bf048fb37b4f2af2c3df8d0ac05ceb1c8",
+      "examples/runs/site/gate-5.json": "0c75b2faf44f510e0bbdcf741b95034a4b58ab1f5d5fa404de687cc53cd022bb",
+      "examples/runs/site/gate-6.json": "12159e497c38d89e5a777faabdbfc1326069f1195636b25d76a49fb27af4096c",
+      "examples/runs/site/gate-7.json": "c1b65a7f3bcaba5153345bd649ee3841550d73816c8018e3895831f946af8550",
+      "examples/runs/site/gate-8.json": "390dc7581539b78d9e8bb186dddebd3cf8057330041f80dad2fc87fed6552767",
+      "examples/runs/site/r9-handle.jpg": "77a39e7073acd6446526581cc9bf8b2b383b0f080bd0b7bee5aa531d788e6229",
+      "examples/runs/site/r9-narrow-order.png": "32bcf4514571e63dfcdffd39b3a4aac460213a163ff49c46aea4ad9104c9434d",
+      "examples/runs/site/r9-narrow.jpg": "5ef2229f04367953f1faaf67c03ee1120cef1165e15404a50a48b58a60515cf1",
+      "examples/runs/site/r9-small-order.png": "c4360c443d49b5d96d85697df5f0c33487a0d2ea8b8b55c575591ced1308aa32",
+      "examples/runs/site/r9-small.jpg": "3eecd6073490852d2f88840a7bf83166e954984649e62076d3ee1b32af8bbb74",
+      "examples/runs/site/r9-trace.json": "4bcd98969d5bf67c958ce84156819206102597a662e9e8483c1b9b78eb218d32",
+      "examples/runs/site/r9-wide-order.png": "2ab06c95a0baca3bd2377b627e2f8cc84e53e7fd6da8f65b053abeb8eeeac40c",
+      "examples/runs/site/r9-wide.jpg": "c6acdb560026e919cfaf0ee9f95e5eba0f802af32e545af5511d5a72edd9ac1b",
+      "examples/runs/skill-3.0/gate-10.json": "bd3118572b30ea935a69d2443a423ff857b5e5df251e14229e73d3db74f8183a",
+      "examples/runs/skill-3.0/gate-11.json": "ad2f06dc1695c2ed82dd08c7603b78210430352f7b7e9542eebc123b33f5ead8",
+      "examples/runs/skill-3.0/gate-12.json": "de2f78b6bc0c96af34751cae0057d6d1cc06a97d1afa3d8895b043e07c8afe8c",
+      "examples/runs/skill-3.0/gate-2.json": "486d48319ec3c6fac24fd3a6da69b2aede2b38413a3d7c001a87a8e74213eee0",
+      "examples/runs/skill-3.0/gate-3.json": "39ca09288684f4ce62ce7425b697ab5ed39aa6567f0782287d19812d08f08c36",
+      "examples/runs/skill-3.0/gate-4.json": "b2856184183ac998c460c0038643831d7559784f57010eba64574e7bb2c6bc08",
+      "examples/runs/skill-3.0/gate-5.json": "e59b873380f7fc1483a87256a9c778934d498247f5afe8ea517ba672227351da",
+      "examples/runs/skill-3.0/gate-6.json": "850090ce8ee3cbb34bd1ee1666f71def3ef34e0bfd133a6e7fee2c1723bc98ab",
+      "examples/runs/skill-3.0/gate-7.json": "3b50b486c58d426ecc688cb612e88ac5c6fadf3c5e02b425e9496598beb7fc05",
+      "examples/runs/skill-3.0/gate-8.json": "754c291d897d34c22c83fa19469bd99690321c7192d718c07ef95e5db3cb04af",
+      "examples/runs/skill-3.0/gate-9.json": "03e1042ba29e33073e7b201120b538cb2c11476b4d995367601ae8ba61b8764d",
+      "examples/runs/writing-demo/gate-1.json": "3769ca5ede7030c391851eaae75ba49ec986578b439be12fc77f8ec37911379c",
+      "examples/runs/writing-demo/gate-2.json": "4dc36e3c22ec9dc6fc56d97021fc49a8380303ec41dd5dfd3aae9dee89da4ade",
+      "examples/runs/writing-demo/gate-3.json": "96bc3fb813496942b4dda4abab7c3851f89280e8c330bbe40965b97f0aa34ad2",
+      "examples/runs/writing-demo/gate-4.json": "6dd7cbdcbf966f73ca1592d9ddacad12f20659a4d425457b3d09fc35b4be97d3",
+      "examples/runs/writing-demo/gate-5.json": "06c678fd10fecabb8ae1421f2055990fd9784564cbd265da87e772e589e67017"
+    }
+  },
+  "evidence": {
+    "page-src": {
+      "path": "docs/index.html",
+      "kind": "source"
+    },
+    "readme": {
+      "path": "README.md",
+      "kind": "source"
+    },
+    "wide": {
+      "path": "examples/runs/site/r9-wide.jpg",
+      "kind": "screenshot"
+    },
+    "narrow": {
+      "path": "examples/runs/site/r9-narrow.jpg",
+      "kind": "screenshot"
+    },
+    "small": {
+      "path": "examples/runs/site/r9-small.jpg",
+      "kind": "screenshot"
+    },
+    "wide-handle": {
+      "path": "examples/runs/site/r9-handle.jpg",
+      "kind": "screenshot"
+    },
+    "trace": {
+      "path": "examples/runs/site/r9-trace.json",
+      "kind": "trace"
+    },
+    "run-notes": {
+      "path": "examples/runs/README.md",
+      "kind": "source"
+    },
+    "gate-design": {
+      "path": "examples/runs/design-demo/gate-8.json",
+      "kind": "inspection"
+    },
+    "gate-writing": {
+      "path": "examples/runs/writing-demo/gate-5.json",
+      "kind": "inspection"
+    },
+    "gate-skill": {
+      "path": "examples/runs/skill-3.0/gate-12.json",
+      "kind": "inspection"
+    },
+    "gate-site": {
+      "path": "examples/runs/site/gate-8.json",
+      "kind": "inspection"
+    },
+    "en-after": {
+      "path": "examples/demos/writing/release-note-after.md",
+      "kind": "source"
+    },
+    "pt-after": {
+      "path": "examples/demos/writing/aviso-after.txt",
+      "kind": "source"
+    },
+    "wide-order": {
+      "path": "examples/runs/site/r9-wide-order.png",
+      "kind": "screenshot"
+    },
+    "small-order": {
+      "path": "examples/runs/site/r9-small-order.png",
+      "kind": "screenshot"
+    },
+    "narrow-order": {
+      "path": "examples/runs/site/r9-narrow-order.png",
+      "kind": "screenshot"
+    },
+    "order-outcomes": {
+      "path": "examples/check-order/results.json",
+      "kind": "inspection"
+    },
+    "order-replay": {
+      "path": "examples/check-order/replay.py",
+      "kind": "source"
+    },
+    "order-readme": {
+      "path": "examples/check-order/README.md",
+      "kind": "source"
+    }
+  },
+  "critics": [
+    {
+      "role": "design",
+      "snapshot_id": "2bef2bbdf118550bb40009fb2baf50054ba569b444b9d494a8a19323be86a496",
+      "review": "full",
+      "criteria": [
+        {
+          "id": "direction",
+          "points": 2,
+          "evidence": [
+            "wide",
+            "narrow",
+            "small",
+            "wide-order"
+          ],
+          "reason": "The ledger puts the four recorded runs directly below the install command. The replay then lets readers compare two versions of the verifier on the same disputed finding. That sequence gives skeptical readers a concrete way to examine the tool."
+        },
+        {
+          "id": "hierarchy",
+          "points": 2,
+          "evidence": [
+            "wide",
+            "narrow",
+            "small",
+            "page-src"
+          ],
+          "reason": "At 1440 px the description sits above Copy beside the headline. At 390 and 320 px the short definition stays above Copy and the longer explanation follows it. The ledger comes next at all three widths, with every round one disclosure away and Limits in the header."
+        },
+        {
+          "id": "identity",
+          "points": 2,
+          "evidence": [
+            "wide",
+            "wide-order",
+            "small-order",
+            "page-src"
+          ],
+          "reason": "The bold Hard pass headline introduces the same term readers see in the monospaced gate results. Red and green mark verdicts, each spelled out. A black fill marks the selected finding and a separate outline shows keyboard focus."
+        },
+        {
+          "id": "interaction",
+          "points": 2,
+          "evidence": [
+            "trace",
+            "page-src",
+            "wide-handle",
+            "narrow-order",
+            "small-order"
+          ],
+          "reason": "The trace records an exact clipboard match, both comparison buttons, both languages and Enter on the finding switch at all three widths. The wide view also records a drag and ArrowRight. Native buttons expose pressed states and update the panels directly. Touch users get the same choices without having to drag."
+        },
+        {
+          "id": "coherence",
+          "points": 2,
+          "evidence": [
+            "wide",
+            "narrow",
+            "small",
+            "wide-order",
+            "narrow-order",
+            "small-order"
+          ],
+          "reason": "The run ledger and both replays use the same fine row rules, monospaced labels and stronger outer rules. On phones the replay moves each version label beside its result, preserving the connection between the check order and both verdicts. The section headings and margins still align with the ledger."
+        }
+      ],
+      "findings": [],
+      "contract_hash": "970c96b83d9a35dccfdba51bf4fc94585f1acb7d942c0009070fc33e0bd80a0b",
+      "round": 9,
+      "evidence_hash": "918ff342926bb65776992ae05450f686f55ea340cf932d821d620c5741bb6b06"
+    },
+    {
+      "role": "content",
+      "snapshot_id": "2bef2bbdf118550bb40009fb2baf50054ba569b444b9d494a8a19323be86a496",
+      "review": "full",
+      "criteria": [
+        {
+          "id": "task_support",
+          "points": 2,
+          "evidence": [
+            "page-src",
+            "wide",
+            "narrow",
+            "small",
+            "trace",
+            "readme"
+          ],
+          "reason": "The opening explains the fixed criteria and four reviews. Copy returned the README install command at all three widths. A sample request follows the command, and the report link names the false-pass template."
+        },
+        {
+          "id": "completeness",
+          "points": 2,
+          "evidence": [
+            "page-src",
+            "trace",
+            "wide-handle",
+            "small-order",
+            "narrow-order",
+            "wide-order"
+          ],
+          "reason": "The page covers all four runs, the method, its limits and how to contribute. The trace records both comparison buttons, the wide-screen drag and arrow key, both languages and keyboard selection of the two replay cases."
+        },
+        {
+          "id": "accuracy",
+          "points": 1,
+          "evidence": [
+            "page-src",
+            "trace",
+            "run-notes",
+            "gate-design",
+            "gate-writing",
+            "gate-skill",
+            "gate-site",
+            "order-outcomes",
+            "order-readme",
+            "order-replay"
+          ],
+          "reason": "The 32 recorded decisions and their scores match the ledger. All 16 replay outcomes match the two versions and both controls, including the confirmed major error that still requires repair. The remaining ledger row supplies three scores without a gate record."
+        },
+        {
+          "id": "information_order",
+          "points": 2,
+          "evidence": [
+            "page-src",
+            "wide",
+            "narrow",
+            "run-notes"
+          ],
+          "reason": "The ledger exposes earlier rounds directly below the four results. A nearby note identifies the previous site edition. The replay, limits and examples of missed defects precede the request for help."
+        },
+        {
+          "id": "consistency",
+          "points": 2,
+          "evidence": [
+            "page-src",
+            "readme",
+            "run-notes",
+            "en-after",
+            "pt-after",
+            "order-readme"
+          ],
+          "reason": "The page distinguishes the 3.0.0 review history from the 3.0.1 verifier fix. The install and repository names match the README. The English key change and benchmark, and the Portuguese date, hours and extension, match the supplied texts."
+        }
+      ],
+      "findings": [
+        {
+          "kind": "defect",
+          "severity": "major",
+          "location": "Recorded runs, Every round of every run, Hardpass 3.0 round 1",
+          "criteria": [
+            "accuracy"
+          ],
+          "evidence": [
+            "page-src",
+            "run-notes",
+            "trace"
+          ],
+          "problem": "The ledger presents scores as verifier records. Round 1 lists Design 6.5, Language 7.0 and Verification 8.5 alongside NO GATE. The run notes confirm that one review never returned. The snapshot starts the package gates at round 2, and the trace checks only 32 gate results across 33 rows. The same three scores appear in the previous edition.",
+          "user_impact": "A reader auditing the failed rounds cannot trace these three numbers to a recorded gate as the brief requires. The NO GATE label explains the missing decision but leaves the scores looking verified.",
+          "repair_check": "Expand the ledger. Keep round 1, its missing-review explanation and NO GATE. Show no numeric scores for that row. Check all remaining numeric score cells against the 32 recorded gate results and retain all 33 rounds."
+        }
+      ],
+      "contract_hash": "970c96b83d9a35dccfdba51bf4fc94585f1acb7d942c0009070fc33e0bd80a0b",
+      "round": 9,
+      "evidence_hash": "918ff342926bb65776992ae05450f686f55ea340cf932d821d620c5741bb6b06"
+    },
+    {
+      "role": "language",
+      "snapshot_id": "2bef2bbdf118550bb40009fb2baf50054ba569b444b9d494a8a19323be86a496",
+      "review": "full",
+      "criteria": [
+        {
+          "id": "clarity",
+          "points": 1.5,
+          "evidence": [
+            "page-src",
+            "wide",
+            "order-readme",
+            "order-outcomes"
+          ],
+          "reason": "The opening explains how to start and what PASS means. The replay and Limits give different instructions about checking a minor finding."
+        },
+        {
+          "id": "voice",
+          "points": 2,
+          "evidence": [
+            "page-src",
+            "wide",
+            "narrow",
+            "readme"
+          ],
+          "reason": "The page tells developers what to hand the agent and acknowledges that all four critics can be wrong together. It asks for a concrete false pass and makes no promise of better results."
+        },
+        {
+          "id": "specificity",
+          "points": 2,
+          "evidence": [
+            "page-src",
+            "order-outcomes",
+            "order-replay",
+            "gate-design",
+            "gate-writing",
+            "gate-skill",
+            "gate-site",
+            "trace"
+          ],
+          "reason": "The replay names the two versions and shows all 16 decisions, including the single-check controls. The ledger identifies the site scores as belonging to the previous edition and gives the recorded round for each run."
+        },
+        {
+          "id": "action_labels",
+          "points": 2,
+          "evidence": [
+            "page-src",
+            "wide-order",
+            "small-order",
+            "trace",
+            "order-readme"
+          ],
+          "reason": "Copy sits beside the install command. Minor finding and Major finding select the cases they name, and the trace records keyboard switching at all three widths. Report a false pass links to the matching issue template."
+        },
+        {
+          "id": "fidelity",
+          "points": 2,
+          "evidence": [
+            "page-src",
+            "run-notes",
+            "order-readme",
+            "en-after",
+            "pt-after"
+          ],
+          "reason": "The design summary preserves the reversal over the demo notice. The writing summary keeps the disagreement over the deleted line open and minor. The replay distinguishes a preference about spelling out five from a wrong total of six."
+        }
+      ],
+      "findings": [
+        {
+          "kind": "defect",
+          "severity": "minor",
+          "location": "docs/index.html, #check-order and the last item under #limits",
+          "criteria": [
+            "clarity"
+          ],
+          "evidence": [
+            "page-src",
+            "wide",
+            "order-readme",
+            "order-outcomes"
+          ],
+          "problem": "The replay tells the controller to submit one check per defect after resolving a conflict. Its default case shows a check on a minor finding. Limits then says the controller “rechecks only the serious ones.” The wording leaves out when a minor finding can have a check.",
+          "user_impact": "A developer cannot tell whether to keep a resolved check on a minor finding or omit it. The replay shows that a disputed minor check alone can block the review.",
+          "repair_check": "Read Limits with Minor finding selected. Confirm that the text distinguishes mandatory checks on serious defects from optional checks on minor ones and explains that a disputed check at either severity blocks the review."
+        }
+      ],
+      "contract_hash": "970c96b83d9a35dccfdba51bf4fc94585f1acb7d942c0009070fc33e0bd80a0b",
+      "round": 9,
+      "evidence_hash": "918ff342926bb65776992ae05450f686f55ea340cf932d821d620c5741bb6b06"
+    },
+    {
+      "role": "visual_qa",
+      "snapshot_id": "2bef2bbdf118550bb40009fb2baf50054ba569b444b9d494a8a19323be86a496",
+      "review": "full",
+      "criteria": [
+        {
+          "id": "layout",
+          "points": 2,
+          "evidence": [
+            "wide",
+            "narrow",
+            "small",
+            "trace"
+          ],
+          "reason": "The install command wraps within its box and leaves Copy visible. Headings, scores and footer links fit at all three widths. The trace reports no horizontal overflow."
+        },
+        {
+          "id": "adaptation",
+          "points": 2,
+          "evidence": [
+            "narrow",
+            "small",
+            "narrow-order",
+            "small-order",
+            "trace"
+          ],
+          "reason": "At 390 and 320 px the ledger labels each run above its scores. The replay pairs each verdict with its version, the writing panels stack in reading order and both comparison buttons work without dragging."
+        },
+        {
+          "id": "accessibility",
+          "points": 2,
+          "evidence": [
+            "page-src",
+            "trace",
+            "wide-order",
+            "narrow-order",
+            "small-order"
+          ],
+          "reason": "Enter switches findings and the blue focus outline stays visible on Major finding. The switches have 44 px minimum heights. Both screenshots have descriptive alt text. Both verdict colors exceed 5.6 to 1 contrast on white. Reduced motion disables transitions and smooth scrolling."
+        },
+        {
+          "id": "states",
+          "points": 2,
+          "evidence": [
+            "wide",
+            "wide-handle",
+            "page-src",
+            "trace"
+          ],
+          "reason": "The wide views show the After endpoint and a split view. The trace records pointer drag and ArrowRight on desktop, both image buttons, Portuguese then English, and an exact clipboard match at each width. The copy handler announces success and restores the label after 1.8 seconds."
+        },
+        {
+          "id": "delivery_integrity",
+          "points": 2,
+          "evidence": [
+            "page-src",
+            "wide",
+            "narrow",
+            "small",
+            "trace"
+          ],
+          "reason": "The page hash matches the trace and the snapshot. The three full renders show the new replay in the same position as the source. Each trace records 33 rounds, 16 replay decisions and zero errors."
+        }
+      ],
+      "findings": [],
+      "contract_hash": "970c96b83d9a35dccfdba51bf4fc94585f1acb7d942c0009070fc33e0bd80a0b",
+      "round": 9,
+      "evidence_hash": "918ff342926bb65776992ae05450f686f55ea340cf932d821d620c5741bb6b06"
+    }
+  ],
+  "checks": [
+    {
+      "id": "render_coverage",
+      "status": "pass",
+      "evidence": [
+        "wide",
+        "narrow",
+        "small"
+      ]
+    },
+    {
+      "id": "behavior",
+      "status": "pass",
+      "evidence": [
+        "trace"
+      ]
+    },
+    {
+      "id": "claims",
+      "status": "pass",
+      "evidence": [
+        "page-src",
+        "readme",
+        "order-outcomes",
+        "gate-site"
+      ]
+    }
+  ],
+  "coverage": [
+    {
+      "id": "page-wide",
+      "evidence": [
+        "wide"
+      ]
+    },
+    {
+      "id": "page-narrow",
+      "evidence": [
+        "narrow",
+        "small"
+      ]
+    },
+    {
+      "id": "copy",
+      "evidence": [
+        "page-src"
+      ]
+    },
+    {
+      "id": "behavior",
+      "evidence": [
+        "trace"
+      ]
+    }
+  ],
+  "elapsed_seconds": null,
+  "cost": null,
+  "finding_checks": [
+    {
+      "role": "content",
+      "finding": 0,
+      "status": "reproduced",
+      "note": "The first package row shows 6.5, 7.0 and 8.5. There is no gate file for that round. These cannot be verifier scores.",
+      "evidence": [
+        "page-src",
+        "run-notes"
+      ]
+    },
+    {
+      "role": "language",
+      "finding": 0,
+      "status": "reproduced",
+      "note": "Limits says only serious findings are rechecked, but the replay includes an optional check for a minor finding.",
+      "evidence": [
+        "page-src",
+        "order-outcomes"
+      ]
+    }
+  ]
+}

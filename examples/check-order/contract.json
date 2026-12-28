@@ -1,0 +1,102 @@
+{
+  "schema_version": 3,
+  "bind_reviews": true,
+  "defect_bound_scores": true,
+  "run_id": "ab-stock",
+  "brief": {
+    "objective": "Informar estoque de A e B e total em unidades."
+  },
+  "threshold": 9,
+  "visual_mode": "text",
+  "max_rounds": null,
+  "required_checks": [
+    "formato"
+  ],
+  "criteria": {
+    "design": [
+      "c0",
+      "c1",
+      "c2",
+      "c3",
+      "c4"
+    ],
+    "content": [
+      "c0",
+      "c1",
+      "c2",
+      "c3",
+      "c4"
+    ],
+    "language": [
+      "c0",
+      "c1",
+      "c2",
+      "c3",
+      "c4"
+    ],
+    "visual_qa": [
+      "c0",
+      "c1",
+      "c2",
+      "c3",
+      "c4"
+    ]
+  },
+  "criterion_observations": {
+    "design": {
+      "c0": "seção única",
+      "c1": "ordem A B total",
+      "c2": "quebras de linha",
+      "c3": "rótulos antes de números",
+      "c4": "sem rodapé"
+    },
+    "content": {
+      "c0": "total declarado correto",
+      "c1": "quantidade A",
+      "c2": "quantidade B",
+      "c3": "unidades",
+      "c4": "sem itens extras"
+    },
+    "language": {
+      "c0": "português",
+      "c1": "rótulo Total",
+      "c2": "espaçamento",
+      "c3": "números inteiros",
+      "c4": "nomes dos itens"
+    },
+    "visual_qa": {
+      "c0": "arquivo texto",
+      "c1": "três linhas",
+      "c2": "IDs distintos",
+      "c3": "última linha é o total",
+      "c4": "sem duplicatas"
+    }
+  },
+  "command_checks": {},
+  "deliverables": [
+    "estoque.txt"
+  ],
+  "required_coverage": [
+    {
+      "id": "nota",
+      "deliverable": "estoque.txt",
+      "description": "Inspeção da nota em português",
+      "evidence_kinds": [
+        "source"
+      ],
+      "review_roles": [
+        "design",
+        "content",
+        "language",
+        "visual_qa"
+      ]
+    }
+  ],
+  "check_evidence_kinds": {
+    "formato": [
+      "source"
+    ]
+  },
+  "time_limit_minutes": null,
+  "cost_limit": null
+}

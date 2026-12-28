@@ -1,0 +1,76 @@
+{
+  "role": "content",
+  "snapshot_id": "033a13eb2d7369c58bd364734d0e2a758dc317e2772a8f0f34eb5db1106a4dbc",
+  "review": "full",
+  "criteria": [
+    {
+      "id": "task_support",
+      "points": 2,
+      "evidence": [
+        "page-src",
+        "wide",
+        "narrow",
+        "small",
+        "trace",
+        "readme"
+      ],
+      "reason": "The opening explains the four reviews and the evidence needed to pass. Copy returned the README command at all three widths. The example prompt shows how to start, and the contribution link names the false-pass template."
+    },
+    {
+      "id": "completeness",
+      "points": 2,
+      "evidence": [
+        "page-src",
+        "trace",
+        "run-notes"
+      ],
+      "reason": "Readers get the command, four run histories, review method, limits and a reporting path. The trace covers both comparison buttons, desktop dragging and arrow input, both languages and keyboard selection of the replay cases."
+    },
+    {
+      "id": "accuracy",
+      "points": 2,
+      "evidence": [
+        "page-src",
+        "trace",
+        "run-notes",
+        "gate-design",
+        "gate-writing",
+        "gate-skill",
+        "gate-site",
+        "order-outcomes",
+        "order-readme",
+        "order-replay"
+      ],
+      "reason": "The earlier score defect is resolved. Hardpass 3.0 round 1 retains NO GATE and four dashes. I checked the other 33 rows against their gate files, including the site’s round 9 REVISE despite four scores at or above nine. All 16 replay decisions match the recorded results."
+    },
+    {
+      "id": "information_order",
+      "points": 2,
+      "evidence": [
+        "page-src",
+        "wide",
+        "narrow",
+        "small"
+      ],
+      "reason": "The site failure appears in the summary table. The explanation immediately below tells readers why the scores were insufficient. The replay and limits precede the request for contributions."
+    },
+    {
+      "id": "consistency",
+      "points": 2,
+      "evidence": [
+        "page-src",
+        "readme",
+        "run-notes",
+        "en-after",
+        "pt-after",
+        "gate-site",
+        "order-readme"
+      ],
+      "reason": "The three passes and one revision agree with the four summaries. The site link points to round 9. The page distinguishes the 3.0.0 history from the 3.0.1 fix and preserves the English config key and the Portuguese date, hours and extension."
+    }
+  ],
+  "findings": [],
+  "contract_hash": "970c96b83d9a35dccfdba51bf4fc94585f1acb7d942c0009070fc33e0bd80a0b",
+  "round": 10,
+  "evidence_hash": "99d01ccdaaec2bdab74945af0040116718403a0c0a8160b00eb17b0644a19c84"
+}

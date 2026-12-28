@@ -1,0 +1,366 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hardpass — an agent skill that rejects work that only looks finished</title>
+<meta name="description" content="Hardpass is a free agent skill. It improves a draft, a page or a diff, checks it against a definition of done fixed in advance, and has four critics score it separately, and reports PASS only when they and the evidence agree.">
+<meta property="og:title" content="Hardpass">
+<meta property="og:description" content="A hard pass on work that only looks finished. Real runs, with the findings that failed round one.">
+<meta property="og:image" content="https://jpnulls.github.io/hardpass/assets/demos/after-view.jpg">
+<style>
+  :root {
+    --bg: #fff; --ink: #0b0b0c; --soft: #55585e; --rule: #dedfe2; --wash: #f4f4f5;
+    --no: #c8241a; --yes: #05603a; --focus: #1a56db;
+    --sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    --mono: ui-monospace, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
+    --out: cubic-bezier(.22, 1, .36, 1);
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 17px/1.55 var(--sans); -webkit-font-smoothing: antialiased; }
+  a { color: inherit; text-underline-offset: 3px; text-decoration-thickness: 1px; }
+  :focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; border-radius: 3px; }
+  .w { width: min(1180px, 100% - 48px); margin: 0 auto; }
+  code, .mono { font-family: var(--mono); font-size: .88em; }
+  nav { display: flex; justify-content: space-between; align-items: center; padding: 14px 0; border-bottom: 1px solid var(--ink); }
+  .mark { display: inline-flex; align-items: center; min-height: 44px; font-weight: 800; letter-spacing: -.02em; font-size: 18px; text-decoration: none; }
+  nav div { display: flex; gap: 4px; }
+  nav div a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 12px; font-size: 15px; text-decoration: none; border-radius: 6px; transition: background-color .15s; }
+  nav div a:hover { background: var(--wash); }
+
+  .hero { padding: 72px 0 56px; display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 64px; align-items: end; }
+  h1 { margin: 0; font-weight: 800; letter-spacing: -.045em; line-height: .92; font-size: clamp(64px, 11.5vw, 168px); }
+  h1 span { display: block; font-size: clamp(20px, 3.1vw, 45px); line-height: 1.12; letter-spacing: -.02em; font-weight: 600; margin-top: .5em; max-width: 17ch; }
+  .hero p { margin: 0 0 20px; color: var(--soft); max-width: 44ch; }
+  .hero p strong { color: var(--ink); font-weight: 600; }
+  .cmd { display: flex; align-items: stretch; border: 1px solid var(--ink); border-radius: 8px; max-width: 100%; }
+  .cmd code { flex: 1; min-width: 0; padding: 13px 14px; font-size: 13.5px; overflow-wrap: anywhere; background: var(--wash); border-radius: 7px 0 0 7px; }
+  .cmd button, .seg button { font: 600 14px var(--sans); cursor: pointer; }
+  .cmd button { min-width: 76px; min-height: 46px; border: 0; border-radius: 0 7px 7px 0; background: var(--ink); color: #fff; transition: transform .15s var(--out), background-color .15s; }
+  .cmd button:hover { background: #2b2c30; }
+  .cmd button:active, .seg button:active { transform: scale(.97); }
+  .then { margin-top: 12px; font-size: 15px; color: var(--soft); }
+  .hero p.fee { margin: 14px 0 0; font-size: 17px; font-weight: 600; color: var(--ink); } .fee s { color: var(--soft); font-weight: 400; text-decoration-thickness: 2px; }
+
+  .ledger { border-top: 1px solid var(--ink); border-bottom: 1px solid var(--ink); padding: 8px 0; }
+  .ledger table { width: 100%; border-collapse: collapse; font: 14px/1.4 var(--mono); table-layout: fixed; }
+  .ledger .cap { margin: 0; padding: 14px 0 10px; font: 15px/1.4 var(--sans); color: var(--soft); }
+  .ledger th, .ledger td { text-align: left; padding: 9px 12px 9px 0; border-top: 1px solid var(--rule); }
+  .ledger thead th { font-weight: 500; color: var(--soft); }
+  .ledger .n { text-align: right; padding-right: 20px; font-variant-numeric: tabular-nums; }
+  .ledger col.run { width: 24%; } .ledger col.rd { width: 10%; } .ledger col.gate { width: 16%; }
+  .ledger tbody th { font-weight: 600; }
+  .ledger tr.grp th { padding-top: 18px; border-top: 1px solid var(--ink); font: 600 14px var(--sans); }
+  .ledger details { border-top: 1px solid var(--rule); }
+  .ledger summary { padding: 12px 0; min-height: 44px; font: 600 15px var(--sans); cursor: pointer; }
+  .ledger abbr { text-decoration: none; }
+  .sm { display: none; } .ledger tr.only-sm { display: none; } .hero .more { display: none; }
+  .key { margin: 10px 0 0; font-size: 14px; color: var(--soft); } .key b { font: 700 13px var(--mono); letter-spacing: .04em; color: var(--ink); }
+  .v { font-weight: 700; letter-spacing: .04em; }
+  .v.no { color: var(--no); } .v.yes { color: var(--yes); }
+  .low { font-weight: 700; } .low::after { content: "*"; }
+  .status.end { margin-bottom: 28px; }
+  .status { margin: 12px 0 0; font-size: 15px; color: var(--soft); } .status b { color: var(--ink); }
+  .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .scroll { overflow-x: auto; }
+
+  section.x { padding: 72px 0 0; }
+  .x-head { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 64px; align-items: end; margin-bottom: 28px; }
+  .num { font: 13px var(--mono); color: var(--soft); margin: 0 0 10px; }
+  h2 { margin: 0; font-weight: 750; letter-spacing: -.03em; line-height: 1.02; font-size: clamp(32px, 4.4vw, 56px); text-wrap: balance; }
+  .x-head p { margin: 0; color: var(--soft); }
+  .ask { display: inline-block; margin-top: 10px; padding: 3px 8px; border: 1px solid var(--rule); border-radius: 5px; color: var(--ink); font: 14px var(--mono); }
+
+  .cmp { border: 1px solid var(--ink); border-radius: 10px; overflow: clip; background: var(--wash); aspect-ratio: 1440 / 900; }
+  .cmp img { width: 100%; height: 100%; object-fit: cover; object-position: top; display: block; }
+  .cmp picture[hidden] { display: none; }
+  .cmp { position: relative; --pos: 0%; }
+  .cmp input, .cmp .bar { display: none; }
+  /* With a mouse on a wide screen the two pages are layered and a handle wipes between them. Touch and narrow screens keep the buttons only. */
+  .cmp.slide img { position: absolute; inset: 0; user-select: none; -webkit-user-drag: none; }
+  .cmp.slide picture[data-page="before"] img { z-index: 1; clip-path: inset(0 calc(100% - var(--pos)) 0 0); }
+  .cmp.slide .bar { display: block; position: absolute; z-index: 2; top: 0; bottom: 0; left: clamp(22px, var(--pos), calc(100% - 22px)); width: 2px; margin-left: -1px; background: var(--ink); pointer-events: none; }
+  .cmp.slide .bar::after { content: "‹ ›"; position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); padding: 7px 10px; border-radius: 999px; background: var(--ink); color: #fff; outline: 2px solid #fff; font: 700 14px var(--sans); letter-spacing: .1em; white-space: nowrap; }
+  .cmp.slide input { display: block; position: absolute; z-index: 3; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: ew-resize; }
+  .cmp.slide:has(input:focus-visible) { outline: 2px solid var(--focus); outline-offset: 3px; }
+  .hint-slide { display: none; } .slide-on .hint-slide { display: inline; } .slide-on .hint-tap { display: none; }
+  .under { display: flex; justify-content: space-between; align-items: center; gap: 4px 16px; flex-wrap: wrap; margin-top: 6px; font-size: 14px; color: var(--soft); }
+  .under a, footer a { display: inline-block; padding: 12px 0; }
+  .links { display: flex; flex-wrap: wrap; gap: 0 18px; }
+  .cmpseg { margin: 0 0 10px; }
+
+  .caught { margin: 28px 0 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 0 40px; border-top: 1px solid var(--ink); }
+  .caught li { padding: 14px 0 16px; border-bottom: 1px solid var(--rule); font-size: 15.5px; }
+  .caught b { display: block; font: 12px var(--mono); color: var(--soft); margin-bottom: 4px; font-weight: 600; }
+  .caught-h { margin: 36px 0 10px; font: 13px var(--mono); color: var(--soft); }
+
+  .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 0; border: 1px solid var(--ink); border-radius: 10px; overflow: clip; }
+  .pair > div { padding: 22px 24px 26px; min-width: 0; }
+  .pair > div + div { border-left: 1px solid var(--ink); }
+  .pair .was { background: var(--wash); color: var(--soft); }
+  .pair h3 { margin: 0 0 12px; font: 12px var(--mono); font-weight: 600; color: var(--soft); }
+  .pair .now h3 { color: var(--ink); }
+  .pair p, .pair ul { margin: 0 0 12px; }
+  .pair ul { padding-left: 20px; }
+  .pair .t { font-weight: 700; font-size: 19px; line-height: 1.3; letter-spacing: -.01em; color: var(--ink); }
+  .seg { display: inline-flex; gap: 1px; padding: 1px; background: var(--ink); border-radius: 8px; margin-bottom: 14px; }
+  .seg button:first-child { border-radius: 7px 0 0 7px; } .seg button:last-child { border-radius: 0 7px 7px 0; }
+  .seg button:focus-visible, .cmd button:focus-visible { position: relative; z-index: 1; }
+  .seg button { min-height: 44px; padding: 10px 16px; border: 0; background: #fff; color: var(--ink); transition: transform .15s var(--out), background-color .15s, color .15s; }
+  .seg button:hover { background: var(--wash); }
+  .seg button[aria-pressed="true"] { background: var(--ink); color: #fff; }
+  [hidden] { display: none !important; }
+
+  .how { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border-top: 1px solid var(--ink); margin-top: 28px; }
+  .how div { padding: 18px 24px 8px 0; }
+  .how div + div { padding-left: 24px; border-left: 1px solid var(--rule); }
+  .how h3 { margin: 0 0 6px; font-size: 18px; letter-spacing: -.01em; }
+  .how p { margin: 0; color: var(--soft); font-size: 15.5px; }
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; margin-top: 28px; }
+  .two ul { margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--ink); }
+  .two li { padding: 12px 0; border-bottom: 1px solid var(--rule); }
+  .two h3 { margin: 0 0 10px; font-size: 18px; }
+  .help { margin: 88px 0 0; padding: 56px 0 64px; border-top: 1px solid var(--ink); display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 64px; align-items: start; }
+  .help p { color: var(--soft); margin: 0 0 14px; }
+  .btn { display: inline-flex; align-items: center; min-height: 48px; padding: 0 20px; border-radius: 8px; background: var(--ink); color: #fff; font-weight: 600; text-decoration: none; transition: transform .15s var(--out), background-color .15s; }
+  .btn:hover { background: #2b2c30; } .btn:active { transform: scale(.97); }
+  .btn.ghost { background: #fff; color: var(--ink); border: 1px solid var(--ink); margin-left: 8px; }
+  .btn.ghost:hover { background: var(--wash); }
+  footer { border-top: 1px solid var(--rule); padding: 20px 0 40px; color: var(--soft); font-size: 14px; display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; }
+
+  @media (max-width: 880px) {
+    .hero, .x-head, .help, .two { grid-template-columns: minmax(0, 1fr); gap: 24px; }
+    .cmd code { white-space: normal; overflow-wrap: anywhere; }
+    h1 { font-size: clamp(52px, 17vw, 120px); }
+    .hero { padding: 24px 0 36px; }
+    .pair { grid-template-columns: 1fr; }
+    .pair > div + div { border-left: 0; border-top: 1px solid var(--ink); }
+    .how { grid-template-columns: 1fr 1fr; }
+    .how div, .how div + div { padding: 16px 16px 16px 0; border-left: 0; border-bottom: 1px solid var(--rule); }
+    nav div a.opt { display: none; }
+    section.x { padding-top: 56px; }
+    .btn.ghost { margin: 10px 0 0; }
+    .cmp { aspect-ratio: 390 / 700; max-width: 420px; margin-inline: auto; }
+    .hero > div { display: flex; flex-direction: column; } .hero .lead { order: -3; margin-bottom: 14px; } .hero .cmd { order: -2; } .hero .then { order: -1; margin-bottom: 18px; }
+    .lg2 { display: none; } .hero .more { display: block; }
+    .ledger table { font-size: 13px; table-layout: auto; } .ledger col { width: auto !important; } .ledger col.run { display: none; }
+    .ledger th, .ledger td { padding: 8px 4px 8px 0; white-space: nowrap; } .ledger .n { padding-right: 6px; }
+    .ledger tr.grp th { white-space: normal; }
+    .ledger .runcell { display: none; } .ledger tr.only-sm { display: table-row; }
+    .lg { display: none; } .sm { display: inline; }
+    .replay thead { position: absolute; left: -9999px; }
+    .replay tr { display: grid; grid-template-columns: 1fr; gap: 4px; padding: 12px 0; border-top: 1px solid var(--rule); }
+    .replay tr:first-child { border-top: 0; }
+    .ledger .replay td { border: 0; padding: 0; white-space: normal; }
+    .replay td::before { content: attr(data-l) " "; color: var(--soft); }
+    .replay td.full { font-weight: 700; }
+    footer { padding-top: 8px; }
+  }
+  @media (forced-colors: active) { .seg button[aria-pressed="true"] { border: 3px solid ButtonText; font-weight: 800; } }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; } }
+</style>
+</head>
+<body>
+<div class="w">
+  <nav aria-label="Main">
+    <a class="mark" href="#top">Hardpass</a>
+    <div><a class="opt" href="#runs">Runs</a><a href="#limits">Limits</a><a class="opt" href="guide.html">Guide</a><a href="https://github.com/jpnulls/hardpass">GitHub</a></div>
+  </nav>
+
+  <header class="hero" id="top">
+    <h1>Hard pass.<span>On work that only looks finished.</span></h1>
+    <div>
+      <p class="lead"><strong>Hardpass is a free skill for coding agents.</strong> <span class="lg2">Hand it a draft, a page or a diff and say “improve this”. It writes down what done means before it starts, has four critics score the result separately, and repairs round by round. It says PASS only when all four and the evidence agree. Otherwise it reports what is still open.</span></p>
+      <p class="more">Hand it a draft, a page or a diff and say “improve this”. It writes down what done means before it starts, has four critics score the result separately, and repairs round by round. It says PASS only when all four and the evidence agree. Otherwise it reports what is still open.</p>
+      <div class="cmd"><code id="cmd">npx skills add jpnulls/hardpass --skill hardpass</code><button type="button" id="copy">Copy</button></div><span class="sr" role="status" id="copied"></span>
+      <p class="then">Then: <code>Use Hardpass. Improve this.</code></p>
+    </div>
+  </header>
+
+  <section class="ledger" id="runs" aria-label="Recorded runs">
+    <p class="cap">Four reviewed runs, as the verifier recorded them. Each row shows the last round before this update. Scores are out of 10, the bar is 9 for every critic, and a score under the bar is bold with an asterisk.</p>
+    <table><colgroup><col class="run"><col class="rd"><col><col><col><col><col class="gate"></colgroup><thead><tr><th class="runcell">Run</th><th><span class="lg">Latest round</span><abbr class="sm" title="Round">Rd.</abbr></th><th class="n"><span class="lg">Design</span><abbr class="sm" title="Design">Des.</abbr></th><th class="n"><span class="lg">Content</span><abbr class="sm" title="Content">Con.</abbr></th><th class="n"><span class="lg">Language</span><abbr class="sm" title="Language">Lan.</abbr></th><th class="n"><span class="lg">Verification</span><abbr class="sm" title="Verification">Ver.</abbr></th><th>Gate</th></tr></thead><tbody><tr class="grp only-sm"><th colspan="7" scope="rowgroup">Design</th></tr><tr><th class="runcell" scope="row">Design</th><td>8</td><td class="n">9.0</td><td class="n">10.0</td><td class="n">10.0</td><td class="n">9.5</td><td><span class="v yes">PASS</span></td></tr><tr class="grp only-sm"><th colspan="7" scope="rowgroup">Writing</th></tr><tr><th class="runcell" scope="row">Writing</th><td>5</td><td class="n">10.0</td><td class="n">9.5</td><td class="n">10.0</td><td class="n">9.5</td><td><span class="v yes">PASS</span></td></tr><tr class="grp only-sm"><th colspan="7" scope="rowgroup">Hardpass 3.0</th></tr><tr><th class="runcell" scope="row">Hardpass 3.0</th><td>12</td><td class="n">9.0</td><td class="n">9.5</td><td class="n">9.5</td><td class="n">10.0</td><td><span class="v yes">PASS</span></td></tr><tr class="grp only-sm"><th colspan="7" scope="rowgroup">Site</th></tr><tr><th class="runcell" scope="row">Site</th><td>8</td><td class="n">10.0</td><td class="n">9.5</td><td class="n">10.0</td><td class="n">10.0</td><td><span class="v yes">PASS</span></td></tr></tbody></table><details><summary>Every round of every run (33)</summary><p class="cap">Round 1 of the Hardpass 3.0 run has no gate decision: one of its four reviews never came back. A dash is a score the verifier did not accept.</p><table><colgroup><col class="run"><col class="rd"><col><col><col><col><col class="gate"></colgroup><thead><tr><th class="runcell">Run</th><th><span class="lg">Round</span><abbr class="sm" title="Round">Rd.</abbr></th><th class="n"><span class="lg">Design</span><abbr class="sm" title="Design">Des.</abbr></th><th class="n"><span class="lg">Content</span><abbr class="sm" title="Content">Con.</abbr></th><th class="n"><span class="lg">Language</span><abbr class="sm" title="Language">Lan.</abbr></th><th class="n"><span class="lg">Verification</span><abbr class="sm" title="Verification">Ver.</abbr></th><th>Gate</th></tr></thead><tbody><tr class="grp only-sm"><th colspan="7" scope="rowgroup">Design</th></tr><tr><th class="runcell" scope="row">Design</th><td>1</td><td class="n low">5.5</td><td class="n low">6.5</td><td class="n low">8.5</td><td class="n low">6.5</td><td><span class="v no">REVISE</span></td></tr><tr><th class="runcell" scope="row"><span class="sr">Design</span></th><td>2</td><td class="n low">6.0</td><td class="n low">8.0</td><td class="n low">7.0</td><td class="n low">7.5</td><td><span class="v no">REVISE</span></td></tr><tr><th class="runcell" scope="row"><span class="sr">Design</span></th><td>3</td><td class="n low">6.0</td><td class="n">9.5</td><td class="n low">8.5</td><td class="n low">6.0</td><td><span class="v no">REVISE</span></td></tr><tr><th class="runcell" scope="row"><span class="sr">Design</span></th><td>4</td><td class="n low">6.0</td><td class="n">10.0</td><td class="n low">8.5</td><td class="n low">7.5</td><td><span class="v no">REVISE</span></td></tr><tr><th class="runcell" scope="row"><span class="sr">Design</span></th><td>5</td><td class="n low">8.0</td><td class="n">10.0</td><td class="n">9.5</td><td class="n low">7.5</td><td><span class="v no">REVISE</span></td></tr><tr><th class="runcell" scope="row"><span class="sr">Design</span></th><td>6</td><td class="n">9.5</td><td class="n">10.0</td><td class="n">10.0</td><td class="n">10.0</td><td><span class="v yes">PASS</span></td></tr><tr><th class="runcell" scope="row"><span class="sr">Design</span></th><td>7</td><td class="n low">7.5</td><td class="n">9.5</td><td class="n low">7.5</td><td class="n low">8.5</td><td><span class="v no">REVISE</span></td></tr><tr><th class="runcell" scope="row"><span class="sr">Design</span></th><td>8</td><td class="n">9.0</td><td class="n">10.0</td><td class="n">10.0</td><td class="n">9.5</td><td><span class="v yes">PASS</span></td></tr><tr class="grp only-sm"><th colspan="7" scope="rowgroup">Writing</th></tr><tr><th class="runcell" scope="row">Writing</th><td>1</td><td class="n low">7.5</td><td class="n low">8.0</td><td class="n">9.5</td><td class="n">10.0</td><td><span class="v no">REVISE</span></td></tr><tr><th class="runcell" scope="row"><span class="sr">Writing</span></th><td>2</td><td class="n low">8.5</td><td class="n">9.5</td><td class="n low">8.5</td><td class="n">10.0</td><td><span class="v no">REVISE</span></td></tr><tr><th class="runcell" scope="row"><span class="sr">Writing</span></th><td>3</td><td class="n low">8.0</td><td class="n low">8.0</td><td class="n low">8.0</td><td class="n">9.0</td><td><span class="v no">REVISE</span></td></tr><tr><th class="runcell" scope="row"><span class="sr">Writing</span></th><td>4</td><td class="n">9.5</td><td class="n">10.0</td><td class="n low">8.5</td><td class="n">10.0</td><td><span class="v no">REVISE</span></td></tr><tr><th class="runcell" scope="row"><span class="sr">Writing</span></th><td>5</td><td class="n">10.0</td><td class="n">9.5</td><td class="n">10.0</td><td class="n">9.5</td><td><span class="v yes">PASS</span></td></tr><tr class="grp only-sm"><th colspan="7" scope="rowgroup">Hardpass 3.0</th></tr><tr><th class="runcell" scope="row">Hardpass 3.0</th><td>1</td><td class="n low">6.5</td><td class="n">—</td><td class="n low">7.0</td><td class="n low">8.5</td><td><span class="v no">NO GATE</span></td></tr><tr><th class="runcell" scope="row"><span class="sr">Hardpass 3.0</span></th><td>2</td><td class="n low">7.5</td><td class="n low">7.5</td><td class="n low">7.5</td><td class="n">10.0</td><td><span class="v no">REVISE</span></td></tr><tr><th class="runcell" scope="row"><span class="sr">Hardpass 3.0</span></th><td>3</td><td class="n low">8.0</td><td class="n">9.0</td><td class="n low">8.5</td><td class="n">9.5</td><td><span class="v no">REVISE</span></td></tr><tr><th class="runcell" scope="row"><span class="sr">Hardpass 3.0</span></th><td>4</td><td class="n low">6.5</td><td class="n low">8.5</td><td class="n low">8.0</td><td class="n">10.0</td><td><span class="v no">REVISE</span></td></tr><tr><th class="runcell" scope="row"><span class="sr">Hardpass 3.0</span></th><td>5</td><td class="n">—</td><td class="n low">8.5</td><td class="n low">8.0</td><td class="n low">8.0</td><td><span class="v no">BLOCKED</span></td></tr><tr><th class="runcell" scope="row"><span class="sr">Hardpass 3.0</span></th><td>6</td><td class="n low">8.5</td><td class="n">9.0</td><td class="n low">8.5</td><td class="n">10.0</td><td><span class="v no">REVISE</span></td></tr><tr><th class="runcell" scope="row"><span class="sr">Hardpass 3.0</span></th><td>7</td><td class="n">9.5</td><td class="n">9.5</td><td class="n">9.0</td><td class="n">10.0</td><td><span class="v no">REVISE</span></td></tr><tr><th class="runcell" scope="row"><span class="sr">Hardpass 3.0</span></th><td>8</td><td class="n">10.0</td><td class="n">10.0</td><td class="n">10.0</td><td class="n">10.0</td><td><span class="v yes">PASS</span></td></tr><tr><th class="runcell" scope="row"><span class="sr">Hardpass 3.0</span></th><td>9</td><td class="n low">6.0</td><td class="n low">8.5</td><td class="n low">7.0</td><td class="n">9.5</td><td><span class="v no">REVISE</span></td></tr><tr><th class="runcell" scope="row"><span class="sr">Hardpass 3.0</span></th><td>10</td><td class="n">9.0</td><td class="n">9.5</td><td class="n">9.5</td><td class="n">9.5</td><td><span class="v yes">PASS</span></td></tr><tr><th class="runcell" scope="row"><span class="sr">Hardpass 3.0</span></th><td>11</td><td class="n">9.0</td><td class="n">9.5</td><td class="n">9.5</td><td class="n">9.5</td><td><span class="v yes">PASS</span></td></tr><tr><th class="runcell" scope="row"><span class="sr">Hardpass 3.0</span></th><td>12</td><td class="n">9.0</td><td class="n">9.5</td><td class="n">9.5</td><td class="n">10.0</td><td><span class="v yes">PASS</span></td></tr><tr class="grp only-sm"><th colspan="7" scope="rowgroup">Site</th></tr><tr><th class="runcell" scope="row">Site</th><td>1</td><td class="n low">4.5</td><td class="n low">4.5</td><td class="n low">5.5</td><td class="n low">4.0</td><td><span class="v no">REVISE</span></td></tr><tr><th class="runcell" scope="row"><span class="sr">Site</span></th><td>2</td><td class="n low">6.0</td><td class="n low">7.0</td><td class="n">—</td><td class="n low">7.5</td><td><span class="v no">BLOCKED</span></td></tr><tr><th class="runcell" scope="row"><span class="sr">Site</span></th><td>3</td><td class="n low">8.0</td><td class="n low">7.5</td><td class="n low">7.5</td><td class="n low">7.5</td><td><span class="v no">REVISE</span></td></tr><tr><th class="runcell" scope="row"><span class="sr">Site</span></th><td>4</td><td class="n">10.0</td><td class="n low">8.5</td><td class="n">9.0</td><td class="n">9.5</td><td><span class="v no">REVISE</span></td></tr><tr><th class="runcell" scope="row"><span class="sr">Site</span></th><td>5</td><td class="n">10.0</td><td class="n">9.5</td><td class="n">10.0</td><td class="n">10.0</td><td><span class="v yes">PASS</span></td></tr><tr><th class="runcell" scope="row"><span class="sr">Site</span></th><td>6</td><td class="n">10.0</td><td class="n">10.0</td><td class="n">9.5</td><td class="n">9.5</td><td><span class="v yes">PASS</span></td></tr><tr><th class="runcell" scope="row"><span class="sr">Site</span></th><td>7</td><td class="n">9.0</td><td class="n">9.5</td><td class="n">10.0</td><td class="n">9.5</td><td><span class="v no">REVISE</span></td></tr><tr><th class="runcell" scope="row"><span class="sr">Site</span></th><td>8</td><td class="n">10.0</td><td class="n">9.5</td><td class="n">10.0</td><td class="n">10.0</td><td><span class="v yes">PASS</span></td></tr></tbody></table></details>
+    <p class="key"><b>PASS</b> every critic at or above the bar and no serious finding open. <b>REVISE</b> something to repair. <b>BLOCKED</b> a score or a piece of evidence is missing. A dash is a score the verifier did not accept. Verification is called Visual QA when the work is rendered.</p>
+  </section>
+
+  <p class="status"><b>4 of 4</b> runs passed in the rounds shown. The site scores cover the previous edition. <a href="#check-order">See the verifier bug we fixed in 3.0.1</a>. These latest rounds were reviewed after the scoring rule changed mid-run (design from round 8, writing and the package from round 5); <a href="#limits">the limits</a> say how.</p>
+
+  <section class="x" id="check-order" aria-labelledby="order-title">
+    <div class="x-head">
+      <div><p class="num">Replay · Hardpass 3.0.1</p><h2 id="order-title">Two checks disagreed. The last one won.</h2></div>
+      <p>One check confirmed a finding. Another disputed it. In 3.0.0, swapping their order could turn a blocked review into a pass. In 3.0.1, the verifier rejects both orders as <b>INVALID</b>. The controller must resolve the conflict and submit one check per defect.</p>
+    </div>
+    <div class="seg orderseg" role="group" aria-label="Choose a finding">
+      <button type="button" aria-pressed="true" data-level="minor">Minor finding</button><button type="button" aria-pressed="false" data-level="major">Major finding</button>
+    </div>
+    <div aria-live="polite" aria-atomic="true">
+      <div data-case="minor"><p>The note adds 2 and 3 correctly. A critic calls the digit 5 a defect because it prefers “five.” A single confirmation can still let this preference pass as a minor defect.</p>
+        <div class="ledger"><div class="scroll"><table class="replay" aria-label="Minor finding replay">
+          <thead><tr><th>Checks in order</th><th>Hardpass 3.0.0</th><th>Hardpass 3.0.1</th></tr></thead><tbody>
+          <tr><td class="full" data-l="Order ·">Disputed, then confirmed</td><td data-l="Hardpass 3.0.0"><span class="v yes">PASS</span></td><td data-l="Hardpass 3.0.1"><span class="v no">INVALID</span></td></tr>
+          <tr><td class="full" data-l="Order ·">Confirmed, then disputed</td><td data-l="Hardpass 3.0.0"><span class="v no">BLOCKED</span></td><td data-l="Hardpass 3.0.1"><span class="v no">INVALID</span></td></tr>
+          <tr><td class="full" data-l="Order ·">Disputed only</td><td data-l="Hardpass 3.0.0"><span class="v no">BLOCKED</span></td><td data-l="Hardpass 3.0.1"><span class="v no">BLOCKED</span></td></tr>
+          <tr><td class="full" data-l="Order ·">Confirmed only</td><td data-l="Hardpass 3.0.0"><span class="v yes">PASS</span></td><td data-l="Hardpass 3.0.1"><span class="v yes">PASS</span></td></tr>
+        </tbody></table></div></div>
+      </div>
+      <div data-case="major" hidden><p>The note lists 2 and 3 but gives a total of 6. A single confirmation of the arithmetic error sends the work back for repair in both versions.</p>
+        <div class="ledger"><div class="scroll"><table class="replay" aria-label="Major finding replay">
+          <thead><tr><th>Checks in order</th><th>Hardpass 3.0.0</th><th>Hardpass 3.0.1</th></tr></thead><tbody>
+          <tr><td class="full" data-l="Order ·">Disputed, then confirmed</td><td data-l="Hardpass 3.0.0"><span class="v no">REVISE</span></td><td data-l="Hardpass 3.0.1"><span class="v no">INVALID</span></td></tr>
+          <tr><td class="full" data-l="Order ·">Confirmed, then disputed</td><td data-l="Hardpass 3.0.0"><span class="v no">BLOCKED</span></td><td data-l="Hardpass 3.0.1"><span class="v no">INVALID</span></td></tr>
+          <tr><td class="full" data-l="Order ·">Disputed only</td><td data-l="Hardpass 3.0.0"><span class="v no">BLOCKED</span></td><td data-l="Hardpass 3.0.1"><span class="v no">BLOCKED</span></td></tr>
+          <tr><td class="full" data-l="Order ·">Confirmed only</td><td data-l="Hardpass 3.0.0"><span class="v no">REVISE</span></td><td data-l="Hardpass 3.0.1"><span class="v no">REVISE</span></td></tr>
+        </tbody></table></div></div>
+      </div>
+    </div>
+    <div class="under"><span>Recorded decisions on synthetic reviews. The verifier ran offline. No model graded the notes.</span><a href="https://github.com/jpnulls/hardpass/tree/main/examples/check-order">Replay both versions</a></div>
+  </section>
+
+  <section class="x" id="limits">
+    <div class="x-head"><div><p class="num">Read this first</p><h2>What a pass means here, and what it does not.</h2></div>
+      <p>The gate is a script that reads records. It can tell that a review belongs to these files and that a command ran. It cannot tell that a critic was right.</p></div>
+    <div class="two">
+      <div><h3>What the gate checks</h3><ul>
+        <li>Every critic at or above the bar, with no open major finding.</li>
+        <li>With <code>bind_reviews</code> on, each review tied to this brief, this round and these exact files.</li>
+        <li>Required commands captured with their full output and input hashes.</li>
+        <li>For checks you list, a captured run that failed before the fix.</li>
+        <li>Optional, when the task has a diff: a scan for skipped tests and silenced lint or type errors.</li>
+      </ul></div>
+      <div><h3>What it does not claim</h3><ul>
+        <li>The critics are language models. They can be wrong together.</li>
+        <li>The gate cannot verify who wrote a review, or that a reviewer looked.</li>
+        <li>A score of 9 is not a prediction of what people will prefer.</li>
+        <li>In <a href="https://github.com/jpnulls/hardpass/blob/main/docs/validation.md">three blind comparisons</a>, all small, synthetic and judged by the same model family, an earlier version tied with a plain prompt.</li>
+        <li>Four reviews cost time and tokens. Small edits do not need them.</li>
+        <li>The reviewed runs are four tasks, each done once. <a href="https://github.com/jpnulls/hardpass/blob/main/examples/runs/README.md">The run notes</a> name the model that built them and the model that reviewed them.</li>
+        <li>The scoring rule changed during these runs. After the early rounds failed, the owner ruled that a score may drop only for a defect someone else can reproduce. The latest round of each run was reviewed under that rule. One earlier pass was not: the design page in round 6, which then failed with four new critics in round 7.</li>
+        <li>A critic decides whether a finding is a defect or a preference. The controller rechecks only the serious ones.</li>
+      </ul></div>
+    </div>
+  </section>
+
+  <section class="x" id="design">
+    <div class="x-head">
+      <div><p class="num">Reviewed run · design</p><h2>A default landing page, rebuilt around the product.</h2></div>
+      <p>The input is a common default: dark gradient, pill badge, centered headline, three cards. The product, its notes and its $12 price are fictional, and those facts were fixed in advance. <span class="ask">Use Hardpass. Improve this.</span></p>
+    </div>
+    <div class="seg cmpseg" role="group" aria-label="Choose which page to show"><button type="button" data-page="before" aria-pressed="false">Before</button><button type="button" data-page="after" aria-pressed="true">After</button></div>
+    <div class="cmp" id="cmp"><picture data-page="before" hidden><source media="(max-width: 880px)" srcset="assets/demos/before-phone.jpg"><img src="assets/demos/before-view.jpg" alt="Before: a dark purple page with a centered headline and three feature cards."></picture><picture data-page="after"><source media="(max-width: 880px)" srcset="assets/demos/after-phone.jpg"><img src="assets/demos/after-view.jpg" alt="After: a light page with a headline and a working sample notebook that filters notes by tag."></picture><span class="bar"></span><input type="range" min="0" max="100" value="0" aria-label="How much of the before page is shown, in percent"></div>
+    <div class="under" id="cmp-note"><span><span class="hint-tap">Screenshots of the two pages at this width.</span><span class="hint-slide">These are screenshots of the two pages. Drag across them, use the arrow keys, or press Before or After above.</span></span><span class="links"><a href="demos/design/before.html">Open the before page</a><a href="demos/design/after.html">Open the after page</a><a href="https://github.com/jpnulls/hardpass/tree/main/examples/runs/design-demo">Design run records</a></span></div>
+    <p class="status">Shown: the candidate reviewed in round 8. Gate: <b>PASS</b> (Design 9, Content 10, Language 10, Verification 9.5). Open in that round: 0 serious and 10 minor findings, 4 of them preferences. It passed in round 6, failed with four new critics in round 7, and passed again in round 8 after its reproducible findings were repaired.</p>
+    <p class="caught-h">Some of what the critics flagged, in round order. Each is fixed unless marked open; the run records have all of them.</p>
+    <ul class="caught"><li><b>Content · major · round 1</b>The copy said tags pull “every note”. The sample only filtered one project.</li><li><b>Design · major · round 1</b>On a phone the Markdown button sat below the first screen, against the brief’s own success test.</li><li><b>Design · major · round 1</b>Below the hero, three feature blocks survived from the reference with new styling.</li><li><b>Language · major · round 2</b>The sample export was presented as the product’s real output. The facts only confirm “Markdown export”.</li><li><b>Visual QA · major · round 3</b>On a phone, keyboard focus jumped from the header to a button below the sample and back up.</li><li><b>Design · major · round 4</b>The small-screen style overrides never applied, and opening Markdown dropped the tag filter.</li><li><b>Visual QA · major · round 5</b>The Markdown view was cut off inside a scrolling box with no cue.</li><li><b>Language · major · round 7</b>New reviewers: the demo notice implied a real app exists. An earlier reviewer had asked for that wording.</li><li><b>Visual QA · major · round 7</b>New reviewers: in forced-colours mode the pressed tag was almost indistinguishable.</li><li><b>Design · minor · round 8, open</b>The arrival flash uses the red that the direction reserves for the pressed tag.</li></ul>
+  </section>
+
+  <section class="x" id="writing">
+    <div class="x-head">
+      <div><p class="num">Reviewed run · writing, two languages</p><h2>Filler out. The one thing the reader must do, first.</h2></div>
+      <p>Two weak texts written as typical input, with their facts supplied: a release note in English and a building notice in Brazilian Portuguese. Each was worked and judged in its own language. <span class="ask">Use Hardpass. Melhore este aviso.</span></p>
+    </div>
+    <div class="seg" role="group" aria-label="Choose a text"><button type="button" aria-pressed="true" data-show="en">Release note</button><button type="button" aria-pressed="false" data-show="pt">Aviso (pt-BR)</button></div>
+    <div class="pair" data-pane="en">
+      <div class="was"><h3>Before</h3><p>We are thrilled to announce the release of version 2.4 of Tidewatch! This release represents a significant milestone in our journey and includes a number of exciting improvements and enhancements that we think you will love. Performance has been greatly improved across the board. We have also made various bug fixes and stability improvements. Additionally, there is a breaking change in the configuration which users should be aware of. As always, we would like to thank our amazing community. Please see the documentation for more details.</p></div>
+      <div class="now"><h3>After</h3><p class="t">Tidewatch 2.4: rename one config key before you upgrade</p><p><strong>Rename <code>interval</code> to <code>poll_interval</code> in your config.</strong> Tidewatch 2.4 refuses to start while the old key is present.</p><p>Also in 2.4:</p><ul><li>Speed: in the project benchmark, 10,000 files sync in 1.2 s, down from 3.1 s in 2.3.</li><li>Fix: symlink loops no longer crash the watcher (#412).</li></ul></div>
+    </div>
+    <div class="pair" data-pane="pt" lang="pt-BR" hidden>
+      <div class="was"><h3 lang="en">Before</h3><p>Prezados moradores,</p><p>Vimos por meio desta informar que, visando a melhoria contínua dos serviços prestados e em consonância com as melhores práticas, será realizada a manutenção preventiva dos elevadores do bloco B. É importante ressaltar que a referida manutenção ocorrerá no dia 14/01/2027, das 8h às 12h, período no qual os elevadores do bloco B ficarão indisponíveis. O elevador de serviço do bloco A poderá ser utilizado por moradores com mobilidade reduzida mediante contato com a portaria pelo ramal 9. Contamos com a compreensão de todos.</p><p>Atenciosamente,</p><p>A Administração</p></div>
+      <div class="now"><h3 lang="en">After</h3><p class="t">Bloco B sem elevadores em 14/01/2027, das 8h às 12h (mobilidade reduzida: portaria, ramal 9)</p><p>Moradores com mobilidade reduzida podem usar o elevador de serviço do bloco A.</p><p>Para isso, falem com a portaria pelo ramal 9.</p><p>Motivo: manutenção preventiva.</p><p>A Administração</p></div>
+    </div>
+    <div class="under"><span>Fictional exercises. Every date, number, key name and phone extension was checked against the source.</span><span><a href="https://github.com/jpnulls/hardpass/tree/main/examples/runs/writing-demo">Writing run records</a></span></div>
+    <p class="status">Shown: the candidate reviewed in round 5. Gate: <b>PASS</b> (Design 10, Content 9.5, Language 10, Verification 9.5). Open in that round: 0 serious and 6 minor findings, 4 of them preferences.</p>
+    <p class="caught-h">Some of what the critics flagged, in round order. Each is fixed unless marked open; the run records have all of them.</p>
+    <ul class="caught"><li><b>Design · major · round 1</b>The notice’s first body sentence repeated its own title before saying anything new.</li><li><b>Content · major · round 1</b>The title did not say whom to call, which the brief required. The title shown now names the front desk and the extension.</li><li><b>Content · minor · round 1</b>The phrase “estará à sua disposição” (will be at your disposal) turned a permission in the source into a promise.</li><li><b>Content · minor · round 2</b>“Sync is faster” generalised from a single benchmark.</li><li><b>All four · major · round 3</b>A repair added a sentence the source never supported: that the documentation lists the remaining fixes.</li><li><b>Language · major · round 4</b>The release note kept the source’s vague “other bug fixes and stability improvements”, which the facts do not back.</li><li><b>Content, Verification · minor · round 5, open</b>Two critics count the removal of that vague line and of the pointer to the documentation as lost content.</li></ul>
+  </section>
+
+  <section class="x" id="code">
+    <div class="x-head">
+      <div><p class="num">Replay · code, no model</p><h2>A passing test that also passes on broken code.</h2></div>
+      <p>A function, <code>parse_delay</code>, accepted values it should reject. It is repaired, and the repair is checked twice: by a weak test and by a strong one. Both pass on the repaired function. Only the strong one fails on the broken one. When a check is listed in <code>sensitivity_checks</code>, Hardpass asks for that failing run before it accepts the passing one.</p>
+    </div>
+    <div class="ledger"><div class="scroll"><table class="replay">
+      <thead><tr><th>Test</th><th>On the broken function</th><th>On the repair</th><th>Gate without <span class="lg">sensitivity_checks</span><span class="sm">the field</span></th><th>Gate with <span class="lg">sensitivity_checks</span><span class="sm">the field</span></th></tr></thead>
+      <tbody>
+        <tr><td class="full" data-l="Test:">weak</td><td data-l="On the broken function:">passed</td><td data-l="On the repair:">passed</td><td data-l="Gate without sensitivity_checks:"><span class="v yes">PASS</span></td><td data-l="Gate with sensitivity_checks:"><span class="v no">BLOCKED</span></td></tr>
+        <tr><td class="full" data-l="Test:">strong</td><td data-l="On the broken function:">failed</td><td data-l="On the repair:">passed</td><td data-l="Gate without sensitivity_checks:"><span class="v yes">PASS</span></td><td data-l="Gate with sensitivity_checks:"><span class="v yes">PASS</span></td></tr>
+      </tbody>
+    </table></div></div>
+    <div class="under"><span>This replay uses no model: the critic approvals in it are synthetic and identical in every row, so only the test and the field vary. Reproduce it with <code>python3 examples/check-sensitivity/demo.py</code>.</span><span><a href="https://github.com/jpnulls/hardpass/tree/main/examples/check-sensitivity">Replay source</a></span></div>
+  </section>
+
+  <section class="x" id="self">
+    <div class="x-head">
+      <div><p class="num">Reviewed run · itself</p><h2>It reviewed its own release, and failed it first.</h2></div>
+      <p>Version 3.0 went through its own gate: a frozen contract, three captured commands, one known-bad run against the previous verifier, and four critics. Round one came back with defects in the new code and contradictions in the new rules.</p>
+    </div>
+    <p class="caught-h" style="margin-top:0">Some of what the critics flagged, in round order. Each is fixed unless marked open; the run records have all of them.</p>
+    <ul class="caught"><li><b>Verification · major · round 1</b>The new diff guard reported nothing when a whole test file was deleted.</li><li><b>Design · major · round 1</b>A rule let a required check be dropped from the contract after it had failed.</li><li><b>Design · major · rounds 2 and 3</b>The guard flagged ordinary code and prose, then counted the word “should” in a comment as an assertion.</li><li><b>Design, Content, Language · major · round 4</b>The guard counted lost assertions only in files named as tests, while the documents said any file.</li><li><b>Verification · major · round 5</b>The captured test run did not declare one of the test files it executed.</li><li><b>Content, Language · major · rounds 6 and 7</b>Three reference files still required a fresh final review after the main file stopped requiring one.</li><li><b>Design, Verification · major · round 9</b>New reviewers: the guard missed “|| true” in a plain “diff -u” file, because the header carries a timestamp.</li><li><b>Content, Language · major · round 9</b>New reviewers: the documents said every reproduced defect fails the gate. A minor one does not.</li></ul>
+    <div class="under"><span></span><span><a href="https://github.com/jpnulls/hardpass/tree/main/examples/runs/skill-3.0">Self-review records</a></span></div>
+    <p class="status">Shown: the candidate reviewed in round 12. Gate: <b>PASS</b> (Design 9, Content 9.5, Language 9.5, Verification 10). Open in that round: 0 serious and 4 minor findings, all recorded as defects. Three critics raised the same narrow defect in the diff guard, and one raised the length of the main file, so the four findings are about two things. Rounds 9 to 12 are the independent release review: four critics who had not seen the package.</p>
+  </section>
+
+  <section class="x" id="how">
+    <div class="x-head"><div><p class="num">Method</p><h2>One writer. Four critics. A gate that reads receipts.</h2></div>
+      <p>In these runs the critics were separate agents. Each got one role, the frozen brief and the same evidence, and was told not to read the others’ scores. The early rounds used four new critics every time, and did not settle. Later rounds sent each repair back to the critic who had raised the finding, and the package then got a second, new set as its release review. On a host without subagents the skill falls back to four passes by one agent and has to say so.</p></div>
+    <div class="how">
+      <div><h3>Design</h3><p>Is the solution, structure or visual direction right for this task?</p></div>
+      <div><h3>Content</h3><p>Is it correct, complete and supported by what was supplied?</p></div>
+      <div><h3>Language</h3><p>Is the wording clear and faithful, in the artifact’s own language?</p></div>
+      <div><h3>Verification</h3><p>Does captured evidence show the delivered thing works?</p></div>
+    </div>
+  </section>
+
+  <section class="help" id="help">
+    <div><p class="num">Open work</p><h2>Break it. That is the contribution it needs.</h2></div>
+    <div>
+      <p>Hardpass is free and stays free. The useful help is a task where it passes something it should have rejected, a run on another model or host, or a cheaper way to get the same catch.</p>
+      <a class="btn" href="https://github.com/jpnulls/hardpass/issues/new?template=false-pass.yml">Report a false pass</a><a class="btn ghost" href="https://github.com/jpnulls/hardpass">Read the source</a>
+    </div>
+  </section>
+
+  <p class="status end">The <a href="https://github.com/jpnulls/hardpass/blob/683cd4b6bce26add7a6a6ca69906d2ccb58c4dcf/docs/index.html">previous edition</a> passed in <a href="https://github.com/jpnulls/hardpass/blob/main/examples/runs/site/gate-8.json">round 8</a>. This edition adds the check-order replay. Its review is in the <a href="https://github.com/jpnulls/hardpass/tree/main/examples/runs/site">site records</a>.</p>
+
+  <footer><span>Hardpass 3.0.1 by Jeferson Propheta. Instructions CC BY 4.0, code MIT. Successor of JP Proofcraft and Gauntlet Loop.</span><span class="links"><a href="guide.html">Usage guide</a><a href="https://github.com/jpnulls/hardpass/blob/main/CHANGELOG.md">Changelog</a><a href="https://github.com/jpnulls/hardpass/tree/main/examples/runs">All run records</a></span></footer>
+</div>
+<script>
+  document.querySelectorAll(".orderseg button").forEach(b => b.addEventListener("click", () => {
+    document.querySelectorAll(".orderseg button").forEach(o => o.setAttribute("aria-pressed", String(o === b)));
+    document.querySelectorAll("#check-order [data-case]").forEach(p => p.hidden = p.dataset.case !== b.dataset.level);
+  }));
+  document.getElementById("copy").addEventListener("click", async e => {
+    const say = document.getElementById("copied");
+    try { await navigator.clipboard.writeText(document.getElementById("cmd").textContent); e.target.textContent = "Copied"; say.textContent = "Install command copied"; }
+    catch { e.target.textContent = "Copy failed"; say.textContent = "Copy failed. Select the command and copy it by hand."; }
+    setTimeout(() => { e.target.textContent = "Copy"; say.textContent = ""; }, 1800);
+  });
+  const cmp = document.getElementById("cmp"), range = cmp.querySelector("input"), segs = [...document.querySelectorAll(".cmpseg button")];
+  const wide = matchMedia("(hover: hover) and (pointer: fine) and (min-width: 881px)"), anyTouch = matchMedia("(any-pointer: coarse)");
+  let kept = 0;
+  const show = page => {
+    segs.forEach(o => o.setAttribute("aria-pressed", String(o.dataset.page === page)));
+    cmp.querySelectorAll("picture").forEach(p => p.hidden = !sliding() && p.dataset.page !== page);
+  };
+  // A touch gesture never moves the handle: the value it produced is put back.
+  const wipe = () => { if (!sliding()) { range.value = kept; return; } kept = +range.value; cmp.style.setProperty("--pos", range.value + "%"); show(range.value > 50 ? "before" : "after"); };
+  let touched = false;
+  const sliding = () => wide.matches && !anyTouch.matches && !touched;
+  const mode = () => {
+    cmp.classList.toggle("slide", sliding()); document.getElementById("cmp-note").classList.toggle("slide-on", sliding());
+    if (sliding()) wipe(); else { range.value = kept; show(kept > 50 ? "before" : "after"); }
+  };
+  // A touch on a laptop with a touchscreen would move the handle while scrolling: the first touch switches to buttons only.
+  cmp.addEventListener("pointerdown", e => { if (e.pointerType === "touch" && !touched) { touched = true; mode(); } }, true);
+  range.addEventListener("input", wipe);
+  segs.forEach(b => b.addEventListener("click", () => {
+    range.value = kept = b.dataset.page === "before" ? 100 : 0;
+    if (sliding()) wipe(); else show(b.dataset.page);
+  }));
+  wide.addEventListener("change", mode); anyTouch.addEventListener("change", mode); mode();
+  document.querySelectorAll(".seg button[data-show]").forEach(b => b.addEventListener("click", () => {
+    document.querySelectorAll(".seg button[data-show]").forEach(o => o.setAttribute("aria-pressed", String(o === b)));
+    document.querySelectorAll("[data-pane]").forEach(p => p.hidden = p.dataset.pane !== b.dataset.show);
+  }));
+</script>
+</body>
+</html>

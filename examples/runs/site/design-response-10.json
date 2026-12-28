@@ -1,0 +1,69 @@
+{
+  "role": "design",
+  "snapshot_id": "033a13eb2d7369c58bd364734d0e2a758dc317e2772a8f0f34eb5db1106a4dbc",
+  "review": "full",
+  "criteria": [
+    {
+      "id": "direction",
+      "points": 2,
+      "evidence": [
+        "wide",
+        "narrow",
+        "small",
+        "wide-order"
+      ],
+      "reason": "The ledger shows a failed review of this very page alongside three passing runs. The explanation below the table tells readers why meeting the score threshold was insufficient. The replay lets them inspect a second failure by changing the finding."
+    },
+    {
+      "id": "hierarchy",
+      "points": 2,
+      "evidence": [
+        "wide",
+        "narrow",
+        "small",
+        "page-src"
+      ],
+      "reason": "The opening identifies the skill and puts Copy alongside the install command. At 390 and 320 px the longer explanation follows the command, keeping installation near the top. The next section shows the failed site round before readers expand the history. Limits stays in the header at every width."
+    },
+    {
+      "id": "identity",
+      "points": 2,
+      "evidence": [
+        "wide",
+        "wide-order",
+        "small-order",
+        "page-src"
+      ],
+      "reason": "The large split headline gives way to compact monospaced rows. Green PASS and red REVISE distinguish outcomes in the same column, with the words carrying the distinction on their own. The replay uses the same verdict colors and marks selection with a black fill."
+    },
+    {
+      "id": "interaction",
+      "points": 2,
+      "evidence": [
+        "trace",
+        "page-src",
+        "wide-handle",
+        "narrow-order",
+        "small-order"
+      ],
+      "reason": "The trace confirms an exact clipboard match, both comparison buttons, switching to Portuguese and back, and Enter on the finding controls at each width. The wide comparison responds to dragging and ArrowRight. Native buttons update the selected state and panels directly, giving touch users an alternative to dragging."
+    },
+    {
+      "id": "coherence",
+      "points": 2,
+      "evidence": [
+        "wide",
+        "narrow",
+        "small",
+        "wide-order",
+        "narrow-order",
+        "small-order"
+      ],
+      "reason": "The ledger and replays share left margins, fine row dividers and heavier outer rules. Each phone layout keeps the check order above its two labeled version results. The same heading scale and spacing distinguish the reviews from the denser lists of findings below them."
+    }
+  ],
+  "findings": [],
+  "contract_hash": "970c96b83d9a35dccfdba51bf4fc94585f1acb7d942c0009070fc33e0bd80a0b",
+  "round": 10,
+  "evidence_hash": "99d01ccdaaec2bdab74945af0040116718403a0c0a8160b00eb17b0644a19c84"
+}

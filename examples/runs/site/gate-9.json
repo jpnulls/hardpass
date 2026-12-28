@@ -1,0 +1,19 @@
+{
+  "decision": "REVISE",
+  "round": 9,
+  "scores": {
+    "design": 10,
+    "content": 9,
+    "language": 9.5,
+    "visual_qa": 10
+  },
+  "underlying_decision": "REVISE",
+  "can_build_next": true,
+  "threshold": 9,
+  "reasons": [
+    "content: major: The ledger presents scores as verifier records. Round 1 lists Design 6.5, Language 7.0 and Verification 8.5 alongside NO GATE. The run notes confirm that one review never returned. The snapshot starts the package gates at round 2, and the trace checks only 32 gate results across 33 rows. The same three scores appear in the previous edition."
+  ],
+  "snapshot_id": "2bef2bbdf118550bb40009fb2baf50054ba569b444b9d494a8a19323be86a496",
+  "contract_hash": "970c96b83d9a35dccfdba51bf4fc94585f1acb7d942c0009070fc33e0bd80a0b",
+  "warnings": []
+}

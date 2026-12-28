@@ -1,0 +1,69 @@
+{
+  "role": "design",
+  "snapshot_id": "2bef2bbdf118550bb40009fb2baf50054ba569b444b9d494a8a19323be86a496",
+  "review": "full",
+  "criteria": [
+    {
+      "id": "direction",
+      "points": 2,
+      "evidence": [
+        "wide",
+        "narrow",
+        "small",
+        "wide-order"
+      ],
+      "reason": "The ledger puts the four recorded runs directly below the install command. The replay then lets readers compare two versions of the verifier on the same disputed finding. That sequence gives skeptical readers a concrete way to examine the tool."
+    },
+    {
+      "id": "hierarchy",
+      "points": 2,
+      "evidence": [
+        "wide",
+        "narrow",
+        "small",
+        "page-src"
+      ],
+      "reason": "At 1440 px the description sits above Copy beside the headline. At 390 and 320 px the short definition stays above Copy and the longer explanation follows it. The ledger comes next at all three widths, with every round one disclosure away and Limits in the header."
+    },
+    {
+      "id": "identity",
+      "points": 2,
+      "evidence": [
+        "wide",
+        "wide-order",
+        "small-order",
+        "page-src"
+      ],
+      "reason": "The bold Hard pass headline introduces the same term readers see in the monospaced gate results. Red and green mark verdicts, each spelled out. A black fill marks the selected finding and a separate outline shows keyboard focus."
+    },
+    {
+      "id": "interaction",
+      "points": 2,
+      "evidence": [
+        "trace",
+        "page-src",
+        "wide-handle",
+        "narrow-order",
+        "small-order"
+      ],
+      "reason": "The trace records an exact clipboard match, both comparison buttons, both languages and Enter on the finding switch at all three widths. The wide view also records a drag and ArrowRight. Native buttons expose pressed states and update the panels directly. Touch users get the same choices without having to drag."
+    },
+    {
+      "id": "coherence",
+      "points": 2,
+      "evidence": [
+        "wide",
+        "narrow",
+        "small",
+        "wide-order",
+        "narrow-order",
+        "small-order"
+      ],
+      "reason": "The run ledger and both replays use the same fine row rules, monospaced labels and stronger outer rules. On phones the replay moves each version label beside its result, preserving the connection between the check order and both verdicts. The section headings and margins still align with the ledger."
+    }
+  ],
+  "findings": [],
+  "contract_hash": "970c96b83d9a35dccfdba51bf4fc94585f1acb7d942c0009070fc33e0bd80a0b",
+  "round": 9,
+  "evidence_hash": "918ff342926bb65776992ae05450f686f55ea340cf932d821d620c5741bb6b06"
+}

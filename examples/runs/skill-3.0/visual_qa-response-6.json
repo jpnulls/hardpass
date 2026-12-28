@@ -1,0 +1,62 @@
+{
+  "role": "visual_qa",
+  "snapshot_id": "1930aae3fa4f54143934dde8de84e1b5f80eec9b75a7e701cb83b998c0c83b80",
+  "review": "full",
+  "criteria": [
+    {
+      "id": "tests",
+      "points": 2,
+      "evidence": [
+        "verifier_suite",
+        "gate-src"
+      ],
+      "reason": "verifier_suite-6.json passed with 176 tests OK, matching log hashes and current inputs that now cover every scripts/*.py file, including test_defect_bound.py. My rerun in a /tmp copy also ran 176 tests OK."
+    },
+    {
+      "id": "sensitivity",
+      "points": 2,
+      "evidence": [
+        "verifier_suite-red",
+        "verifier_suite",
+        "gate-src"
+      ],
+      "reason": "Between the two receipts only gate.py differs (red 04149bab, the 2.2.0 verifier); test_defect_bound.py is declared with the same hash 6b32b7cf in both. The red run exited 1 with 28 failures and 3 errors, all in test_sensitivity and test_defect_bound."
+    },
+    {
+      "id": "reproduction",
+      "points": 2,
+      "evidence": [
+        "replay",
+        "readme"
+      ],
+      "reason": "replay-6.json passed with current input hashes; my rerun of examples/check-sensitivity/demo.py exited 0 and printed the same table (weak: PASS/BLOCKED, strong: PASS/PASS)."
+    },
+    {
+      "id": "integrity",
+      "points": 2,
+      "evidence": [
+        "links",
+        "discovery",
+        "catalog",
+        "skill-md",
+        "ref-integrations",
+        "readme"
+      ],
+      "reason": "Applying the method stated in links.txt to the current tree gives the same 141 links, and my wider scan including srcset and anchors found nothing broken. discovery.txt lists the 'hardpass' skill, matching SKILL.md frontmatter; the CLI was not rerun offline."
+    },
+    {
+      "id": "residue",
+      "points": 2,
+      "evidence": [
+        "no_silenced_checks",
+        "gate-src",
+        "guard-src"
+      ],
+      "reason": "no_silenced_checks-6 reports zero findings on gate-change.diff, which reverse-applies to the 2.2.0 gate.py hash and so covers the whole change. The added lines contain no skips, suppressions or debug calls."
+    }
+  ],
+  "findings": [],
+  "contract_hash": "2e67754a1ad65a79cf04150156c8f56daf0182d974aa77b9e9e75130c955f879",
+  "round": 6,
+  "evidence_hash": "311de20a2d760869e7b621034eff37917f2f33f8cef2acddca39c7066fdbb7ca"
+}

@@ -1,0 +1,31 @@
+{
+ "sensitivity": {
+  "verifier_suite": {
+   "failed_on_differing_inputs": true,
+   "differing_inputs": [
+    "skills/hardpass/scripts/gate.py"
+   ]
+  }
+ },
+ "decision": "REVISE",
+ "round": 6,
+ "scores": {
+  "design": 8.5,
+  "content": 9,
+  "language": 8.5,
+  "visual_qa": 10
+ },
+ "underlying_decision": "REVISE",
+ "can_build_next": true,
+ "threshold": 9,
+ "reasons": [
+  "design below threshold",
+  "design: major: The new text says a small reversible edit keeps the contract but skips the sensitivity_checks entry and both receipts; the next sentence then requires them when the command is a required check. SKILL.md requires the entry for every repair whose acceptance rests on a frozen command check, with no size exception.",
+  "content: major: SKILL.md says a complete review by the returning critics is a valid final review and a second fresh set is added only on user request or for a release. rubric.md says 'Full final review uses fresh contexts where available', rubric.md and protocol.md define the final review as 'One fresh full four-critic review', and CHANGELOG says 'fresh contexts are for the final review'.",
+  "language below threshold",
+  "language: major: SKILL.md line 106 lets the returning critics' complete review end the run and adds fresh critics only on request or for a release; these lines still make the final review a fresh one."
+ ],
+ "snapshot_id": "1930aae3fa4f54143934dde8de84e1b5f80eec9b75a7e701cb83b998c0c83b80",
+ "contract_hash": "2e67754a1ad65a79cf04150156c8f56daf0182d974aa77b9e9e75130c955f879",
+ "warnings": []
+}

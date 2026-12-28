@@ -1,0 +1,65 @@
+{
+  "role": "visual_qa",
+  "snapshot_id": "7d09938e64d3a9bcb21b68f69b43c920b2e620026ccc3166151f82080adf1055",
+  "review": "full",
+  "criteria": [
+    {
+      "id": "tests",
+      "points": 2,
+      "evidence": [
+        "verifier_suite",
+        "guard-src",
+        "ref-code-quality",
+        "catalog",
+        "gate-src"
+      ],
+      "reason": "The receipt shows exit 0 with input hashes matching the current files, and a rerun on a copy ran 181 tests OK. Probes show the -U0 first-line removal now returns count 0, while deletions in `diff -ruN` (several time zones) and `git diff` form still report deleted_test_file."
+    },
+    {
+      "id": "sensitivity",
+      "points": 2,
+      "evidence": [
+        "verifier_suite-red",
+        "verifier_suite",
+        "gate-src"
+      ],
+      "reason": "The red receipt is the same command failing with exit 1, and only gate.py's hash differs from the current inputs. Putting the reverse-applied gate (04149bab) in a copy gives 181 run, 28 failures, 3 errors."
+    },
+    {
+      "id": "reproduction",
+      "points": 2,
+      "evidence": [
+        "replay",
+        "readme"
+      ],
+      "reason": "demo.py rerun on a copy exits 0 with weak: passed/passed/PASS/BLOCKED and strong: failed/passed/PASS/PASS, matching the published table."
+    },
+    {
+      "id": "integrity",
+      "points": 2,
+      "evidence": [
+        "links",
+        "discovery",
+        "skill-md",
+        "readme",
+        "changelog",
+        "catalog"
+      ],
+      "reason": "My own check including fragments found 0 broken of 152 local links. The captured CLI listing shows the single skill `hardpass` with the SKILL.md description; remote targets were not checked offline."
+    },
+    {
+      "id": "residue",
+      "points": 2,
+      "evidence": [
+        "no_silenced_checks",
+        "gate-src",
+        "guard-src"
+      ],
+      "reason": "The guard receipt passes with unchanged hashes and a rerun on the gate change reports count 0; gate.py is byte-identical to the version inspected earlier, and the replaced EMPTIED rule left no leftover in diffguard.py."
+    }
+  ],
+  "findings": [],
+  "contract_hash": "2e67754a1ad65a79cf04150156c8f56daf0182d974aa77b9e9e75130c955f879",
+  "round": 12,
+  "evidence_hash": "7ea7269acf8608a71ddadeacd76b0aaa5c2e8ecbb18963c8d2d11fdec47d027c"
+}

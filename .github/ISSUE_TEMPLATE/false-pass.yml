@@ -1,0 +1,36 @@
+name: Report a false pass
+description: Hardpass said PASS on work that has a defect you can show.
+title: "[False pass] "
+labels: ["false-pass"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        A false pass is the most useful report this project can get. Remove credentials and private material first.
+  - type: input
+    id: version
+    attributes:
+      label: Skill version or commit
+      placeholder: "For example, 3.0.0 or the full commit hash"
+    validations:
+      required: true
+  - type: input
+    id: host
+    attributes:
+      label: Agent and model
+    validations:
+      required: true
+  - type: textarea
+    id: defect
+    attributes:
+      label: The defect that got through
+      description: What is wrong with the delivered work, and how someone else can see it.
+    validations:
+      required: true
+  - type: textarea
+    id: records
+    attributes:
+      label: Run records
+      description: Attach or link the run folder (contract, reviews, gate result), or paste the gate result.
+    validations:
+      required: true

@@ -1,0 +1,159 @@
+{
+  "role": "design",
+  "snapshot_id": "174628548719f8937623043a97511f22c9dc740633b67dd3b51f7485e363b5c1",
+  "review": "full",
+  "criteria": [
+    {
+      "id": "structure",
+      "points": 1.5,
+      "evidence": [
+        "skill-md",
+        "ref-integrations",
+        "ref-code-quality",
+        "ref-engineering"
+      ],
+      "reason": "SKILL.md remains one controller and now names the code graph. The new installed-skills table sends diagnosis without a specialist to 'Reproduce, isolate, then repair, in code-quality.md', which has no such guidance; it lives in engineering.md."
+    },
+    {
+      "id": "coherence",
+      "points": 1,
+      "evidence": [
+        "skill-md",
+        "rubric",
+        "ref-protocol",
+        "ref-integrations",
+        "changelog"
+      ],
+      "reason": "The same-critic repair rule sits beside unchanged rules to omit prior scores and use fresh contexts for the final review, and does not say whether a returning critic's passing review is final. The installed-skills table also hands the stage to security-audit, while the section below forbids starting that full audit inside an ordinary run."
+    },
+    {
+      "id": "proportionality",
+      "points": 1.5,
+      "evidence": [
+        "ref-intake",
+        "ref-code-quality",
+        "ref-integrations"
+      ],
+      "reason": "Few-line text now uses preserve mode without records. code-quality.md, however, requires the guard for changes touching 'source files of more than a few lines', which catches a one-line fix in any normal source file."
+    },
+    {
+      "id": "mechanism_fit",
+      "points": 1.5,
+      "evidence": [
+        "guard-src",
+        "gate-src",
+        "ref-protocol",
+        "skill-md",
+        "verifier_suite",
+        "replay"
+      ],
+      "reason": "The guard now flags deleted app/tests.py, FooTests.cs and FooTest.java in a /tmp copy, and the exceptions limitation is stated correctly. Under defect-bound scores a minor finding merely labelled 'defect' still lowers a score with no reproduction by anyone."
+    },
+    {
+      "id": "self_improvement",
+      "points": 2,
+      "evidence": [
+        "ref-self-improvement",
+        "skill-md"
+      ],
+      "reason": "Section 4 now forbids loosening the section 2 and 3 safeguards, step 4 no longer claims hidden cases, and the cycle ends in an owner-decided proposal."
+    }
+  ],
+  "findings": [
+    {
+      "severity": "major",
+      "location": "skills/hardpass/SKILL.md section 5 (repair rounds) and section 6 'Keep the loop fast'; references/rubric.md 'Independent review discipline'; references/protocol.md section 4",
+      "problem": "Repair rounds go back to the same critic, which already holds its prior scores, while the same paragraph and rubric.md say to omit prior numeric scores and use fresh contexts for the final review. Section 6 calls only a 'fresh' review final. No text says whether a returning critic's full passing review is PASS or needs a second, fresh review.",
+      "criteria": [
+        "coherence"
+      ],
+      "user_impact": "Two agents following the package can end the same run differently: one stops at PASS, the other starts a new critic set.",
+      "repair_check": "SKILL.md and rubric.md state whether a same-critic full review can be the final PASS, and exempt returned critics from the omit-prior-scores rule.",
+      "kind": "defect",
+      "evidence": [
+        "skill-md",
+        "rubric",
+        "ref-protocol",
+        "changelog"
+      ]
+    },
+    {
+      "severity": "minor",
+      "kind": "defect",
+      "evidence": [
+        "skill-md",
+        "ref-protocol"
+      ],
+      "criteria": [
+        "coherence"
+      ],
+      "location": "skills/hardpass/SKILL.md section 5 versus references/protocol.md 'Defect-bound scores'",
+      "problem": "SKILL.md instructs to set defect_bound_scores in the contract without condition; protocol.md calls it optional, for runs where reviewers may change or contexts are fresh. assets/contract.example.json does not set it.",
+      "user_impact": "An agent cannot tell whether an ordinary run must use the field.",
+      "repair_check": "SKILL.md and protocol.md give the same condition, and the example contract matches it."
+    },
+    {
+      "severity": "minor",
+      "location": "skills/hardpass/references/integrations.md 'Installed skills' table versus 'Security audit' section",
+      "problem": "The table says to load an installed security-audit skill and let it do the stage; the Security audit section says the full multi-phase audit is a separate task not to be started inside an ordinary run.",
+      "criteria": [
+        "coherence"
+      ],
+      "user_impact": "An agent with that skill installed may launch a full audit inside an ordinary repair.",
+      "repair_check": "The table row limits the specialist to the changed boundary or drops security-audit from it.",
+      "kind": "defect",
+      "evidence": [
+        "ref-integrations"
+      ]
+    },
+    {
+      "severity": "minor",
+      "location": "skills/hardpass/references/integrations.md table, row 'Diagnosis of a failure before a fix', column 'Without it'",
+      "problem": "It points to 'Reproduce, isolate, then repair' in code-quality.md; that file has no diagnosis guidance. The rule is in engineering.md, 'Diagnose before repairing'.",
+      "criteria": [
+        "structure"
+      ],
+      "user_impact": "An agent without the specialist opens the wrong file and finds no procedure.",
+      "repair_check": "The link names engineering.md and its heading; grep finds the named guidance in the linked file.",
+      "kind": "defect",
+      "evidence": [
+        "ref-integrations",
+        "ref-code-quality",
+        "ref-engineering"
+      ]
+    },
+    {
+      "severity": "minor",
+      "location": "skills/hardpass/references/code-quality.md 'Silenced checks', first sentence",
+      "problem": "The trigger 'touches ... source files of more than a few lines' applies to a one-line edit of any ordinary source file; only one-line prose or data edits are exempted.",
+      "criteria": [
+        "proportionality"
+      ],
+      "user_impact": "Every small code fix gains a diff file and a guard step.",
+      "repair_check": "The trigger is stated in terms of changed lines, or says whether a one-line source fix needs the guard.",
+      "kind": "defect",
+      "evidence": [
+        "ref-code-quality"
+      ]
+    },
+    {
+      "severity": "minor",
+      "location": "skills/hardpass/scripts/gate.py lines 581-604; references/protocol.md 'Defect-bound scores'; SKILL.md section 5",
+      "problem": "SKILL.md says the field keeps taste disagreement from deciding the result and protocol.md says it removes unsupported deductions, but only blocker and major defects need reproduction. A minor finding labelled 'defect' with any known evidence ID lowers the score (test_minor_defect_lowers_score_and_gate_revises).",
+      "criteria": [
+        "mechanism_fit"
+      ],
+      "user_impact": "A preference relabelled as a minor defect can still push a critic below 9 and block PASS.",
+      "repair_check": "Either minor defects that lower a score also need a finding_checks entry, or SKILL.md and protocol.md state that minor defects are unverified by the controller.",
+      "kind": "defect",
+      "evidence": [
+        "gate-src",
+        "ref-protocol",
+        "skill-md"
+      ]
+    }
+  ],
+  "contract_hash": "ef56cadce131aa10729a15b4a88d44c139f95c1e3484d154b2b3e6bfa543d9f4",
+  "round": 5,
+  "evidence_hash": "a0f536d7b773d76ef233fac53eb874efbaf4a3cdcae24e9c0d8652dc88951a89"
+}

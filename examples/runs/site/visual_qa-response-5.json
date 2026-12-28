@@ -1,0 +1,66 @@
+{
+ "role": "visual_qa",
+ "snapshot_id": "ee8cf4e1ef3536abd1225320c600546b31bf37a1bcecccbf15ae3db0b3c9e908",
+ "review": "full",
+ "criteria": [
+  {
+   "id": "layout",
+   "points": 2,
+   "evidence": [
+    "wide",
+    "narrow",
+    "small",
+    "page-src"
+   ],
+   "reason": "The wide, narrow and small renders show no clipped, overlapping or horizontally overflowing content, and my run found no page or table overflow from 1440 to 320 wide, with the closing note 28 px above the footer rule."
+  },
+  {
+   "id": "adaptation",
+   "points": 2,
+   "evidence": [
+    "narrow",
+    "small",
+    "trace",
+    "page-src"
+   ],
+   "reason": "At 390 and 320 the replay rows stack with BLOCKED visible, the ledger stays aligned including with all rounds open, and the Before/After toggle and text panes are usable."
+  },
+  {
+   "id": "accessibility",
+   "points": 2,
+   "evidence": [
+    "page-src",
+    "trace",
+    "narrow"
+   ],
+   "reason": "Tab order, outlines, 44 px targets, alt text, reduced motion and row headers hold. In forced colours, light and dark, the pressed button now has a thick border and still shows a separate focus ring when focused."
+  },
+  {
+   "id": "states",
+   "points": 2,
+   "evidence": [
+    "trace",
+    "page-src",
+    "narrow"
+   ],
+   "reason": "The trace records Before and After, the pt-BR switch, the 29-row ledger and the 'Copied' label with the right clipboard text at all three widths, and my keyboard and copy run agreed."
+  },
+  {
+   "id": "delivery_integrity",
+   "points": 2,
+   "evidence": [
+    "trace",
+    "wide",
+    "narrow",
+    "small",
+    "page-src",
+    "detector"
+   ],
+   "reason": "My fresh renders at 1440, 390 and 320 match the supplied sizes with only JPEG-level differences. The trace has no console errors or broken images and the detector exited 0 with no output."
+  }
+ ],
+ "findings": [],
+ "contract_hash": "705740835e9398d67433334dc312722b9b640b50fde75313fb5fadc9f59874b4",
+ "round": 5,
+ "evidence_hash": "6304a7201a9d3b133e76b1b82198771ea93d2af0bca1a3eaa4e7d22a67fce8e5"
+}

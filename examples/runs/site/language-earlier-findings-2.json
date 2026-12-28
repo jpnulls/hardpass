@@ -1,0 +1,50 @@
+[
+ {
+  "severity": "major",
+  "location": "docs/index.html #writing, p.status 'Shown: the candidate reviewed in round 3' and the 'All four · major · round 3' item",
+  "problem": "The page says it shows the round 3 candidate and also says that candidate's repair added a sentence claiming the documentation lists the remaining fixes. The displayed After text (same as examples/demos/writing/release-note-after.md) has no such sentence, so what is shown is not what received the listed scores.",
+  "repair_check": "For each 'Shown:' line, the displayed artifact hashes to the file in the named round's snapshot; otherwise the line says it was edited after that round and has not been re-reviewed."
+ },
+ {
+  "severity": "major",
+  "location": "docs/index.html #runs p.status, and #limits last list item",
+  "problem": "'The rest are shown at their latest reviewed round' is meaningless when 0 of 4 reached PASS and contradicts a table that lists all rounds. 'Four reviewed runs/tasks' includes 'This page', while the numbered Runs 1 to 4 include a synthetic code replay that was not reviewed.",
+  "repair_check": "The sentence states that no run has passed and that every round is listed, and the four counted runs are named so they cannot be confused with the Run 1 to 4 section numbers."
+ },
+ {
+  "severity": "major",
+  "location": "docs/index.html hero paragraph, #how intro, meta description",
+  "problem": "'Four critics who cannot see each other', 'separate agents with fresh context' and 'A new set reviews every round' are unconditional. README.md says a host without subagents uses four separate passes by one agent, and SKILL.md uses fresh contexts 'when available' and allows reused coverage on intermediate rounds. The meta description also says it repairs 'until' the critics pass, omitting the stops.",
+  "repair_check": "Each of these sentences either carries the host condition and the reuse allowance or is restricted to the recorded runs, and no sentence implies that every run ends in a pass."
+ },
+ {
+  "severity": "major",
+  "location": "docs/index.html #limits, 'The gate is a script...' and 'What the gate checks'",
+  "problem": "The limits never say the gate cannot tell who or what wrote a review, although the page's own replay passes with synthetic approvals. 'Each review bound to this brief, this round and these exact files' holds only when bind_reviews is true (gate.py line 386).",
+  "repair_check": "The section states that the gate cannot verify reviewer identity or independence, and qualifies the binding claim with the bind_reviews setting."
+ },
+ {
+  "severity": "major",
+  "location": "docs/index.html #code h2 and #design intro",
+  "problem": "'A passing test that could never fail' is false: the weak test checks None and a valid string and can fail; it only misses the ValueError and TypeError cases. 'The page most agents produce' is an unmeasured frequency claim.",
+  "repair_check": "The heading says the test passes on the broken code too, and the design intro says 'a typical default page' or equivalent without a frequency claim."
+ },
+ {
+  "severity": "minor",
+  "location": "docs/index.html #code intro and table headers",
+  "problem": "'The same repair' and 'the broken module' have no antecedent, and 'Gate without the field / with the field' does not name the field in the table.",
+  "repair_check": "The intro names the module and the missing behaviour, and the headers name sensitivity_checks."
+ },
+ {
+  "severity": "minor",
+  "location": "docs/index.html #limits, 'three blind comparisons' item",
+  "problem": "The claim has no link to its record (docs/validation.md) and omits that the evaluation was small, synthetic and same-model.",
+  "repair_check": "The item links to the record and states its scope."
+ },
+ {
+  "severity": "minor",
+  "location": "docs/index.html #help 'Report a false pass' button",
+  "problem": "The label names a report type that neither issue template (bug.yml, example.yml) offers.",
+  "repair_check": "The link opens a template for false passes, or the label matches an offered option."
+ }
+]

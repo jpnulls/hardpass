@@ -1,0 +1,101 @@
+{
+  "role": "content",
+  "snapshot_id": "7d09938e64d3a9bcb21b68f69b43c920b2e620026ccc3166151f82080adf1055",
+  "review": "full",
+  "criteria": [
+    {
+      "id": "correctness",
+      "points": 1.5,
+      "evidence": [
+        "guard-src",
+        "ref-code-quality",
+        "ref-protocol",
+        "gate-src",
+        "skill-md",
+        "verifier_suite",
+        "replay",
+        "verifier_suite-red",
+        "no_silenced_checks"
+      ],
+      "reason": "The -U0 case is fixed, diff -ruN deletions are reported in four time zones, 181 tests and the replay reproduce and input hashes match. The new epoch-timestamp rule still reports a modified test file as deleted when its new-side mtime is zero."
+    },
+    {
+      "id": "completeness",
+      "points": 2,
+      "evidence": [
+        "changelog",
+        "skill-md",
+        "ref-intake",
+        "ref-craft",
+        "ref-code-quality",
+        "ref-self-improvement",
+        "ref-integrations",
+        "ref-engineering",
+        "ref-protocol",
+        "catalog",
+        "gate-src",
+        "guard-src"
+      ],
+      "reason": "Each 3.0.0 changelog item is present in the package; only diffguard.py changed since the last round, and the referenced documents are byte-identical to those inspected then."
+    },
+    {
+      "id": "claim_integrity",
+      "points": 2,
+      "evidence": [
+        "readme",
+        "changelog",
+        "ref-self-improvement",
+        "catalog",
+        "sources",
+        "replay",
+        "links"
+      ],
+      "reason": "README and changelog label scenarios 9-12 and instruction-level additions as unrun or untested, self-improvement.md says it has not been run end to end with a model, and no new claim was added."
+    },
+    {
+      "id": "attribution",
+      "points": 2,
+      "evidence": [
+        "sources",
+        "ref-code-quality",
+        "ref-engineering",
+        "ref-craft",
+        "ref-integrations",
+        "ref-self-improvement"
+      ],
+      "reason": "Adapted work is credited with author or license and nothing states bundling or endorsement; these files are unchanged. Licenses were not checked online."
+    },
+    {
+      "id": "compatibility",
+      "points": 2,
+      "evidence": [
+        "ref-protocol",
+        "gate-src",
+        "skill-md",
+        "verifier_suite",
+        "verifier_suite-red"
+      ],
+      "reason": "Legacy and field-less contracts pass the 181-test run, and protocol.md documents that older verifiers ignore the new fields."
+    }
+  ],
+  "findings": [
+    {
+      "severity": "minor",
+      "kind": "defect",
+      "location": "skills/hardpass/scripts/diffguard.py scan(), EPOCH rule on '+++' headers; references/code-quality.md 'Silenced checks'",
+      "problem": "An epoch timestamp alone is read as deletion. A test file modified in a tree with zeroed mtimes (touch -d @0, as in normalized or Nix-style trees) is reported as deleted_test_file, exit 1, although the hunk is '@@ -1,2 +1,2 @@'. This is an edge case.",
+      "criteria": [
+        "correctness"
+      ],
+      "evidence": [
+        "guard-src",
+        "ref-code-quality"
+      ],
+      "user_impact": "A required no_silenced_checks run over such trees fails and wrongly says a test file was deleted.",
+      "repair_check": "With new/tests/test_a.py modified and touch -d @0, diff -ruN gives no deleted_test_file; a real diff -ruN deletion (epoch header and '+0,0' hunk) and the -U0 first-line removal still behave as now."
+    }
+  ],
+  "contract_hash": "2e67754a1ad65a79cf04150156c8f56daf0182d974aa77b9e9e75130c955f879",
+  "round": 12,
+  "evidence_hash": "7ea7269acf8608a71ddadeacd76b0aaa5c2e8ecbb18963c8d2d11fdec47d027c"
+}

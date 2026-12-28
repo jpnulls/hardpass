@@ -1,0 +1,88 @@
+{
+ "role": "language",
+ "snapshot_id": "b5cd778c61680d1c1355e1649540ddd7b60b937602a581dc04c602260eba7eb0",
+ "review": "full",
+ "criteria": [
+  {
+   "id": "clarity",
+   "points": 2,
+   "evidence": [
+    "ref-intake",
+    "ref-craft",
+    "ref-self-improvement",
+    "catalog",
+    "skill-md"
+   ],
+   "reason": "intake.md 'One-line improvement' now names evolve and preserve with a plain selection test, and self-improvement.md section 3 says to use the whole catalog when fewer than three scenarios match; both are actionable."
+  },
+  {
+   "id": "precision",
+   "points": 2,
+   "evidence": [
+    "ref-protocol",
+    "gate-src",
+    "ref-code-quality",
+    "guard-src",
+    "ref-engineering",
+    "skill-md"
+   ],
+   "reason": "protocol.md section 6 now limits gate failure to blocker/major or a role below threshold, matching gate.py; the guard exited 0 on deleted and assertion-removing Markdown under tests/, as code-quality.md says."
+  },
+  {
+   "id": "naming",
+   "points": 2,
+   "evidence": [
+    "skill-md",
+    "readme",
+    "changelog",
+    "ref-protocol",
+    "ref-integrations"
+   ],
+   "reason": "Active files use Hardpass, `hardpass` and `.hardpass/`; earlier names appear as history or checkpoint/verifier compatibility notes."
+  },
+  {
+   "id": "followability",
+   "points": 2,
+   "evidence": [
+    "ref-code-quality",
+    "ref-protocol",
+    "skill-md",
+    "ref-engineering",
+    "ref-craft"
+   ],
+   "reason": "code-quality.md puts the required/advisory decision before the JSON, labelled as the required form; protocol.md Contents lists section 6, which SKILL.md links by anchor."
+  },
+  {
+   "id": "fidelity",
+   "points": 1.5,
+   "evidence": [
+    "changelog",
+    "ref-integrations",
+    "ref-intake",
+    "readme",
+    "skill-md"
+   ],
+   "reason": "The 'Improve this' bullet now matches intake.md, but CHANGELOG 3.0.0 still says installed specialist skills are handed their stage, while integrations.md now reserves that for stages large enough to repay reading the skill."
+  }
+ ],
+ "findings": [
+  {
+   "kind": "defect",
+   "severity": "minor",
+   "location": "CHANGELOG.md, 3.0.0, 'Installed specialist skills' bullet",
+   "problem": "States without condition that installed specialist skills are handed the stage they cover; integrations.md says to do so only when the stage is large enough, and to use the adapted lens for a small or one-line task.",
+   "criteria": [
+    "fidelity"
+   ],
+   "user_impact": "Adopters expect specialist skills to run on small tasks where the agent is told not to load them.",
+   "repair_check": "The CHANGELOG bullet states the size condition carried by integrations.md, 'Installed skills'.",
+   "evidence": [
+    "changelog",
+    "ref-integrations"
+   ]
+  }
+ ],
+ "contract_hash": "2e67754a1ad65a79cf04150156c8f56daf0182d974aa77b9e9e75130c955f879",
+ "round": 10,
+ "evidence_hash": "932aec14d827ea350964ed294cc532d6662ad16a50e06b6c1c70c4ef339aa374"
+}

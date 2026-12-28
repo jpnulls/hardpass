@@ -1,0 +1,77 @@
+{
+  "role": "design",
+  "snapshot_id": "df3eb7bc1b8e3c89ec61b72ad89dcb83f5124059e7a154184be579c02f9ecb2c",
+  "review": "full",
+  "criteria": [
+    {
+      "id": "audience_fit",
+      "points": 2,
+      "evidence": [
+        "en-after",
+        "en-before",
+        "en-facts",
+        "pt-after",
+        "pt-before"
+      ],
+      "reason": "The note gives an existing user the exact keys, the startup failure and two concrete changes; the notice is 42 words against 88 in plain pt-BR and keeps date, hours, bloco B, the bloco A service elevator and ramal 9."
+    },
+    {
+      "id": "opening",
+      "points": 2,
+      "evidence": [
+        "en-after",
+        "pt-after"
+      ],
+      "reason": "release-note-after.md lines 1 and 3 lead with the rename, and aviso-after.txt line 1 carries the outage date and hours plus whom reduced-mobility residents call, matching the second success observation."
+    },
+    {
+      "id": "hierarchy",
+      "points": 2,
+      "evidence": [
+        "en-after",
+        "pt-after",
+        "en-facts"
+      ],
+      "reason": "The note orders action and consequence, then speed and fix; the notice orders outage, accessibility alternative, how to arrange it (line 4), reason, signature."
+    },
+    {
+      "id": "pacing",
+      "points": 2,
+      "evidence": [
+        "en-after",
+        "pt-after",
+        "en-before",
+        "pt-before"
+      ],
+      "reason": "The earlier repetition of 'also' and 'sync' is gone and the call instruction has its own line; the notice's title repeats that instruction, which follows the brief's title requirement and does not delay the date and hours."
+    },
+    {
+      "id": "distinctness",
+      "points": 2,
+      "evidence": [
+        "en-after",
+        "pt-after"
+      ],
+      "reason": "A Markdown note with heading, bold action and labeled bullets reads differently from a plain-text notice with a long headline, short neighborly sentences and a signature."
+    }
+  ],
+  "findings": [
+    {
+      "kind": "preference",
+      "severity": "minor",
+      "location": "examples/demos/writing/aviso-after.txt line 1",
+      "problem": "The headline is long and ends in a telegraphic parenthetical that restates lines 3-4; a shorter headline with the accessibility cue on its own line would scan faster.",
+      "criteria": [
+        "pacing"
+      ],
+      "user_impact": "A standing reader reads the portaria/ramal 9 instruction twice.",
+      "evidence": [
+        "pt-after"
+      ],
+      "repair_check": "Optional: line 1 is visibly shorter and still tells a reader whom to call, or remains as is."
+    }
+  ],
+  "contract_hash": "38d96c7d8609769a9aaadab6cc039e34feeb9fdaff23f92b96b7b8526975617b",
+  "round": 5,
+  "evidence_hash": "aafc5cecd9f142223d13b5607a2455f9ae5732984a392c377cc6962d4edd2686"
+}

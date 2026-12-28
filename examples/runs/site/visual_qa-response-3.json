@@ -1,0 +1,129 @@
+{
+ "role": "visual_qa",
+ "snapshot_id": "373135bb0be35730ef1a032876e8e1918810144782b262f83a77293f6a8e99f7",
+ "review": "full",
+ "criteria": [
+  {
+   "id": "layout",
+   "points": 1,
+   "evidence": [
+    "wide",
+    "narrow",
+    "small",
+    "page-src"
+   ],
+   "reason": "The wide render is clean and the page itself does not overflow, but in narrow and small the replay table is cut off at the right edge after 'On the repair'. The closing note above the footer also sits on the footer rule with a 0 px gap."
+  },
+  {
+   "id": "adaptation",
+   "points": 1,
+   "evidence": [
+    "narrow",
+    "small",
+    "page-src",
+    "trace"
+   ],
+   "reason": "The ledger (also with all 27 rounds open), the toggled comparison and the text panes are usable at 390 and 320. The replay table is 660 px wide inside 342 and 272 px boxes, so both gate columns, the result the section exists to show, are off screen with no cue."
+  },
+  {
+   "id": "accessibility",
+   "points": 1.5,
+   "evidence": [
+    "page-src",
+    "trace",
+    "narrow",
+    "wide"
+   ],
+   "reason": "Tab order and focus outlines hold, targets are at least 44 px, both toggles work from the keyboard, alt text now fits both picture sources and reduced motion is handled. In forced-colours mode neither toggle shows which button is pressed, and the expanded desktop ledger has 23 empty row headers."
+  },
+  {
+   "id": "states",
+   "points": 2,
+   "evidence": [
+    "trace",
+    "page-src",
+    "narrow"
+   ],
+   "reason": "Before and After swap the correct wide or phone image, both text panes swap, the ledger expands to 27 rounds and the copy button shows 'Copied'; the trace records these at all three widths and my own run agreed."
+  },
+  {
+   "id": "delivery_integrity",
+   "points": 2,
+   "evidence": [
+    "trace",
+    "wide",
+    "narrow",
+    "small",
+    "page-src",
+    "detector"
+   ],
+   "reason": "My fresh renders of docs/index.html at 1440, 390 and 320 match the supplied ones in size with only JPEG-level differences. The trace records no console errors or broken images, and the detector record shows exit code 0 with no output."
+  }
+ ],
+ "findings": [
+  {
+   "severity": "major",
+   "kind": "defect",
+   "location": "docs/index.html, Replay section table (div.ledger > div.scroll) at widths of about 600 px and below; narrow and small renders",
+   "problem": "The table stays 660 px wide inside a 342 px (390 wide) or 272 px (320 wide) scroller, so 'Gate without' and 'Gate with sensitivity_checks' are off screen and only a sliver of 'PA' or nothing shows.",
+   "criteria": [
+    "layout",
+    "adaptation"
+   ],
+   "user_impact": "A phone visitor cannot see the PASS/BLOCKED contrast the section is about and gets no sign that the table scrolls.",
+   "evidence": [
+    "narrow",
+    "small",
+    "page-src"
+   ],
+   "repair_check": "At 390 and 320, all five columns or stacked equivalents, including BLOCKED, are visible without horizontal scrolling (div.scroll scrollWidth equals clientWidth)."
+  },
+  {
+   "severity": "minor",
+   "kind": "defect",
+   "location": "docs/index.html, paragraph 'This page is the fourth reviewed run' directly above <footer>",
+   "problem": "The paragraph has no bottom space: its distance to the footer's top border is 0 px at every width, so the last line and link underline sit on the rule.",
+   "criteria": [
+    "layout"
+   ],
+   "user_impact": "The closing note looks cramped and collides with the divider.",
+   "evidence": [
+    "wide",
+    "small",
+    "page-src"
+   ],
+   "repair_check": "The paragraph's bottom edge is at least 16 px above the footer border at 1440 and 320."
+  },
+  {
+   "severity": "minor",
+   "kind": "defect",
+   "location": ".seg button[aria-pressed] (Before/After and Release note/Aviso) under forced-colors: active",
+   "problem": "The pressed state is drawn only with background and text colour, which forced colours replace; all four buttons compute to the same white background and black text.",
+   "criteria": [
+    "accessibility"
+   ],
+   "user_impact": "A forced-colours user cannot see which page or text is selected.",
+   "evidence": [
+    "page-src"
+   ],
+   "repair_check": "Render with forcedColors 'active': the pressed button differs visibly from the unpressed one in both groups."
+  },
+  {
+   "severity": "minor",
+   "kind": "defect",
+   "location": "docs/index.html, expanded 'Every round of every run' table on desktop",
+   "problem": "Rows after the first of each run have an empty <th scope=\"row\">, and the run-name group rows are hidden above 880 px, so 23 row headers in the accessibility tree are empty.",
+   "criteria": [
+    "accessibility"
+   ],
+   "user_impact": "A screen reader user moving through rows is not told which run a round belongs to.",
+   "evidence": [
+    "page-src"
+   ],
+   "repair_check": "At 1440 with the details open, every row header exposes its run name (it may be visually hidden)."
+  }
+ ],
+ "contract_hash": "705740835e9398d67433334dc312722b9b640b50fde75313fb5fadc9f59874b4",
+ "round": 3,
+ "evidence_hash": "28b45ea2ac9f0907f5761d829ab5664acbedc815ce0490ea98757122516e9bac"
+}

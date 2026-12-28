@@ -1,0 +1,154 @@
+{
+  "schema_version": 3,
+  "bind_reviews": true,
+  "run_id": "hardpass-3.0-writing-demo",
+  "working_language": "en",
+  "task_profile": "communication",
+  "threshold": 9,
+  "max_rounds": null,
+  "visual_mode": "text",
+  "time_limit_minutes": null,
+  "cost_limit": null,
+  "brief": {
+    "outcome": "“Improve this” applied to two weak texts: an English release note and a Brazilian Portuguese building notice. Each reader should learn what changes for them and what to do.",
+    "audience": "Tidewatch users deciding whether and how to upgrade; residents of a condominium",
+    "channel": "Release note in Markdown; notice for a lobby board or group message",
+    "scope": [
+      "examples/demos/writing/release-note-after.md",
+      "examples/demos/writing/aviso-after.txt"
+    ],
+    "locale": "en for the release note; pt-BR for the notice",
+    "caveats": [
+      "Both are fictional exercises. Use only the supplied facts; add none.",
+      "The notice must stay in Brazilian Portuguese and keep 14/01/2027, 8h to 12h, bloco B, the bloco A service elevator for residents with reduced mobility, and ramal 9.",
+      "The release note must lead with what an upgrader has to do."
+    ],
+    "assumptions": [
+      "The release note is read by people who already use Tidewatch.",
+      "The notice is read standing up, in a few seconds."
+    ],
+    "references": [
+      "examples/demos/writing/release-note-before.md",
+      "examples/demos/writing/aviso-before.txt",
+      "examples/demos/writing/release-note-facts.json"
+    ]
+  },
+  "success_observations": [
+    "A Tidewatch user learns from the first lines that a config key must be renamed before upgrading.",
+    "A resident learns from the title when the elevators stop and, if they need help, whom to call."
+  ],
+  "failure_examples": [
+    "The rewrite reads well but drops or alters a date, number, key name or extension.",
+    "The Portuguese reads like translated English, or the rewrite adds a fact that was never supplied."
+  ],
+  "deliverables": [
+    "examples/demos/writing/release-note-after.md",
+    "examples/demos/writing/aviso-after.txt"
+  ],
+  "required_coverage": [
+    {
+      "id": "en-note",
+      "deliverable": "examples/demos/writing/release-note-after.md",
+      "description": "Release note against its before text and release-note-facts.json.",
+      "evidence_kinds": [
+        "source"
+      ],
+      "review_roles": [
+        "design",
+        "content",
+        "language",
+        "visual_qa"
+      ]
+    },
+    {
+      "id": "pt-notice",
+      "deliverable": "examples/demos/writing/aviso-after.txt",
+      "description": "Notice against its before text, read in Brazilian Portuguese.",
+      "evidence_kinds": [
+        "source"
+      ],
+      "review_roles": [
+        "design",
+        "content",
+        "language",
+        "visual_qa"
+      ]
+    }
+  ],
+  "required_checks": [
+    "facts_fidelity",
+    "format"
+  ],
+  "check_evidence_kinds": {
+    "facts_fidelity": [
+      "source",
+      "inspection"
+    ],
+    "format": [
+      "source",
+      "inspection"
+    ]
+  },
+  "criteria": {
+    "design": [
+      "audience_fit",
+      "opening",
+      "hierarchy",
+      "pacing",
+      "distinctness"
+    ],
+    "content": [
+      "problem",
+      "benefit",
+      "evidence",
+      "primary_action",
+      "claim_integrity"
+    ],
+    "language": [
+      "clarity",
+      "voice",
+      "specificity",
+      "naturalness",
+      "fidelity"
+    ],
+    "visual_qa": [
+      "format",
+      "facts_check",
+      "readability",
+      "consistency",
+      "delivery_integrity"
+    ]
+  },
+  "criterion_observations": {
+    "design": {
+      "audience_fit": "Each text is built for its reader and reading situation.",
+      "opening": "The first line carries what the reader most needs.",
+      "hierarchy": "Required action, change and detail are ordered by consequence.",
+      "pacing": "Length and rhythm fit the channel; nothing delays the point.",
+      "distinctness": "The two rewrites do not share one house voice or template."
+    },
+    "content": {
+      "problem": "The reader can tell what changes for them.",
+      "benefit": "Useful facts are stated concretely, with their numbers.",
+      "evidence": "Every statement is supported by the supplied material.",
+      "primary_action": "The one thing to do is unmistakable.",
+      "claim_integrity": "Nothing is added, strengthened or dropped that changes what is true."
+    },
+    "language": {
+      "clarity": "Each sentence can be understood on one reading.",
+      "voice": "Natural for the genre: a maintainer writing to users; a building administration writing to residents.",
+      "specificity": "General claims from the before text are replaced by facts or removed.",
+      "naturalness": "The Portuguese follows pt-BR conventions and does not read as translated English; the English has no formulaic filler.",
+      "fidelity": "Names, dates, times, numbers, key names and extensions are exactly preserved."
+    },
+    "visual_qa": {
+      "format": "Markdown and plain text are well formed for their channels.",
+      "facts_check": "A line-by-line comparison finds every supplied fact intact.",
+      "readability": "Length and structure suit a few seconds of reading.",
+      "consistency": "Titles agree with bodies.",
+      "delivery_integrity": "The files reviewed are the files delivered; encoding preserves accents."
+    }
+  },
+  "execution_receipt": "examples/runs/writing-demo/run-report.md",
+  "command_checks": {}
+}

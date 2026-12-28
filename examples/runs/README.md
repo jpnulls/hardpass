@@ -4,12 +4,12 @@ Four reviewed runs and their records, made on 27 December 2026. Each folder hold
 
 | Run | What was reviewed | Rounds | Last decision |
 | --- | --- | --- | --- |
-| [skill-3.0](skill-3.0) | The Hardpass 3.0.0 package itself | 4 | REVISE (Design 6.5, Content 8.5, Language 8, Verification 10) |
+| [skill-3.0](skill-3.0) | The Hardpass 3.0.0 package itself | 12 | PASS in round 12 (Design 9, Content 9.5, Language 9.5, Verification 10), from the independent release reviewers |
 | [design-demo](design-demo) | “Improve this” on a default landing page | 8 | PASS in round 8 (Design 9, Content 10, Language 10, Visual QA 9.5), from the second set of critics, under defect-bound scores |
-| [writing-demo](writing-demo) | “Improve this” on an English release note and a pt-BR notice | 4 | REVISE (Design 9.5, Content 10, Language 8.5, Verification 10) |
-| [site](site) | The public page, `docs/index.html` | 2 | BLOCKED (one criterion left unscored; Design 6, Content 7, Visual QA 7.5) |
+| [writing-demo](writing-demo) | “Improve this” on an English release note and a pt-BR notice | 5 | PASS in round 5 (Design 10, Content 9.5, Language 10, Verification 9.5) |
+| [site](site) | The public page, `docs/index.html` | 5 | PASS in round 5 (Design 10, Content 9.5, Language 10, Visual QA 10); the published page is exactly the file reviewed in that round |
 
-One run stands at PASS. The other three stopped below the bar; that is a budget stop, not an acceptance.
+All four runs stand at PASS in their latest round. The page passed in its round 5 (Design 10, Content 9.5, Language 10, Visual QA 10); the page itself shows its round 4, because a page cannot list the review of the version being reviewed.
 
 ## How the runs were made
 
@@ -21,7 +21,7 @@ One controller (Claude Fable 5.2) built and repaired every candidate. Each round
 - **The controller edited two candidates before running the gate on the reviewed snapshot** (round 3 of skill-3.0 and design-demo). The verifier answered BLOCKED because the files no longer matched. The edits were set aside, the gate was rerun on the reviewed files, and the edits were restored. The recorded round 3 decisions are from that rerun.
 - **New critics each round did not converge.** Each round closed the findings it was given and the next reviewers raised others. In writing-demo they also disagreed across rounds: round 1 asked for the documentation pointer back, round 2 called it filler, round 3 rejected a sentence added to satisfy both, and round 4 rejected the wording round 3 had proposed.
 
-These three are recorded as lessons in [lessons.jsonl](lessons.jsonl) for the improvement procedure in `skills/hardpass/references/self-improvement.md`. None has been acted on.
+These are recorded as lessons in [lessons.jsonl](lessons.jsonl), in the format of `skills/hardpass/references/self-improvement.md`. The owner acted on two of them directly, outside that procedure: repair rounds now return to the same critic, and scores are bound to reproducible defects.
 
 ## Rounds 5 to 8 of the design demo
 
@@ -43,14 +43,31 @@ The owner chose how to settle it: a score may drop only for a defect another per
 
 Round 8 passed with ten minor findings still open, none blocking: two places where the page departs from its own direction file (mono used for two reading lines; the red mark colour also used for the arrival flash), the forced-colours screenshots captured mid-transition, the dead controls when JavaScript is off, and four preferences. The page has not been edited since.
 
+## Rounds 5 to 12 of the package, and round 5 of the writing demo
+
+Both runs moved to defect-bound scores and went back to the critics who had reviewed round 4. The contracts used before that are kept as `contract-before-defect-bound.json`.
+
+- **Writing demo.** The unsupported closing line of the release note was removed and the notice's title now names the front desk and the extension. Round 5 passed. Two critics record the removed line as lost content (a minor defect each); the facts file does not support that line, so it stayed out.
+- **Package, rounds 5 to 8, returning critics.** Round 5 was BLOCKED: the Design review cited no evidence for one required coverage item. Rounds 5 to 7 found real contradictions that earlier edits had introduced (a link to the wrong reference file, a small-edit exception that waived the contract, three files still requiring a fresh final review, a test file missing from the captured command's inputs). Round 8 passed with four scores of 10.
+- **Package, rounds 9 to 12, independent release review.** The skill asks for a second, new set of critics when the work is a release, so four new critics reviewed the round 8 candidate. They scored it 6, 8.5, 7 and 9.5 and found defects the first set had missed: the diff guard missed `|| true` in plain `diff -u` output and in git's quoted non-ASCII paths; the protocol said every reproduced defect fails the gate, which is false for a minor one; and several smaller gaps. Each serious finding was reproduced by the controller and is recorded in `finding-checks-N.json`. Rounds 10 to 12 repaired them with the same four critics. Two of those repairs introduced new narrow defects in the guard's handling of deleted files, each caught in the next round.
+
+Round 12 passed with four minor findings open, about two things (three critics raised the second): `SKILL.md` is about 12% longer than in 2.2.0, against the brief's assumption that it would not grow materially; and the guard reports a modified test file as deleted when a `diff -ruN` header carries an epoch timestamp for it. The package has not been edited since that review.
+
+## Rounds 3 to 5 of the page
+
+The page was rebuilt after round 2: a Before/After toggle replaced the drag comparison, the ledger shows the latest round of each run with every round in a disclosure, and the price line was removed at the owner's request. Two of the four round 2 critics could not be resumed by the host; two new critics took those roles in round 3 and were given the earlier findings of the role without the scores. Round 3 found the replay table cut off on phones and two statements that did not match these notes; round 4 found an overclaim introduced by the round 3 repair. Round 5 passed with one minor defect and one preference open.
+
+## What is still open
+
+| Run | Open after the last round |
+| --- | --- |
+| skill-3.0 | `SKILL.md` is about 12% longer than in 2.2.0. The diff guard reports a modified test file as deleted when a `diff -ruN` header gives it an epoch timestamp. |
+| design-demo | Ten minor findings, four of them preferences; two are departures from the page's own direction file. |
+| writing-demo | Two critics count the removed vague line of the release note as lost content. |
+| site | One preference about the label of the round disclosure. |
+
+No benchmark against a plain prompt has been run on 3.0.0. The reviewers and the builder are models from one family, and every run was done once.
+
 ## Edits made after the last review
 
-These changes were made after round 4 (round 2 for the site) and have not been reviewed. The scores above do not cover them.
-
-- `code-quality.md` and `CHANGELOG.md`: the diff guard's limits are stated as the code implements them (test files are recognized by name; extensionless scripts are not; the exceptions file is not covered by the contract hash).
-- `SKILL.md`: the integrations line names the code graph; one ambiguous sentence about the lessons file was split.
-- `README.md`: a Status section.
-- `integrations.md`: a table that hands a stage to a specialist skill when the host has one installed (interaction craft, test-first change, diagnosis, code review, security review). Not yet exercised in a run.
-- `docs/index.html`: regenerated with the final decisions; on touch screens the comparison uses two buttons instead of a drag, because a vertical swipe moved the slider; wording corrected where reviewers found it inaccurate.
-
-The writing demo output is exactly the file reviewed in round 4. The design demo output is exactly the file reviewed in round 8.
+None to the package, the design demo, the writing demo or the page: each is exactly the set of files reviewed in its last round.

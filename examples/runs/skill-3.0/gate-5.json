@@ -1,0 +1,36 @@
+{
+ "sensitivity": {
+  "verifier_suite": {
+   "failed_on_differing_inputs": true,
+   "differing_inputs": [
+    "skills/hardpass/scripts/gate.py"
+   ]
+  }
+ },
+ "decision": "BLOCKED",
+ "round": 5,
+ "scores": {
+  "design": null,
+  "content": 8.5,
+  "language": 8.0,
+  "visual_qa": 8.0
+ },
+ "underlying_decision": "BLOCKED",
+ "can_build_next": true,
+ "threshold": 9,
+ "reasons": [
+  "design has not reviewed required coverage: ref-craft",
+  "design below threshold",
+  "design: major: Repair rounds go back to the same critic, which already holds its prior scores, while the same paragraph and rubric.md say to omit prior numeric scores and use fresh contexts for the final review. Section 6 calls only a 'fresh' review final. No text says whether a returning critic's full passing review is PASS or needs a second, fresh review.",
+  "content below threshold",
+  "content: major: 'The behaviors added in 3.0.0 are covered by verifier tests and replays' is false. CHANGELOG 3.0.0 also adds one-line improvement, writing direction, any-language work, the code-quality lens, diagnosis, self-improvement, the same-critic rule and the specialist-skill table; these are instructions that no verifier test or replay exercises, and self-improvement.md says it has not been run end to end.",
+  "language below threshold",
+  "language: major: The fallback for diagnosis skills reads 'Reproduce, isolate, then repair, in code-quality.md', but code-quality.md has no reproduction or diagnosis step; that procedure is in engineering.md, 'Diagnose before repairing'.",
+  "language: major: 'For a small reversible edit ... skip the frozen contract' contradicts SKILL.md line 50 (freeze the compact brief in contract.json, with no small-edit exception) and eval 4, a small repair that asserts a schema-3 contract.",
+  "visual_qa below threshold",
+  "visual_qa: major: The captured verifier_suite command does not declare skills/hardpass/scripts/test_defect_bound.py as an input, although the discover pattern runs it and it produces 8 of the known-bad failures and errors."
+ ],
+ "snapshot_id": "174628548719f8937623043a97511f22c9dc740633b67dd3b51f7485e363b5c1",
+ "contract_hash": "ef56cadce131aa10729a15b4a88d44c139f95c1e3484d154b2b3e6bfa543d9f4",
+ "warnings": []
+}

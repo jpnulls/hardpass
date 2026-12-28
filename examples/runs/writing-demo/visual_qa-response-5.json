@@ -1,0 +1,92 @@
+{
+  "role": "visual_qa",
+  "snapshot_id": "df3eb7bc1b8e3c89ec61b72ad89dcb83f5124059e7a154184be579c02f9ecb2c",
+  "review": "full",
+  "criteria": [
+    {
+      "id": "format",
+      "points": 2,
+      "evidence": [
+        "en-after",
+        "pt-after"
+      ],
+      "reason": "release-note-after.md renders with markdown-it as an H1, a bold lead and a two-item list with paired backticks and bold markers; aviso-after.txt is plain text in blank-line-separated blocks with no Markdown syntax or trailing whitespace."
+    },
+    {
+      "id": "facts_check",
+      "points": 1.5,
+      "evidence": [
+        "en-before",
+        "en-facts",
+        "en-after",
+        "pt-before",
+        "pt-after"
+      ],
+      "reason": "All facts in en-facts and every date, time, block, service elevator and ramal 9 token from pt-before are intact, with no new numbers. en-before's statement of 'various bug fixes and stability improvements' and its pointer to the documentation are absent from en-after."
+    },
+    {
+      "id": "readability",
+      "points": 2,
+      "evidence": [
+        "en-after",
+        "pt-after"
+      ],
+      "reason": "The note is 59 words with the required rename in the title and first body line; the notice is 42 words and its first line gives block, date, hours and whom to call."
+    },
+    {
+      "id": "consistency",
+      "points": 2,
+      "evidence": [
+        "en-after",
+        "pt-after"
+      ],
+      "reason": "The EN title matches the single interval to poll_interval rename in line 3, and the PT title's block, date, hours, reduced mobility, portaria and ramal 9 agree with body lines 3 and 4."
+    },
+    {
+      "id": "delivery_integrity",
+      "points": 2,
+      "evidence": [
+        "en-before",
+        "en-facts",
+        "en-after",
+        "pt-before",
+        "pt-after"
+      ],
+      "reason": "Both delivered files decode as UTF-8, NFC, with no BOM, CR or mojibake, and the Portuguese accents are intact. No frozen snapshot file is in the evidence map, so hash identity was not checked."
+    }
+  ],
+  "findings": [
+    {
+      "severity": "minor",
+      "kind": "defect",
+      "location": "examples/demos/writing/release-note-after.md, after the list (end of file)",
+      "problem": "The before text states there are various bug fixes and stability improvements and points to the documentation; the rewrite drops both, so the symlink fix reads as the only fix.",
+      "criteria": [
+        "facts_check"
+      ],
+      "evidence": [
+        "en-before",
+        "en-after"
+      ],
+      "user_impact": "An upgrader is not told that other fixes exist or where to read about them.",
+      "repair_check": "release-note-after.md contains one line stating there are other bug fixes and stability improvements and pointing to the documentation, with no added facts."
+    },
+    {
+      "severity": "minor",
+      "kind": "preference",
+      "location": "examples/demos/writing/aviso-after.txt lines 1, 3 and 4",
+      "problem": "The title's parenthetical repeats the reduced-mobility and ramal 9 information given again in the body, making a 92-character title.",
+      "criteria": [
+        "readability"
+      ],
+      "evidence": [
+        "pt-after"
+      ],
+      "user_impact": "A slightly longer headline for someone reading while standing.",
+      "repair_check": "Line 1 of aviso-after.txt is shorter while the body keeps portaria and ramal 9."
+    }
+  ],
+  "contract_hash": "38d96c7d8609769a9aaadab6cc039e34feeb9fdaff23f92b96b7b8526975617b",
+  "round": 5,
+  "evidence_hash": "aafc5cecd9f142223d13b5607a2455f9ae5732984a392c377cc6962d4edd2686"
+}

@@ -1,0 +1,871 @@
+{
+ "schema_version": 3,
+ "round": 5,
+ "contract_hash": "ef56cadce131aa10729a15b4a88d44c139f95c1e3484d154b2b3e6bfa543d9f4",
+ "snapshot": {
+  "id": "174628548719f8937623043a97511f22c9dc740633b67dd3b51f7485e363b5c1",
+  "files": {
+   "CHANGELOG.md": "c70b022151ca879cf8d349c5401528db2002536d5a6088e4f28c621426f89981",
+   "README.md": "234cfc64c0f97091469b62a5ba43431121efa5c360767c56c930e2e31bd5b0a0",
+   "examples/check-sensitivity/demo.py": "9085c24e1b8ff68e31136f3da1edc46548ff6b86cc267646856cebcf53bd223a",
+   "examples/runs/skill-3.0/discovery.txt": "248984d748f5227aceb1bd81ff5ea1ed1812cd7ec6314b2da577197d4b957894",
+   "examples/runs/skill-3.0/gate-change.diff": "6b0a827f994945568669950ce103f31e635b8c40aeb23b8befaf85de8d624d58",
+   "examples/runs/skill-3.0/links.txt": "13c69285687a5e7998e669ea893007227aed4067027a5e4f8e8227503a4a0907",
+   "examples/runs/skill-3.0/no_silenced_checks-5.json": "40bd5dedd0955f68b9280848ec85c7b5d76a5f654f0fc29d2c9088c0cd3f54e5",
+   "examples/runs/skill-3.0/no_silenced_checks-5.json.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "examples/runs/skill-3.0/no_silenced_checks-5.json.stdout": "2280a75c21380e9088dd674920e4d3a6e42ea0e0c71f41dd81c4295f8869ca5f",
+   "examples/runs/skill-3.0/replay-5.json": "85ecd44a08fd7316d624b0d844be4648b69c7359615202a0bd84f38d6fd0af76",
+   "examples/runs/skill-3.0/replay-5.json.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "examples/runs/skill-3.0/replay-5.json.stdout": "d585b78d275572a8058008e0bcfa2319cc5f4391cf5a11393bc04c491fe0b5fb",
+   "examples/runs/skill-3.0/verifier_suite-5.json": "bb9d3a94f313ba5494e5d13f02032b952cc3665d556731e3cc9f3944b21973ff",
+   "examples/runs/skill-3.0/verifier_suite-5.json.stderr": "603cf92d3b0709554b64afa9bf5eb209add84d9cd20cc063df95410c71bca0e8",
+   "examples/runs/skill-3.0/verifier_suite-5.json.stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "examples/runs/skill-3.0/verifier_suite-red-5.json": "abe7360d4617e1476db4f8696437116ab4ce820f001b5871b970ceccf907202e",
+   "examples/runs/skill-3.0/verifier_suite-red-5.json.stderr": "784ec159e2b8a77eb5be21fae7ea73689618ea69992bae0f8df382d148eb6051",
+   "examples/runs/skill-3.0/verifier_suite-red-5.json.stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "skills/hardpass/SKILL.md": "befedba9ea613bfa7d97568f9fb56bab04647bcc02beae7173a44a6a9fda7f9b",
+   "skills/hardpass/evals/evals.json": "f61a819452293a0bdad6e3b6ed86378b0b2d2cf8f8155b1c8fc1f63ebdff4b90",
+   "skills/hardpass/evals/files/parse_delay.py": "2830b1d5a52fac54054a75c0d9adfc2d85ae4e44cbba8f65de439604cb59612f",
+   "skills/hardpass/references/code-quality.md": "1c47dbc2e1839eade029df6152643cbd596c9e65d91d6c8d4255aa1092dc5b6b",
+   "skills/hardpass/references/craft.md": "819af666c581f8b77b6d81e5707f2621985adc13368540ce88e50c0d0cef59d9",
+   "skills/hardpass/references/engineering.md": "a45e5475d6087aabdd80661ae083251e974946a2ce3effa21011c163316507b9",
+   "skills/hardpass/references/intake.md": "f5e1eb56a7625736161f18344c31352fdecff68370f715ef2ba50a1bd6641d3e",
+   "skills/hardpass/references/integrations.md": "faba41c276a766c63401179bbaf3243c49d3604762b82b24b87c2230c1222207",
+   "skills/hardpass/references/protocol.md": "cda13bc93f5a6d12400220c4f969cc13b89d4af1640e472c18159252f642fd53",
+   "skills/hardpass/references/rubric.md": "0a74bc2fde898c6d9184fec078e1a03b936a48a05641d1218d6288ec692e9bd7",
+   "skills/hardpass/references/self-improvement.md": "d4130910cf3ffda95758a55104ffd15b8238ca01f69a0db5ce96280f12781bdf",
+   "skills/hardpass/references/sources.md": "b8d675758ee2d868d3447487c55755d0b9aa094911a2ef7dcf10857d23c7a412",
+   "skills/hardpass/references/task-profiles.md": "19d4adee006d028382efdf5e39211ac1df7e116541bb52c2bac81d1127af54b2",
+   "skills/hardpass/scripts/checks.py": "03e1d442bdce00d7659773943ce43e45263218bfd30acd368e944a6bca2e57f1",
+   "skills/hardpass/scripts/diffguard.py": "a221dc1288bc563c772a9872a45bc2296885769dadbfb146b8a91ca3974b5374",
+   "skills/hardpass/scripts/gate.py": "069ff3a9bd5c51d60b2479845b3d9e977d59e77e79a47a8de9cb2649bb71a66d",
+   "skills/hardpass/scripts/test_checks.py": "46a91e188e8511f87e948396d131edcc124612eaa89607f0b51296723b23787a",
+   "skills/hardpass/scripts/test_command_gate.py": "c38177cc82e3417c674ce86d165d651dc8effb95ac67c1974accf10bc02fc593",
+   "skills/hardpass/scripts/test_diffguard.py": "a605f105874dc148433b3769d0d0b7e38d8b92ee017217b617f2b637572669f3",
+   "skills/hardpass/scripts/test_gate.py": "e9aba44129b9c707b34bd94593efaf1930fdb8573af25e523f18a6409aee32d4",
+   "skills/hardpass/scripts/test_packets.py": "5ccf32f22fbcb28b50a456fa03f7d1441187f6d1730105df0d4a56f1b2851033",
+   "skills/hardpass/scripts/test_sensitivity.py": "dcbe6209aa66eb02c289c16a7f54bdb29f2156875af4952d6d607a4af69c063f"
+  }
+ },
+ "evidence": {
+  "skill-md": {
+   "path": "skills/hardpass/SKILL.md",
+   "kind": "source"
+  },
+  "ref-code-quality": {
+   "path": "skills/hardpass/references/code-quality.md",
+   "kind": "source"
+  },
+  "ref-self-improvement": {
+   "path": "skills/hardpass/references/self-improvement.md",
+   "kind": "source"
+  },
+  "ref-craft": {
+   "path": "skills/hardpass/references/craft.md",
+   "kind": "source"
+  },
+  "ref-intake": {
+   "path": "skills/hardpass/references/intake.md",
+   "kind": "source"
+  },
+  "ref-engineering": {
+   "path": "skills/hardpass/references/engineering.md",
+   "kind": "source"
+  },
+  "ref-integrations": {
+   "path": "skills/hardpass/references/integrations.md",
+   "kind": "source"
+  },
+  "ref-protocol": {
+   "path": "skills/hardpass/references/protocol.md",
+   "kind": "source"
+  },
+  "catalog": {
+   "path": "skills/hardpass/evals/evals.json",
+   "kind": "source"
+  },
+  "readme": {
+   "path": "README.md",
+   "kind": "source"
+  },
+  "changelog": {
+   "path": "CHANGELOG.md",
+   "kind": "source"
+  },
+  "gate-src": {
+   "path": "skills/hardpass/scripts/gate.py",
+   "kind": "source"
+  },
+  "guard-src": {
+   "path": "skills/hardpass/scripts/diffguard.py",
+   "kind": "source"
+  },
+  "sources": {
+   "path": "skills/hardpass/references/sources.md",
+   "kind": "source"
+  },
+  "profiles": {
+   "path": "skills/hardpass/references/task-profiles.md",
+   "kind": "source"
+  },
+  "rubric": {
+   "path": "skills/hardpass/references/rubric.md",
+   "kind": "source"
+  },
+  "links": {
+   "path": "examples/runs/skill-3.0/links.txt",
+   "kind": "inspection"
+  },
+  "discovery": {
+   "path": "examples/runs/skill-3.0/discovery.txt",
+   "kind": "trace"
+  },
+  "verifier_suite": {
+   "path": "examples/runs/skill-3.0/verifier_suite-5.json",
+   "kind": "test"
+  },
+  "replay": {
+   "path": "examples/runs/skill-3.0/replay-5.json",
+   "kind": "test"
+  },
+  "no_silenced_checks": {
+   "path": "examples/runs/skill-3.0/no_silenced_checks-5.json",
+   "kind": "test"
+  },
+  "verifier_suite-red": {
+   "path": "examples/runs/skill-3.0/verifier_suite-red-5.json",
+   "kind": "test"
+  }
+ },
+ "critics": [
+  {
+   "role": "design",
+   "snapshot_id": "174628548719f8937623043a97511f22c9dc740633b67dd3b51f7485e363b5c1",
+   "review": "full",
+   "criteria": [
+    {
+     "id": "structure",
+     "points": 1.5,
+     "evidence": [
+      "skill-md",
+      "ref-integrations",
+      "ref-code-quality",
+      "ref-engineering"
+     ],
+     "reason": "SKILL.md remains one controller and now names the code graph. The new installed-skills table sends diagnosis without a specialist to 'Reproduce, isolate, then repair, in code-quality.md', which has no such guidance; it lives in engineering.md."
+    },
+    {
+     "id": "coherence",
+     "points": 1,
+     "evidence": [
+      "skill-md",
+      "rubric",
+      "ref-protocol",
+      "ref-integrations",
+      "changelog"
+     ],
+     "reason": "The same-critic repair rule sits beside unchanged rules to omit prior scores and use fresh contexts for the final review, and does not say whether a returning critic's passing review is final. The installed-skills table also hands the stage to security-audit, while the section below forbids starting that full audit inside an ordinary run."
+    },
+    {
+     "id": "proportionality",
+     "points": 1.5,
+     "evidence": [
+      "ref-intake",
+      "ref-code-quality",
+      "ref-integrations"
+     ],
+     "reason": "Few-line text now uses preserve mode without records. code-quality.md, however, requires the guard for changes touching 'source files of more than a few lines', which catches a one-line fix in any normal source file."
+    },
+    {
+     "id": "mechanism_fit",
+     "points": 1.5,
+     "evidence": [
+      "guard-src",
+      "gate-src",
+      "ref-protocol",
+      "skill-md",
+      "verifier_suite",
+      "replay"
+     ],
+     "reason": "The guard now flags deleted app/tests.py, FooTests.cs and FooTest.java in a /tmp copy, and the exceptions limitation is stated correctly. Under defect-bound scores a minor finding merely labelled 'defect' still lowers a score with no reproduction by anyone."
+    },
+    {
+     "id": "self_improvement",
+     "points": 2,
+     "evidence": [
+      "ref-self-improvement",
+      "skill-md"
+     ],
+     "reason": "Section 4 now forbids loosening the section 2 and 3 safeguards, step 4 no longer claims hidden cases, and the cycle ends in an owner-decided proposal."
+    }
+   ],
+   "findings": [
+    {
+     "severity": "major",
+     "location": "skills/hardpass/SKILL.md section 5 (repair rounds) and section 6 'Keep the loop fast'; references/rubric.md 'Independent review discipline'; references/protocol.md section 4",
+     "problem": "Repair rounds go back to the same critic, which already holds its prior scores, while the same paragraph and rubric.md say to omit prior numeric scores and use fresh contexts for the final review. Section 6 calls only a 'fresh' review final. No text says whether a returning critic's full passing review is PASS or needs a second, fresh review.",
+     "criteria": [
+      "coherence"
+     ],
+     "user_impact": "Two agents following the package can end the same run differently: one stops at PASS, the other starts a new critic set.",
+     "repair_check": "SKILL.md and rubric.md state whether a same-critic full review can be the final PASS, and exempt returned critics from the omit-prior-scores rule.",
+     "kind": "defect",
+     "evidence": [
+      "skill-md",
+      "rubric",
+      "ref-protocol",
+      "changelog"
+     ]
+    },
+    {
+     "severity": "minor",
+     "kind": "defect",
+     "evidence": [
+      "skill-md",
+      "ref-protocol"
+     ],
+     "criteria": [
+      "coherence"
+     ],
+     "location": "skills/hardpass/SKILL.md section 5 versus references/protocol.md 'Defect-bound scores'",
+     "problem": "SKILL.md instructs to set defect_bound_scores in the contract without condition; protocol.md calls it optional, for runs where reviewers may change or contexts are fresh. assets/contract.example.json does not set it.",
+     "user_impact": "An agent cannot tell whether an ordinary run must use the field.",
+     "repair_check": "SKILL.md and protocol.md give the same condition, and the example contract matches it."
+    },
+    {
+     "severity": "minor",
+     "location": "skills/hardpass/references/integrations.md 'Installed skills' table versus 'Security audit' section",
+     "problem": "The table says to load an installed security-audit skill and let it do the stage; the Security audit section says the full multi-phase audit is a separate task not to be started inside an ordinary run.",
+     "criteria": [
+      "coherence"
+     ],
+     "user_impact": "An agent with that skill installed may launch a full audit inside an ordinary repair.",
+     "repair_check": "The table row limits the specialist to the changed boundary or drops security-audit from it.",
+     "kind": "defect",
+     "evidence": [
+      "ref-integrations"
+     ]
+    },
+    {
+     "severity": "minor",
+     "location": "skills/hardpass/references/integrations.md table, row 'Diagnosis of a failure before a fix', column 'Without it'",
+     "problem": "It points to 'Reproduce, isolate, then repair' in code-quality.md; that file has no diagnosis guidance. The rule is in engineering.md, 'Diagnose before repairing'.",
+     "criteria": [
+      "structure"
+     ],
+     "user_impact": "An agent without the specialist opens the wrong file and finds no procedure.",
+     "repair_check": "The link names engineering.md and its heading; grep finds the named guidance in the linked file.",
+     "kind": "defect",
+     "evidence": [
+      "ref-integrations",
+      "ref-code-quality",
+      "ref-engineering"
+     ]
+    },
+    {
+     "severity": "minor",
+     "location": "skills/hardpass/references/code-quality.md 'Silenced checks', first sentence",
+     "problem": "The trigger 'touches ... source files of more than a few lines' applies to a one-line edit of any ordinary source file; only one-line prose or data edits are exempted.",
+     "criteria": [
+      "proportionality"
+     ],
+     "user_impact": "Every small code fix gains a diff file and a guard step.",
+     "repair_check": "The trigger is stated in terms of changed lines, or says whether a one-line source fix needs the guard.",
+     "kind": "defect",
+     "evidence": [
+      "ref-code-quality"
+     ]
+    },
+    {
+     "severity": "minor",
+     "location": "skills/hardpass/scripts/gate.py lines 581-604; references/protocol.md 'Defect-bound scores'; SKILL.md section 5",
+     "problem": "SKILL.md says the field keeps taste disagreement from deciding the result and protocol.md says it removes unsupported deductions, but only blocker and major defects need reproduction. A minor finding labelled 'defect' with any known evidence ID lowers the score (test_minor_defect_lowers_score_and_gate_revises).",
+     "criteria": [
+      "mechanism_fit"
+     ],
+     "user_impact": "A preference relabelled as a minor defect can still push a critic below 9 and block PASS.",
+     "repair_check": "Either minor defects that lower a score also need a finding_checks entry, or SKILL.md and protocol.md state that minor defects are unverified by the controller.",
+     "kind": "defect",
+     "evidence": [
+      "gate-src",
+      "ref-protocol",
+      "skill-md"
+     ]
+    }
+   ],
+   "contract_hash": "ef56cadce131aa10729a15b4a88d44c139f95c1e3484d154b2b3e6bfa543d9f4",
+   "round": 5,
+   "evidence_hash": "a0f536d7b773d76ef233fac53eb874efbaf4a3cdcae24e9c0d8652dc88951a89"
+  },
+  {
+   "role": "content",
+   "snapshot_id": "174628548719f8937623043a97511f22c9dc740633b67dd3b51f7485e363b5c1",
+   "review": "full",
+   "criteria": [
+    {
+     "id": "correctness",
+     "points": 2,
+     "evidence": [
+      "gate-src",
+      "guard-src",
+      "ref-protocol",
+      "ref-code-quality",
+      "ref-self-improvement",
+      "ref-craft",
+      "ref-intake",
+      "ref-engineering",
+      "skill-md",
+      "changelog",
+      "catalog",
+      "verifier_suite",
+      "verifier_suite-red",
+      "replay",
+      "no_silenced_checks"
+     ],
+     "reason": "Defect-bound, sensitivity and guard statements match gate.py and diffguard.py; the 175 tests, the replay and guard probes for .husky/, bin/, scripts/, ci/ and test-file names reproduced in a /tmp copy. The captured verifier_suite inputs omit test_defect_bound.py, a run-record gap outside the deliverables."
+    },
+    {
+     "id": "completeness",
+     "points": 1.5,
+     "evidence": [
+      "changelog",
+      "skill-md",
+      "ref-integrations",
+      "ref-code-quality",
+      "ref-engineering",
+      "ref-protocol",
+      "ref-self-improvement",
+      "guard-src",
+      "gate-src",
+      "catalog",
+      "verifier_suite"
+     ],
+     "reason": "Every 3.0.0 changelog item exists, including defect-bound scores, the same-critic rule and the specialist table. The table's diagnosis fallback points to code-quality.md, which has no diagnosis procedure; it is in engineering.md."
+    },
+    {
+     "id": "claim_integrity",
+     "points": 1,
+     "evidence": [
+      "readme",
+      "changelog",
+      "catalog",
+      "ref-integrations",
+      "ref-self-improvement",
+      "verifier_suite",
+      "replay"
+     ],
+     "reason": "README Status now labels scenarios 9-12 as unrun, but also says 'The behaviors added in 3.0.0 are covered by verifier tests and replays'. Tests and replay cover gate and guard logic only, not the instruction-level behaviors."
+    },
+    {
+     "id": "attribution",
+     "points": 2,
+     "evidence": [
+      "sources",
+      "ref-craft",
+      "ref-code-quality",
+      "ref-engineering",
+      "ref-integrations",
+      "ref-self-improvement",
+      "readme"
+     ],
+     "reason": "Adapted sources are named with licenses in sources.md and lens footers; specialist skills in the new table are only named as examples to load when installed, and no affiliation is implied. License correctness is not verifiable offline."
+    },
+    {
+     "id": "compatibility",
+     "points": 2,
+     "evidence": [
+      "gate-src",
+      "ref-protocol",
+      "skill-md",
+      "verifier_suite",
+      "replay"
+     ],
+     "reason": "gate.py reads kind, finding_checks and sensitivity rules only when the contract fields are set, and packets change only with defect_bound_scores; legacy tests pass in the 175-test run. Resume rules for .proofcraft/ and .gauntlet/ agree."
+    }
+   ],
+   "findings": [
+    {
+     "severity": "major",
+     "kind": "defect",
+     "location": "README.md, 'Status' section, last sentence",
+     "problem": "'The behaviors added in 3.0.0 are covered by verifier tests and replays' is false. CHANGELOG 3.0.0 also adds one-line improvement, writing direction, any-language work, the code-quality lens, diagnosis, self-improvement, the same-critic rule and the specialist-skill table; these are instructions that no verifier test or replay exercises, and self-improvement.md says it has not been run end to end.",
+     "criteria": [
+      "claim_integrity"
+     ],
+     "evidence": [
+      "readme",
+      "changelog",
+      "ref-self-improvement",
+      "verifier_suite",
+      "replay"
+     ],
+     "user_impact": "Adopters believe the new agent behaviors were tested when only the gate and guard code was.",
+     "repair_check": "README limits the sentence to the verifier and guard behaviors (known-bad receipts, defect-bound scores, diff guard) and states that the instruction-level additions are not covered by those tests."
+    },
+    {
+     "severity": "minor",
+     "kind": "defect",
+     "location": "skills/hardpass/references/integrations.md, 'Installed skills' table, row 'Diagnosis of a failure before a fix', column 'Without it'",
+     "problem": "The fallback links to code-quality.md, which contains no reproduce/isolate/repair procedure. The procedure is in engineering.md, 'Diagnose before repairing'.",
+     "criteria": [
+      "completeness"
+     ],
+     "evidence": [
+      "ref-integrations",
+      "ref-code-quality",
+      "ref-engineering"
+     ],
+     "user_impact": "An agent without a diagnosis skill loads the wrong reference and finds no procedure.",
+     "repair_check": "The cell links to engineering.md and its 'Diagnose before repairing' section."
+    }
+   ],
+   "contract_hash": "ef56cadce131aa10729a15b4a88d44c139f95c1e3484d154b2b3e6bfa543d9f4",
+   "round": 5,
+   "evidence_hash": "a0f536d7b773d76ef233fac53eb874efbaf4a3cdcae24e9c0d8652dc88951a89"
+  },
+  {
+   "role": "language",
+   "snapshot_id": "174628548719f8937623043a97511f22c9dc740633b67dd3b51f7485e363b5c1",
+   "review": "full",
+   "criteria": [
+    {
+     "id": "clarity",
+     "points": 1.5,
+     "evidence": [
+      "skill-md",
+      "ref-intake",
+      "catalog",
+      "ref-code-quality",
+      "ref-self-improvement",
+      "ref-craft",
+      "readme",
+      "changelog"
+     ],
+     "reason": "The guard trigger, lesson fields, reference pointer in SKILL.md line 154 and small-edit wording are now explicit, but intake.md line 17 still gives both preserve and evolve for a short notice whose emphasis fails, such as the eval 11 fixture."
+    },
+    {
+     "id": "precision",
+     "points": 2,
+     "evidence": [
+      "ref-code-quality",
+      "guard-src",
+      "changelog",
+      "ref-protocol",
+      "ref-self-improvement",
+      "verifier_suite"
+     ],
+     "reason": "The test-file and extensionless-script wording in code-quality.md lines 36 and 56 matches diffguard.py; I reproduced exit 1 for the listed test names and exit 0 for src/pay.py and src/lib.rs. Known-bad, inputs under test and lead are used consistently."
+    },
+    {
+     "id": "naming",
+     "points": 2,
+     "evidence": [
+      "skill-md",
+      "ref-protocol",
+      "ref-intake",
+      "ref-integrations",
+      "readme",
+      "changelog"
+     ],
+     "reason": "The active text read uses Hardpass, hardpass and .hardpass; earlier names appear in history, migration or attribution sentences."
+    },
+    {
+     "id": "followability",
+     "points": 1,
+     "evidence": [
+      "skill-md",
+      "ref-integrations",
+      "ref-code-quality",
+      "ref-engineering",
+      "ref-protocol",
+      "gate-src",
+      "ref-self-improvement"
+     ],
+     "reason": "integrations.md line 29 sends the diagnosis fallback to a file that has no such procedure, engineering.md line 25 lets an agent skip the frozen contract that SKILL.md line 50 requires, and the defect-bound and repair-round steps in SKILL.md lines 106 and 108 leave end states unstated."
+    },
+    {
+     "id": "fidelity",
+     "points": 1.5,
+     "evidence": [
+      "skill-md",
+      "ref-engineering",
+      "ref-craft",
+      "ref-intake",
+      "ref-integrations",
+      "ref-protocol",
+      "catalog",
+      "readme",
+      "changelog"
+     ],
+     "reason": "Renamed rules keep their meaning, but the rewritten sentence in engineering.md line 25 now waives the frozen contract for small reversible edits, which SKILL.md line 50 and eval 4 still require."
+    }
+   ],
+   "findings": [
+    {
+     "severity": "major",
+     "kind": "defect",
+     "location": "skills/hardpass/references/integrations.md line 29",
+     "problem": "The fallback for diagnosis skills reads 'Reproduce, isolate, then repair, in code-quality.md', but code-quality.md has no reproduction or diagnosis step; that procedure is in engineering.md, 'Diagnose before repairing'.",
+     "criteria": [
+      "followability"
+     ],
+     "user_impact": "An agent without a diagnosis skill opens the wrong file and finds no procedure.",
+     "repair_check": "The row links engineering.md; searching the linked file for 'reproduc' returns the procedure.",
+     "evidence": [
+      "ref-integrations",
+      "ref-code-quality",
+      "ref-engineering"
+     ]
+    },
+    {
+     "severity": "major",
+     "kind": "defect",
+     "location": "skills/hardpass/references/engineering.md line 25",
+     "problem": "'For a small reversible edit ... skip the frozen contract' contradicts SKILL.md line 50 (freeze the compact brief in contract.json, with no small-edit exception) and eval 4, a small repair that asserts a schema-3 contract.",
+     "criteria": [
+      "followability",
+      "fidelity"
+     ],
+     "user_impact": "An agent can run a small repair with no frozen definition of done, so the gate has nothing to check.",
+     "repair_check": "The sentence skips only the sensitivity_checks and red-receipt pair, or SKILL.md and eval 4 state the same exception.",
+     "evidence": [
+      "ref-engineering",
+      "skill-md",
+      "catalog"
+     ]
+    },
+    {
+     "severity": "minor",
+     "kind": "defect",
+     "location": "skills/hardpass/references/intake.md line 17",
+     "problem": "Preserve applies when the structure works 'or the text is a few lines' and evolve when emphasis fails; the eval 11 notice is one short paragraph with buried emphasis, so both apply.",
+     "criteria": [
+      "clarity"
+     ],
+     "user_impact": "Preserve's in-place repair cannot move the unavailability to the first lines, as eval 11 requires.",
+     "repair_check": "One rule takes precedence for short texts, and applying it to aviso-condominio.txt yields a single mode.",
+     "evidence": [
+      "ref-intake",
+      "catalog"
+     ]
+    },
+    {
+     "severity": "minor",
+     "kind": "defect",
+     "location": "skills/hardpass/SKILL.md line 108; references/protocol.md line 220",
+     "problem": "A defect that cannot be reproduced 'goes back to its critic once', with no step for what follows if the critic keeps it; gate.py keeps the decision BLOCKED while it is not_reproduced.",
+     "criteria": [
+      "followability"
+     ],
+     "user_impact": "The run can stall with no instructed way forward.",
+     "repair_check": "The text names the outcome after the second failed reproduction.",
+     "evidence": [
+      "skill-md",
+      "ref-protocol",
+      "gate-src"
+     ]
+    },
+    {
+     "severity": "minor",
+     "kind": "defect",
+     "location": "skills/hardpass/SKILL.md line 108; references/protocol.md line 213",
+     "problem": "SKILL.md says to set defect_bound_scores unconditionally; protocol.md calls it optional, to set when reviewers may change or fresh contexts do the final review.",
+     "criteria": [
+      "followability"
+     ],
+     "user_impact": "Two agents can freeze different contracts for the same single-critic run.",
+     "repair_check": "Both files state the same condition for enabling the field.",
+     "evidence": [
+      "skill-md",
+      "ref-protocol"
+     ]
+    },
+    {
+     "severity": "minor",
+     "kind": "defect",
+     "location": "skills/hardpass/SKILL.md lines 106 and 135",
+     "problem": "It is unstated whether a passing round from returning critics ends the run: line 135 makes a 'fresh' review final and says passing work needs no confirmation, while line 106 asks for fresh contexts for the final review.",
+     "criteria": [
+      "followability"
+     ],
+     "user_impact": "An agent may stop on returning critics or resample an unchanged candidate.",
+     "repair_check": "One sentence says whether a fresh review must follow a passing same-critic round.",
+     "evidence": [
+      "skill-md"
+     ]
+    }
+   ],
+   "contract_hash": "ef56cadce131aa10729a15b4a88d44c139f95c1e3484d154b2b3e6bfa543d9f4",
+   "round": 5,
+   "evidence_hash": "a0f536d7b773d76ef233fac53eb874efbaf4a3cdcae24e9c0d8652dc88951a89"
+  },
+  {
+   "role": "visual_qa",
+   "snapshot_id": "174628548719f8937623043a97511f22c9dc740633b67dd3b51f7485e363b5c1",
+   "review": "full",
+   "criteria": [
+    {
+     "id": "tests",
+     "points": 1.5,
+     "evidence": [
+      "verifier_suite",
+      "gate-src"
+     ],
+     "reason": "verifier_suite-5.json passed (175 tests OK, log hashes match, listed inputs current) and my rerun in a /tmp copy also ran 175 tests OK. Its declared inputs omit scripts/test_defect_bound.py, which the discover command executes."
+    },
+    {
+     "id": "sensitivity",
+     "points": 1,
+     "evidence": [
+      "verifier_suite-red",
+      "verifier_suite",
+      "gate-src"
+     ],
+     "reason": "Among the declared inputs only gate.py differs (04149bab, the 2.2.0 verifier) and the run exited 1 with 27 failures and 3 errors. test_defect_bound.py, source of 8 of those results, is in neither receipt's inputs, so they do not show it was identical in both attempts."
+    },
+    {
+     "id": "reproduction",
+     "points": 2,
+     "evidence": [
+      "replay",
+      "readme"
+     ],
+     "reason": "replay-5.json passed with current input hashes; my rerun of examples/check-sensitivity/demo.py exited 0 and printed the same table (weak: PASS/BLOCKED, strong: PASS/PASS)."
+    },
+    {
+     "id": "integrity",
+     "points": 1.5,
+     "evidence": [
+      "links",
+      "discovery",
+      "catalog",
+      "skill-md",
+      "ref-integrations",
+      "readme"
+     ],
+     "reason": "My link scan of the current tree found no broken targets and discovery.txt lists one skill, 'hardpass' (CLI not rerun offline). links.txt is the unchanged earlier capture: its 138 links match commit d11b5b2, while the current tree has 143."
+    },
+    {
+     "id": "residue",
+     "points": 2,
+     "evidence": [
+      "no_silenced_checks",
+      "gate-src",
+      "guard-src"
+     ],
+     "reason": "no_silenced_checks-5 reports zero findings on gate-change.diff, which reverse-applies to the 2.2.0 gate.py hash and so covers the whole change. The added lines contain no skips, suppressions or debug calls."
+    }
+   ],
+   "findings": [
+    {
+     "kind": "defect",
+     "severity": "major",
+     "location": "examples/runs/skill-3.0/verifier_suite-5.json and verifier_suite-red-5.json, inputs_before/inputs_after",
+     "problem": "The captured verifier_suite command does not declare skills/hardpass/scripts/test_defect_bound.py as an input, although the discover pattern runs it and it produces 8 of the known-bad failures and errors.",
+     "criteria": [
+      "tests",
+      "sensitivity"
+     ],
+     "evidence": [
+      "verifier_suite",
+      "verifier_suite-red"
+     ],
+     "user_impact": "That test file can change without making either receipt stale, and the requirement that only gate.py differ between attempts is not shown for it.",
+     "repair_check": "inputs_before in both the passing and known-bad receipts list test_defect_bound.py (every file matching scripts/test_*.py), with identical hashes in both and matching the current file."
+    },
+    {
+     "kind": "defect",
+     "severity": "minor",
+     "location": "examples/runs/skill-3.0/links.txt, Result line",
+     "problem": "The link check was not recaptured after the package changed: it reports 138 links, the count for commit d11b5b2, while the same method on the current tree gives 143 (4 new in integrations.md, 1 in README.md).",
+     "criteria": [
+      "integrity"
+     ],
+     "evidence": [
+      "links",
+      "ref-integrations",
+      "readme"
+     ],
+     "user_impact": "The required links evidence does not cover the reviewed files; the new links resolve today only by my separate check.",
+     "repair_check": "links.txt is regenerated on the current snapshot and its count matches a rerun of the stated method, with broken: 0."
+    }
+   ],
+   "contract_hash": "ef56cadce131aa10729a15b4a88d44c139f95c1e3484d154b2b3e6bfa543d9f4",
+   "round": 5,
+   "evidence_hash": "a0f536d7b773d76ef233fac53eb874efbaf4a3cdcae24e9c0d8652dc88951a89"
+  }
+ ],
+ "checks": [
+  {
+   "id": "verifier_suite",
+   "status": "pass",
+   "evidence": [
+    "verifier_suite"
+   ],
+   "command_receipt": "verifier_suite",
+   "red_receipt": "verifier_suite-red"
+  },
+  {
+   "id": "replay",
+   "status": "pass",
+   "evidence": [
+    "replay"
+   ],
+   "command_receipt": "replay"
+  },
+  {
+   "id": "no_silenced_checks",
+   "status": "pass",
+   "evidence": [
+    "no_silenced_checks"
+   ],
+   "command_receipt": "no_silenced_checks"
+  },
+  {
+   "id": "links",
+   "status": "pass",
+   "evidence": [
+    "links"
+   ]
+  },
+  {
+   "id": "discovery",
+   "status": "pass",
+   "evidence": [
+    "discovery"
+   ]
+  }
+ ],
+ "coverage": [
+  {
+   "id": "skill-md",
+   "evidence": [
+    "skill-md"
+   ]
+  },
+  {
+   "id": "ref-code-quality",
+   "evidence": [
+    "ref-code-quality"
+   ]
+  },
+  {
+   "id": "ref-self-improvement",
+   "evidence": [
+    "ref-self-improvement"
+   ]
+  },
+  {
+   "id": "ref-craft",
+   "evidence": [
+    "ref-craft"
+   ]
+  },
+  {
+   "id": "ref-intake",
+   "evidence": [
+    "ref-intake"
+   ]
+  },
+  {
+   "id": "ref-engineering",
+   "evidence": [
+    "ref-engineering"
+   ]
+  },
+  {
+   "id": "ref-integrations",
+   "evidence": [
+    "ref-integrations"
+   ]
+  },
+  {
+   "id": "ref-protocol",
+   "evidence": [
+    "ref-protocol"
+   ]
+  },
+  {
+   "id": "catalog",
+   "evidence": [
+    "catalog"
+   ]
+  },
+  {
+   "id": "readme",
+   "evidence": [
+    "readme"
+   ]
+  },
+  {
+   "id": "changelog",
+   "evidence": [
+    "changelog"
+   ]
+  },
+  {
+   "id": "verifier-behavior",
+   "evidence": [
+    "verifier_suite",
+    "verifier_suite-red",
+    "replay"
+   ]
+  },
+  {
+   "id": "guard-behavior",
+   "evidence": [
+    "verifier_suite",
+    "no_silenced_checks"
+   ]
+  }
+ ],
+ "elapsed_seconds": null,
+ "cost": null,
+ "finding_checks": [
+  {
+   "role": "design",
+   "finding": 0,
+   "status": "reproduced",
+   "evidence": [
+    "skill-md"
+   ],
+   "note": "SKILL.md section 5 sends repairs to the same critic and asks for fresh contexts for the final review; section 6 calls only a fresh review final. Neither says whether a returning critics' pass ends the run."
+  },
+  {
+   "role": "content",
+   "finding": 0,
+   "status": "reproduced",
+   "evidence": [
+    "readme"
+   ],
+   "note": "README Status says the 3.0.0 behaviors are covered by verifier tests and replays; the tests cover gate.py and diffguard.py only."
+  },
+  {
+   "role": "language",
+   "finding": 0,
+   "status": "reproduced",
+   "evidence": [
+    "ref-integrations"
+   ],
+   "note": "The diagnosis row points to code-quality.md; grep for 'Diagnose before repairing' finds it only in engineering.md."
+  },
+  {
+   "role": "language",
+   "finding": 1,
+   "status": "reproduced",
+   "evidence": [
+    "ref-engineering"
+   ],
+   "note": "engineering.md tells a small edit to skip the frozen contract; SKILL.md section 2 requires contract.json with no exception."
+  },
+  {
+   "role": "visual_qa",
+   "finding": 0,
+   "status": "reproduced",
+   "evidence": [
+    "verifier_suite"
+   ],
+   "note": "inputs_before in verifier_suite-5.json lists no test_defect_bound.py although unittest discovery runs it."
+  }
+ ]
+}

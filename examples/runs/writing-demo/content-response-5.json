@@ -1,0 +1,92 @@
+{
+ "role": "content",
+ "snapshot_id": "df3eb7bc1b8e3c89ec61b72ad89dcb83f5124059e7a154184be579c02f9ecb2c",
+ "review": "full",
+ "criteria": [
+  {
+   "id": "problem",
+   "points": 2,
+   "evidence": [
+    "en-after",
+    "pt-after"
+   ],
+   "reason": "Note title and line 3 state the key rename and that 2.4 will not start with the old key; the notice title states bloco B has no elevators on 14/01/2027, 8h to 12h."
+  },
+  {
+   "id": "benefit",
+   "points": 2,
+   "evidence": [
+    "en-after",
+    "en-facts",
+    "pt-after",
+    "pt-before"
+   ],
+   "reason": "Note lines 7-8 give 10,000 files, 1.2 s vs 3.1 s in 2.3, and #412, matching the facts file; the notice keeps date, hours, blocks and ramal 9."
+  },
+  {
+   "id": "evidence",
+   "points": 2,
+   "evidence": [
+    "en-after",
+    "en-before",
+    "en-facts",
+    "pt-after",
+    "pt-before"
+   ],
+   "reason": "Every statement present in both after texts traces to the facts JSON or the before text."
+  },
+  {
+   "id": "primary_action",
+   "points": 2,
+   "evidence": [
+    "en-after",
+    "pt-after"
+   ],
+   "reason": "The note's first body line is the bold rename instruction. The notice gives portaria and ramal 9 in the title and again in lines 3-4 with the bloco A service elevator."
+  },
+  {
+   "id": "claim_integrity",
+   "points": 1.5,
+   "evidence": [
+    "en-after",
+    "en-before",
+    "en-facts",
+    "pt-after",
+    "pt-before"
+   ],
+   "reason": "Nothing is altered or added, but the note no longer says 2.4 has other bug fixes and stability improvements or points to the documentation, both present in the before text, so 'Also in 2.4' reads as the full list. The notice is faithful."
+  }
+ ],
+ "findings": [
+  {
+   "kind": "defect",
+   "severity": "minor",
+   "location": "examples/demos/writing/release-note-after.md, after line 8 (end of the 'Also in 2.4' list)",
+   "problem": "The before text's 'various bug fixes and stability improvements' and 'Please see the documentation for more details' were both removed. The facts file does not contradict either.",
+   "criteria": [
+    "claim_integrity"
+   ],
+   "evidence": [
+    "en-before",
+    "en-after",
+    "en-facts"
+   ],
+   "user_impact": "A user deciding whether and how to upgrade can conclude 2.4 holds only one other fix and gets no pointer to further upgrade detail.",
+   "repair_check": "release-note-after.md states that 2.4 also includes other bug fixes and stability improvements and points to the documentation."
+  },
+  {
+   "kind": "preference",
+   "severity": "minor",
+   "location": "examples/demos/writing/release-note-after.md lines 1 and 3",
+   "problem": "Carried over from the last round: 'before you upgrade' sets an order the facts do not establish (nothing says 2.3 accepts `poll_interval`). The brief's success observation asks for this wording.",
+   "criteria": [
+    "claim_integrity"
+   ],
+   "user_impact": "A user who restarts 2.3 after renaming might get undescribed behaviour.",
+   "repair_check": "Note words the rename as a step of the upgrade, or the facts confirm 2.3 accepts the new key."
+  }
+ ],
+ "contract_hash": "38d96c7d8609769a9aaadab6cc039e34feeb9fdaff23f92b96b7b8526975617b",
+ "round": 5,
+ "evidence_hash": "aafc5cecd9f142223d13b5607a2455f9ae5732984a392c377cc6962d4edd2686"
+}

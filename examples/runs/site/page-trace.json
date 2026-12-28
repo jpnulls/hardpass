@@ -4,23 +4,80 @@
   "step": "load",
   "pageWidth": 1440,
   "errors": [],
-  "ledgerRows": 10,
   "installVisibleInFirstView": true,
   "brokenImages": 0
  },
  {
   "viewport": "wide",
-  "step": "slider: 10 x ArrowRight",
+  "step": "comparison at load",
   "pageWidth": 1440,
   "errors": [],
-  "pos": "45%"
+  "shown": [
+   "after"
+  ],
+  "pressed": "After"
  },
  {
   "viewport": "wide",
-  "step": "slider: Home",
+  "step": "comparison: Before",
   "pageWidth": 1440,
   "errors": [],
-  "pos": "0%"
+  "shown": [
+   "before"
+  ],
+  "pressed": "Before"
+ },
+ {
+  "viewport": "wide",
+  "step": "ledger",
+  "pageWidth": 1440,
+  "errors": [],
+  "latestRows": 4,
+  "ledgerHeightPx": 375,
+  "scoreColumnsAligned": true
+ },
+ {
+  "viewport": "wide",
+  "step": "ledger: every round open",
+  "pageWidth": 1440,
+  "errors": [],
+  "allRows": 29
+ },
+ {
+  "viewport": "wide",
+  "step": "replay table",
+  "pageWidth": 1440,
+  "errors": [],
+  "scrollWidth": 1180,
+  "clientWidth": 1180,
+  "blockedVisible": true
+ },
+ {
+  "viewport": "wide",
+  "step": "closing note",
+  "pageWidth": 1440,
+  "errors": [],
+  "gapToFooterRulePx": 28
+ },
+ {
+  "viewport": "wide",
+  "step": "first view order",
+  "pageWidth": 1440,
+  "errors": [],
+  "order": [
+   280,
+   459
+  ]
+ },
+ {
+  "viewport": "wide",
+  "step": "hero",
+  "pageWidth": 1440,
+  "errors": [],
+  "taglinePx": 44.64,
+  "bodyPx": 17,
+  "copyButtonBottomFromPageTop": 527,
+  "viewportHeight": 900
  },
  {
   "viewport": "wide",
@@ -51,23 +108,80 @@
   "step": "load",
   "pageWidth": 390,
   "errors": [],
-  "ledgerRows": 10,
   "installVisibleInFirstView": true,
   "brokenImages": 0
  },
  {
   "viewport": "narrow",
-  "step": "slider: 10 x ArrowRight",
+  "step": "comparison at load",
   "pageWidth": 390,
   "errors": [],
-  "pos": "45%"
+  "shown": [
+   "after"
+  ],
+  "pressed": "After"
  },
  {
   "viewport": "narrow",
-  "step": "slider: Home",
+  "step": "comparison: Before",
   "pageWidth": 390,
   "errors": [],
-  "pos": "0%"
+  "shown": [
+   "before"
+  ],
+  "pressed": "Before"
+ },
+ {
+  "viewport": "narrow",
+  "step": "ledger",
+  "pageWidth": 390,
+  "errors": [],
+  "latestRows": 4,
+  "ledgerHeightPx": 662,
+  "scoreColumnsAligned": true
+ },
+ {
+  "viewport": "narrow",
+  "step": "ledger: every round open",
+  "pageWidth": 390,
+  "errors": [],
+  "allRows": 29
+ },
+ {
+  "viewport": "narrow",
+  "step": "replay table",
+  "pageWidth": 390,
+  "errors": [],
+  "scrollWidth": 342,
+  "clientWidth": 342,
+  "blockedVisible": true
+ },
+ {
+  "viewport": "narrow",
+  "step": "closing note",
+  "pageWidth": 390,
+  "errors": [],
+  "gapToFooterRulePx": 28
+ },
+ {
+  "viewport": "narrow",
+  "step": "first view order",
+  "pageWidth": 390,
+  "errors": [],
+  "order": [
+   237,
+   278
+  ]
+ },
+ {
+  "viewport": "narrow",
+  "step": "hero",
+  "pageWidth": 390,
+  "errors": [],
+  "taglinePx": 20,
+  "bodyPx": 17,
+  "copyButtonBottomFromPageTop": 367,
+  "viewportHeight": 844
  },
  {
   "viewport": "narrow",
@@ -98,23 +212,80 @@
   "step": "load",
   "pageWidth": 320,
   "errors": [],
-  "ledgerRows": 10,
-  "installVisibleInFirstView": false,
+  "installVisibleInFirstView": true,
   "brokenImages": 0
  },
  {
   "viewport": "small",
-  "step": "slider: 10 x ArrowRight",
+  "step": "comparison at load",
   "pageWidth": 320,
   "errors": [],
-  "pos": "45%"
+  "shown": [
+   "after"
+  ],
+  "pressed": "After"
  },
  {
   "viewport": "small",
-  "step": "slider: Home",
+  "step": "comparison: Before",
   "pageWidth": 320,
   "errors": [],
-  "pos": "0%"
+  "shown": [
+   "before"
+  ],
+  "pressed": "Before"
+ },
+ {
+  "viewport": "small",
+  "step": "ledger",
+  "pageWidth": 320,
+  "errors": [],
+  "latestRows": 4,
+  "ledgerHeightPx": 727,
+  "scoreColumnsAligned": true
+ },
+ {
+  "viewport": "small",
+  "step": "ledger: every round open",
+  "pageWidth": 320,
+  "errors": [],
+  "allRows": 29
+ },
+ {
+  "viewport": "small",
+  "step": "replay table",
+  "pageWidth": 320,
+  "errors": [],
+  "scrollWidth": 272,
+  "clientWidth": 272,
+  "blockedVisible": true
+ },
+ {
+  "viewport": "small",
+  "step": "closing note",
+  "pageWidth": 320,
+  "errors": [],
+  "gapToFooterRulePx": 28
+ },
+ {
+  "viewport": "small",
+  "step": "first view order",
+  "pageWidth": 320,
+  "errors": [],
+  "order": [
+   226,
+   294
+  ]
+ },
+ {
+  "viewport": "small",
+  "step": "hero",
+  "pageWidth": 320,
+  "errors": [],
+  "taglinePx": 20,
+  "bodyPx": 17,
+  "copyButtonBottomFromPageTop": 382,
+  "viewportHeight": 640
  },
  {
   "viewport": "small",

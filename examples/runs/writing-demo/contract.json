@@ -150,5 +150,6 @@
     }
   },
   "execution_receipt": "examples/runs/writing-demo/run-report.md",
-  "command_checks": {}
+  "command_checks": {},
+  "defect_bound_scores": true
 }

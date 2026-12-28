@@ -147,5 +147,57 @@ class DiffGuardTests(unittest.TestCase):
         self.assertEqual((1, ["removed_assertions"]), (code, result["kinds"]))
 
 
+class NamedTestFiles(unittest.TestCase):
+    def scan(self, path, body):
+        diff = f"diff --git a/{path} b/{path}\n--- a/{path}\n+++ b/{path}\n@@ -1,3 +1,1 @@\n{body}"
+        return diffguard.scan(diff)
+
+    def test_assertions_lost_in_differently_named_test_files_are_reported(self):
+        for path in ("app/tests.py", "src/FooTests.cs", "src/main/FooTest.java", "pkg/TestWidget.java"):
+            found = self.scan(path, "-assert total == 3\n-assert name\n context\n")
+            self.assertTrue(any(f["kind"] == "removed_assertions" for f in found), path)
+
+    def test_ordinary_source_file_is_still_not_counted(self):
+        self.assertEqual([], self.scan("src/pay.py", "-assert total == 3\n-assert name\n context\n"))
+
+    def test_extensionless_hook_is_scanned_for_pipeline_patterns(self):
+        found = self.scan(".husky/pre-commit", "-npm test\n+npm test || true\n context\n")
+        self.assertTrue(any(f["kind"] == "weakened_gate" for f in found))
+
+
+class HeaderForms(unittest.TestCase):
+    def test_diff_u_timestamps_do_not_hide_the_file_type(self):
+        text = ("--- ci.sh\t2026-12-27 23:48:46.0 -0300\n+++ ci.sh\t2026-12-27 23:48:47.0 -0300\n"
+                "@@ -1 +1 @@\n-npm test\n+npm test || true\n")
+        self.assertEqual(["weakened_gate"], [f["kind"] for f in diffguard.scan(text)])
+
+    def test_git_quoted_non_ascii_path_is_decoded(self):
+        text = ('diff --git "a/m\\303\\251dio.ts" "b/m\\303\\251dio.ts"\n--- "a/m\\303\\251dio.ts"\n'
+                '+++ "b/m\\303\\251dio.ts"\n@@ -1 +1 @@\n-const a = b;\n+const a = b as any;\n')
+        found = diffguard.scan(text)
+        self.assertEqual(["silenced_lint_or_types"], [f["kind"] for f in found])
+        self.assertEqual("médio.ts", found[0]["file"])
+
+    def test_file_deleted_in_diff_urn_form_is_reported_once(self):
+        text = ("diff -ruN old/pkg/widget_test.go new/pkg/widget_test.go\n"
+                "--- old/pkg/widget_test.go\t2026-12-27 23:48:46.0 -0300\n+++ new/pkg/widget_test.go\t1970-01-01 00:00:00.0 +0000\n"
+                "@@ -1,3 +0,0 @@\n-package pkg\n-func TestWidget(t *testing.T) {\n-}\n")
+        kinds = [f["kind"] for f in diffguard.scan(text)]
+        self.assertEqual(["deleted_test_file"], kinds)
+
+    def test_removing_the_first_lines_of_a_surviving_test_file_is_not_a_deletion(self):
+        text = ("diff --git a/tests/test_a.py b/tests/test_a.py\n--- a/tests/test_a.py\n+++ b/tests/test_a.py\n"
+                "@@ -1,2 +0,0 @@\n-import os\n-import sys\n")
+        self.assertEqual([], diffguard.scan(text))
+
+    def test_markdown_is_skipped_in_diff_u_form_and_under_test_paths(self):
+        text = ("--- n.md\t2026-12-27 23:48:46.0 -0300\n+++ n.md\t2026-12-27 23:48:47.0 -0300\n"
+                "@@ -1 +1 @@\n-text\n+text  # noqa\n")
+        self.assertEqual([], diffguard.scan(text))
+        deleted = ("diff --git a/tests/README.md b/tests/README.md\n--- a/tests/README.md\n+++ /dev/null\n"
+                   "@@ -1,2 +0,0 @@\n-assert this is prose\n-assert that too\n")
+        self.assertEqual([], diffguard.scan(deleted))
+
+
 if __name__ == "__main__":
     unittest.main()

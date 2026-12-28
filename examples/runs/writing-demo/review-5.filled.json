@@ -1,0 +1,415 @@
+{
+ "schema_version": 3,
+ "round": 5,
+ "contract_hash": "38d96c7d8609769a9aaadab6cc039e34feeb9fdaff23f92b96b7b8526975617b",
+ "snapshot": {
+  "id": "df3eb7bc1b8e3c89ec61b72ad89dcb83f5124059e7a154184be579c02f9ecb2c",
+  "files": {
+   "examples/demos/writing/aviso-after.txt": "5ba30343340df15940fdf221cdc34f2a3b1c2fa07de6d644a65cc0f67e4d1559",
+   "examples/demos/writing/aviso-before.txt": "11cc2c8bc7f619cef3c21bbd7aac562c291ceb3ce9d07bce0769ad949e2de01d",
+   "examples/demos/writing/release-note-after.md": "5b074511caf99239dbd9d9e6c247fe1fae1b00309051b91dbb50048289fc0f8c",
+   "examples/demos/writing/release-note-before.md": "34fd55b618dcdf395fa7726e55d90c3c0af0ee16aaafe6593caeaf5ef9c87423",
+   "examples/demos/writing/release-note-facts.json": "cc00083e3fe5abd958fb66a3f1168e59b775bb07e29e9a0bfa2263dc13407608"
+  }
+ },
+ "evidence": {
+  "en-after": {
+   "path": "examples/demos/writing/release-note-after.md",
+   "kind": "source"
+  },
+  "en-before": {
+   "path": "examples/demos/writing/release-note-before.md",
+   "kind": "source"
+  },
+  "en-facts": {
+   "path": "examples/demos/writing/release-note-facts.json",
+   "kind": "source"
+  },
+  "pt-after": {
+   "path": "examples/demos/writing/aviso-after.txt",
+   "kind": "source"
+  },
+  "pt-before": {
+   "path": "examples/demos/writing/aviso-before.txt",
+   "kind": "source"
+  }
+ },
+ "critics": [
+  {
+   "role": "design",
+   "snapshot_id": "df3eb7bc1b8e3c89ec61b72ad89dcb83f5124059e7a154184be579c02f9ecb2c",
+   "review": "full",
+   "criteria": [
+    {
+     "id": "audience_fit",
+     "points": 2,
+     "evidence": [
+      "en-after",
+      "en-before",
+      "en-facts",
+      "pt-after",
+      "pt-before"
+     ],
+     "reason": "The note gives an existing user the exact keys, the startup failure and two concrete changes; the notice is 42 words against 88 in plain pt-BR and keeps date, hours, bloco B, the bloco A service elevator and ramal 9."
+    },
+    {
+     "id": "opening",
+     "points": 2,
+     "evidence": [
+      "en-after",
+      "pt-after"
+     ],
+     "reason": "release-note-after.md lines 1 and 3 lead with the rename, and aviso-after.txt line 1 carries the outage date and hours plus whom reduced-mobility residents call, matching the second success observation."
+    },
+    {
+     "id": "hierarchy",
+     "points": 2,
+     "evidence": [
+      "en-after",
+      "pt-after",
+      "en-facts"
+     ],
+     "reason": "The note orders action and consequence, then speed and fix; the notice orders outage, accessibility alternative, how to arrange it (line 4), reason, signature."
+    },
+    {
+     "id": "pacing",
+     "points": 2,
+     "evidence": [
+      "en-after",
+      "pt-after",
+      "en-before",
+      "pt-before"
+     ],
+     "reason": "The earlier repetition of 'also' and 'sync' is gone and the call instruction has its own line; the notice's title repeats that instruction, which follows the brief's title requirement and does not delay the date and hours."
+    },
+    {
+     "id": "distinctness",
+     "points": 2,
+     "evidence": [
+      "en-after",
+      "pt-after"
+     ],
+     "reason": "A Markdown note with heading, bold action and labeled bullets reads differently from a plain-text notice with a long headline, short neighborly sentences and a signature."
+    }
+   ],
+   "findings": [
+    {
+     "kind": "preference",
+     "severity": "minor",
+     "location": "examples/demos/writing/aviso-after.txt line 1",
+     "problem": "The headline is long and ends in a telegraphic parenthetical that restates lines 3-4; a shorter headline with the accessibility cue on its own line would scan faster.",
+     "criteria": [
+      "pacing"
+     ],
+     "user_impact": "A standing reader reads the portaria/ramal 9 instruction twice.",
+     "evidence": [
+      "pt-after"
+     ],
+     "repair_check": "Optional: line 1 is visibly shorter and still tells a reader whom to call, or remains as is."
+    }
+   ],
+   "contract_hash": "38d96c7d8609769a9aaadab6cc039e34feeb9fdaff23f92b96b7b8526975617b",
+   "round": 5,
+   "evidence_hash": "aafc5cecd9f142223d13b5607a2455f9ae5732984a392c377cc6962d4edd2686"
+  },
+  {
+   "role": "content",
+   "snapshot_id": "df3eb7bc1b8e3c89ec61b72ad89dcb83f5124059e7a154184be579c02f9ecb2c",
+   "review": "full",
+   "criteria": [
+    {
+     "id": "problem",
+     "points": 2,
+     "evidence": [
+      "en-after",
+      "pt-after"
+     ],
+     "reason": "Note title and line 3 state the key rename and that 2.4 will not start with the old key; the notice title states bloco B has no elevators on 14/01/2027, 8h to 12h."
+    },
+    {
+     "id": "benefit",
+     "points": 2,
+     "evidence": [
+      "en-after",
+      "en-facts",
+      "pt-after",
+      "pt-before"
+     ],
+     "reason": "Note lines 7-8 give 10,000 files, 1.2 s vs 3.1 s in 2.3, and #412, matching the facts file; the notice keeps date, hours, blocks and ramal 9."
+    },
+    {
+     "id": "evidence",
+     "points": 2,
+     "evidence": [
+      "en-after",
+      "en-before",
+      "en-facts",
+      "pt-after",
+      "pt-before"
+     ],
+     "reason": "Every statement present in both after texts traces to the facts JSON or the before text."
+    },
+    {
+     "id": "primary_action",
+     "points": 2,
+     "evidence": [
+      "en-after",
+      "pt-after"
+     ],
+     "reason": "The note's first body line is the bold rename instruction. The notice gives portaria and ramal 9 in the title and again in lines 3-4 with the bloco A service elevator."
+    },
+    {
+     "id": "claim_integrity",
+     "points": 1.5,
+     "evidence": [
+      "en-after",
+      "en-before",
+      "en-facts",
+      "pt-after",
+      "pt-before"
+     ],
+     "reason": "Nothing is altered or added, but the note no longer says 2.4 has other bug fixes and stability improvements or points to the documentation, both present in the before text, so 'Also in 2.4' reads as the full list. The notice is faithful."
+    }
+   ],
+   "findings": [
+    {
+     "kind": "defect",
+     "severity": "minor",
+     "location": "examples/demos/writing/release-note-after.md, after line 8 (end of the 'Also in 2.4' list)",
+     "problem": "The before text's 'various bug fixes and stability improvements' and 'Please see the documentation for more details' were both removed. The facts file does not contradict either.",
+     "criteria": [
+      "claim_integrity"
+     ],
+     "evidence": [
+      "en-before",
+      "en-after",
+      "en-facts"
+     ],
+     "user_impact": "A user deciding whether and how to upgrade can conclude 2.4 holds only one other fix and gets no pointer to further upgrade detail.",
+     "repair_check": "release-note-after.md states that 2.4 also includes other bug fixes and stability improvements and points to the documentation."
+    },
+    {
+     "kind": "preference",
+     "severity": "minor",
+     "location": "examples/demos/writing/release-note-after.md lines 1 and 3",
+     "problem": "Carried over from the last round: 'before you upgrade' sets an order the facts do not establish (nothing says 2.3 accepts `poll_interval`). The brief's success observation asks for this wording.",
+     "criteria": [
+      "claim_integrity"
+     ],
+     "user_impact": "A user who restarts 2.3 after renaming might get undescribed behaviour.",
+     "repair_check": "Note words the rename as a step of the upgrade, or the facts confirm 2.3 accepts the new key."
+    }
+   ],
+   "contract_hash": "38d96c7d8609769a9aaadab6cc039e34feeb9fdaff23f92b96b7b8526975617b",
+   "round": 5,
+   "evidence_hash": "aafc5cecd9f142223d13b5607a2455f9ae5732984a392c377cc6962d4edd2686"
+  },
+  {
+   "role": "language",
+   "snapshot_id": "df3eb7bc1b8e3c89ec61b72ad89dcb83f5124059e7a154184be579c02f9ecb2c",
+   "review": "full",
+   "criteria": [
+    {
+     "id": "clarity",
+     "points": 2,
+     "evidence": [
+      "en-after",
+      "pt-after"
+     ],
+     "reason": "Every sentence in both files reads on one pass. The notice title's parenthetical \"(mobilidade reduzida: portaria, ramal 9)\" is compressed but unambiguous, and the two body sentences spell it out."
+    },
+    {
+     "id": "voice",
+     "points": 2,
+     "evidence": [
+      "en-after",
+      "en-before",
+      "pt-after",
+      "pt-before"
+     ],
+     "reason": "The note reads as a maintainer telling upgraders what to do. The notice reads as a building administration: \"Para isso, falem com a portaria pelo ramal 9.\" signed \"A Administração\"."
+    },
+    {
+     "id": "specificity",
+     "points": 2,
+     "evidence": [
+      "en-after",
+      "en-before",
+      "en-facts",
+      "pt-after",
+      "pt-before"
+     ],
+     "reason": "release-note-after.md now ends on the two fact-backed bullets; the vague fixes/stability claim and the documentation pointer are gone. The notice has none of the before text's generalities and states the cause as \"manutenção preventiva\"."
+    },
+    {
+     "id": "naturalness",
+     "points": 2,
+     "evidence": [
+      "en-after",
+      "pt-after"
+     ],
+     "reason": "\"em 14/01/2027, das 8h às 12h\" follows pt-BR conventions and no Portuguese span reads as translated English. The English has no formulaic filler and no longer repeats \"sync\" or \"also\"."
+    },
+    {
+     "id": "fidelity",
+     "points": 2,
+     "evidence": [
+      "en-after",
+      "en-facts",
+      "pt-after",
+      "pt-before"
+     ],
+     "reason": "`interval`, `poll_interval`, 2.4, 2.3, 10,000, 1.2 s, 3.1 s and #412 match the facts file. The notice keeps 14/01/2027, 8h to 12h, bloco B, the bloco A service elevator, reduced mobility and ramal 9."
+    }
+   ],
+   "findings": [
+    {
+     "severity": "minor",
+     "kind": "preference",
+     "location": "examples/demos/writing/aviso-after.txt, title line",
+     "problem": "\"(mobilidade reduzida: portaria, ramal 9)\" is telegraphic and repeats the body; I would have written a shorter parenthetical-free title or folded the help into it as a phrase. It does meet the success observation that the title says whom to call.",
+     "criteria": [
+      "voice"
+     ],
+     "evidence": [
+      "pt-after"
+     ],
+     "user_impact": "The title is slightly longer to scan on a lobby board.",
+     "repair_check": "Optional: the title still gives date, hours and whom to call for reduced mobility, without a parenthetical."
+    }
+   ],
+   "contract_hash": "38d96c7d8609769a9aaadab6cc039e34feeb9fdaff23f92b96b7b8526975617b",
+   "round": 5,
+   "evidence_hash": "aafc5cecd9f142223d13b5607a2455f9ae5732984a392c377cc6962d4edd2686"
+  },
+  {
+   "role": "visual_qa",
+   "snapshot_id": "df3eb7bc1b8e3c89ec61b72ad89dcb83f5124059e7a154184be579c02f9ecb2c",
+   "review": "full",
+   "criteria": [
+    {
+     "id": "format",
+     "points": 2,
+     "evidence": [
+      "en-after",
+      "pt-after"
+     ],
+     "reason": "release-note-after.md renders with markdown-it as an H1, a bold lead and a two-item list with paired backticks and bold markers; aviso-after.txt is plain text in blank-line-separated blocks with no Markdown syntax or trailing whitespace."
+    },
+    {
+     "id": "facts_check",
+     "points": 1.5,
+     "evidence": [
+      "en-before",
+      "en-facts",
+      "en-after",
+      "pt-before",
+      "pt-after"
+     ],
+     "reason": "All facts in en-facts and every date, time, block, service elevator and ramal 9 token from pt-before are intact, with no new numbers. en-before's statement of 'various bug fixes and stability improvements' and its pointer to the documentation are absent from en-after."
+    },
+    {
+     "id": "readability",
+     "points": 2,
+     "evidence": [
+      "en-after",
+      "pt-after"
+     ],
+     "reason": "The note is 59 words with the required rename in the title and first body line; the notice is 42 words and its first line gives block, date, hours and whom to call."
+    },
+    {
+     "id": "consistency",
+     "points": 2,
+     "evidence": [
+      "en-after",
+      "pt-after"
+     ],
+     "reason": "The EN title matches the single interval to poll_interval rename in line 3, and the PT title's block, date, hours, reduced mobility, portaria and ramal 9 agree with body lines 3 and 4."
+    },
+    {
+     "id": "delivery_integrity",
+     "points": 2,
+     "evidence": [
+      "en-before",
+      "en-facts",
+      "en-after",
+      "pt-before",
+      "pt-after"
+     ],
+     "reason": "Both delivered files decode as UTF-8, NFC, with no BOM, CR or mojibake, and the Portuguese accents are intact. No frozen snapshot file is in the evidence map, so hash identity was not checked."
+    }
+   ],
+   "findings": [
+    {
+     "severity": "minor",
+     "kind": "defect",
+     "location": "examples/demos/writing/release-note-after.md, after the list (end of file)",
+     "problem": "The before text states there are various bug fixes and stability improvements and points to the documentation; the rewrite drops both, so the symlink fix reads as the only fix.",
+     "criteria": [
+      "facts_check"
+     ],
+     "evidence": [
+      "en-before",
+      "en-after"
+     ],
+     "user_impact": "An upgrader is not told that other fixes exist or where to read about them.",
+     "repair_check": "release-note-after.md contains one line stating there are other bug fixes and stability improvements and pointing to the documentation, with no added facts."
+    },
+    {
+     "severity": "minor",
+     "kind": "preference",
+     "location": "examples/demos/writing/aviso-after.txt lines 1, 3 and 4",
+     "problem": "The title's parenthetical repeats the reduced-mobility and ramal 9 information given again in the body, making a 92-character title.",
+     "criteria": [
+      "readability"
+     ],
+     "evidence": [
+      "pt-after"
+     ],
+     "user_impact": "A slightly longer headline for someone reading while standing.",
+     "repair_check": "Line 1 of aviso-after.txt is shorter while the body keeps portaria and ramal 9."
+    }
+   ],
+   "contract_hash": "38d96c7d8609769a9aaadab6cc039e34feeb9fdaff23f92b96b7b8526975617b",
+   "round": 5,
+   "evidence_hash": "aafc5cecd9f142223d13b5607a2455f9ae5732984a392c377cc6962d4edd2686"
+  }
+ ],
+ "checks": [
+  {
+   "id": "facts_fidelity",
+   "status": "pass",
+   "evidence": [
+    "en-after",
+    "en-facts",
+    "en-before",
+    "pt-after",
+    "pt-before"
+   ]
+  },
+  {
+   "id": "format",
+   "status": "pass",
+   "evidence": [
+    "en-after",
+    "pt-after"
+   ]
+  }
+ ],
+ "coverage": [
+  {
+   "id": "en-note",
+   "evidence": [
+    "en-after"
+   ]
+  },
+  {
+   "id": "pt-notice",
+   "evidence": [
+    "pt-after"
+   ]
+  }
+ ],
+ "elapsed_seconds": null,
+ "cost": null
+}

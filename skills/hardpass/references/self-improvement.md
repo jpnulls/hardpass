@@ -22,7 +22,7 @@ Append one JSON line to `.hardpass/lessons.jsonl` when a run ends in one of thes
 | `user_correction` | The user had to restate a requirement the brief already contained. |
 | `stall` | The run ended STALLED or changed strategy without closing a finding. |
 
-Each line holds `date`, `run_id`, `skill_version`, `kind`, a one-sentence `observation`, the `evidence` path, the skill instruction that led to the outcome as `cause` (its file and section, or `unknown` when no instruction can be identified), and the smallest `counterexample` that reproduces it. Record what was observed. Leave out credentials, private content and facts that belong to one task only. A lesson is a report, not a rule; it changes nothing by itself.
+Each line holds an `id` unique in the file, `date`, `run_id`, `skill_version`, `kind`, for an escaped defect its `severity` (`minor`, `major` or `blocker`), a one-sentence `observation`, the `evidence` path, the skill instruction that led to the outcome as `cause` (its file and section, or `unknown` when no instruction can be identified), and the smallest `counterexample` that reproduces it. Record what was observed. Leave out credentials, private content and facts that belong to one task only. A lesson is a report, not a rule; it changes nothing by itself.
 
 ## 2. Decide whether to act
 
@@ -30,11 +30,11 @@ Propose a change when one cause appears in two independent runs, or once when an
 
 ## 3. One improvement cycle
 
-1. **Freeze the judge and the held-out set.** Snapshot the current controller, rubric, verifier and evaluation catalog. Record in the same snapshot which cases will measure regression: the full verifier suite, and every catalog scenario whose `profile` field matches a task profile the lesson touches, never fewer than three scenarios, listed by ID. Run that set on the frozen version and keep the results as the baseline. Every decision in this cycle uses that snapshot, and the set does not change after the edit is written.
+1. **Freeze the judge and the held-out set.** Snapshot the current controller, rubric, verifier and evaluation catalog. Record in the same snapshot which cases will measure regression: the full verifier suite, and every catalog scenario whose `profile` field matches a task profile the lesson touches, never fewer than three scenarios, listed by ID. When fewer than three match, use the whole catalog instead. Run that set on the frozen version and keep the results as the baseline. Every decision in this cycle uses that snapshot, and the set does not change after the edit is written.
 2. **Reproduce first.** Turn the lesson into a case that fails today: a verifier test for record logic, or a catalog scenario for agent behavior, run by a fresh worker that cannot see the expectation. If the current skill passes it, the lesson is not reproduced. Record that and stop.
-3. **Make one bounded edit.** Change the smallest text or code that addresses the cause. Prefer tightening or deleting to adding. State the predicted effect before measuring.
-4. **Measure against cases the edit never saw.** The new case must pass. The held-out set recorded in step 1 must not regress. Record instruction size and the files read at startup, so an improvement that slows every run is visible.
-5. **Accept or reject on the measurement.** Keep the edit only when the failing case now passes and nothing held out got worse. Otherwise revert it and append a line with `kind: rejected_edit` to `.hardpass/lessons.jsonl`, naming the lesson, the edit and the measured reason, so the same idea is not tried again unexamined.
+3. **Make one bounded edit.** Work in a separate copy of the skill; the frozen copy from step 1 stays untouched as the judge, and the installed files are not modified. Change the smallest text or code that addresses the cause. Prefer tightening or deleting to adding. State the predicted effect before measuring.
+4. **Measure against the set fixed before the edit.** The editor can read the catalog, so the protection is that the set was chosen and its baseline recorded in step 1, not that it is hidden. The new case must pass. The held-out set recorded in step 1 must not regress. Record instruction size and the files read at startup, so an improvement that slows every run is visible.
+5. **Accept or reject on the measurement.** Keep the edit only when the failing case now passes and nothing held out got worse. Otherwise revert it and append a line with `kind: rejected_edit` to `.hardpass/lessons.jsonl`, holding `lesson` (the lesson's `id`), `edit` (what was changed) and `reason` (the measurement that rejected it), so the same idea is not tried again unexamined.
 6. **Deliver a proposal.** Hand over the patch, the before and after results and a changelog entry. The owner decides the release. An installed skill never rewrites its own files during a run.
 
 Stop after two rejected edits for the same lesson and report the evidence. A cycle uses the time and cost limits of the request that started it.
@@ -47,6 +47,7 @@ Stop after two rejected edits for the same lesson and report the evidence. A cyc
 - Widen authority to spend, publish, merge, install or edit files outside the proposal.
 - Let the candidate judge itself. The new controller is exercised as the thing under test, never as the referee of its own acceptance.
 - Claim an improvement beyond the measured cases, or count an unrun scenario as evidence.
+- Remove, reorder or loosen the steps of sections 2 and 3: the thresholds, the frozen judge and held-out set, reproduction before the edit, and acceptance on the measurement.
 - Change this section. The limits here change only when the owner asks for that change directly, never as the outcome of a cycle.
 
 ## Sources and scope

@@ -591,11 +591,10 @@ def check(root, contract, report):
                             f"{role} finding {number} cites unknown evidence")
                     defended.update(affected)
                     outcome = confirmations.get((role, number))
-                    if severity in ("blocker", "major"):
-                        if outcome is None:
-                            blocked.append(f"{role} finding {number} awaits a controller reproduction")
-                        elif outcome == "not_reproduced":
-                            blocked.append(f"{role} finding {number} was not reproduced: return it to its critic")
+                    if outcome == "not_reproduced":
+                        blocked.append(f"{role} finding {number} was not reproduced: return it to its critic")
+                    elif outcome is None and severity in ("blocker", "major"):
+                        blocked.append(f"{role} finding {number} awaits a controller reproduction")
             if severity in ("blocker", "major"):
                 failures.append(f"{role}: {severity}: {finding['problem']}")
         if bound:

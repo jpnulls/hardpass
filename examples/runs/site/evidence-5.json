@@ -1,0 +1,58 @@
+{
+  "page-src": {
+    "path": "docs/index.html",
+    "kind": "source"
+  },
+  "readme": {
+    "path": "README.md",
+    "kind": "source"
+  },
+  "wide": {
+    "path": "examples/runs/site/page-wide.jpg",
+    "kind": "screenshot"
+  },
+  "narrow": {
+    "path": "examples/runs/site/page-narrow.jpg",
+    "kind": "screenshot"
+  },
+  "small": {
+    "path": "examples/runs/site/page-small.jpg",
+    "kind": "screenshot"
+  },
+  "trace": {
+    "path": "examples/runs/site/page-trace.json",
+    "kind": "trace"
+  },
+  "run-notes": {
+    "path": "examples/runs/README.md",
+    "kind": "source"
+  },
+  "detector": {
+    "path": "examples/runs/site/detector.txt",
+    "kind": "inspection"
+  },
+  "gate-design": {
+    "path": "examples/runs/design-demo/gate-8.json",
+    "kind": "inspection"
+  },
+  "gate-writing": {
+    "path": "examples/runs/writing-demo/gate-5.json",
+    "kind": "inspection"
+  },
+  "gate-skill": {
+    "path": "examples/runs/skill-3.0/gate-12.json",
+    "kind": "inspection"
+  },
+  "gate-site": {
+    "path": "examples/runs/site/gate-4.json",
+    "kind": "inspection"
+  },
+  "en-after": {
+    "path": "examples/demos/writing/release-note-after.md",
+    "kind": "source"
+  },
+  "pt-after": {
+    "path": "examples/demos/writing/aviso-after.txt",
+    "kind": "source"
+  }
+}

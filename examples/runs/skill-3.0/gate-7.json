@@ -1,0 +1,27 @@
+{
+ "sensitivity": {
+  "verifier_suite": {
+   "failed_on_differing_inputs": true,
+   "differing_inputs": [
+    "skills/hardpass/scripts/gate.py"
+   ]
+  }
+ },
+ "decision": "REVISE",
+ "round": 7,
+ "scores": {
+  "design": 9.5,
+  "content": 9.5,
+  "language": 9.0,
+  "visual_qa": 10
+ },
+ "underlying_decision": "REVISE",
+ "can_build_next": true,
+ "threshold": 9,
+ "reasons": [
+  "language: major: 'Full final review uses fresh contexts where available' contradicts SKILL.md line 106 and protocol.md line 177, which make the returning critics' review a valid final review."
+ ],
+ "snapshot_id": "a559b841cad7f12045477b62f27c68897142261c2889ae09498e2b0dd39512c6",
+ "contract_hash": "2e67754a1ad65a79cf04150156c8f56daf0182d974aa77b9e9e75130c955f879",
+ "warnings": []
+}

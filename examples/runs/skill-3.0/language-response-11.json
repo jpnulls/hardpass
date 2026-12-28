@@ -1,0 +1,87 @@
+{
+ "role": "language",
+ "snapshot_id": "77ad86bcbdc461577c03758b3734fce863ee72f7518bb482ef2da1f3566969a2",
+ "review": "full",
+ "criteria": [
+  {
+   "id": "clarity",
+   "points": 2,
+   "evidence": [
+    "ref-intake",
+    "ref-craft",
+    "ref-self-improvement",
+    "catalog",
+    "skill-md"
+   ],
+   "reason": "intake.md 'One-line improvement' states the evolve/preserve test and self-improvement.md section 3 states the fallback to the whole catalog; both were unchanged since round 10 and remain actionable."
+  },
+  {
+   "id": "precision",
+   "points": 1.5,
+   "evidence": [
+    "ref-code-quality",
+    "guard-src",
+    "ref-protocol",
+    "gate-src",
+    "ref-engineering"
+   ],
+   "reason": "protocol.md section 6 matches gate.py, but the new empty-new-side rule in diffguard.py prints 'test file deleted' for a test file that still exists when a zero-context diff removes its first lines."
+  },
+  {
+   "id": "naming",
+   "points": 2,
+   "evidence": [
+    "skill-md",
+    "readme",
+    "changelog",
+    "ref-protocol",
+    "ref-integrations"
+   ],
+   "reason": "Active files use Hardpass, `hardpass` and `.hardpass/`; earlier names appear as history or compatibility notes."
+  },
+  {
+   "id": "followability",
+   "points": 2,
+   "evidence": [
+    "ref-code-quality",
+    "ref-protocol",
+    "skill-md",
+    "ref-engineering",
+    "ref-craft"
+   ],
+   "reason": "code-quality.md puts the required/advisory decision before the JSON and protocol.md Contents lists section 6."
+  },
+  {
+   "id": "fidelity",
+   "points": 2,
+   "evidence": [
+    "changelog",
+    "ref-integrations",
+    "ref-intake",
+    "readme",
+    "skill-md"
+   ],
+   "reason": "The CHANGELOG 3.0.0 specialist-skill bullet now carries the size condition of integrations.md, and the 'Improve this' bullet matches intake.md."
+  }
+ ],
+ "findings": [
+  {
+   "kind": "defect",
+   "severity": "minor",
+   "location": "skills/hardpass/scripts/diffguard.py, scan(), EMPTIED rule; code-quality.md 'Silenced checks' (deleted test files)",
+   "problem": "Any hunk with new side +0,0 is reported as deleted_test_file. `git diff -U0` after removing the first two lines (an import and a blank) of tests/test_a.py yields '@@ -1,2 +0,0 @@' and the guard exits 1 with 'test file deleted' although the file remains.",
+   "criteria": [
+    "precision"
+   ],
+   "user_impact": "A required guard check fails on a harmless edit and tells the reviewer a test file was deleted when it was not.",
+   "repair_check": "In a git repo, remove only the first two non-assertion lines of a test file, run `git diff -U0 > c.diff` and `diffguard.py c.diff`: exit 0; the diff -ruN whole-file deletion test still reports deleted_test_file.",
+   "evidence": [
+    "guard-src",
+    "ref-code-quality"
+   ]
+  }
+ ],
+ "contract_hash": "2e67754a1ad65a79cf04150156c8f56daf0182d974aa77b9e9e75130c955f879",
+ "round": 11,
+ "evidence_hash": "ee7ce5e7be121fee5211f329fb418e43d0d1509e7d4f5a094ccfa9dd7d9818db"
+}

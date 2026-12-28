@@ -1,0 +1,77 @@
+{
+ "role": "design",
+ "snapshot_id": "ee8cf4e1ef3536abd1225320c600546b31bf37a1bcecccbf15ae3db0b3c9e908",
+ "review": "full",
+ "criteria": [
+  {
+   "id": "direction",
+   "points": 2,
+   "evidence": [
+    "wide",
+    "narrow",
+    "page-src"
+   ],
+   "reason": "The black-on-white verdict ledger directly under the hero, including this page's own REVISE row, carries one idea specific to verification, with no decorative template blocks (wide and narrow, top)."
+  },
+  {
+   "id": "hierarchy",
+   "points": 2,
+   "evidence": [
+    "wide",
+    "narrow",
+    "small",
+    "page-src",
+    "trace"
+   ],
+   "reason": "At 1440, 390 and 320 the sentence saying what Hardpass is precedes the install command, then the ledger and limits follow; the trace and a local headless render show the replay verdicts visible without horizontal scrolling."
+  },
+  {
+   "id": "identity",
+   "points": 2,
+   "evidence": [
+    "wide",
+    "narrow",
+    "page-src"
+   ],
+   "reason": "Monospace ledger tables, bold-asterisk below-bar scores and red/green applied only to verdict spans are specific to a verifier record (ledger, top of wide and narrow)."
+  },
+  {
+   "id": "interaction",
+   "points": 2,
+   "evidence": [
+    "trace",
+    "page-src",
+    "small"
+   ],
+   "reason": "The trace records before/after, the pt-BR switch and Copy responding at all three widths with no errors and 44 px minimum targets; in a local headless render the native buttons responded to Space/Enter, and to tap at 390 and 320."
+  },
+  {
+   "id": "coherence",
+   "points": 2,
+   "evidence": [
+    "wide",
+    "narrow",
+    "small",
+    "page-src",
+    "trace"
+   ],
+   "reason": "Section heads, rules, type scale and both ledger tables with their phone layouts follow one system, and the closing note sits 28 px above the footer rule (all three screenshots)."
+  }
+ ],
+ "findings": [
+  {
+   "kind": "preference",
+   "severity": "minor",
+   "location": "#runs details summary 'Every round of every run (29)'",
+   "problem": "The collapsed label still does not say that most of those rounds did not pass.",
+   "criteria": [
+    "hierarchy"
+   ],
+   "user_impact": "A skeptical reader may not open it to find the failed rounds.",
+   "repair_check": "The summary states how many of the rounds did not pass, generated from the gate files."
+  }
+ ],
+ "contract_hash": "705740835e9398d67433334dc312722b9b640b50fde75313fb5fadc9f59874b4",
+ "round": 5,
+ "evidence_hash": "6304a7201a9d3b133e76b1b82198771ea93d2af0bca1a3eaa4e7d22a67fce8e5"
+}

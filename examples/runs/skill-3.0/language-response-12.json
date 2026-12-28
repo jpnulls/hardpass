@@ -1,0 +1,86 @@
+{
+ "role": "language",
+ "snapshot_id": "7d09938e64d3a9bcb21b68f69b43c920b2e620026ccc3166151f82080adf1055",
+ "review": "full",
+ "criteria": [
+  {
+   "id": "clarity",
+   "points": 2,
+   "evidence": [
+    "ref-intake",
+    "ref-craft",
+    "ref-self-improvement",
+    "catalog",
+    "skill-md"
+   ],
+   "reason": "intake.md 'One-line improvement' and self-improvement.md section 3 give actionable selection rules; unchanged since the earlier reading."
+  },
+  {
+   "id": "precision",
+   "points": 1.5,
+   "evidence": [
+    "guard-src",
+    "ref-code-quality",
+    "ref-protocol",
+    "gate-src",
+    "ref-engineering"
+   ],
+   "reason": "The zero-context false deletion is fixed and protocol.md matches gate.py, but diffguard.py still prints 'test file deleted' for a surviving test file whose new side in diff -ruN carries an epoch mtime."
+  },
+  {
+   "id": "naming",
+   "points": 2,
+   "evidence": [
+    "skill-md",
+    "readme",
+    "changelog",
+    "ref-protocol",
+    "ref-integrations"
+   ],
+   "reason": "Active files use Hardpass, `hardpass` and `.hardpass/`; earlier names appear as history or compatibility notes."
+  },
+  {
+   "id": "followability",
+   "points": 2,
+   "evidence": [
+    "ref-code-quality",
+    "ref-protocol",
+    "skill-md",
+    "ref-engineering",
+    "ref-craft"
+   ],
+   "reason": "code-quality.md orders the required/advisory decision before the JSON and protocol.md Contents lists section 6."
+  },
+  {
+   "id": "fidelity",
+   "points": 2,
+   "evidence": [
+    "changelog",
+    "ref-integrations",
+    "ref-intake",
+    "readme",
+    "skill-md"
+   ],
+   "reason": "CHANGELOG 3.0.0 bullets on specialist skills and 'Improve this' carry the same conditions as integrations.md and intake.md."
+  }
+ ],
+ "findings": [
+  {
+   "kind": "defect",
+   "severity": "minor",
+   "location": "skills/hardpass/scripts/diffguard.py, scan(), EPOCH test on the '+++' header",
+   "problem": "Any '+++' header dated 1970-01-01 or 1969-12-31 counts as deletion. A modified tests/test_a.py with mtime 0 (`touch -d @0`, as in normalized-timestamp trees) compared by `diff -ruN` exits 1 with 'test file deleted', and the hunk is '@@ -1,2 +1,2 @@'. Narrow case.",
+   "criteria": [
+    "precision"
+   ],
+   "user_impact": "In a tree with zeroed timestamps a required guard reports edited test files as deleted.",
+   "repair_check": "`diff -ruN` of an edited test file whose new copy has mtime 0 exits 0, while a whole-file -ruN deletion still reports deleted_test_file (for example by also requiring a +0,0 hunk).",
+   "evidence": [
+    "guard-src"
+   ]
+  }
+ ],
+ "contract_hash": "2e67754a1ad65a79cf04150156c8f56daf0182d974aa77b9e9e75130c955f879",
+ "round": 12,
+ "evidence_hash": "7ea7269acf8608a71ddadeacd76b0aaa5c2e8ecbb18963c8d2d11fdec47d027c"
+}

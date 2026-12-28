@@ -315,12 +315,13 @@
         "skills/hardpass/scripts/gate.py",
         "skills/hardpass/scripts/checks.py",
         "skills/hardpass/scripts/diffguard.py",
-        "skills/hardpass/scripts/test_gate.py",
         "skills/hardpass/scripts/test_checks.py",
         "skills/hardpass/scripts/test_command_gate.py",
+        "skills/hardpass/scripts/test_defect_bound.py",
+        "skills/hardpass/scripts/test_diffguard.py",
+        "skills/hardpass/scripts/test_gate.py",
         "skills/hardpass/scripts/test_packets.py",
-        "skills/hardpass/scripts/test_sensitivity.py",
-        "skills/hardpass/scripts/test_diffguard.py"
+        "skills/hardpass/scripts/test_sensitivity.py"
       ],
       "timeout_seconds": 180
     },
@@ -358,5 +359,6 @@
     "verifier_suite": [
       "skills/hardpass/scripts/gate.py"
     ]
-  }
+  },
+  "defect_bound_scores": true
 }

@@ -1,0 +1,3 @@
+[
+ {"role": "language", "finding": 0, "status": "reproduced", "evidence": ["rubric", "skill-md"], "note": "rubric.md still ends its reviewer paragraph with 'Full final review uses fresh contexts where available', which SKILL.md section 5 no longer requires."}
+]

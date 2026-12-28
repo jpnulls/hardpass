@@ -1,0 +1,513 @@
+{
+ "schema_version": 3,
+ "round": 4,
+ "contract_hash": "705740835e9398d67433334dc312722b9b640b50fde75313fb5fadc9f59874b4",
+ "snapshot": {
+  "id": "c8cc2b0db7101cc481f92caaa119af8f0c21d2fc1b60c2ccde7fdd61870cacca",
+  "files": {
+   "README.md": "eca956f83966984cb723754e84d37d5a036ec04411e769219cea6517fe498bd7",
+   "docs/index.html": "50cb41d4fecc110b03799c38c5f1af9d3ff6c1d231bd2306d842829d5cece922",
+   "examples/demos/writing/aviso-after.txt": "5ba30343340df15940fdf221cdc34f2a3b1c2fa07de6d644a65cc0f67e4d1559",
+   "examples/demos/writing/release-note-after.md": "5b074511caf99239dbd9d9e6c247fe1fae1b00309051b91dbb50048289fc0f8c",
+   "examples/runs/README.md": "47bb922527cf4b2a4dd9d55357930d39bbf6754c634fa8d972624f9bb9714b5e",
+   "examples/runs/design-demo/gate-8.json": "f779840eafcc6dbb6550fab55cf27bd4922d7150984e61c09393d35a2e544a2e",
+   "examples/runs/site/detector.txt": "34b0462f543c73c5f743b9b2c3404bf421206a3104094523fe6bace49185eec1",
+   "examples/runs/site/gate-3.json": "43473b552334f22af3029aa7b4594066ed4723136dc64b73015a3b43326cf912",
+   "examples/runs/site/page-narrow.jpg": "7016024f55ff5fa0e92024e33ecbc21fad0b5294495e145361299f9edda0e720",
+   "examples/runs/site/page-small.jpg": "8031b30469f042e7da1aeb8d490d2235b398d6aeb2d7612eea86b675c1a6410a",
+   "examples/runs/site/page-trace.json": "006fcf03c99ac8c18709faab4c41b5ae19cad11c85562cd6aef8d6af2c9670f5",
+   "examples/runs/site/page-wide.jpg": "d96db2edcb919bde95a6bf4187af29122727cd8a099a60de77b33dd5c6849d46",
+   "examples/runs/skill-3.0/gate-12.json": "de2f78b6bc0c96af34751cae0057d6d1cc06a97d1afa3d8895b043e07c8afe8c",
+   "examples/runs/writing-demo/gate-5.json": "06c678fd10fecabb8ae1421f2055990fd9784564cbd265da87e772e589e67017"
+  }
+ },
+ "evidence": {
+  "page-src": {
+   "path": "docs/index.html",
+   "kind": "source"
+  },
+  "readme": {
+   "path": "README.md",
+   "kind": "source"
+  },
+  "wide": {
+   "path": "examples/runs/site/page-wide.jpg",
+   "kind": "screenshot"
+  },
+  "narrow": {
+   "path": "examples/runs/site/page-narrow.jpg",
+   "kind": "screenshot"
+  },
+  "small": {
+   "path": "examples/runs/site/page-small.jpg",
+   "kind": "screenshot"
+  },
+  "trace": {
+   "path": "examples/runs/site/page-trace.json",
+   "kind": "trace"
+  },
+  "run-notes": {
+   "path": "examples/runs/README.md",
+   "kind": "source"
+  },
+  "detector": {
+   "path": "examples/runs/site/detector.txt",
+   "kind": "inspection"
+  },
+  "gate-design": {
+   "path": "examples/runs/design-demo/gate-8.json",
+   "kind": "inspection"
+  },
+  "gate-writing": {
+   "path": "examples/runs/writing-demo/gate-5.json",
+   "kind": "inspection"
+  },
+  "gate-skill": {
+   "path": "examples/runs/skill-3.0/gate-12.json",
+   "kind": "inspection"
+  },
+  "gate-site": {
+   "path": "examples/runs/site/gate-3.json",
+   "kind": "inspection"
+  },
+  "en-after": {
+   "path": "examples/demos/writing/release-note-after.md",
+   "kind": "source"
+  },
+  "pt-after": {
+   "path": "examples/demos/writing/aviso-after.txt",
+   "kind": "source"
+  }
+ },
+ "critics": [
+  {
+   "role": "design",
+   "snapshot_id": "c8cc2b0db7101cc481f92caaa119af8f0c21d2fc1b60c2ccde7fdd61870cacca",
+   "review": "full",
+   "criteria": [
+    {
+     "id": "direction",
+     "points": 2,
+     "evidence": [
+      "wide",
+      "narrow",
+      "page-src"
+     ],
+     "reason": "The black-on-white verdict ledger directly under the hero, including this page's own REVISE row, makes recorded evidence the single idea, with no decorative template blocks (wide and narrow, top of page)."
+    },
+    {
+     "id": "hierarchy",
+     "points": 2,
+     "evidence": [
+      "wide",
+      "narrow",
+      "small",
+      "page-src",
+      "trace"
+     ],
+     "reason": "At 1440, 390 and 320 the sentence saying what Hardpass is precedes the install command and the ledger follows; the replay table now stacks on phones with all four verdicts visible, confirmed by the trace (scrollWidth equals clientWidth) and a local headless render."
+    },
+    {
+     "id": "identity",
+     "points": 2,
+     "evidence": [
+      "wide",
+      "narrow",
+      "page-src"
+     ],
+     "reason": "Monospace ledger tables, bold-asterisk below-bar scores and red/green applied only through .v verdict spans are specific to a verifier record; the new verdict legend is set in ink."
+    },
+    {
+     "id": "interaction",
+     "points": 2,
+     "evidence": [
+      "trace",
+      "page-src",
+      "small"
+     ],
+     "reason": "The trace shows before/after, the pt-BR switch and Copy responding at all three widths with 44 px minimum targets; they are native buttons and responded to Space/Enter in a local headless render."
+    },
+    {
+     "id": "coherence",
+     "points": 2,
+     "evidence": [
+      "wide",
+      "narrow",
+      "small",
+      "page-src",
+      "trace"
+     ],
+     "reason": "Both tables now have phone layouts inside the same ruled ledger frame, and the closing note sits 28 px above the footer rule with footer text and links aligned at 1440."
+    }
+   ],
+   "findings": [
+    {
+     "kind": "preference",
+     "severity": "minor",
+     "location": "#runs details summary 'Every round of every run (28)'",
+     "problem": "The collapsed label still does not say that most of those rounds did not pass.",
+     "criteria": [
+      "hierarchy"
+     ],
+     "user_impact": "A skeptical reader may not open it to find the failed rounds.",
+     "repair_check": "The summary states how many of the rounds did not pass, generated from the gate files."
+    }
+   ],
+   "contract_hash": "705740835e9398d67433334dc312722b9b640b50fde75313fb5fadc9f59874b4",
+   "round": 4,
+   "evidence_hash": "cb12dfee9d89e06c732bfbda880a254c4aa6d35d0b49069c0abe99c3353f1409"
+  },
+  {
+   "role": "content",
+   "snapshot_id": "c8cc2b0db7101cc481f92caaa119af8f0c21d2fc1b60c2ccde7fdd61870cacca",
+   "review": "full",
+   "criteria": [
+    {
+     "id": "task_support",
+     "points": 2,
+     "evidence": [
+      "page-src",
+      "readme",
+      "wide",
+      "narrow",
+      "small",
+      "trace"
+     ],
+     "reason": "The hero states what the skill does, the README's install command is inside the first view at all three widths and copies exactly, and #help links to the false-pass template; both switches, the ledger and copy run with no errors."
+    },
+    {
+     "id": "completeness",
+     "points": 2,
+     "evidence": [
+      "page-src",
+      "wide",
+      "narrow",
+      "small",
+      "trace"
+     ],
+     "reason": "Install, the four runs, method, limits, the rule change and the contribution path are present, and all replay verdicts including BLOCKED are now visible at 390 and 320 px."
+    },
+    {
+     "id": "accuracy",
+     "points": 1,
+     "evidence": [
+      "page-src",
+      "run-notes",
+      "gate-design",
+      "gate-writing",
+      "gate-skill",
+      "gate-site",
+      "en-after",
+      "pt-after"
+     ],
+     "reason": "Latest-round rows match the four gate files and the text panes match the reviewed outputs, but the new statement that every PASS on the page was recorded under the changed rule is false for design round 6."
+    },
+    {
+     "id": "information_order",
+     "points": 2,
+     "evidence": [
+      "page-src",
+      "wide",
+      "narrow",
+      "small"
+     ],
+     "reason": "Ledger, limits and failed rounds precede the help request at every captured width."
+    },
+    {
+     "id": "consistency",
+     "points": 1.5,
+     "evidence": [
+      "page-src",
+      "run-notes",
+      "gate-site",
+      "readme",
+      "wide",
+      "trace"
+     ],
+     "reason": "Names, version, 4 and 28 row counts and the package's four open findings agree, but the linked run notes still give the page's run as 2 rounds, BLOCKED, while the page shows round 3, REVISE."
+    }
+   ],
+   "findings": [
+    {
+     "kind": "defect",
+     "severity": "major",
+     "location": "#limits bullet 'Every PASS on this page was recorded under that rule' and the .status line 'The passes came after the scoring rule changed mid-run'",
+     "problem": "The page's own ledger shows a design PASS in round 6, and the design section says 'It passed in round 6'. The run notes say design rounds 1 to 7 used the old contract, so that PASS was not recorded under the defect-bound rule.",
+     "criteria": [
+      "accuracy"
+     ],
+     "evidence": [
+      "page-src",
+      "run-notes"
+     ],
+     "user_impact": "A skeptical reader who opens the round list finds the disclosure about the rule change is itself false.",
+     "repair_check": "Both sentences limit the claim to the latest-round PASSes, or name the design round 6 PASS as recorded under the earlier rule, consistent with examples/runs/README.md."
+    },
+    {
+     "kind": "defect",
+     "severity": "minor",
+     "location": "Linked run notes (examples/runs/README.md table, row 'site') against the ledger row 'This page'",
+     "problem": "The table gives 2 rounds and BLOCKED as the latest recorded round; the page and gate-3.json give round 3, REVISE.",
+     "criteria": [
+      "consistency"
+     ],
+     "evidence": [
+      "run-notes",
+      "gate-site",
+      "page-src"
+     ],
+     "user_impact": "A reader following 'The run notes' from the limits list finds a different latest result.",
+     "repair_check": "The notes' site row shows the same round count and decision as the latest gate file, or says the ledger is newer."
+    }
+   ],
+   "contract_hash": "705740835e9398d67433334dc312722b9b640b50fde75313fb5fadc9f59874b4",
+   "round": 4,
+   "evidence_hash": "cb12dfee9d89e06c732bfbda880a254c4aa6d35d0b49069c0abe99c3353f1409"
+  },
+  {
+   "role": "language",
+   "snapshot_id": "c8cc2b0db7101cc481f92caaa119af8f0c21d2fc1b60c2ccde7fdd61870cacca",
+   "review": "full",
+   "criteria": [
+    {
+     "id": "clarity",
+     "points": 2,
+     "evidence": [
+      "page-src",
+      "wide",
+      "narrow",
+      "small",
+      "trace",
+      "readme"
+     ],
+     "reason": "The replay rows now stack with both Gate verdicts labelled and visible on phones (trace: scrollWidth equals clientWidth, BLOCKED visible), and the key under the ledger explains PASS, REVISE, BLOCKED, the dash and Visual QA; each section reads on first pass."
+    },
+    {
+     "id": "voice",
+     "points": 2,
+     "evidence": [
+      "page-src",
+      "wide",
+      "narrow",
+      "readme"
+     ],
+     "reason": "Hero, limits, method and help copy are plain declarative sentences with limits stated flatly and no hype, speed or popularity claim, in register with the README."
+    },
+    {
+     "id": "specificity",
+     "points": 1,
+     "evidence": [
+      "page-src",
+      "run-notes",
+      "gate-design",
+      "gate-writing",
+      "gate-skill",
+      "gate-site"
+     ],
+     "reason": "Latest scores match the gate files and the method and round 12 sentences are now concrete and consistent with the run notes, but #limits claims every PASS on the page was recorded under the defect-bound rule while the page itself shows a design PASS in round 6, before that rule."
+    },
+    {
+     "id": "action_labels",
+     "points": 2,
+     "evidence": [
+      "page-src",
+      "wide",
+      "narrow",
+      "trace"
+     ],
+     "reason": "Copy, Before/After, Release note/Aviso, 'Open the before page', 'the limits', 'Report a false pass' and the record links name their action or destination, and the trace shows copy and both switches working."
+    },
+    {
+     "id": "fidelity",
+     "points": 2,
+     "evidence": [
+      "page-src",
+      "run-notes",
+      "en-after",
+      "pt-after",
+      "gate-skill"
+     ],
+     "reason": "The finding summaries checkable against the run notes keep meaning and severity, the round 12 count of four minor findings about two things now matches the notes, and both After texts match their files."
+    }
+   ],
+   "findings": [
+    {
+     "kind": "defect",
+     "severity": "major",
+     "location": "docs/index.html #limits, 'The scoring rule changed' bullet ('Every PASS on this page was recorded under that rule'); also the status line under the ledger ('The passes came after the scoring rule changed')",
+     "problem": "Both are false for the design run's round 6 PASS, which the page's own ledger and design status show; the run notes say the rule applies to that run only from round 8 and rounds 1 to 7 used the earlier contract.",
+     "criteria": [
+      "specificity"
+     ],
+     "user_impact": "A skeptical reader who opens the round table finds the page's disclosure about its own passes contradicted.",
+     "repair_check": "Both sentences are limited to the latest-round passes, or say that the design round 6 PASS was recorded before the rule changed.",
+     "evidence": [
+      "page-src",
+      "run-notes"
+     ]
+    }
+   ],
+   "contract_hash": "705740835e9398d67433334dc312722b9b640b50fde75313fb5fadc9f59874b4",
+   "round": 4,
+   "evidence_hash": "cb12dfee9d89e06c732bfbda880a254c4aa6d35d0b49069c0abe99c3353f1409"
+  },
+  {
+   "role": "visual_qa",
+   "snapshot_id": "c8cc2b0db7101cc481f92caaa119af8f0c21d2fc1b60c2ccde7fdd61870cacca",
+   "review": "full",
+   "criteria": [
+    {
+     "id": "layout",
+     "points": 2,
+     "evidence": [
+      "wide",
+      "narrow",
+      "small",
+      "page-src"
+     ],
+     "reason": "The wide, narrow and small renders show no clipped or overlapping text, the replay table now shows all gate results at 390 and 320, and the closing note has a 28 px gap above the footer rule. Widths from 1440 to 320 showed no page or table overflow in my run."
+    },
+    {
+     "id": "adaptation",
+     "points": 2,
+     "evidence": [
+      "narrow",
+      "small",
+      "trace",
+      "page-src"
+     ],
+     "reason": "At 390 and 320 the replay rows stack with BLOCKED visible, the ledger stays aligned including all 28 rounds, and the Before/After toggle and text panes are usable."
+    },
+    {
+     "id": "accessibility",
+     "points": 1.5,
+     "evidence": [
+      "page-src",
+      "trace",
+      "narrow"
+     ],
+     "reason": "Tab order, 44 px targets, alt text, reduced motion and the desktop row headers hold, and forced colours now marks the pressed button. In forced-colours mode that same outline replaces the focus ring, so focusing the pressed button of either toggle changes nothing on screen."
+    },
+    {
+     "id": "states",
+     "points": 2,
+     "evidence": [
+      "trace",
+      "page-src",
+      "narrow"
+     ],
+     "reason": "The trace records Before/After, the pt-BR switch, the 28-row ledger and the 'Copied' label with the right clipboard text at all three widths; my keyboard toggle and copy run agreed."
+    },
+    {
+     "id": "delivery_integrity",
+     "points": 2,
+     "evidence": [
+      "trace",
+      "wide",
+      "narrow",
+      "small",
+      "page-src",
+      "detector"
+     ],
+     "reason": "My fresh renders at 1440, 390 and 320 match the supplied sizes with only JPEG-level differences. The trace records no console errors or broken images and the detector exited 0 with no output."
+    }
+   ],
+   "findings": [
+    {
+     "severity": "minor",
+     "kind": "defect",
+     "location": "docs/index.html line 150, @media (forced-colors: active) .seg button[aria-pressed=\"true\"]",
+     "problem": "The pressed-state outline (specificity above :focus-visible) overrides the focus ring; screenshots of each toggle with the pressed button focused and unfocused are pixel-identical in light and dark forced colours.",
+     "criteria": [
+      "accessibility"
+     ],
+     "user_impact": "A forced-colours keyboard user loses sight of focus when it lands on the selected button.",
+     "evidence": [
+      "page-src"
+     ],
+     "repair_check": "With forcedColors 'active', Tab to the pressed button in both toggles: its screenshot differs visibly from the unfocused one while the pressed marker stays."
+    }
+   ],
+   "contract_hash": "705740835e9398d67433334dc312722b9b640b50fde75313fb5fadc9f59874b4",
+   "round": 4,
+   "evidence_hash": "cb12dfee9d89e06c732bfbda880a254c4aa6d35d0b49069c0abe99c3353f1409"
+  }
+ ],
+ "checks": [
+  {
+   "id": "render_coverage",
+   "status": "pass",
+   "evidence": [
+    "wide",
+    "narrow",
+    "small"
+   ]
+  },
+  {
+   "id": "behavior",
+   "status": "pass",
+   "evidence": [
+    "trace"
+   ]
+  },
+  {
+   "id": "claims",
+   "status": "pass",
+   "evidence": [
+    "page-src",
+    "readme"
+   ]
+  }
+ ],
+ "coverage": [
+  {
+   "id": "page-wide",
+   "evidence": [
+    "wide"
+   ]
+  },
+  {
+   "id": "page-narrow",
+   "evidence": [
+    "narrow",
+    "small"
+   ]
+  },
+  {
+   "id": "copy",
+   "evidence": [
+    "page-src"
+   ]
+  },
+  {
+   "id": "behavior",
+   "evidence": [
+    "trace"
+   ]
+  }
+ ],
+ "elapsed_seconds": null,
+ "cost": null,
+ "finding_checks": [
+  {
+   "role": "content",
+   "finding": 0,
+   "status": "reproduced",
+   "evidence": [
+    "page-src",
+    "run-notes"
+   ],
+   "note": "The page says every PASS on it was recorded under the reproducible-defect rule; the run notes date that rule from design round 8, and the page's own ledger and status line show a design PASS in round 6."
+  },
+  {
+   "role": "language",
+   "finding": 0,
+   "status": "reproduced",
+   "evidence": [
+    "page-src",
+    "run-notes"
+   ],
+   "note": "Same sentence, same contradiction with the round 6 design PASS."
+  }
+ ]
+}

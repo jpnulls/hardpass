@@ -1,0 +1,123 @@
+{
+ "role": "design",
+ "snapshot_id": "373135bb0be35730ef1a032876e8e1918810144782b262f83a77293f6a8e99f7",
+ "review": "full",
+ "criteria": [
+  {
+   "id": "direction",
+   "points": 2,
+   "evidence": [
+    "wide",
+    "narrow",
+    "page-src"
+   ],
+   "reason": "The black-on-white ledger directly under the hero (wide, narrow) makes recorded verdicts, including a BLOCKED row for this page, the page's central idea, with no card grid or decorative template blocks."
+  },
+  {
+   "id": "hierarchy",
+   "points": 1,
+   "evidence": [
+    "wide",
+    "narrow",
+    "small",
+    "page-src"
+   ],
+   "reason": "Title, command and ledger read cleanly at 1440, but at 390 and 320 both gate-verdict columns of the replay table are off-screen (narrow, #code section), and at 880 and below CSS order puts the install command above the sentence that says what Hardpass is."
+  },
+  {
+   "id": "identity",
+   "points": 2,
+   "evidence": [
+    "wide",
+    "page-src",
+    "narrow"
+   ],
+   "reason": "Red and green come only from .v.no and .v.yes on gate verdicts, and system sans plus monospace ledger tables with bold-asterisk below-bar scores are specific to a verifier record."
+  },
+  {
+   "id": "interaction",
+   "points": 2,
+   "evidence": [
+    "trace",
+    "page-src",
+    "small"
+   ],
+   "reason": "The trace shows before/after, pt-BR switch and Copy responding at all three widths with 44 px minimum targets; the controls are native buttons, and a local headless render confirmed they respond to Space/Enter."
+  },
+  {
+   "id": "coherence",
+   "points": 1,
+   "evidence": [
+    "wide",
+    "narrow",
+    "small",
+    "page-src"
+   ],
+   "reason": "Section heads, rules and the ledger follow one system, but the replay table gets no phone layout unlike the ledger and is cut at the right edge at 390 and 320, and the closing note sits on the footer rule."
+  }
+ ],
+ "findings": [
+  {
+   "kind": "defect",
+   "severity": "major",
+   "location": "docs/index.html #code .ledger table (the replay), viewports 390 and 320; visible in page-narrow.jpg and page-small.jpg",
+   "problem": "The table is 660 px wide inside a 342 px (390) or 272 px (320) scroll box, so 'Gate without' and 'Gate with' and all four PASS/BLOCKED verdicts are off-screen with no scroll cue (verdicts start at x=356 and x=532). The cells carry data-l and class 'full' but no CSS uses them.",
+   "criteria": [
+    "hierarchy",
+    "coherence"
+   ],
+   "evidence": [
+    "narrow",
+    "small",
+    "page-src"
+   ],
+   "user_impact": "A phone reader sees 'weak passed passed' and never sees that the gate BLOCKED it, which is the whole point of the section.",
+   "repair_check": "At 390x844 and 320x640, the replay table's scrollWidth equals its container's clientWidth and all four verdicts have right edge <= viewport width without horizontal scrolling."
+  },
+  {
+   "kind": "defect",
+   "severity": "minor",
+   "location": "docs/index.html @media (max-width: 880px) '.hero .cmd { order: -2 } .hero .then { order: -1 }'",
+   "problem": "At 880 and below the reading order is title, tagline, install command, then 'Hardpass is a free skill for coding agents', so how to get it comes before what it is, and visual order differs from DOM order.",
+   "criteria": [
+    "hierarchy"
+   ],
+   "evidence": [
+    "narrow",
+    "small",
+    "page-src"
+   ],
+   "user_impact": "A phone visitor is offered an npx command before being told it installs a skill for coding agents.",
+   "repair_check": "At 390 and 320 a sentence naming Hardpass as a skill for coding agents appears above the command, and the command and Copy button stay within the first screen."
+  },
+  {
+   "kind": "defect",
+   "severity": "minor",
+   "location": "Last p.status ('This page is the fourth reviewed run…') and footer, 1440 wide",
+   "problem": "The note has no bottom margin, so its second line ('records.') touches the footer's top rule; the footer text and its links also sit on different baselines.",
+   "criteria": [
+    "coherence"
+   ],
+   "evidence": [
+    "wide",
+    "page-src"
+   ],
+   "user_impact": "The end of the page looks collided and breaks the spacing used everywhere else.",
+   "repair_check": "At 1440 there is at least 24 px between the note's last line and the footer rule, and footer text and links share a baseline."
+  },
+  {
+   "kind": "preference",
+   "severity": "minor",
+   "location": "#runs details summary 'Every round of every run (27)'",
+   "problem": "The collapsed label does not say that most of those rounds did not pass.",
+   "criteria": [
+    "hierarchy"
+   ],
+   "user_impact": "A skeptical reader may not open it to find the failed rounds.",
+   "repair_check": "The summary states how many of the 27 rounds did not pass, generated from the gate files."
+  }
+ ],
+ "contract_hash": "705740835e9398d67433334dc312722b9b640b50fde75313fb5fadc9f59874b4",
+ "round": 3,
+ "evidence_hash": "28b45ea2ac9f0907f5761d829ab5664acbedc815ce0490ea98757122516e9bac"
+}

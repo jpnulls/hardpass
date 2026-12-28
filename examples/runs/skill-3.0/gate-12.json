@@ -1,0 +1,25 @@
+{
+ "sensitivity": {
+  "verifier_suite": {
+   "failed_on_differing_inputs": true,
+   "differing_inputs": [
+    "skills/hardpass/scripts/gate.py"
+   ]
+  }
+ },
+ "decision": "PASS",
+ "round": 12,
+ "scores": {
+  "design": 9.0,
+  "content": 9.5,
+  "language": 9.5,
+  "visual_qa": 10
+ },
+ "underlying_decision": "PASS",
+ "can_build_next": false,
+ "threshold": 9,
+ "reasons": [],
+ "snapshot_id": "7d09938e64d3a9bcb21b68f69b43c920b2e620026ccc3166151f82080adf1055",
+ "contract_hash": "2e67754a1ad65a79cf04150156c8f56daf0182d974aa77b9e9e75130c955f879",
+ "warnings": []
+}

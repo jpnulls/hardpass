@@ -1,0 +1,77 @@
+{
+ "role": "design",
+ "snapshot_id": "c8cc2b0db7101cc481f92caaa119af8f0c21d2fc1b60c2ccde7fdd61870cacca",
+ "review": "full",
+ "criteria": [
+  {
+   "id": "direction",
+   "points": 2,
+   "evidence": [
+    "wide",
+    "narrow",
+    "page-src"
+   ],
+   "reason": "The black-on-white verdict ledger directly under the hero, including this page's own REVISE row, makes recorded evidence the single idea, with no decorative template blocks (wide and narrow, top of page)."
+  },
+  {
+   "id": "hierarchy",
+   "points": 2,
+   "evidence": [
+    "wide",
+    "narrow",
+    "small",
+    "page-src",
+    "trace"
+   ],
+   "reason": "At 1440, 390 and 320 the sentence saying what Hardpass is precedes the install command and the ledger follows; the replay table now stacks on phones with all four verdicts visible, confirmed by the trace (scrollWidth equals clientWidth) and a local headless render."
+  },
+  {
+   "id": "identity",
+   "points": 2,
+   "evidence": [
+    "wide",
+    "narrow",
+    "page-src"
+   ],
+   "reason": "Monospace ledger tables, bold-asterisk below-bar scores and red/green applied only through .v verdict spans are specific to a verifier record; the new verdict legend is set in ink."
+  },
+  {
+   "id": "interaction",
+   "points": 2,
+   "evidence": [
+    "trace",
+    "page-src",
+    "small"
+   ],
+   "reason": "The trace shows before/after, the pt-BR switch and Copy responding at all three widths with 44 px minimum targets; they are native buttons and responded to Space/Enter in a local headless render."
+  },
+  {
+   "id": "coherence",
+   "points": 2,
+   "evidence": [
+    "wide",
+    "narrow",
+    "small",
+    "page-src",
+    "trace"
+   ],
+   "reason": "Both tables now have phone layouts inside the same ruled ledger frame, and the closing note sits 28 px above the footer rule with footer text and links aligned at 1440."
+  }
+ ],
+ "findings": [
+  {
+   "kind": "preference",
+   "severity": "minor",
+   "location": "#runs details summary 'Every round of every run (28)'",
+   "problem": "The collapsed label still does not say that most of those rounds did not pass.",
+   "criteria": [
+    "hierarchy"
+   ],
+   "user_impact": "A skeptical reader may not open it to find the failed rounds.",
+   "repair_check": "The summary states how many of the rounds did not pass, generated from the gate files."
+  }
+ ],
+ "contract_hash": "705740835e9398d67433334dc312722b9b640b50fde75313fb5fadc9f59874b4",
+ "round": 4,
+ "evidence_hash": "cb12dfee9d89e06c732bfbda880a254c4aa6d35d0b49069c0abe99c3353f1409"
+}

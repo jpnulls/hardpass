@@ -3,10 +3,10 @@
 ## 3.0.0 · Hardpass · 2026-12-27 (America/Sao_Paulo)
 
 - Defect-bound scores (`defect_bound_scores`): a score may drop only for a finding marked as a reproducible defect; preferences are always minor; the controller records a reproduction for each serious defect. Added after the same page passed with one set of critics and failed with another.
-- Repair rounds return to the same critic for each role; fresh contexts are for the final review.
-- Installed specialist skills are handed the stage they cover (interaction craft, test-first change, diagnosis, code review, security review).
+- Repair rounds return to the same critic for each role, and their full review of the final candidate is final. A fresh set is added only when the user asks for independent confirmation or the work is a release.
+- Installed specialist skills are handed the stage they cover (interaction craft, test-first change, diagnosis, code review, security review) when the stage is large enough to repay loading one; small or one-line tasks keep the adapted lens.
 - Renamed the skill to **Hardpass**, invoked as `hardpass`, in its own repository. The package is `skills/hardpass`. Runs saved under `.proofcraft/` or `.gauntlet/` remain resumable. Earlier entries below keep the names in use when they were written.
-- “Improve this” with an attached artifact now starts without questions. The audience, purpose and constraints are read from the artifact and recorded as assumptions. Delivery is the artifact and the usual compact receipt, with the assumptions and main changes in at most five lines of it.
+- “Improve this” with an attached artifact now starts without questions, unless two readings would produce different deliverables and the artifact cannot settle which; then it asks one. The audience, purpose and constraints are read from the artifact and recorded as assumptions. Delivery is the artifact and the usual compact receipt, with the assumptions and main changes in at most five lines of it.
 - Added a writing direction with preserve, evolve and explore modes. In evolve and explore, a text is rebuilt around the reader before it is polished, and rewrites should not converge on one voice. Text is worked and judged in its own language.
 - Added a code-quality lens and `diffguard.py`, which reports added lines that skip a test, silence a lint or type error, exclude coverage or weaken a pipeline step, and test files, recognized by name, that are deleted or lose assertions. It reads a diff and runs nothing. Markdown and similar prose files are skipped, and an exceptions file records skips the user has approved, one line per skip.
 - Added an optional code-graph capability for finding callers and tests of changed code.

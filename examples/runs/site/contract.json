@@ -23,7 +23,7 @@
       "No claim of measured superiority, speed or popularity.",
       "No external fonts, scripts or trackers.",
       "The fictional status of demo material must be stated where it is shown.",
-      "The owner asked for the struck-through “$12 a month. Just kidding. It’s free.” line in the hero. Keep it; Hardpass has no price."
+      "The owner decided the page shows no price for Hardpass, not even as a joke: it is free."
     ],
     "assumptions": [
       "Links to github.com/jpnulls/hardpass and to guide.html resolve after publication and are out of scope here."
@@ -80,7 +80,7 @@
     {
       "id": "behavior",
       "deliverable": "docs/index.html",
-      "description": "Comparison slider, text switch, copy button, overflow and console errors.",
+      "description": "Before/after toggle, text switch, ledger, copy button, overflow and console errors.",
       "evidence_kinds": [
         "trace"
       ],
@@ -142,7 +142,7 @@
       "direction": "The page has one clear idea that suits a verification tool and does not look like a template.",
       "hierarchy": "What it is, how to get it, and the proof read in that order at every width.",
       "identity": "Type, color and structure are specific to this product; color carries meaning only on verdicts.",
-      "interaction": "The slider, switch and copy button respond immediately and work by keyboard and touch.",
+      "interaction": "The before/after toggle, text switch and copy button respond immediately and work by keyboard and touch.",
       "coherence": "Spacing, rules, type scale and tables follow one system across sections."
     },
     "content": {
@@ -168,5 +168,6 @@
     }
   },
   "execution_receipt": "examples/runs/site/run-report.md",
-  "command_checks": {}
+  "command_checks": {},
+  "defect_bound_scores": true
 }

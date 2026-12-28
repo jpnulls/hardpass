@@ -1,0 +1,116 @@
+{
+  "role": "content",
+  "snapshot_id": "b5cd778c61680d1c1355e1649540ddd7b60b937602a581dc04c602260eba7eb0",
+  "review": "full",
+  "criteria": [
+    {
+      "id": "correctness",
+      "points": 1.5,
+      "evidence": [
+        "ref-protocol",
+        "gate-src",
+        "guard-src",
+        "ref-code-quality",
+        "skill-md",
+        "verifier_suite",
+        "replay",
+        "verifier_suite-red",
+        "no_silenced_checks"
+      ],
+      "reason": "The protocol.md gate statement now matches gate.py, the Markdown skip holds in a probe, and 179 tests plus the replay reproduce. The guard still reports nothing for a test file deleted in a 'diff -ruN' diff, although code-quality.md says it reports deleted test files and reads 'diff -u' headers."
+    },
+    {
+      "id": "completeness",
+      "points": 2,
+      "evidence": [
+        "changelog",
+        "skill-md",
+        "ref-intake",
+        "ref-craft",
+        "ref-code-quality",
+        "ref-self-improvement",
+        "ref-integrations",
+        "ref-engineering",
+        "ref-protocol",
+        "catalog",
+        "gate-src",
+        "guard-src"
+      ],
+      "reason": "Each 3.0.0 changelog item was located in the package; changed files were diffed against the round 9 copy and ref-craft and ref-engineering are byte-identical to what was read then. The one-line-improvement entry now includes the one-question exception found in intake.md."
+    },
+    {
+      "id": "claim_integrity",
+      "points": 2,
+      "evidence": [
+        "readme",
+        "changelog",
+        "ref-self-improvement",
+        "catalog",
+        "sources",
+        "replay",
+        "links"
+      ],
+      "reason": "README (unchanged) and the changelog still label scenarios 9-12 and instruction-level additions as unrun or untested, self-improvement.md says it has not been run end to end with a model, and no new benefit claim appears in this round's diffs."
+    },
+    {
+      "id": "attribution",
+      "points": 2,
+      "evidence": [
+        "sources",
+        "ref-code-quality",
+        "ref-engineering",
+        "ref-craft",
+        "ref-integrations",
+        "ref-self-improvement"
+      ],
+      "reason": "sources.md and the references still name adapted work with author or license and state nothing upstream is bundled or endorsing; this round's edits add no upstream material. Licenses were not checked online."
+    },
+    {
+      "id": "compatibility",
+      "points": 2,
+      "evidence": [
+        "ref-protocol",
+        "gate-src",
+        "skill-md",
+        "verifier_suite",
+        "verifier_suite-red"
+      ],
+      "reason": "Legacy and field-less contracts pass the 179-test run, and protocol.md section 6 now says verifiers older than 3.0.0 silently ignore defect_bound_scores and to use the bundled gate.py."
+    }
+  ],
+  "findings": [
+    {
+      "severity": "minor",
+      "kind": "defect",
+      "location": "skills/hardpass/scripts/diffguard.py scan(), deleted-file detection ('+++ /dev/null' only); references/code-quality.md 'Silenced checks'",
+      "problem": "'diff -ruN' marks a deleted file with the new path and an epoch timestamp, not /dev/null, so no deleted_test_file is reported; deleting tests/test_a.py with no assertion lines returns count 0 and exit 0. The document says deleted test files are reported and 'diff -u' headers are read.",
+      "criteria": [
+        "correctness"
+      ],
+      "evidence": [
+        "guard-src",
+        "ref-code-quality"
+      ],
+      "user_impact": "A required no_silenced_checks run fed a diff -ruN change can pass although a test file was removed.",
+      "repair_check": "mkdir -p old/tests new/tests; printf 'def test_a():\\n    run()\\n' > old/tests/test_a.py; diff -ruN old new > d; diffguard.py d reports deleted_test_file (or code-quality.md states deletions are detected only in git-style /dev/null diffs)."
+    },
+    {
+      "severity": "minor",
+      "kind": "preference",
+      "location": "CHANGELOG.md 3.0.0, 'Installed specialist skills are handed the stage they cover'",
+      "problem": "The entry omits the new limit in integrations.md that small or one-line tasks use the adapted lens instead.",
+      "criteria": [
+        "completeness"
+      ],
+      "evidence": [
+        "changelog",
+        "ref-integrations"
+      ],
+      "user_impact": "A reader of the release notes expects delegation on every task.",
+      "repair_check": "The entry mentions the size condition."
+    }
+  ],
+  "contract_hash": "2e67754a1ad65a79cf04150156c8f56daf0182d974aa77b9e9e75130c955f879",
+  "round": 10,
+  "evidence_hash": "932aec14d827ea350964ed294cc532d6662ad16a50e06b6c1c70c4ef339aa374"
+}

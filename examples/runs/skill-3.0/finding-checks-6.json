@@ -1,0 +1,5 @@
+[
+ {"role": "design", "finding": 0, "status": "reproduced", "evidence": ["ref-engineering", "skill-md"], "note": "engineering.md lets a small reversible edit skip the sensitivity_checks entry and the receipt pair; SKILL.md section 2 asks for a known-bad run for a repaired failure without that exception."},
+ {"role": "content", "finding": 0, "status": "reproduced", "evidence": ["rubric", "ref-protocol", "changelog"], "note": "grep for 'fresh' finds rubric.md, protocol.md and CHANGELOG.md still describing only a fresh review as final, while SKILL.md section 5 accepts the returning critics' review."},
+ {"role": "language", "finding": 0, "status": "reproduced", "evidence": ["rubric", "ref-protocol", "changelog"], "note": "Same text as the content finding: three files still require a fresh final review."}
+]

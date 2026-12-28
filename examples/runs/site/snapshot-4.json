@@ -1,0 +1,19 @@
+{
+  "id": "c8cc2b0db7101cc481f92caaa119af8f0c21d2fc1b60c2ccde7fdd61870cacca",
+  "files": {
+    "README.md": "eca956f83966984cb723754e84d37d5a036ec04411e769219cea6517fe498bd7",
+    "docs/index.html": "50cb41d4fecc110b03799c38c5f1af9d3ff6c1d231bd2306d842829d5cece922",
+    "examples/demos/writing/aviso-after.txt": "5ba30343340df15940fdf221cdc34f2a3b1c2fa07de6d644a65cc0f67e4d1559",
+    "examples/demos/writing/release-note-after.md": "5b074511caf99239dbd9d9e6c247fe1fae1b00309051b91dbb50048289fc0f8c",
+    "examples/runs/README.md": "47bb922527cf4b2a4dd9d55357930d39bbf6754c634fa8d972624f9bb9714b5e",
+    "examples/runs/design-demo/gate-8.json": "f779840eafcc6dbb6550fab55cf27bd4922d7150984e61c09393d35a2e544a2e",
+    "examples/runs/site/detector.txt": "34b0462f543c73c5f743b9b2c3404bf421206a3104094523fe6bace49185eec1",
+    "examples/runs/site/gate-3.json": "43473b552334f22af3029aa7b4594066ed4723136dc64b73015a3b43326cf912",
+    "examples/runs/site/page-narrow.jpg": "7016024f55ff5fa0e92024e33ecbc21fad0b5294495e145361299f9edda0e720",
+    "examples/runs/site/page-small.jpg": "8031b30469f042e7da1aeb8d490d2235b398d6aeb2d7612eea86b675c1a6410a",
+    "examples/runs/site/page-trace.json": "006fcf03c99ac8c18709faab4c41b5ae19cad11c85562cd6aef8d6af2c9670f5",
+    "examples/runs/site/page-wide.jpg": "d96db2edcb919bde95a6bf4187af29122727cd8a099a60de77b33dd5c6849d46",
+    "examples/runs/skill-3.0/gate-12.json": "de2f78b6bc0c96af34751cae0057d6d1cc06a97d1afa3d8895b043e07c8afe8c",
+    "examples/runs/writing-demo/gate-5.json": "06c678fd10fecabb8ae1421f2055990fd9784564cbd265da87e772e589e67017"
+  }
+}

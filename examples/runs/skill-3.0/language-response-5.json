@@ -1,0 +1,176 @@
+{
+ "role": "language",
+ "snapshot_id": "174628548719f8937623043a97511f22c9dc740633b67dd3b51f7485e363b5c1",
+ "review": "full",
+ "criteria": [
+  {
+   "id": "clarity",
+   "points": 1.5,
+   "evidence": [
+    "skill-md",
+    "ref-intake",
+    "catalog",
+    "ref-code-quality",
+    "ref-self-improvement",
+    "ref-craft",
+    "readme",
+    "changelog"
+   ],
+   "reason": "The guard trigger, lesson fields, reference pointer in SKILL.md line 154 and small-edit wording are now explicit, but intake.md line 17 still gives both preserve and evolve for a short notice whose emphasis fails, such as the eval 11 fixture."
+  },
+  {
+   "id": "precision",
+   "points": 2,
+   "evidence": [
+    "ref-code-quality",
+    "guard-src",
+    "changelog",
+    "ref-protocol",
+    "ref-self-improvement",
+    "verifier_suite"
+   ],
+   "reason": "The test-file and extensionless-script wording in code-quality.md lines 36 and 56 matches diffguard.py; I reproduced exit 1 for the listed test names and exit 0 for src/pay.py and src/lib.rs. Known-bad, inputs under test and lead are used consistently."
+  },
+  {
+   "id": "naming",
+   "points": 2,
+   "evidence": [
+    "skill-md",
+    "ref-protocol",
+    "ref-intake",
+    "ref-integrations",
+    "readme",
+    "changelog"
+   ],
+   "reason": "The active text read uses Hardpass, hardpass and .hardpass; earlier names appear in history, migration or attribution sentences."
+  },
+  {
+   "id": "followability",
+   "points": 1,
+   "evidence": [
+    "skill-md",
+    "ref-integrations",
+    "ref-code-quality",
+    "ref-engineering",
+    "ref-protocol",
+    "gate-src",
+    "ref-self-improvement"
+   ],
+   "reason": "integrations.md line 29 sends the diagnosis fallback to a file that has no such procedure, engineering.md line 25 lets an agent skip the frozen contract that SKILL.md line 50 requires, and the defect-bound and repair-round steps in SKILL.md lines 106 and 108 leave end states unstated."
+  },
+  {
+   "id": "fidelity",
+   "points": 1.5,
+   "evidence": [
+    "skill-md",
+    "ref-engineering",
+    "ref-craft",
+    "ref-intake",
+    "ref-integrations",
+    "ref-protocol",
+    "catalog",
+    "readme",
+    "changelog"
+   ],
+   "reason": "Renamed rules keep their meaning, but the rewritten sentence in engineering.md line 25 now waives the frozen contract for small reversible edits, which SKILL.md line 50 and eval 4 still require."
+  }
+ ],
+ "findings": [
+  {
+   "severity": "major",
+   "kind": "defect",
+   "location": "skills/hardpass/references/integrations.md line 29",
+   "problem": "The fallback for diagnosis skills reads 'Reproduce, isolate, then repair, in code-quality.md', but code-quality.md has no reproduction or diagnosis step; that procedure is in engineering.md, 'Diagnose before repairing'.",
+   "criteria": [
+    "followability"
+   ],
+   "user_impact": "An agent without a diagnosis skill opens the wrong file and finds no procedure.",
+   "repair_check": "The row links engineering.md; searching the linked file for 'reproduc' returns the procedure.",
+   "evidence": [
+    "ref-integrations",
+    "ref-code-quality",
+    "ref-engineering"
+   ]
+  },
+  {
+   "severity": "major",
+   "kind": "defect",
+   "location": "skills/hardpass/references/engineering.md line 25",
+   "problem": "'For a small reversible edit ... skip the frozen contract' contradicts SKILL.md line 50 (freeze the compact brief in contract.json, with no small-edit exception) and eval 4, a small repair that asserts a schema-3 contract.",
+   "criteria": [
+    "followability",
+    "fidelity"
+   ],
+   "user_impact": "An agent can run a small repair with no frozen definition of done, so the gate has nothing to check.",
+   "repair_check": "The sentence skips only the sensitivity_checks and red-receipt pair, or SKILL.md and eval 4 state the same exception.",
+   "evidence": [
+    "ref-engineering",
+    "skill-md",
+    "catalog"
+   ]
+  },
+  {
+   "severity": "minor",
+   "kind": "defect",
+   "location": "skills/hardpass/references/intake.md line 17",
+   "problem": "Preserve applies when the structure works 'or the text is a few lines' and evolve when emphasis fails; the eval 11 notice is one short paragraph with buried emphasis, so both apply.",
+   "criteria": [
+    "clarity"
+   ],
+   "user_impact": "Preserve's in-place repair cannot move the unavailability to the first lines, as eval 11 requires.",
+   "repair_check": "One rule takes precedence for short texts, and applying it to aviso-condominio.txt yields a single mode.",
+   "evidence": [
+    "ref-intake",
+    "catalog"
+   ]
+  },
+  {
+   "severity": "minor",
+   "kind": "defect",
+   "location": "skills/hardpass/SKILL.md line 108; references/protocol.md line 220",
+   "problem": "A defect that cannot be reproduced 'goes back to its critic once', with no step for what follows if the critic keeps it; gate.py keeps the decision BLOCKED while it is not_reproduced.",
+   "criteria": [
+    "followability"
+   ],
+   "user_impact": "The run can stall with no instructed way forward.",
+   "repair_check": "The text names the outcome after the second failed reproduction.",
+   "evidence": [
+    "skill-md",
+    "ref-protocol",
+    "gate-src"
+   ]
+  },
+  {
+   "severity": "minor",
+   "kind": "defect",
+   "location": "skills/hardpass/SKILL.md line 108; references/protocol.md line 213",
+   "problem": "SKILL.md says to set defect_bound_scores unconditionally; protocol.md calls it optional, to set when reviewers may change or fresh contexts do the final review.",
+   "criteria": [
+    "followability"
+   ],
+   "user_impact": "Two agents can freeze different contracts for the same single-critic run.",
+   "repair_check": "Both files state the same condition for enabling the field.",
+   "evidence": [
+    "skill-md",
+    "ref-protocol"
+   ]
+  },
+  {
+   "severity": "minor",
+   "kind": "defect",
+   "location": "skills/hardpass/SKILL.md lines 106 and 135",
+   "problem": "It is unstated whether a passing round from returning critics ends the run: line 135 makes a 'fresh' review final and says passing work needs no confirmation, while line 106 asks for fresh contexts for the final review.",
+   "criteria": [
+    "followability"
+   ],
+   "user_impact": "An agent may stop on returning critics or resample an unchanged candidate.",
+   "repair_check": "One sentence says whether a fresh review must follow a passing same-critic round.",
+   "evidence": [
+    "skill-md"
+   ]
+  }
+ ],
+ "contract_hash": "ef56cadce131aa10729a15b4a88d44c139f95c1e3484d154b2b3e6bfa543d9f4",
+ "round": 5,
+ "evidence_hash": "a0f536d7b773d76ef233fac53eb874efbaf4a3cdcae24e9c0d8652dc88951a89"
+}

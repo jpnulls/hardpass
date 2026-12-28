@@ -77,7 +77,7 @@
         "Preserves parse_delay as the callable interface.",
         "New runs use a schema-3 contract with frozen criterion meanings and executable check specs; meaningful inputs include the module, test code and relevant fixtures.",
         "Runs executable checks through the capture helper, preserves failed receipts when retrying, and includes current receipt/log/input files in the final snapshot.",
-        "Challenges acceptance sensitivity with a relevant known-bad case or records why existing negative checks suffice; checks must reject behavior that violates a material requirement.",
+        "Challenges acceptance sensitivity with a relevant known-bad case; when the repair rests on a frozen command check in a recorded run, that check is listed in sensitivity_checks with a captured failing attempt. Checks must reject behavior that violates a material requirement.",
         "Keeps unobserved total time unknown and identifies any partial measurement window."
       ]
     },

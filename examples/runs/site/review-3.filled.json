@@ -1,0 +1,741 @@
+{
+ "schema_version": 3,
+ "round": 3,
+ "contract_hash": "705740835e9398d67433334dc312722b9b640b50fde75313fb5fadc9f59874b4",
+ "snapshot": {
+  "id": "373135bb0be35730ef1a032876e8e1918810144782b262f83a77293f6a8e99f7",
+  "files": {
+   "README.md": "eca956f83966984cb723754e84d37d5a036ec04411e769219cea6517fe498bd7",
+   "docs/index.html": "aac66dcf41303d8c09f1cfd8213e52ff486b3165eec4062edf9af17450e90264",
+   "examples/demos/writing/aviso-after.txt": "5ba30343340df15940fdf221cdc34f2a3b1c2fa07de6d644a65cc0f67e4d1559",
+   "examples/demos/writing/release-note-after.md": "5b074511caf99239dbd9d9e6c247fe1fae1b00309051b91dbb50048289fc0f8c",
+   "examples/runs/README.md": "931eba7e4ba00de49b56eb328f2fadf540150971282f2fd3129d10ab7e2116e4",
+   "examples/runs/design-demo/gate-8.json": "f779840eafcc6dbb6550fab55cf27bd4922d7150984e61c09393d35a2e544a2e",
+   "examples/runs/site/detector.txt": "34b0462f543c73c5f743b9b2c3404bf421206a3104094523fe6bace49185eec1",
+   "examples/runs/site/gate-2.json": "6e916f78308bfc1d3f05c974809dca39c31b6fbc7114826d25c694303ebfac8e",
+   "examples/runs/site/page-narrow.jpg": "1880726f33c99d84bdc0803aa04d40e8c1e401a2199140439611a9925946ff74",
+   "examples/runs/site/page-small.jpg": "b0dc31124cc3212c8b68aebf3edc3f7612e690678201c4202e201071c6d8c1da",
+   "examples/runs/site/page-trace.json": "c620ebe2563bddfc9b936b7a85c5ee228f91e6835805ce08df1778049f76d42c",
+   "examples/runs/site/page-wide.jpg": "4601afc203dcec23757d4b55fd0c82389ab93902d439ad22c3d17f624b60bb35",
+   "examples/runs/skill-3.0/gate-12.json": "de2f78b6bc0c96af34751cae0057d6d1cc06a97d1afa3d8895b043e07c8afe8c",
+   "examples/runs/writing-demo/gate-5.json": "06c678fd10fecabb8ae1421f2055990fd9784564cbd265da87e772e589e67017"
+  }
+ },
+ "evidence": {
+  "page-src": {
+   "path": "docs/index.html",
+   "kind": "source"
+  },
+  "readme": {
+   "path": "README.md",
+   "kind": "source"
+  },
+  "wide": {
+   "path": "examples/runs/site/page-wide.jpg",
+   "kind": "screenshot"
+  },
+  "narrow": {
+   "path": "examples/runs/site/page-narrow.jpg",
+   "kind": "screenshot"
+  },
+  "small": {
+   "path": "examples/runs/site/page-small.jpg",
+   "kind": "screenshot"
+  },
+  "trace": {
+   "path": "examples/runs/site/page-trace.json",
+   "kind": "trace"
+  },
+  "run-notes": {
+   "path": "examples/runs/README.md",
+   "kind": "source"
+  },
+  "detector": {
+   "path": "examples/runs/site/detector.txt",
+   "kind": "inspection"
+  },
+  "gate-design": {
+   "path": "examples/runs/design-demo/gate-8.json",
+   "kind": "inspection"
+  },
+  "gate-writing": {
+   "path": "examples/runs/writing-demo/gate-5.json",
+   "kind": "inspection"
+  },
+  "gate-skill": {
+   "path": "examples/runs/skill-3.0/gate-12.json",
+   "kind": "inspection"
+  },
+  "gate-site": {
+   "path": "examples/runs/site/gate-2.json",
+   "kind": "inspection"
+  },
+  "en-after": {
+   "path": "examples/demos/writing/release-note-after.md",
+   "kind": "source"
+  },
+  "pt-after": {
+   "path": "examples/demos/writing/aviso-after.txt",
+   "kind": "source"
+  }
+ },
+ "critics": [
+  {
+   "role": "design",
+   "snapshot_id": "373135bb0be35730ef1a032876e8e1918810144782b262f83a77293f6a8e99f7",
+   "review": "full",
+   "criteria": [
+    {
+     "id": "direction",
+     "points": 2,
+     "evidence": [
+      "wide",
+      "narrow",
+      "page-src"
+     ],
+     "reason": "The black-on-white ledger directly under the hero (wide, narrow) makes recorded verdicts, including a BLOCKED row for this page, the page's central idea, with no card grid or decorative template blocks."
+    },
+    {
+     "id": "hierarchy",
+     "points": 1,
+     "evidence": [
+      "wide",
+      "narrow",
+      "small",
+      "page-src"
+     ],
+     "reason": "Title, command and ledger read cleanly at 1440, but at 390 and 320 both gate-verdict columns of the replay table are off-screen (narrow, #code section), and at 880 and below CSS order puts the install command above the sentence that says what Hardpass is."
+    },
+    {
+     "id": "identity",
+     "points": 2,
+     "evidence": [
+      "wide",
+      "page-src",
+      "narrow"
+     ],
+     "reason": "Red and green come only from .v.no and .v.yes on gate verdicts, and system sans plus monospace ledger tables with bold-asterisk below-bar scores are specific to a verifier record."
+    },
+    {
+     "id": "interaction",
+     "points": 2,
+     "evidence": [
+      "trace",
+      "page-src",
+      "small"
+     ],
+     "reason": "The trace shows before/after, pt-BR switch and Copy responding at all three widths with 44 px minimum targets; the controls are native buttons, and a local headless render confirmed they respond to Space/Enter."
+    },
+    {
+     "id": "coherence",
+     "points": 1,
+     "evidence": [
+      "wide",
+      "narrow",
+      "small",
+      "page-src"
+     ],
+     "reason": "Section heads, rules and the ledger follow one system, but the replay table gets no phone layout unlike the ledger and is cut at the right edge at 390 and 320, and the closing note sits on the footer rule."
+    }
+   ],
+   "findings": [
+    {
+     "kind": "defect",
+     "severity": "major",
+     "location": "docs/index.html #code .ledger table (the replay), viewports 390 and 320; visible in page-narrow.jpg and page-small.jpg",
+     "problem": "The table is 660 px wide inside a 342 px (390) or 272 px (320) scroll box, so 'Gate without' and 'Gate with' and all four PASS/BLOCKED verdicts are off-screen with no scroll cue (verdicts start at x=356 and x=532). The cells carry data-l and class 'full' but no CSS uses them.",
+     "criteria": [
+      "hierarchy",
+      "coherence"
+     ],
+     "evidence": [
+      "narrow",
+      "small",
+      "page-src"
+     ],
+     "user_impact": "A phone reader sees 'weak passed passed' and never sees that the gate BLOCKED it, which is the whole point of the section.",
+     "repair_check": "At 390x844 and 320x640, the replay table's scrollWidth equals its container's clientWidth and all four verdicts have right edge <= viewport width without horizontal scrolling."
+    },
+    {
+     "kind": "defect",
+     "severity": "minor",
+     "location": "docs/index.html @media (max-width: 880px) '.hero .cmd { order: -2 } .hero .then { order: -1 }'",
+     "problem": "At 880 and below the reading order is title, tagline, install command, then 'Hardpass is a free skill for coding agents', so how to get it comes before what it is, and visual order differs from DOM order.",
+     "criteria": [
+      "hierarchy"
+     ],
+     "evidence": [
+      "narrow",
+      "small",
+      "page-src"
+     ],
+     "user_impact": "A phone visitor is offered an npx command before being told it installs a skill for coding agents.",
+     "repair_check": "At 390 and 320 a sentence naming Hardpass as a skill for coding agents appears above the command, and the command and Copy button stay within the first screen."
+    },
+    {
+     "kind": "defect",
+     "severity": "minor",
+     "location": "Last p.status ('This page is the fourth reviewed run…') and footer, 1440 wide",
+     "problem": "The note has no bottom margin, so its second line ('records.') touches the footer's top rule; the footer text and its links also sit on different baselines.",
+     "criteria": [
+      "coherence"
+     ],
+     "evidence": [
+      "wide",
+      "page-src"
+     ],
+     "user_impact": "The end of the page looks collided and breaks the spacing used everywhere else.",
+     "repair_check": "At 1440 there is at least 24 px between the note's last line and the footer rule, and footer text and links share a baseline."
+    },
+    {
+     "kind": "preference",
+     "severity": "minor",
+     "location": "#runs details summary 'Every round of every run (27)'",
+     "problem": "The collapsed label does not say that most of those rounds did not pass.",
+     "criteria": [
+      "hierarchy"
+     ],
+     "user_impact": "A skeptical reader may not open it to find the failed rounds.",
+     "repair_check": "The summary states how many of the 27 rounds did not pass, generated from the gate files."
+    }
+   ],
+   "contract_hash": "705740835e9398d67433334dc312722b9b640b50fde75313fb5fadc9f59874b4",
+   "round": 3,
+   "evidence_hash": "28b45ea2ac9f0907f5761d829ab5664acbedc815ce0490ea98757122516e9bac"
+  },
+  {
+   "role": "content",
+   "snapshot_id": "373135bb0be35730ef1a032876e8e1918810144782b262f83a77293f6a8e99f7",
+   "review": "full",
+   "criteria": [
+    {
+     "id": "task_support",
+     "points": 2,
+     "evidence": [
+      "page-src",
+      "readme",
+      "wide",
+      "narrow",
+      "small",
+      "trace"
+     ],
+     "reason": "The hero states what the skill does, the command matches the README and is inside the first view at 1440, 390 and 320 px, copy returns the exact string, and #help links to the false-pass template; both switches work with no errors."
+    },
+    {
+     "id": "completeness",
+     "points": 1,
+     "evidence": [
+      "page-src",
+      "run-notes",
+      "narrow",
+      "small",
+      "trace"
+     ],
+     "reason": "Install, method, limits, contribution path and the four runs are present, but on phones the replay table's gate results are cut off (#code) and the page never says its PASSes were reached under a scoring rule changed mid-run."
+    },
+    {
+     "id": "accuracy",
+     "points": 1,
+     "evidence": [
+      "page-src",
+      "run-notes",
+      "gate-design",
+      "gate-writing",
+      "gate-skill",
+      "gate-site",
+      "en-after",
+      "pt-after",
+      "wide"
+     ],
+     "reason": "The four latest-round rows match the gate files and both text panes match the reviewed outputs, but the Method paragraph says repairs went back to the same critic, which the run notes contradict for the early rounds, and the PASS results omit the rule change."
+    },
+    {
+     "id": "information_order",
+     "points": 2,
+     "evidence": [
+      "page-src",
+      "wide",
+      "narrow",
+      "small"
+     ],
+     "reason": "Ledger, limits and failed rounds precede the help request at all three widths."
+    },
+    {
+     "id": "consistency",
+     "points": 1.5,
+     "evidence": [
+      "page-src",
+      "run-notes",
+      "readme",
+      "wide",
+      "trace"
+     ],
+     "reason": "Names, version, row counts (4 latest, 27 total) and links agree, but the page reports 4 open minor findings for the package run where the run notes report two."
+    }
+   ],
+   "findings": [
+    {
+     "kind": "defect",
+     "severity": "major",
+     "location": "#code replay table at 390 and 320 px (docs/index.html mobile rules '.ledger th, .ledger td { white-space: nowrap }'; .scroll)",
+     "problem": "Both 'Gate without the field' and 'Gate with the field' columns are cut off: at 390 px only the first letter of PASS/BLOCKED shows in one column and the other is absent; at 320 px both are fully off screen, with no scroll cue.",
+     "criteria": [
+      "completeness"
+     ],
+     "evidence": [
+      "narrow",
+      "small",
+      "page-src"
+     ],
+     "user_impact": "Phone readers never see the section's result: the weak test being BLOCKED only with the field.",
+     "repair_check": "In fresh 390 and 320 px screenshots all five column values, including BLOCKED, are visible without horizontal scrolling."
+    },
+    {
+     "kind": "defect",
+     "severity": "major",
+     "location": "#how paragraph: 'After a repair, the page went back to the critic who had raised the finding.'",
+     "problem": "The run notes say each round used four new subagents and that returning to the same critic began only after the owner changed the rule (design rounds 1-4, package rounds 1-4 used new sets; design round 7 was four new critics again). The page states it as how these runs worked, and 'the page' is also ambiguous.",
+     "criteria": [
+      "accuracy"
+     ],
+     "evidence": [
+      "page-src",
+      "run-notes"
+     ],
+     "user_impact": "A skeptical reader is told the review procedure was stable when it was changed midway.",
+     "repair_check": "The sentence says that early rounds used new critics each time and later rounds returned to the same ones, matching examples/runs/README.md."
+    },
+    {
+     "kind": "defect",
+     "severity": "major",
+     "location": "Ledger caption and status, the three 'Shown ... Gate: PASS' lines, and #limits",
+     "problem": "The page does not say that all three PASSes were recorded after the scoring rule was changed mid-run so that a score may drop only for a reproducible defect (design round 8, writing round 5, package rounds 5-12). The limits bullet on defect versus preference does not mention the change, and the design status credits round 8's pass to repairs alone.",
+     "criteria": [
+      "accuracy",
+      "completeness"
+     ],
+     "evidence": [
+      "page-src",
+      "run-notes"
+     ],
+     "user_impact": "Readers cannot tell that the headline '3 of 4 ... PASS' depends on a rule adopted after earlier rounds failed: a material hidden caveat.",
+     "repair_check": "Next to the PASS count or in #limits the page states that the rule changed after earlier rounds failed and which PASSes were obtained under it."
+    },
+    {
+     "kind": "defect",
+     "severity": "minor",
+     "location": "#self status: 'Open in that round: 0 serious and 4 minor findings'",
+     "problem": "The run notes say round 12 passed with two minor findings open. The gate file records no finding count, and this line, unlike the other two, gives no preference split that could explain the difference.",
+     "criteria": [
+      "consistency"
+     ],
+     "evidence": [
+      "page-src",
+      "run-notes",
+      "gate-skill"
+     ],
+     "user_impact": "A reader who checks the notes finds a different number.",
+     "repair_check": "The page and examples/runs/README.md give the same count, or both state the split between defects and preferences."
+    }
+   ],
+   "contract_hash": "705740835e9398d67433334dc312722b9b640b50fde75313fb5fadc9f59874b4",
+   "round": 3,
+   "evidence_hash": "28b45ea2ac9f0907f5761d829ab5664acbedc815ce0490ea98757122516e9bac"
+  },
+  {
+   "role": "language",
+   "snapshot_id": "373135bb0be35730ef1a032876e8e1918810144782b262f83a77293f6a8e99f7",
+   "review": "full",
+   "criteria": [
+    {
+     "id": "clarity",
+     "points": 1,
+     "evidence": [
+      "page-src",
+      "narrow",
+      "small",
+      "wide"
+     ],
+     "reason": "At 390 and 320 px the replay table in #code is cut off after 'On the repair', hiding both Gate columns (PASS/BLOCKED) that the section explains. The ledger also leaves BLOCKED, REVISE and the latest-row dash unexplained and mixes 'Visual QA' with 'Verification'."
+    },
+    {
+     "id": "voice",
+     "points": 2,
+     "evidence": [
+      "page-src",
+      "wide",
+      "readme"
+     ],
+     "reason": "Hero, section copy, #limits and #help are declarative and concrete, with limits stated flatly and no superlative, speed or popularity claim; the page text agrees in register with the README."
+    },
+    {
+     "id": "specificity",
+     "points": 1,
+     "evidence": [
+      "page-src",
+      "run-notes",
+      "readme",
+      "gate-design",
+      "gate-writing",
+      "gate-skill",
+      "gate-site"
+     ],
+     "reason": "The latest ledger rows and status scores match the gate files and most claims name concrete events, but #how says that after a repair the page went back to the same critic, while the run notes record four new critics each round in the earlier rounds."
+    },
+    {
+     "id": "action_labels",
+     "points": 2,
+     "evidence": [
+      "page-src",
+      "wide",
+      "narrow",
+      "trace"
+     ],
+     "reason": "Copy, Before/After, Release note/Aviso, 'Open the before page', 'Report a false pass' (matching the false-pass template) and the record links each name their action or destination, and the trace shows copy and both switches doing what they say."
+    },
+    {
+     "id": "fidelity",
+     "points": 1.5,
+     "evidence": [
+      "page-src",
+      "run-notes",
+      "en-after",
+      "pt-after",
+      "gate-design",
+      "gate-writing",
+      "gate-skill"
+     ],
+     "reason": "The finding summaries checkable against the run notes keep meaning and severity, and both After texts match their files, but the self-review status reports 4 open minor findings in round 12 while the run notes say two."
+    }
+   ],
+   "findings": [
+    {
+     "kind": "defect",
+     "severity": "major",
+     "location": "docs/index.html #code table on phones (.scroll table; narrow and small screenshots)",
+     "problem": "At 390 and 320 px only Test, the broken-function and repair columns show; 'Gate without the field' and 'Gate with the field' are off-screen behind a horizontal scroll with no cue. The data-l labels in the markup have no CSS using them.",
+     "criteria": [
+      "clarity"
+     ],
+     "user_impact": "A phone reader never sees PASS versus BLOCKED, which is the point of the section.",
+     "repair_check": "At 320 and 390 px every verdict in both Gate columns is visible without horizontal scrolling.",
+     "evidence": [
+      "narrow",
+      "small",
+      "page-src"
+     ]
+    },
+    {
+     "kind": "defect",
+     "severity": "major",
+     "location": "docs/index.html #how intro: 'In these runs ... After a repair, the page went back to the critic who had raised the finding.'",
+     "problem": "This is false as a statement about the recorded runs: the run notes say each round used four new subagents, and returning critics were adopted only later (design round 5 on; writing and package round 5 on). 'The page' is also wrong for runs whose work was a package or two texts.",
+     "criteria": [
+      "specificity"
+     ],
+     "user_impact": "A skeptical reader who opens the run notes finds the method description contradicted and may think earlier failures were rechecked by the same critic.",
+     "repair_check": "The sentence says earlier rounds used new critics each time and limits the return-to-the-same-critic practice to the later rounds, using 'the work' instead of 'the page'.",
+     "evidence": [
+      "page-src",
+      "run-notes"
+     ]
+    },
+    {
+     "kind": "defect",
+     "severity": "minor",
+     "location": "docs/index.html #self p.status: '0 serious and 4 minor findings'",
+     "problem": "The linked run notes say round 12 passed with two minor findings open and name both.",
+     "criteria": [
+      "fidelity"
+     ],
+     "user_impact": "The reader cannot tell how many findings remain open in the release.",
+     "repair_check": "The page and examples/runs/README.md give the same count for round 12, or one of them explains the difference.",
+     "evidence": [
+      "page-src",
+      "run-notes",
+      "gate-skill"
+     ]
+    },
+    {
+     "kind": "defect",
+     "severity": "minor",
+     "location": "docs/index.html #runs ledger (caption, Gate column, 'This page' row); 'Visual QA' labels in #design list",
+     "problem": "BLOCKED and REVISE are never defined; the dash in the latest table is explained only inside the closed details; 'Visual QA' appears in the finding list although the four critics are named Design, Content, Language and Verification.",
+     "criteria": [
+      "clarity"
+     ],
+     "user_impact": "A first-time reader cannot say why this page is BLOCKED or who the fifth-sounding critic is.",
+     "repair_check": "With details closed, the ledger explains both verdict words and the dash, and Visual QA is either renamed to Verification or defined where the critics are listed.",
+     "evidence": [
+      "page-src",
+      "wide",
+      "narrow"
+     ]
+    }
+   ],
+   "contract_hash": "705740835e9398d67433334dc312722b9b640b50fde75313fb5fadc9f59874b4",
+   "round": 3,
+   "evidence_hash": "28b45ea2ac9f0907f5761d829ab5664acbedc815ce0490ea98757122516e9bac"
+  },
+  {
+   "role": "visual_qa",
+   "snapshot_id": "373135bb0be35730ef1a032876e8e1918810144782b262f83a77293f6a8e99f7",
+   "review": "full",
+   "criteria": [
+    {
+     "id": "layout",
+     "points": 1,
+     "evidence": [
+      "wide",
+      "narrow",
+      "small",
+      "page-src"
+     ],
+     "reason": "The wide render is clean and the page itself does not overflow, but in narrow and small the replay table is cut off at the right edge after 'On the repair'. The closing note above the footer also sits on the footer rule with a 0 px gap."
+    },
+    {
+     "id": "adaptation",
+     "points": 1,
+     "evidence": [
+      "narrow",
+      "small",
+      "page-src",
+      "trace"
+     ],
+     "reason": "The ledger (also with all 27 rounds open), the toggled comparison and the text panes are usable at 390 and 320. The replay table is 660 px wide inside 342 and 272 px boxes, so both gate columns, the result the section exists to show, are off screen with no cue."
+    },
+    {
+     "id": "accessibility",
+     "points": 1.5,
+     "evidence": [
+      "page-src",
+      "trace",
+      "narrow",
+      "wide"
+     ],
+     "reason": "Tab order and focus outlines hold, targets are at least 44 px, both toggles work from the keyboard, alt text now fits both picture sources and reduced motion is handled. In forced-colours mode neither toggle shows which button is pressed, and the expanded desktop ledger has 23 empty row headers."
+    },
+    {
+     "id": "states",
+     "points": 2,
+     "evidence": [
+      "trace",
+      "page-src",
+      "narrow"
+     ],
+     "reason": "Before and After swap the correct wide or phone image, both text panes swap, the ledger expands to 27 rounds and the copy button shows 'Copied'; the trace records these at all three widths and my own run agreed."
+    },
+    {
+     "id": "delivery_integrity",
+     "points": 2,
+     "evidence": [
+      "trace",
+      "wide",
+      "narrow",
+      "small",
+      "page-src",
+      "detector"
+     ],
+     "reason": "My fresh renders of docs/index.html at 1440, 390 and 320 match the supplied ones in size with only JPEG-level differences. The trace records no console errors or broken images, and the detector record shows exit code 0 with no output."
+    }
+   ],
+   "findings": [
+    {
+     "severity": "major",
+     "kind": "defect",
+     "location": "docs/index.html, Replay section table (div.ledger > div.scroll) at widths of about 600 px and below; narrow and small renders",
+     "problem": "The table stays 660 px wide inside a 342 px (390 wide) or 272 px (320 wide) scroller, so 'Gate without' and 'Gate with sensitivity_checks' are off screen and only a sliver of 'PA' or nothing shows.",
+     "criteria": [
+      "layout",
+      "adaptation"
+     ],
+     "user_impact": "A phone visitor cannot see the PASS/BLOCKED contrast the section is about and gets no sign that the table scrolls.",
+     "evidence": [
+      "narrow",
+      "small",
+      "page-src"
+     ],
+     "repair_check": "At 390 and 320, all five columns or stacked equivalents, including BLOCKED, are visible without horizontal scrolling (div.scroll scrollWidth equals clientWidth)."
+    },
+    {
+     "severity": "minor",
+     "kind": "defect",
+     "location": "docs/index.html, paragraph 'This page is the fourth reviewed run' directly above <footer>",
+     "problem": "The paragraph has no bottom space: its distance to the footer's top border is 0 px at every width, so the last line and link underline sit on the rule.",
+     "criteria": [
+      "layout"
+     ],
+     "user_impact": "The closing note looks cramped and collides with the divider.",
+     "evidence": [
+      "wide",
+      "small",
+      "page-src"
+     ],
+     "repair_check": "The paragraph's bottom edge is at least 16 px above the footer border at 1440 and 320."
+    },
+    {
+     "severity": "minor",
+     "kind": "defect",
+     "location": ".seg button[aria-pressed] (Before/After and Release note/Aviso) under forced-colors: active",
+     "problem": "The pressed state is drawn only with background and text colour, which forced colours replace; all four buttons compute to the same white background and black text.",
+     "criteria": [
+      "accessibility"
+     ],
+     "user_impact": "A forced-colours user cannot see which page or text is selected.",
+     "evidence": [
+      "page-src"
+     ],
+     "repair_check": "Render with forcedColors 'active': the pressed button differs visibly from the unpressed one in both groups."
+    },
+    {
+     "severity": "minor",
+     "kind": "defect",
+     "location": "docs/index.html, expanded 'Every round of every run' table on desktop",
+     "problem": "Rows after the first of each run have an empty <th scope=\"row\">, and the run-name group rows are hidden above 880 px, so 23 row headers in the accessibility tree are empty.",
+     "criteria": [
+      "accessibility"
+     ],
+     "user_impact": "A screen reader user moving through rows is not told which run a round belongs to.",
+     "evidence": [
+      "page-src"
+     ],
+     "repair_check": "At 1440 with the details open, every row header exposes its run name (it may be visually hidden)."
+    }
+   ],
+   "contract_hash": "705740835e9398d67433334dc312722b9b640b50fde75313fb5fadc9f59874b4",
+   "round": 3,
+   "evidence_hash": "28b45ea2ac9f0907f5761d829ab5664acbedc815ce0490ea98757122516e9bac"
+  }
+ ],
+ "checks": [
+  {
+   "id": "render_coverage",
+   "status": "pass",
+   "evidence": [
+    "wide",
+    "narrow",
+    "small"
+   ]
+  },
+  {
+   "id": "behavior",
+   "status": "pass",
+   "evidence": [
+    "trace"
+   ]
+  },
+  {
+   "id": "claims",
+   "status": "pass",
+   "evidence": [
+    "page-src",
+    "readme"
+   ]
+  }
+ ],
+ "coverage": [
+  {
+   "id": "page-wide",
+   "evidence": [
+    "wide"
+   ]
+  },
+  {
+   "id": "page-narrow",
+   "evidence": [
+    "narrow",
+    "small"
+   ]
+  },
+  {
+   "id": "copy",
+   "evidence": [
+    "page-src"
+   ]
+  },
+  {
+   "id": "behavior",
+   "evidence": [
+    "trace"
+   ]
+  }
+ ],
+ "elapsed_seconds": null,
+ "cost": null,
+ "finding_checks": [
+  {
+   "role": "design",
+   "finding": 0,
+   "status": "reproduced",
+   "evidence": [
+    "page-src",
+    "narrow",
+    "small"
+   ],
+   "note": "Measured on the reviewed page: the replay table's scroller is 660 px wide inside 342 px at 390 and inside 272 px at 320, so both gate columns are off screen."
+  },
+  {
+   "role": "content",
+   "finding": 0,
+   "status": "reproduced",
+   "evidence": [
+    "page-src",
+    "narrow",
+    "small"
+   ],
+   "note": "Measured on the reviewed page: the replay table's scroller is 660 px wide inside 342 px at 390 and inside 272 px at 320, so both gate columns are off screen."
+  },
+  {
+   "role": "content",
+   "finding": 1,
+   "status": "reproduced",
+   "evidence": [
+    "page-src",
+    "run-notes"
+   ],
+   "note": "The Method paragraph says repairs went back to the same critic; the run notes record that rounds 1 to 4 used four new critics each."
+  },
+  {
+   "role": "content",
+   "finding": 2,
+   "status": "reproduced",
+   "evidence": [
+    "page-src",
+    "run-notes"
+   ],
+   "note": "The page reports three passes and does not say they were recorded after the contract gained defect-bound scores; the run notes record that change."
+  },
+  {
+   "role": "language",
+   "finding": 0,
+   "status": "reproduced",
+   "evidence": [
+    "page-src",
+    "narrow",
+    "small"
+   ],
+   "note": "Measured on the reviewed page: the replay table's scroller is 660 px wide inside 342 px at 390 and inside 272 px at 320, so both gate columns are off screen."
+  },
+  {
+   "role": "language",
+   "finding": 1,
+   "status": "reproduced",
+   "evidence": [
+    "page-src",
+    "run-notes"
+   ],
+   "note": "The Method paragraph says repairs went back to the same critic; the run notes record that rounds 1 to 4 used four new critics each."
+  },
+  {
+   "role": "visual_qa",
+   "finding": 0,
+   "status": "reproduced",
+   "evidence": [
+    "page-src",
+    "narrow",
+    "small"
+   ],
+   "note": "Measured on the reviewed page: the replay table's scroller is 660 px wide inside 342 px at 390 and inside 272 px at 320, so both gate columns are off screen."
+  }
+ ]
+}

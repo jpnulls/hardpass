@@ -1,0 +1,76 @@
+[
+ {
+  "role": "design",
+  "finding": 0,
+  "status": "reproduced",
+  "evidence": [
+   "page-src",
+   "narrow",
+   "small"
+  ],
+  "note": "Measured on the reviewed page: the replay table's scroller is 660 px wide inside 342 px at 390 and inside 272 px at 320, so both gate columns are off screen."
+ },
+ {
+  "role": "content",
+  "finding": 0,
+  "status": "reproduced",
+  "evidence": [
+   "page-src",
+   "narrow",
+   "small"
+  ],
+  "note": "Measured on the reviewed page: the replay table's scroller is 660 px wide inside 342 px at 390 and inside 272 px at 320, so both gate columns are off screen."
+ },
+ {
+  "role": "content",
+  "finding": 1,
+  "status": "reproduced",
+  "evidence": [
+   "page-src",
+   "run-notes"
+  ],
+  "note": "The Method paragraph says repairs went back to the same critic; the run notes record that rounds 1 to 4 used four new critics each."
+ },
+ {
+  "role": "content",
+  "finding": 2,
+  "status": "reproduced",
+  "evidence": [
+   "page-src",
+   "run-notes"
+  ],
+  "note": "The page reports three passes and does not say they were recorded after the contract gained defect-bound scores; the run notes record that change."
+ },
+ {
+  "role": "language",
+  "finding": 0,
+  "status": "reproduced",
+  "evidence": [
+   "page-src",
+   "narrow",
+   "small"
+  ],
+  "note": "Measured on the reviewed page: the replay table's scroller is 660 px wide inside 342 px at 390 and inside 272 px at 320, so both gate columns are off screen."
+ },
+ {
+  "role": "language",
+  "finding": 1,
+  "status": "reproduced",
+  "evidence": [
+   "page-src",
+   "run-notes"
+  ],
+  "note": "The Method paragraph says repairs went back to the same critic; the run notes record that rounds 1 to 4 used four new critics each."
+ },
+ {
+  "role": "visual_qa",
+  "finding": 0,
+  "status": "reproduced",
+  "evidence": [
+   "page-src",
+   "narrow",
+   "small"
+  ],
+  "note": "Measured on the reviewed page: the replay table's scroller is 660 px wide inside 342 px at 390 and inside 272 px at 320, so both gate columns are off screen."
+ }
+]

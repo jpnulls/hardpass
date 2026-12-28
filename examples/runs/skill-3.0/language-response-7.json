@@ -1,0 +1,105 @@
+{
+ "role": "language",
+ "snapshot_id": "a559b841cad7f12045477b62f27c68897142261c2889ae09498e2b0dd39512c6",
+ "review": "full",
+ "criteria": [
+  {
+   "id": "clarity",
+   "points": 2,
+   "evidence": [
+    "skill-md",
+    "ref-engineering",
+    "ref-intake",
+    "ref-integrations",
+    "ref-code-quality",
+    "ref-craft",
+    "ref-self-improvement"
+   ],
+   "reason": "engineering.md line 25 now limits the small-edit shortcut to edits outside a recorded run, and the new instructions checked in earlier rounds remain explicit."
+  },
+  {
+   "id": "precision",
+   "points": 2,
+   "evidence": [
+    "ref-protocol",
+    "gate-src",
+    "guard-src",
+    "ref-code-quality",
+    "readme",
+    "verifier_suite"
+   ],
+   "reason": "README.md's status paragraph no longer states a round count it cannot keep current, and known-bad, inputs under test and lead are used consistently; the captured suite reports 176 passing tests."
+  },
+  {
+   "id": "naming",
+   "points": 2,
+   "evidence": [
+    "skill-md",
+    "ref-protocol",
+    "readme",
+    "changelog"
+   ],
+   "reason": "Active text uses Hardpass, hardpass and .hardpass, with earlier names confined to history, migration or attribution."
+  },
+  {
+   "id": "followability",
+   "points": 1.5,
+   "evidence": [
+    "skill-md",
+    "ref-protocol",
+    "rubric",
+    "ref-engineering"
+   ],
+   "reason": "SKILL.md, protocol.md line 177, rubric.md line 53 and engineering.md line 25 now agree, but rubric.md line 49 still sends the full final review to fresh contexts."
+  },
+  {
+   "id": "fidelity",
+   "points": 1.5,
+   "evidence": [
+    "skill-md",
+    "rubric",
+    "changelog",
+    "ref-protocol",
+    "readme"
+   ],
+   "reason": "Renamed rules keep their meaning, but rubric.md line 49 retains the replaced final-review rule and CHANGELOG.md line 6 drops the release case from the new one."
+  }
+ ],
+ "findings": [
+  {
+   "severity": "major",
+   "kind": "defect",
+   "location": "skills/hardpass/references/rubric.md line 49",
+   "problem": "'Full final review uses fresh contexts where available' contradicts SKILL.md line 106 and protocol.md line 177, which make the returning critics' review a valid final review.",
+   "criteria": [
+    "followability",
+    "fidelity"
+   ],
+   "user_impact": "An agent reading the rubric before the first review can discard a valid pass and resample with new critics.",
+   "repair_check": "The sentence limits fresh contexts to the cases in SKILL.md line 106 or is removed; grep -n 'fresh contexts' rubric.md shows no unconditional requirement.",
+   "evidence": [
+    "rubric",
+    "skill-md",
+    "ref-protocol"
+   ]
+  },
+  {
+   "severity": "minor",
+   "kind": "defect",
+   "location": "CHANGELOG.md line 6",
+   "problem": "'A fresh set is added only when independent confirmation is asked for' omits the release case that SKILL.md line 106 also names.",
+   "criteria": [
+    "fidelity"
+   ],
+   "user_impact": "A reader of the release notes expects no second set for a release.",
+   "repair_check": "The changelog names both cases or makes no 'only' claim.",
+   "evidence": [
+    "changelog",
+    "skill-md"
+   ]
+  }
+ ],
+ "contract_hash": "2e67754a1ad65a79cf04150156c8f56daf0182d974aa77b9e9e75130c955f879",
+ "round": 7,
+ "evidence_hash": "27d6212e2103869eadc0dc13c3bacdaf560da94ff5bdbd03c6e08b3962976b8a"
+}

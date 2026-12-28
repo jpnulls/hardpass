@@ -1,0 +1,442 @@
+{
+ "schema_version": 3,
+ "round": 5,
+ "contract_hash": "705740835e9398d67433334dc312722b9b640b50fde75313fb5fadc9f59874b4",
+ "snapshot": {
+  "id": "ee8cf4e1ef3536abd1225320c600546b31bf37a1bcecccbf15ae3db0b3c9e908",
+  "files": {
+   "README.md": "eca956f83966984cb723754e84d37d5a036ec04411e769219cea6517fe498bd7",
+   "docs/index.html": "0885d5fadc102aa8c5af18699596193a528632485d4fa0ae3e45dbc08909ba31",
+   "examples/demos/writing/aviso-after.txt": "5ba30343340df15940fdf221cdc34f2a3b1c2fa07de6d644a65cc0f67e4d1559",
+   "examples/demos/writing/release-note-after.md": "5b074511caf99239dbd9d9e6c247fe1fae1b00309051b91dbb50048289fc0f8c",
+   "examples/runs/README.md": "fb023a5e3b5b3b3eca19b15c9cde00ef8d3ba9ac7b7821bbb6e958fa30beb4cd",
+   "examples/runs/design-demo/gate-8.json": "f779840eafcc6dbb6550fab55cf27bd4922d7150984e61c09393d35a2e544a2e",
+   "examples/runs/site/detector.txt": "34b0462f543c73c5f743b9b2c3404bf421206a3104094523fe6bace49185eec1",
+   "examples/runs/site/gate-4.json": "242893c2cc16aefc96c122308761535bf048fb37b4f2af2c3df8d0ac05ceb1c8",
+   "examples/runs/site/page-narrow.jpg": "1b5f2022033caaf4427eb1f5b0ccb743e3a655307e7e51120ee61c5e3297b258",
+   "examples/runs/site/page-small.jpg": "d330de44e763caae40ecda5a9285dd23776ecf6f32a87cb24669bf3dcfbce00f",
+   "examples/runs/site/page-trace.json": "6c891969a75b9af95a1e40b1e66ec8d33525ea1dc807e1bb62566e00b85e67ec",
+   "examples/runs/site/page-wide.jpg": "23dcdf0c4c6a44421a2005d7a0026105f785293014c6d3a9052fb9e11a9830e4",
+   "examples/runs/skill-3.0/gate-12.json": "de2f78b6bc0c96af34751cae0057d6d1cc06a97d1afa3d8895b043e07c8afe8c",
+   "examples/runs/writing-demo/gate-5.json": "06c678fd10fecabb8ae1421f2055990fd9784564cbd265da87e772e589e67017"
+  }
+ },
+ "evidence": {
+  "page-src": {
+   "path": "docs/index.html",
+   "kind": "source"
+  },
+  "readme": {
+   "path": "README.md",
+   "kind": "source"
+  },
+  "wide": {
+   "path": "examples/runs/site/page-wide.jpg",
+   "kind": "screenshot"
+  },
+  "narrow": {
+   "path": "examples/runs/site/page-narrow.jpg",
+   "kind": "screenshot"
+  },
+  "small": {
+   "path": "examples/runs/site/page-small.jpg",
+   "kind": "screenshot"
+  },
+  "trace": {
+   "path": "examples/runs/site/page-trace.json",
+   "kind": "trace"
+  },
+  "run-notes": {
+   "path": "examples/runs/README.md",
+   "kind": "source"
+  },
+  "detector": {
+   "path": "examples/runs/site/detector.txt",
+   "kind": "inspection"
+  },
+  "gate-design": {
+   "path": "examples/runs/design-demo/gate-8.json",
+   "kind": "inspection"
+  },
+  "gate-writing": {
+   "path": "examples/runs/writing-demo/gate-5.json",
+   "kind": "inspection"
+  },
+  "gate-skill": {
+   "path": "examples/runs/skill-3.0/gate-12.json",
+   "kind": "inspection"
+  },
+  "gate-site": {
+   "path": "examples/runs/site/gate-4.json",
+   "kind": "inspection"
+  },
+  "en-after": {
+   "path": "examples/demos/writing/release-note-after.md",
+   "kind": "source"
+  },
+  "pt-after": {
+   "path": "examples/demos/writing/aviso-after.txt",
+   "kind": "source"
+  }
+ },
+ "critics": [
+  {
+   "role": "design",
+   "snapshot_id": "ee8cf4e1ef3536abd1225320c600546b31bf37a1bcecccbf15ae3db0b3c9e908",
+   "review": "full",
+   "criteria": [
+    {
+     "id": "direction",
+     "points": 2,
+     "evidence": [
+      "wide",
+      "narrow",
+      "page-src"
+     ],
+     "reason": "The black-on-white verdict ledger directly under the hero, including this page's own REVISE row, carries one idea specific to verification, with no decorative template blocks (wide and narrow, top)."
+    },
+    {
+     "id": "hierarchy",
+     "points": 2,
+     "evidence": [
+      "wide",
+      "narrow",
+      "small",
+      "page-src",
+      "trace"
+     ],
+     "reason": "At 1440, 390 and 320 the sentence saying what Hardpass is precedes the install command, then the ledger and limits follow; the trace and a local headless render show the replay verdicts visible without horizontal scrolling."
+    },
+    {
+     "id": "identity",
+     "points": 2,
+     "evidence": [
+      "wide",
+      "narrow",
+      "page-src"
+     ],
+     "reason": "Monospace ledger tables, bold-asterisk below-bar scores and red/green applied only to verdict spans are specific to a verifier record (ledger, top of wide and narrow)."
+    },
+    {
+     "id": "interaction",
+     "points": 2,
+     "evidence": [
+      "trace",
+      "page-src",
+      "small"
+     ],
+     "reason": "The trace records before/after, the pt-BR switch and Copy responding at all three widths with no errors and 44 px minimum targets; in a local headless render the native buttons responded to Space/Enter, and to tap at 390 and 320."
+    },
+    {
+     "id": "coherence",
+     "points": 2,
+     "evidence": [
+      "wide",
+      "narrow",
+      "small",
+      "page-src",
+      "trace"
+     ],
+     "reason": "Section heads, rules, type scale and both ledger tables with their phone layouts follow one system, and the closing note sits 28 px above the footer rule (all three screenshots)."
+    }
+   ],
+   "findings": [
+    {
+     "kind": "preference",
+     "severity": "minor",
+     "location": "#runs details summary 'Every round of every run (29)'",
+     "problem": "The collapsed label still does not say that most of those rounds did not pass.",
+     "criteria": [
+      "hierarchy"
+     ],
+     "user_impact": "A skeptical reader may not open it to find the failed rounds.",
+     "repair_check": "The summary states how many of the rounds did not pass, generated from the gate files."
+    }
+   ],
+   "contract_hash": "705740835e9398d67433334dc312722b9b640b50fde75313fb5fadc9f59874b4",
+   "round": 5,
+   "evidence_hash": "6304a7201a9d3b133e76b1b82198771ea93d2af0bca1a3eaa4e7d22a67fce8e5"
+  },
+  {
+   "role": "content",
+   "snapshot_id": "ee8cf4e1ef3536abd1225320c600546b31bf37a1bcecccbf15ae3db0b3c9e908",
+   "review": "full",
+   "criteria": [
+    {
+     "id": "task_support",
+     "points": 2,
+     "evidence": [
+      "page-src",
+      "readme",
+      "wide",
+      "narrow",
+      "small",
+      "trace"
+     ],
+     "reason": "The hero states what the skill does, the README's install command is in the first view at all three widths and copies exactly, and #help links to the false-pass template; switches, ledger and copy run with no errors."
+    },
+    {
+     "id": "completeness",
+     "points": 2,
+     "evidence": [
+      "page-src",
+      "wide",
+      "narrow",
+      "small",
+      "trace"
+     ],
+     "reason": "Install, the four runs, method, limits including the rule change, and the contribution path are present, and every replay verdict is visible at 390 and 320 px."
+    },
+    {
+     "id": "accuracy",
+     "points": 2,
+     "evidence": [
+      "page-src",
+      "run-notes",
+      "gate-design",
+      "gate-writing",
+      "gate-skill",
+      "gate-site",
+      "en-after",
+      "pt-after"
+     ],
+     "reason": "The four latest rows match the gate files, both text panes match the reviewed outputs, and the #limits rule-change bullet now agrees with the run notes, including the design round 6 exception."
+    },
+    {
+     "id": "information_order",
+     "points": 2,
+     "evidence": [
+      "page-src",
+      "wide",
+      "narrow",
+      "small"
+     ],
+     "reason": "Ledger, limits and failed rounds precede the help request at every captured width."
+    },
+    {
+     "id": "consistency",
+     "points": 1.5,
+     "evidence": [
+      "page-src",
+      "run-notes",
+      "readme",
+      "wide",
+      "trace"
+     ],
+     "reason": "Names, version, the 4 and 29 row counts and links agree, but the linked run notes still say under the table that the page's run is listed with its latest recorded round, while its row now lists none."
+    }
+   ],
+   "findings": [
+    {
+     "kind": "defect",
+     "severity": "minor",
+     "location": "examples/runs/README.md, sentence under the runs table: 'The page's own run is listed with its latest recorded round; its later rounds are in its folder.'",
+     "problem": "Leftover from the earlier table: the site row now says 'see folder' and states no round or decision, so the sentence is false.",
+     "criteria": [
+      "consistency"
+     ],
+     "evidence": [
+      "run-notes",
+      "page-src"
+     ],
+     "user_impact": "A reader following 'The run notes' from the limits list looks for a listed round that is not there.",
+     "repair_check": "The sentence is removed or says the page run is not listed with a round; the table and the text agree."
+    }
+   ],
+   "contract_hash": "705740835e9398d67433334dc312722b9b640b50fde75313fb5fadc9f59874b4",
+   "round": 5,
+   "evidence_hash": "6304a7201a9d3b133e76b1b82198771ea93d2af0bca1a3eaa4e7d22a67fce8e5"
+  },
+  {
+   "role": "language",
+   "snapshot_id": "ee8cf4e1ef3536abd1225320c600546b31bf37a1bcecccbf15ae3db0b3c9e908",
+   "review": "full",
+   "criteria": [
+    {
+     "id": "clarity",
+     "points": 2,
+     "evidence": [
+      "page-src",
+      "wide",
+      "narrow",
+      "small",
+      "trace"
+     ],
+     "reason": "At 1440, 390 and 320 px the ledger, its verdict key, the limits and the stacked replay rows read without cut-off or undefined verdict words, and the rule-change bullet states which passes it covers."
+    },
+    {
+     "id": "voice",
+     "points": 2,
+     "evidence": [
+      "page-src",
+      "wide",
+      "narrow",
+      "readme"
+     ],
+     "reason": "Hero, limits, method and help copy are plain declarative sentences with limits stated flatly and no hype, speed or popularity claim, in register with the README."
+    },
+    {
+     "id": "specificity",
+     "points": 2,
+     "evidence": [
+      "page-src",
+      "run-notes",
+      "gate-design",
+      "gate-writing",
+      "gate-skill",
+      "gate-site"
+     ],
+     "reason": "#limits now names design round 6 as the one earlier pass outside the defect-bound rule, matching the run notes, and the latest ledger rows (including this page at round 4, REVISE) match the gate files."
+    },
+    {
+     "id": "action_labels",
+     "points": 2,
+     "evidence": [
+      "page-src",
+      "wide",
+      "narrow",
+      "trace"
+     ],
+     "reason": "Copy, Before/After, Release note/Aviso, 'Open the before page', 'the limits', 'Report a false pass' and the record links name their action or destination, and the trace shows copy and both switches working."
+    },
+    {
+     "id": "fidelity",
+     "points": 2,
+     "evidence": [
+      "page-src",
+      "run-notes",
+      "en-after",
+      "pt-after",
+      "gate-skill"
+     ],
+     "reason": "The finding summaries checkable against the run notes keep meaning and severity, the round 12 count matches the notes, and both After texts match their files."
+    }
+   ],
+   "findings": [],
+   "contract_hash": "705740835e9398d67433334dc312722b9b640b50fde75313fb5fadc9f59874b4",
+   "round": 5,
+   "evidence_hash": "6304a7201a9d3b133e76b1b82198771ea93d2af0bca1a3eaa4e7d22a67fce8e5"
+  },
+  {
+   "role": "visual_qa",
+   "snapshot_id": "ee8cf4e1ef3536abd1225320c600546b31bf37a1bcecccbf15ae3db0b3c9e908",
+   "review": "full",
+   "criteria": [
+    {
+     "id": "layout",
+     "points": 2,
+     "evidence": [
+      "wide",
+      "narrow",
+      "small",
+      "page-src"
+     ],
+     "reason": "The wide, narrow and small renders show no clipped, overlapping or horizontally overflowing content, and my run found no page or table overflow from 1440 to 320 wide, with the closing note 28 px above the footer rule."
+    },
+    {
+     "id": "adaptation",
+     "points": 2,
+     "evidence": [
+      "narrow",
+      "small",
+      "trace",
+      "page-src"
+     ],
+     "reason": "At 390 and 320 the replay rows stack with BLOCKED visible, the ledger stays aligned including with all rounds open, and the Before/After toggle and text panes are usable."
+    },
+    {
+     "id": "accessibility",
+     "points": 2,
+     "evidence": [
+      "page-src",
+      "trace",
+      "narrow"
+     ],
+     "reason": "Tab order, outlines, 44 px targets, alt text, reduced motion and row headers hold. In forced colours, light and dark, the pressed button now has a thick border and still shows a separate focus ring when focused."
+    },
+    {
+     "id": "states",
+     "points": 2,
+     "evidence": [
+      "trace",
+      "page-src",
+      "narrow"
+     ],
+     "reason": "The trace records Before and After, the pt-BR switch, the 29-row ledger and the 'Copied' label with the right clipboard text at all three widths, and my keyboard and copy run agreed."
+    },
+    {
+     "id": "delivery_integrity",
+     "points": 2,
+     "evidence": [
+      "trace",
+      "wide",
+      "narrow",
+      "small",
+      "page-src",
+      "detector"
+     ],
+     "reason": "My fresh renders at 1440, 390 and 320 match the supplied sizes with only JPEG-level differences. The trace has no console errors or broken images and the detector exited 0 with no output."
+    }
+   ],
+   "findings": [],
+   "contract_hash": "705740835e9398d67433334dc312722b9b640b50fde75313fb5fadc9f59874b4",
+   "round": 5,
+   "evidence_hash": "6304a7201a9d3b133e76b1b82198771ea93d2af0bca1a3eaa4e7d22a67fce8e5"
+  }
+ ],
+ "checks": [
+  {
+   "id": "render_coverage",
+   "status": "pass",
+   "evidence": [
+    "wide",
+    "narrow",
+    "small"
+   ]
+  },
+  {
+   "id": "behavior",
+   "status": "pass",
+   "evidence": [
+    "trace"
+   ]
+  },
+  {
+   "id": "claims",
+   "status": "pass",
+   "evidence": [
+    "page-src",
+    "readme"
+   ]
+  }
+ ],
+ "coverage": [
+  {
+   "id": "page-wide",
+   "evidence": [
+    "wide"
+   ]
+  },
+  {
+   "id": "page-narrow",
+   "evidence": [
+    "narrow",
+    "small"
+   ]
+  },
+  {
+   "id": "copy",
+   "evidence": [
+    "page-src"
+   ]
+  },
+  {
+   "id": "behavior",
+   "evidence": [
+    "trace"
+   ]
+  }
+ ],
+ "elapsed_seconds": null,
+ "cost": null
+}

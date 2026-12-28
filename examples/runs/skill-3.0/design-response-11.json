@@ -1,0 +1,102 @@
+{
+  "role": "design",
+  "snapshot_id": "77ad86bcbdc461577c03758b3734fce863ee72f7518bb482ef2da1f3566969a2",
+  "review": "full",
+  "criteria": [
+    {
+      "id": "structure",
+      "points": 1.5,
+      "evidence": [
+        "skill-md",
+        "ref-protocol",
+        "rubric"
+      ],
+      "reason": "One controller and on-demand references hold, but SKILL.md is unchanged this round at 3,340 words against 2,968 at 2.2.0 (git 0fb632b), with returning-critic guidance still inline in section 5."
+    },
+    {
+      "id": "coherence",
+      "points": 2,
+      "evidence": [
+        "skill-md",
+        "ref-protocol",
+        "rubric",
+        "ref-engineering",
+        "catalog",
+        "ref-craft",
+        "ref-intake"
+      ],
+      "reason": "Returning-critic, reuse, known-bad listing and preserve/evolve rules agree across SKILL.md sections 5 and 6, protocol.md, rubric.md, engineering.md, eval 4, intake.md and craft.md."
+    },
+    {
+      "id": "proportionality",
+      "points": 2,
+      "evidence": [
+        "ref-integrations",
+        "ref-intake",
+        "ref-code-quality",
+        "ref-craft",
+        "skill-md"
+      ],
+      "reason": "The one-line path adds no step, integrations.md keeps small tasks on the adapted lens, and the guard stays optional with no new criteria or critic."
+    },
+    {
+      "id": "mechanism_fit",
+      "points": 1.5,
+      "evidence": [
+        "guard-src",
+        "ref-code-quality",
+        "gate-src",
+        "verifier_suite",
+        "replay",
+        "verifier_suite-red"
+      ],
+      "reason": "Known-bad receipts stay bounded and the diff -urN deletion is now reported, but the new '+0,0' rule reports a surviving test file as deleted when a zero-context diff removes its first lines."
+    },
+    {
+      "id": "self_improvement",
+      "points": 2,
+      "evidence": [
+        "ref-self-improvement",
+        "catalog",
+        "skill-md"
+      ],
+      "reason": "The edit is made in a separate copy with installed files untouched, the held-out set has a whole-catalog fallback, and the cycle ends in a proposal."
+    }
+  ],
+  "findings": [
+    {
+      "severity": "minor",
+      "kind": "defect",
+      "location": "skills/hardpass/SKILL.md section 5, returning-critic and delegated-review paragraphs; file as a whole",
+      "problem": "Not repaired since the last round: the entry file is 3,340 words against 2,968 at 2.2.0 (git show 0fb632b:skills/jp-proofcraft/SKILL.md | wc -w), about 12.5% growth, against the brief's assumption that it should not grow materially and that new guidance belongs in on-demand references.",
+      "criteria": [
+        "structure"
+      ],
+      "user_impact": "Every run, including small ones, loads repeat-review rules it may not need.",
+      "repair_check": "wc -w skills/hardpass/SKILL.md is close to 2,968, with returning-critic detail moved to protocol.md or rubric.md and a short pointer left.",
+      "evidence": [
+        "skill-md",
+        "ref-protocol",
+        "rubric"
+      ]
+    },
+    {
+      "severity": "minor",
+      "kind": "defect",
+      "location": "skills/hardpass/scripts/diffguard.py, EMPTIED (line 49) and its use in scan()",
+      "problem": "Any hunk whose new side is '+0,0' is reported as a deleted test file. In a zero-context diff (diff -U0 or git diff -U0), removing only the first two import lines of tests/test_b.py yields '@@ -1,2 +0,0 @@' and the guard reports deleted_test_file with exit 1, though the file and its test remain.",
+      "criteria": [
+        "mechanism_fit"
+      ],
+      "user_impact": "A required no_silenced_checks gate blocks a harmless cleanup and states that a test file was deleted.",
+      "repair_check": "Run diffguard.py on a git diff -U0 that removes only the first lines of a surviving test file: no deleted_test_file and exit 0; a diff -urN of a real deletion still reports it.",
+      "evidence": [
+        "guard-src",
+        "ref-code-quality"
+      ]
+    }
+  ],
+  "contract_hash": "2e67754a1ad65a79cf04150156c8f56daf0182d974aa77b9e9e75130c955f879",
+  "round": 11,
+  "evidence_hash": "ee7ce5e7be121fee5211f329fb418e43d0d1509e7d4f5a094ccfa9dd7d9818db"
+}

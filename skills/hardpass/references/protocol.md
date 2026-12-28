@@ -7,6 +7,7 @@
 3. Coverage and review records
 4. Freshness and reuse
 5. Decisions, budgets, and compatibility
+6. Defect-bound scores
 
 ## 1. Contract and checkpoint
 
@@ -73,7 +74,7 @@ do
 done
 ```
 
-The command prepares JSON locally. It neither calls a model nor reads the underlying artifact. Share one verified snapshot, its files and an evidence ID map alongside the assignment. Include project limits, relevant dependencies and applicable check receipts. Keep previous verdicts and expected scores out of shared material. The packet selects one rubric, leaves scores empty and omits the controller’s threshold and command definitions. Inspect the brief before sharing it.
+The command prepares JSON locally. It neither calls a model nor reads the underlying artifact. Share one verified snapshot, its files and an evidence ID map alongside the assignment. Include project limits, relevant dependencies and applicable check receipts. Keep other reviewers' verdicts, earlier gate decisions and expected scores out of shared material. A critic returning after a repair keeps its own earlier findings and scores; when the host cannot resume that critic, give a new one the earlier findings of that role, without the scores, and say so in the run record. The packet selects one rubric, leaves scores empty and omits the controller’s threshold and command definitions. Inspect the brief before sharing it.
 
 Each critic returns the complete `response` object. Replace the matching entry in `critics` with that object verbatim. Never copy points into a fresh template or reconstruct missing identifiers. For a bound contract, `check` requires each response to carry its original `contract_hash`, integer `round`, `snapshot_id` and, for scored reviews, `evidence_hash`. Changing which file a citation names invalidates the response. Replace the default reason with an actual observation for every scored criterion. Run the normal full check with current files, evidence, coverage and receipts. A change to the brief invalidates all bound responses even when the artifact is unchanged. A delta or cached review still cannot establish final acceptance.
 
@@ -174,7 +175,7 @@ Intermediate reuse requires a matching dependency fingerprint and explicit `delt
 
 Visible copy, fonts, global styles, assets, shared components, fixtures, and locale can invalidate several visual surfaces. Logic, configuration, and data changes invalidate affected behavioral checks. Recheck when impact is uncertain.
 
-One fresh full four-critic review of the current candidate already is its final review, even in round one. Stop after a valid pass. Do not resample an unchanged candidate until a more generous judge approves it. A delta/cached review needs a current full review before PASS; give fresh contexts the artifact and fixed rubric without prior numeric scores.
+One full four-critic review of the current candidate already is its final review, even in round one, whether it comes from the critics returning after a repair or from a fresh set. Stop after a valid pass. Do not resample an unchanged candidate until a more generous judge approves it. A delta/cached review needs a current full review before PASS; when a fresh set is used, give it the artifact and fixed rubric without prior numeric scores.
 
 ## 5. Decisions, budgets, and compatibility
 
@@ -208,16 +209,18 @@ Schema 1 remains readable with a warning that primary-output inclusion, declared
 
 The verifier cannot establish source truth, artistic quality, actual listening, agent independence, completeness of undeclared requirements, or comprehensive dependency coverage. Keep those duties in the coordinator and relevant critics. For speed claims, compare equivalent tasks and accepted coverage, measure build/evidence/review/repair/total time, and include failures and blocked runs.
 
-## Defect-bound scores
+## 6. Defect-bound scores
 
-Optional, schema 3. Set `"defect_bound_scores": true` in the contract when reviewers may change between rounds or when the final review uses fresh contexts.
+Schema 3. Set `"defect_bound_scores": true` in the contract for delegated reviews, together with `bind_reviews`. A contract without the field keeps the earlier behavior.
 
 With the field on, the verifier requires:
 
 - Every finding has `kind`: `defect` or `preference`.
 - A `defect` has a non-empty `repair_check` and an `evidence` list of IDs from the evidence map. A `preference` has severity `minor`.
 - A criterion scored below 2 is named by at least one `defect` finding of that role. Otherwise the review is INVALID.
-- Each `blocker` or `major` defect has an entry in the report's `finding_checks`: `{"role", "finding" (its index in that role's findings), "status": "reproduced" | "not_reproduced", "evidence": [...], "note"}`. Without an entry, or with `not_reproduced`, the decision is BLOCKED and the finding returns to its critic.
+- Each `blocker` or `major` defect has an entry in the report's `finding_checks`: `{"role", "finding" (its index in that role's findings), "status": "reproduced" | "not_reproduced", "evidence": [...], "note"}`. Without an entry, or with `not_reproduced`, the decision is BLOCKED and the finding returns to its critic. A `minor` defect needs no entry and then stands unverified; an entry marked `not_reproduced` blocks at any severity.
 
-The verifier cannot tell whether a finding marked `defect` is one. That judgment is the controller's reproduction, and it is recorded where a reader can check it. A reproduced defect still fails the gate; this field removes unsupported deductions, not real ones.
+A defect that cannot be reproduced goes back to its critic once, with what was observed; if the critic keeps it and it still cannot be reproduced, stop as BLOCKED and give the user both observations. When a new critic asks to undo something an earlier critic asked for, the brief decides; where the brief is silent it is a preference.
+
+The verifier cannot tell whether a finding marked `defect` is one. That judgment is the controller's reproduction, and it is recorded where a reader can check it. A reproduced blocker or major defect fails the gate. A minor defect lowers its criterion and fails the gate only when that takes the role below the threshold. The field removes deductions that name no defect; it does not prove that a minor finding marked `defect` is one. A verifier older than Hardpass 3.0.0 ignores the field without a warning, so record the verifier version with the run and use the bundled `gate.py`.
 

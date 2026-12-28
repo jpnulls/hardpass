@@ -1,0 +1,19 @@
+{
+  "id": "373135bb0be35730ef1a032876e8e1918810144782b262f83a77293f6a8e99f7",
+  "files": {
+    "README.md": "eca956f83966984cb723754e84d37d5a036ec04411e769219cea6517fe498bd7",
+    "docs/index.html": "aac66dcf41303d8c09f1cfd8213e52ff486b3165eec4062edf9af17450e90264",
+    "examples/demos/writing/aviso-after.txt": "5ba30343340df15940fdf221cdc34f2a3b1c2fa07de6d644a65cc0f67e4d1559",
+    "examples/demos/writing/release-note-after.md": "5b074511caf99239dbd9d9e6c247fe1fae1b00309051b91dbb50048289fc0f8c",
+    "examples/runs/README.md": "931eba7e4ba00de49b56eb328f2fadf540150971282f2fd3129d10ab7e2116e4",
+    "examples/runs/design-demo/gate-8.json": "f779840eafcc6dbb6550fab55cf27bd4922d7150984e61c09393d35a2e544a2e",
+    "examples/runs/site/detector.txt": "34b0462f543c73c5f743b9b2c3404bf421206a3104094523fe6bace49185eec1",
+    "examples/runs/site/gate-2.json": "6e916f78308bfc1d3f05c974809dca39c31b6fbc7114826d25c694303ebfac8e",
+    "examples/runs/site/page-narrow.jpg": "1880726f33c99d84bdc0803aa04d40e8c1e401a2199140439611a9925946ff74",
+    "examples/runs/site/page-small.jpg": "b0dc31124cc3212c8b68aebf3edc3f7612e690678201c4202e201071c6d8c1da",
+    "examples/runs/site/page-trace.json": "c620ebe2563bddfc9b936b7a85c5ee228f91e6835805ce08df1778049f76d42c",
+    "examples/runs/site/page-wide.jpg": "4601afc203dcec23757d4b55fd0c82389ab93902d439ad22c3d17f624b60bb35",
+    "examples/runs/skill-3.0/gate-12.json": "de2f78b6bc0c96af34751cae0057d6d1cc06a97d1afa3d8895b043e07c8afe8c",
+    "examples/runs/writing-demo/gate-5.json": "06c678fd10fecabb8ae1421f2055990fd9784564cbd265da87e772e589e67017"
+  }
+}

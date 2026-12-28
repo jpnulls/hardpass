@@ -19,18 +19,18 @@ Record each selected capability as `adapted` or `executed`; record relevant unav
 
 ## Installed skills: use the specialist when the host has one
 
-Hardpass carries adapted lenses so it works alone. When the host lists a specialist skill for the stage in hand, load that skill and let it do the stage; the contract, the four critics and the gate stay the same. Check the host's skill list once, at contract time, and record each skill used as `executed` with its name and version. Never install a skill during a run without the user's decision, and never treat a skill's own "done" as a gate decision.
+Hardpass carries adapted lenses so it works alone. When the host lists a specialist skill for the stage in hand and the stage is large enough to repay reading it, load that skill and let it do the stage; for a small or one-line task, use the adapted lens instead. The contract, the four critics and the gate stay the same. Check the host's skill list once, at contract time, and record each skill used as `executed` with its name and version. Never install a skill during a run without the user's decision, and never treat a skill's own "done" as a gate decision.
 
 | Stage | Look for a skill that does this | Examples seen in the wild | Without it |
 | --- | --- | --- | --- |
 | Build, interface | Interaction craft and motion | `emil-design`, Emil's Apple design skill | The Emil lens in [craft.md](craft.md) |
 | Build, interface | Visual direction that avoids template output | `frontend-design`, `impeccable` | [visual-direction.md](visual-direction.md) |
 | Build, code | Test-first change | `tdd` | The known-bad receipt rule in [engineering.md](engineering.md) |
-| Build, code | Diagnosis of a failure before a fix | `diagnosing-bugs`, `systematic-debugging` | Reproduce, isolate, then repair, in [code-quality.md](code-quality.md) |
+| Build, code | Diagnosis of a failure before a fix | `diagnosing-bugs`, `systematic-debugging` | “Diagnose before repairing” in [engineering.md](engineering.md) |
 | Build, code | Where a seam or module boundary goes | `codebase-design` | Smallest complete change |
 | Review, code | Standards, spec and adversarial reading of a diff | `code-review` | The code-quality lens, split across the four critics |
 | Review, interface | Usability, accessibility, anti-patterns | `impeccable`, `accessibility-review`, `designcopilot` | Hallmark checks below |
-| Review, trust boundary | Security review of the change | `security-audit`, `secure-code-review` | Security audit section below |
+| Review, trust boundary | Security review of the changed boundary only, never a full multi-phase audit | `secure-code-review`, or `security-audit` scoped to the diff | Security audit section below |
 | Repair, text | Wording and microcopy | `ux-copy` | The Language critic's findings |
 
 A specialist's output is evidence for the critics, not a replacement for them. If two installed skills cover one stage, use the one the user named, otherwise the first that fits, and say which.

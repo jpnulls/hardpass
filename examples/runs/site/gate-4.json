@@ -1,0 +1,21 @@
+{
+ "decision": "REVISE",
+ "round": 4,
+ "scores": {
+  "design": 10,
+  "content": 8.5,
+  "language": 9,
+  "visual_qa": 9.5
+ },
+ "underlying_decision": "REVISE",
+ "can_build_next": true,
+ "threshold": 9,
+ "reasons": [
+  "content below threshold",
+  "content: major: The page's own ledger shows a design PASS in round 6, and the design section says 'It passed in round 6'. The run notes say design rounds 1 to 7 used the old contract, so that PASS was not recorded under the defect-bound rule.",
+  "language: major: Both are false for the design run's round 6 PASS, which the page's own ledger and design status show; the run notes say the rule applies to that run only from round 8 and rounds 1 to 7 used the earlier contract."
+ ],
+ "snapshot_id": "c8cc2b0db7101cc481f92caaa119af8f0c21d2fc1b60c2ccde7fdd61870cacca",
+ "contract_hash": "705740835e9398d67433334dc312722b9b640b50fde75313fb5fadc9f59874b4",
+ "warnings": []
+}

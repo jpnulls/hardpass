@@ -1,0 +1,101 @@
+{
+  "role": "content",
+  "snapshot_id": "77ad86bcbdc461577c03758b3734fce863ee72f7518bb482ef2da1f3566969a2",
+  "review": "full",
+  "criteria": [
+    {
+      "id": "correctness",
+      "points": 1.5,
+      "evidence": [
+        "guard-src",
+        "ref-code-quality",
+        "ref-protocol",
+        "gate-src",
+        "skill-md",
+        "verifier_suite",
+        "replay",
+        "verifier_suite-red",
+        "no_silenced_checks"
+      ],
+      "reason": "The diff -ruN deletion is now reported, 180 tests and the replay reproduce, and receipt input hashes match the files. The new empty-new-side rule reports 'test file deleted' when 'git diff -U0' only removes the first line of a surviving test file, contradicting the documented behavior."
+    },
+    {
+      "id": "completeness",
+      "points": 2,
+      "evidence": [
+        "changelog",
+        "skill-md",
+        "ref-intake",
+        "ref-craft",
+        "ref-code-quality",
+        "ref-self-improvement",
+        "ref-integrations",
+        "ref-engineering",
+        "ref-protocol",
+        "catalog",
+        "gate-src",
+        "guard-src"
+      ],
+      "reason": "Each 3.0.0 changelog item is present in the package, and the specialist-skill entry now states the size condition found in integrations.md; the other references are byte-identical to the last round."
+    },
+    {
+      "id": "claim_integrity",
+      "points": 2,
+      "evidence": [
+        "readme",
+        "changelog",
+        "ref-self-improvement",
+        "catalog",
+        "sources",
+        "replay",
+        "links"
+      ],
+      "reason": "README and changelog label scenarios 9-12 and instruction-level additions as unrun or untested, self-improvement.md says it has not been run end to end with a model, and this round adds no benefit claim."
+    },
+    {
+      "id": "attribution",
+      "points": 2,
+      "evidence": [
+        "sources",
+        "ref-code-quality",
+        "ref-engineering",
+        "ref-craft",
+        "ref-integrations",
+        "ref-self-improvement"
+      ],
+      "reason": "Adapted work is still credited with author or license and nothing states bundling or endorsement; these files are unchanged since last round. Licenses were not checked online."
+    },
+    {
+      "id": "compatibility",
+      "points": 2,
+      "evidence": [
+        "ref-protocol",
+        "gate-src",
+        "skill-md",
+        "verifier_suite",
+        "verifier_suite-red"
+      ],
+      "reason": "Legacy and field-less contracts pass the 180-test run, and protocol.md documents that older verifiers ignore the new fields."
+    }
+  ],
+  "findings": [
+    {
+      "severity": "minor",
+      "kind": "defect",
+      "location": "skills/hardpass/scripts/diffguard.py scan(), EMPTIED rule; references/code-quality.md 'Silenced checks'",
+      "problem": "Any hunk with new side '+0,0' is treated as a file deletion. With git diff -U0, removing only line 1 ('import os') from tests/test_a.py yields '@@ -1 +0,0 @@' and the guard reports deleted_test_file, exit 1, although the file still exists.",
+      "criteria": [
+        "correctness"
+      ],
+      "evidence": [
+        "guard-src",
+        "ref-code-quality"
+      ],
+      "user_impact": "A required no_silenced_checks run fails on a harmless edit and says a test file was deleted.",
+      "repair_check": "A git diff -U0 that removes line 1 of a surviving test file reports no deleted_test_file, while the diff -ruN deletion still does; add a regression test."
+    }
+  ],
+  "contract_hash": "2e67754a1ad65a79cf04150156c8f56daf0182d974aa77b9e9e75130c955f879",
+  "round": 11,
+  "evidence_hash": "ee7ce5e7be121fee5211f329fb418e43d0d1509e7d4f5a094ccfa9dd7d9818db"
+}

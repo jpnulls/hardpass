@@ -1,0 +1,81 @@
+{
+  "role": "visual_qa",
+  "snapshot_id": "b5cd778c61680d1c1355e1649540ddd7b60b937602a581dc04c602260eba7eb0",
+  "review": "full",
+  "criteria": [
+    {
+      "id": "tests",
+      "points": 1.5,
+      "evidence": [
+        "verifier_suite",
+        "guard-src",
+        "ref-code-quality",
+        "catalog",
+        "gate-src"
+      ],
+      "reason": "The receipt shows exit 0 with input hashes matching the current files, a rerun on a copy ran 179 tests OK, and last round's `diff -u` and quoted-path misses are now caught. One documented guard behavior still fails: a test file deleted in `diff -ruN` form is not reported."
+    },
+    {
+      "id": "sensitivity",
+      "points": 2,
+      "evidence": [
+        "verifier_suite-red",
+        "verifier_suite",
+        "gate-src"
+      ],
+      "reason": "The red receipt is the same command failing with exit 1, and only gate.py's hash differs from the current inputs. A copy with the gate change reverse-applied (hash 04149bab) reproduces the failure."
+    },
+    {
+      "id": "reproduction",
+      "points": 2,
+      "evidence": [
+        "replay",
+        "readme"
+      ],
+      "reason": "demo.py rerun on a copy exits 0 with weak: passed/passed/PASS/BLOCKED and strong: failed/passed/PASS/PASS, matching the published table."
+    },
+    {
+      "id": "integrity",
+      "points": 2,
+      "evidence": [
+        "links",
+        "discovery",
+        "skill-md",
+        "readme",
+        "ref-protocol",
+        "catalog"
+      ],
+      "reason": "My own check including fragments found 0 broken of 152 local links, and the new protocol.md#6-defect-bound-scores anchor exists. The captured CLI listing shows the single skill `hardpass` with the SKILL.md description; remote targets were not checked offline."
+    },
+    {
+      "id": "residue",
+      "points": 2,
+      "evidence": [
+        "no_silenced_checks",
+        "gate-src",
+        "guard-src"
+      ],
+      "reason": "The guard receipt passes with unchanged hashes and a rerun on the git-format gate change reports count 0; gate.py is byte-identical to the version I inspected last round, where I saw no debug or dead code."
+    }
+  ],
+  "findings": [
+    {
+      "kind": "defect",
+      "severity": "minor",
+      "location": "skills/hardpass/scripts/diffguard.py, scan(): deletion detected only when the '+++' path is /dev/null",
+      "problem": "`diff -ruN` marks a deleted file with an epoch timestamp, not /dev/null, and header_path drops the timestamp. Deleting test_x.py whose only check is `with pytest.raises(...)` returns count 0, exit 0, while `git diff` of the same trees reports deleted_test_file. code-quality.md says the guard reads `diff -u` and reports deleted test files.",
+      "criteria": [
+        "tests"
+      ],
+      "evidence": [
+        "guard-src",
+        "ref-code-quality"
+      ],
+      "user_impact": "In a project that builds change.diff with `diff -ruN`, deleting a test that has no assert-style line passes the guard.",
+      "repair_check": "A test feeding `diff -ruN` output for a deleted test_x.py containing only pytest.raises expects deleted_test_file, or code-quality.md states that deletion is detected only in git-style diffs."
+    }
+  ],
+  "contract_hash": "2e67754a1ad65a79cf04150156c8f56daf0182d974aa77b9e9e75130c955f879",
+  "round": 10,
+  "evidence_hash": "932aec14d827ea350964ed294cc532d6662ad16a50e06b6c1c70c4ef339aa374"
+}

@@ -1,0 +1,6 @@
+[
+ {"role": "design", "finding": 0, "status": "reproduced", "evidence": ["guard-src"], "note": "A diff -u of ci.sh gaining '|| true' (header with tab and timestamp) returned count 0 and exit 0; the header path keeps the timestamp, so the file filters do not match."},
+ {"role": "visual_qa", "finding": 0, "status": "reproduced", "evidence": ["guard-src"], "note": "Same reproduction as the design finding; a git-quoted non-ASCII path also keeps its quotes and escapes."},
+ {"role": "content", "finding": 0, "status": "reproduced", "evidence": ["gate-src", "ref-protocol"], "note": "gate.py appends a failure only for blocker or major findings; a reproduced minor defect with every role at or above 9 returns PASS, against the sentence in protocol.md."},
+ {"role": "language", "finding": 0, "status": "reproduced", "evidence": ["gate-src", "ref-protocol"], "note": "Same sentence and same code path as the content finding."}
+]

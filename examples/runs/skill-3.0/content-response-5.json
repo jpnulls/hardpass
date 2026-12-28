@@ -1,0 +1,126 @@
+{
+ "role": "content",
+ "snapshot_id": "174628548719f8937623043a97511f22c9dc740633b67dd3b51f7485e363b5c1",
+ "review": "full",
+ "criteria": [
+  {
+   "id": "correctness",
+   "points": 2,
+   "evidence": [
+    "gate-src",
+    "guard-src",
+    "ref-protocol",
+    "ref-code-quality",
+    "ref-self-improvement",
+    "ref-craft",
+    "ref-intake",
+    "ref-engineering",
+    "skill-md",
+    "changelog",
+    "catalog",
+    "verifier_suite",
+    "verifier_suite-red",
+    "replay",
+    "no_silenced_checks"
+   ],
+   "reason": "Defect-bound, sensitivity and guard statements match gate.py and diffguard.py; the 175 tests, the replay and guard probes for .husky/, bin/, scripts/, ci/ and test-file names reproduced in a /tmp copy. The captured verifier_suite inputs omit test_defect_bound.py, a run-record gap outside the deliverables."
+  },
+  {
+   "id": "completeness",
+   "points": 1.5,
+   "evidence": [
+    "changelog",
+    "skill-md",
+    "ref-integrations",
+    "ref-code-quality",
+    "ref-engineering",
+    "ref-protocol",
+    "ref-self-improvement",
+    "guard-src",
+    "gate-src",
+    "catalog",
+    "verifier_suite"
+   ],
+   "reason": "Every 3.0.0 changelog item exists, including defect-bound scores, the same-critic rule and the specialist table. The table's diagnosis fallback points to code-quality.md, which has no diagnosis procedure; it is in engineering.md."
+  },
+  {
+   "id": "claim_integrity",
+   "points": 1,
+   "evidence": [
+    "readme",
+    "changelog",
+    "catalog",
+    "ref-integrations",
+    "ref-self-improvement",
+    "verifier_suite",
+    "replay"
+   ],
+   "reason": "README Status now labels scenarios 9-12 as unrun, but also says 'The behaviors added in 3.0.0 are covered by verifier tests and replays'. Tests and replay cover gate and guard logic only, not the instruction-level behaviors."
+  },
+  {
+   "id": "attribution",
+   "points": 2,
+   "evidence": [
+    "sources",
+    "ref-craft",
+    "ref-code-quality",
+    "ref-engineering",
+    "ref-integrations",
+    "ref-self-improvement",
+    "readme"
+   ],
+   "reason": "Adapted sources are named with licenses in sources.md and lens footers; specialist skills in the new table are only named as examples to load when installed, and no affiliation is implied. License correctness is not verifiable offline."
+  },
+  {
+   "id": "compatibility",
+   "points": 2,
+   "evidence": [
+    "gate-src",
+    "ref-protocol",
+    "skill-md",
+    "verifier_suite",
+    "replay"
+   ],
+   "reason": "gate.py reads kind, finding_checks and sensitivity rules only when the contract fields are set, and packets change only with defect_bound_scores; legacy tests pass in the 175-test run. Resume rules for .proofcraft/ and .gauntlet/ agree."
+  }
+ ],
+ "findings": [
+  {
+   "severity": "major",
+   "kind": "defect",
+   "location": "README.md, 'Status' section, last sentence",
+   "problem": "'The behaviors added in 3.0.0 are covered by verifier tests and replays' is false. CHANGELOG 3.0.0 also adds one-line improvement, writing direction, any-language work, the code-quality lens, diagnosis, self-improvement, the same-critic rule and the specialist-skill table; these are instructions that no verifier test or replay exercises, and self-improvement.md says it has not been run end to end.",
+   "criteria": [
+    "claim_integrity"
+   ],
+   "evidence": [
+    "readme",
+    "changelog",
+    "ref-self-improvement",
+    "verifier_suite",
+    "replay"
+   ],
+   "user_impact": "Adopters believe the new agent behaviors were tested when only the gate and guard code was.",
+   "repair_check": "README limits the sentence to the verifier and guard behaviors (known-bad receipts, defect-bound scores, diff guard) and states that the instruction-level additions are not covered by those tests."
+  },
+  {
+   "severity": "minor",
+   "kind": "defect",
+   "location": "skills/hardpass/references/integrations.md, 'Installed skills' table, row 'Diagnosis of a failure before a fix', column 'Without it'",
+   "problem": "The fallback links to code-quality.md, which contains no reproduce/isolate/repair procedure. The procedure is in engineering.md, 'Diagnose before repairing'.",
+   "criteria": [
+    "completeness"
+   ],
+   "evidence": [
+    "ref-integrations",
+    "ref-code-quality",
+    "ref-engineering"
+   ],
+   "user_impact": "An agent without a diagnosis skill loads the wrong reference and finds no procedure.",
+   "repair_check": "The cell links to engineering.md and its 'Diagnose before repairing' section."
+  }
+ ],
+ "contract_hash": "ef56cadce131aa10729a15b4a88d44c139f95c1e3484d154b2b3e6bfa543d9f4",
+ "round": 5,
+ "evidence_hash": "a0f536d7b773d76ef233fac53eb874efbaf4a3cdcae24e9c0d8652dc88951a89"
+}

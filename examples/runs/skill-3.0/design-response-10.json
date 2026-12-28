@@ -1,0 +1,102 @@
+{
+  "role": "design",
+  "snapshot_id": "b5cd778c61680d1c1355e1649540ddd7b60b937602a581dc04c602260eba7eb0",
+  "review": "full",
+  "criteria": [
+    {
+      "id": "structure",
+      "points": 1.5,
+      "evidence": [
+        "skill-md",
+        "ref-protocol"
+      ],
+      "reason": "One controller remains, defect-bound detail moved to protocol.md section 6 and its Contents list is complete, but SKILL.md is still 3,340 words against 2,968 at 2.2.0 (git 0fb632b), with returning-critic guidance inline in section 5."
+    },
+    {
+      "id": "coherence",
+      "points": 2,
+      "evidence": [
+        "skill-md",
+        "ref-protocol",
+        "rubric",
+        "ref-engineering",
+        "catalog",
+        "ref-craft",
+        "ref-intake"
+      ],
+      "reason": "Sections 5 and 6, protocol.md Bound reviews and section 4, rubric.md, engineering.md and eval 4 now agree on returning critics, reuse and the known-bad listing; intake.md's preserve/evolve choice matches craft.md."
+    },
+    {
+      "id": "proportionality",
+      "points": 2,
+      "evidence": [
+        "ref-integrations",
+        "ref-intake",
+        "ref-code-quality",
+        "ref-craft",
+        "skill-md"
+      ],
+      "reason": "integrations.md now uses the adapted lens for small or one-line tasks, intake.md's one-line path adds no step, and code-quality.md keeps the guard optional and adds no criteria or critic."
+    },
+    {
+      "id": "mechanism_fit",
+      "points": 1.5,
+      "evidence": [
+        "guard-src",
+        "ref-code-quality",
+        "gate-src",
+        "ref-protocol",
+        "verifier_suite",
+        "replay",
+        "verifier_suite-red"
+      ],
+      "reason": "Timestamped and quoted paths now match (rerun: '|| true' reported in all cases), and the known-bad receipt is bounded; a Go test file deleted in diff -urN form still yields count 0, exit 0."
+    },
+    {
+      "id": "self_improvement",
+      "points": 2,
+      "evidence": [
+        "ref-self-improvement",
+        "catalog",
+        "skill-md"
+      ],
+      "reason": "Step 3 edits a separate copy and leaves installed files untouched, step 1 falls back to the whole catalog when fewer than three scenarios match, and the cycle ends in a proposal."
+    }
+  ],
+  "findings": [
+    {
+      "severity": "minor",
+      "kind": "defect",
+      "location": "skills/hardpass/SKILL.md section 5, returning-critic and delegated-review paragraphs; file as a whole",
+      "problem": "Partly repaired from the last round: the entry file is 3,340 words against 2,968 at 2.2.0 (git show 0fb632b:skills/jp-proofcraft/SKILL.md | wc -w), about 12.5% growth, against the brief's assumption that it should not grow materially and that new guidance belongs in on-demand references.",
+      "criteria": [
+        "structure"
+      ],
+      "user_impact": "Every run, including small ones, loads delegated and repeat-review rules it may not need.",
+      "repair_check": "wc -w skills/hardpass/SKILL.md is close to 2,968, with returning-critic detail moved to protocol.md or rubric.md and a short pointer left.",
+      "evidence": [
+        "skill-md",
+        "ref-protocol",
+        "rubric"
+      ]
+    },
+    {
+      "severity": "minor",
+      "kind": "defect",
+      "location": "skills/hardpass/scripts/diffguard.py, scan(): deletion detected only when the '+++' path is /dev/null",
+      "problem": "diff -urN marks a deletion with the new path, an epoch timestamp and a '+0,0' hunk. A deleted tests/a_test.go using t.Fatal gives findings [] and exit 0, while git diff of the same change reports deleted_test_file. code-quality.md says the guard reads diff -u and reports deleted test files.",
+      "criteria": [
+        "mechanism_fit"
+      ],
+      "user_impact": "A required guard check passes a deleted test file when the diff was written with diff -urN.",
+      "repair_check": "Delete a test file with no assert/expect lines, run diffguard.py on diff -urN output: it reports deleted_test_file and exits 1; or code-quality.md states that deletions are detected only in git-style diffs.",
+      "evidence": [
+        "guard-src",
+        "ref-code-quality"
+      ]
+    }
+  ],
+  "contract_hash": "2e67754a1ad65a79cf04150156c8f56daf0182d974aa77b9e9e75130c955f879",
+  "round": 10,
+  "evidence_hash": "932aec14d827ea350964ed294cc532d6662ad16a50e06b6c1c70c4ef339aa374"
+}

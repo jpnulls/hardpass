@@ -83,6 +83,14 @@ class DefectBoundTests(unittest.TestCase):
         result = self.assert_decision("BLOCKED", 1)
         self.assertIn("return it to its critic", str(result))
 
+    def test_unreproduced_minor_defect_also_blocks(self):
+        self.critic["criteria"][0]["points"] = 1.5
+        self.critic["findings"] = [self.finding(kind="defect", evidence=[self.ref])]
+        self.report["finding_checks"] = [dict(role=self.critic["role"], finding=0, status="not_reproduced",
+                                              evidence=[self.ref], note="Line 1 does state the total")]
+        result = self.assert_decision("BLOCKED", 1)
+        self.assertIn("return it to its critic", str(result))
+
     def test_field_needs_schema_three_boolean(self):
         self.contract["defect_bound_scores"] = "yes"
         self.rehash_contract()

@@ -1,0 +1,180 @@
+{
+ "role": "language",
+ "snapshot_id": "6798448d268ff6870076b94b2a15ba56f5a898ecb53211b6c2441ed4c07f1864",
+ "review": "full",
+ "criteria": [
+  {
+   "id": "clarity",
+   "points": 1,
+   "evidence": [
+    "skill-md",
+    "ref-intake",
+    "ref-craft",
+    "ref-self-improvement",
+    "catalog",
+    "ref-code-quality"
+   ],
+   "reason": "intake.md 'One-line improvement' says 'both modes' before naming any mode (craft.md defines three) and 'Emphasis decides, whatever the length'; self-improvement.md section 3 requires at least three profile-matched scenarios although data and research have one each in evals.json, with no rule for the rest."
+  },
+  {
+   "id": "precision",
+   "points": 1,
+   "evidence": [
+    "ref-protocol",
+    "gate-src",
+    "ref-code-quality",
+    "guard-src",
+    "skill-md",
+    "ref-engineering"
+   ],
+   "reason": "protocol.md 'Defect-bound scores' says a reproduced defect still fails the gate, but gate.py adds a failure only for blocker/major and a reproduced minor defect returned PASS in a scratch test; code-quality.md says the guard skips Markdown, yet it reports deleted Markdown under tests/. 'known-bad', 'inputs under test' and 'lead' are otherwise used consistently in SKILL.md, protocol.md and engineering.md."
+  },
+  {
+   "id": "naming",
+   "points": 2,
+   "evidence": [
+    "skill-md",
+    "readme",
+    "changelog",
+    "ref-protocol",
+    "ref-integrations",
+    "ref-intake"
+   ],
+   "reason": "Active files use Hardpass, `hardpass` and `.hardpass/`; JP Proofcraft, Gauntlet Loop, .proofcraft and .gauntlet appear only as history, resume or compatibility notes (SKILL.md lines on successor and checkpoints, protocol.md section 1, README 'Where it came from' and 'The earlier film')."
+  },
+  {
+   "id": "followability",
+   "points": 1.5,
+   "evidence": [
+    "ref-code-quality",
+    "ref-protocol",
+    "skill-md",
+    "ref-engineering",
+    "ref-integrations",
+    "ref-craft"
+   ],
+   "reason": "code-quality.md 'Silenced checks' tells the agent to use the guard as a captured check with JSON before saying there are two uses, one of which forbids run-check; protocol.md Contents omits the 'Defect-bound scores' section that SKILL.md relies on."
+  },
+  {
+   "id": "fidelity",
+   "points": 1.5,
+   "evidence": [
+    "changelog",
+    "ref-intake",
+    "skill-md",
+    "readme",
+    "catalog"
+   ],
+   "reason": "CHANGELOG.md 3.0.0 says 'Improve this' with an attached artifact now starts without questions, but intake.md still permits one question when two readings give different deliverables; other rules compared across SKILL.md, references and README agree. No pre-rename copy was compared."
+  }
+ ],
+ "findings": [
+  {
+   "kind": "defect",
+   "severity": "major",
+   "location": "skills/hardpass/references/protocol.md, 'Defect-bound scores', last paragraph",
+   "problem": "'A reproduced defect still fails the gate' is false: gate.py records a failure only for blocker or major findings (or a score total below threshold). A reproduced minor defect with one criterion at 1 (total 9) returns PASS.",
+   "criteria": [
+    "precision"
+   ],
+   "user_impact": "A controller or adopter believes the gate blocks on any reproduced defect and reads a PASS as meaning none remains.",
+   "repair_check": "A test with a reproduced minor defect and a 9/10 total returns the decision the sentence describes (today PASS); the sentence limits the claim to blocker/major or scores below threshold.",
+   "evidence": [
+    "ref-protocol",
+    "gate-src"
+   ]
+  },
+  {
+   "kind": "defect",
+   "severity": "minor",
+   "location": "skills/hardpass/references/intake.md, 'One-line improvement'",
+   "problem": "'both modes' has no antecedent (no mode is named yet; craft.md has three) and 'Emphasis decides, whatever the length' does not say what decides what.",
+   "criteria": [
+    "clarity"
+   ],
+   "user_impact": "An agent must guess which two modes are meant and how to choose between them.",
+   "repair_check": "The paragraph names preserve and evolve before comparing them and states the selection test in a complete sentence; 'Emphasis decides' is gone or explained.",
+   "evidence": [
+    "ref-intake",
+    "ref-craft"
+   ]
+  },
+  {
+   "kind": "defect",
+   "severity": "minor",
+   "location": "skills/hardpass/references/self-improvement.md, section 3 step 1",
+   "problem": "The held-out set is 'every catalog scenario whose profile matches', never fewer than three, but the catalog has one data and one research scenario and none for documents; no rule says how to fill the set.",
+   "criteria": [
+    "clarity"
+   ],
+   "user_impact": "The agent picks the extra cases itself, which weakens a set meant to be fixed by rule.",
+   "repair_check": "The step states how to choose the additional scenarios, or every profile has three scenarios in evals.json.",
+   "evidence": [
+    "ref-self-improvement",
+    "catalog"
+   ]
+  },
+  {
+   "kind": "defect",
+   "severity": "minor",
+   "location": "skills/hardpass/references/code-quality.md, 'Silenced checks' (skips Markdown); diffguard.py scan()",
+   "problem": "The stated skip applies only to added-line scanning: `diffguard.py` on a diff deleting tests/notes.md containing 'assert' exits 1 with deleted_test_file and removed_assertions.",
+   "criteria": [
+    "precision"
+   ],
+   "user_impact": "A prose-only change under tests/ or spec/ fails a required guard although the document says such files are skipped.",
+   "repair_check": "Running the guard on a diff that deletes tests/notes.md exits 0, or the sentence says deletions and assertion counts still apply to prose files under test paths.",
+   "evidence": [
+    "ref-code-quality",
+    "guard-src"
+   ]
+  },
+  {
+   "kind": "defect",
+   "severity": "minor",
+   "location": "skills/hardpass/references/code-quality.md, 'Silenced checks'",
+   "problem": "'Use it as a captured check when the task has a diff' and the command_checks JSON come before the required/advisory choice; the advisory branch says not to use run-check.",
+   "criteria": [
+    "followability"
+   ],
+   "user_impact": "An agent reading in order adds the command to the contract, turning an optional check into a gating one.",
+   "repair_check": "The required/advisory decision appears before the JSON, and the JSON is under the Required check branch.",
+   "evidence": [
+    "ref-code-quality"
+   ]
+  },
+  {
+   "kind": "defect",
+   "severity": "minor",
+   "location": "skills/hardpass/references/protocol.md, 'Contents'",
+   "problem": "The list stops at item 5 and omits the 'Defect-bound scores' section.",
+   "criteria": [
+    "followability"
+   ],
+   "user_impact": "A reader selecting sections from Contents misses the finding_checks rules.",
+   "repair_check": "Contents lists every second-level section of the file.",
+   "evidence": [
+    "ref-protocol",
+    "skill-md"
+   ]
+  },
+  {
+   "kind": "defect",
+   "severity": "minor",
+   "location": "CHANGELOG.md, 3.0.0, 'Improve this' bullet",
+   "problem": "Says it 'now starts without questions'; intake.md allows one question when readings would produce different deliverables.",
+   "criteria": [
+    "fidelity"
+   ],
+   "user_impact": "Adopters expect the skill never to ask on this path.",
+   "repair_check": "The bullet carries the same exception as intake.md.",
+   "evidence": [
+    "changelog",
+    "ref-intake"
+   ]
+  }
+ ],
+ "contract_hash": "2e67754a1ad65a79cf04150156c8f56daf0182d974aa77b9e9e75130c955f879",
+ "round": 9,
+ "evidence_hash": "1243088793233460769140fe004555243f62bb9a65a501bf1c94a8093fcc6e93"
+}

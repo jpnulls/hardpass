@@ -1,0 +1,656 @@
+{
+ "schema_version": 3,
+ "round": 10,
+ "contract_hash": "2e67754a1ad65a79cf04150156c8f56daf0182d974aa77b9e9e75130c955f879",
+ "snapshot": {
+  "id": "b5cd778c61680d1c1355e1649540ddd7b60b937602a581dc04c602260eba7eb0",
+  "files": {
+   "CHANGELOG.md": "af5b91d4df1fa41b678d45e04f76d295d27d90c47a9a61e41770540cc1839f6b",
+   "README.md": "eca956f83966984cb723754e84d37d5a036ec04411e769219cea6517fe498bd7",
+   "examples/check-sensitivity/demo.py": "9085c24e1b8ff68e31136f3da1edc46548ff6b86cc267646856cebcf53bd223a",
+   "examples/runs/skill-3.0/discovery.txt": "248984d748f5227aceb1bd81ff5ea1ed1812cd7ec6314b2da577197d4b957894",
+   "examples/runs/skill-3.0/gate-change.diff": "d5cddb5df1405d2c1c8f219632638a9d7146c46b63e3a7f1d440fd84043b8898",
+   "examples/runs/skill-3.0/links.txt": "e0ff36683319a42211d6fa871ca785441897ba7966b5542ee396ec1ce3108cc9",
+   "examples/runs/skill-3.0/no_silenced_checks-10.json": "b6836d8c499cb57da5aec0346db2b4e6bbc4a937afea7a219171fd27b07c0320",
+   "examples/runs/skill-3.0/no_silenced_checks-10.json.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "examples/runs/skill-3.0/no_silenced_checks-10.json.stdout": "2280a75c21380e9088dd674920e4d3a6e42ea0e0c71f41dd81c4295f8869ca5f",
+   "examples/runs/skill-3.0/replay-10.json": "05eb890aa75f9c7f9a1e1137698d580c4e8cd16ca3e401c6d63f7439eeb7d43f",
+   "examples/runs/skill-3.0/replay-10.json.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "examples/runs/skill-3.0/replay-10.json.stdout": "d585b78d275572a8058008e0bcfa2319cc5f4391cf5a11393bc04c491fe0b5fb",
+   "examples/runs/skill-3.0/verifier_suite-10.json": "4f1064eb9a1e5eb5db7560eb6eb09e42560de25f1bce408052eb9ecc6c57eee2",
+   "examples/runs/skill-3.0/verifier_suite-10.json.stderr": "c0f9d01e077c34470de48b9419f7a196f72ee8e3e15492dc7db9419aecd02588",
+   "examples/runs/skill-3.0/verifier_suite-10.json.stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "examples/runs/skill-3.0/verifier_suite-red-10.json": "683d5e5f7a101cb6b13fe4524448a6b167f6fb1c0160d43093df70ae7a48a298",
+   "examples/runs/skill-3.0/verifier_suite-red-10.json.stderr": "de0398d8e79bdf6d3fb40a50f185aa63415bcc063bc71beebdf967ee877af599",
+   "examples/runs/skill-3.0/verifier_suite-red-10.json.stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "skills/hardpass/SKILL.md": "36b1aac42927337571abe45134cd5658f1e75a2e1eec201261e78a1642000c8a",
+   "skills/hardpass/evals/evals.json": "818787577aed7d8a61a9fb4962b8e93705b25cd4eb74e0314ecd6f5a86ea288a",
+   "skills/hardpass/evals/files/parse_delay.py": "2830b1d5a52fac54054a75c0d9adfc2d85ae4e44cbba8f65de439604cb59612f",
+   "skills/hardpass/references/code-quality.md": "4933674731d16476bcf118ab3149110d0a4fd7284e26a01b672bbb865d1212e0",
+   "skills/hardpass/references/craft.md": "819af666c581f8b77b6d81e5707f2621985adc13368540ce88e50c0d0cef59d9",
+   "skills/hardpass/references/engineering.md": "f4cb676abacd3a78f81d35baa04a29d6f648898eb3e89397d27e51793f63d8e4",
+   "skills/hardpass/references/intake.md": "de1e25b9cab416efbd2be678f33e818efb6519f5a6d9f7f0c03f422f8d04410d",
+   "skills/hardpass/references/integrations.md": "36a3bee76dfa3181cf2a49402e904d0059998e5f64a3ca2bb94d15b321603368",
+   "skills/hardpass/references/protocol.md": "bdb26bbf0ac5108e2f0b3f6660c35a4deb9265c4b8d29604781023186b7b99a2",
+   "skills/hardpass/references/rubric.md": "c4195bba7d91ca2e7e2734e648a9fb5618a00875e68915962d1ae6afc2e2b2e5",
+   "skills/hardpass/references/self-improvement.md": "49d62a3dd66b7fe9b5b051fdf7c7caf98e52f6ace19a3c34404d56ba1e38d7c8",
+   "skills/hardpass/references/sources.md": "b8d675758ee2d868d3447487c55755d0b9aa094911a2ef7dcf10857d23c7a412",
+   "skills/hardpass/references/task-profiles.md": "19d4adee006d028382efdf5e39211ac1df7e116541bb52c2bac81d1127af54b2",
+   "skills/hardpass/scripts/checks.py": "03e1d442bdce00d7659773943ce43e45263218bfd30acd368e944a6bca2e57f1",
+   "skills/hardpass/scripts/diffguard.py": "124dab9cbb783ad14921cba1040db497ddc0569a0df3e5de4b2ea4c6cb4720c8",
+   "skills/hardpass/scripts/gate.py": "c9b8c8aca6c09c518e04988c0105154212eb285a29909f7e155f83c1fed42b08",
+   "skills/hardpass/scripts/test_checks.py": "46a91e188e8511f87e948396d131edcc124612eaa89607f0b51296723b23787a",
+   "skills/hardpass/scripts/test_command_gate.py": "c38177cc82e3417c674ce86d165d651dc8effb95ac67c1974accf10bc02fc593",
+   "skills/hardpass/scripts/test_defect_bound.py": "6b32b7cf7c736626963d118a2e999cbe3c00cb79071d9e48dd6ed72c6bcc402a",
+   "skills/hardpass/scripts/test_diffguard.py": "688a4dda704a856f805687cbfbb5ddc7de9e330a7bea173c85fce6ea610ff3e5",
+   "skills/hardpass/scripts/test_gate.py": "e9aba44129b9c707b34bd94593efaf1930fdb8573af25e523f18a6409aee32d4",
+   "skills/hardpass/scripts/test_packets.py": "5ccf32f22fbcb28b50a456fa03f7d1441187f6d1730105df0d4a56f1b2851033",
+   "skills/hardpass/scripts/test_sensitivity.py": "dcbe6209aa66eb02c289c16a7f54bdb29f2156875af4952d6d607a4af69c063f"
+  }
+ },
+ "evidence": {
+  "skill-md": {
+   "path": "skills/hardpass/SKILL.md",
+   "kind": "source"
+  },
+  "ref-code-quality": {
+   "path": "skills/hardpass/references/code-quality.md",
+   "kind": "source"
+  },
+  "ref-self-improvement": {
+   "path": "skills/hardpass/references/self-improvement.md",
+   "kind": "source"
+  },
+  "ref-craft": {
+   "path": "skills/hardpass/references/craft.md",
+   "kind": "source"
+  },
+  "ref-intake": {
+   "path": "skills/hardpass/references/intake.md",
+   "kind": "source"
+  },
+  "ref-engineering": {
+   "path": "skills/hardpass/references/engineering.md",
+   "kind": "source"
+  },
+  "ref-integrations": {
+   "path": "skills/hardpass/references/integrations.md",
+   "kind": "source"
+  },
+  "ref-protocol": {
+   "path": "skills/hardpass/references/protocol.md",
+   "kind": "source"
+  },
+  "catalog": {
+   "path": "skills/hardpass/evals/evals.json",
+   "kind": "source"
+  },
+  "readme": {
+   "path": "README.md",
+   "kind": "source"
+  },
+  "changelog": {
+   "path": "CHANGELOG.md",
+   "kind": "source"
+  },
+  "gate-src": {
+   "path": "skills/hardpass/scripts/gate.py",
+   "kind": "source"
+  },
+  "guard-src": {
+   "path": "skills/hardpass/scripts/diffguard.py",
+   "kind": "source"
+  },
+  "sources": {
+   "path": "skills/hardpass/references/sources.md",
+   "kind": "source"
+  },
+  "profiles": {
+   "path": "skills/hardpass/references/task-profiles.md",
+   "kind": "source"
+  },
+  "rubric": {
+   "path": "skills/hardpass/references/rubric.md",
+   "kind": "source"
+  },
+  "links": {
+   "path": "examples/runs/skill-3.0/links.txt",
+   "kind": "inspection"
+  },
+  "discovery": {
+   "path": "examples/runs/skill-3.0/discovery.txt",
+   "kind": "trace"
+  },
+  "verifier_suite": {
+   "path": "examples/runs/skill-3.0/verifier_suite-10.json",
+   "kind": "test"
+  },
+  "replay": {
+   "path": "examples/runs/skill-3.0/replay-10.json",
+   "kind": "test"
+  },
+  "no_silenced_checks": {
+   "path": "examples/runs/skill-3.0/no_silenced_checks-10.json",
+   "kind": "test"
+  },
+  "verifier_suite-red": {
+   "path": "examples/runs/skill-3.0/verifier_suite-red-10.json",
+   "kind": "test"
+  }
+ },
+ "critics": [
+  {
+   "role": "design",
+   "snapshot_id": "b5cd778c61680d1c1355e1649540ddd7b60b937602a581dc04c602260eba7eb0",
+   "review": "full",
+   "criteria": [
+    {
+     "id": "structure",
+     "points": 1.5,
+     "evidence": [
+      "skill-md",
+      "ref-protocol"
+     ],
+     "reason": "One controller remains, defect-bound detail moved to protocol.md section 6 and its Contents list is complete, but SKILL.md is still 3,340 words against 2,968 at 2.2.0 (git 0fb632b), with returning-critic guidance inline in section 5."
+    },
+    {
+     "id": "coherence",
+     "points": 2,
+     "evidence": [
+      "skill-md",
+      "ref-protocol",
+      "rubric",
+      "ref-engineering",
+      "catalog",
+      "ref-craft",
+      "ref-intake"
+     ],
+     "reason": "Sections 5 and 6, protocol.md Bound reviews and section 4, rubric.md, engineering.md and eval 4 now agree on returning critics, reuse and the known-bad listing; intake.md's preserve/evolve choice matches craft.md."
+    },
+    {
+     "id": "proportionality",
+     "points": 2,
+     "evidence": [
+      "ref-integrations",
+      "ref-intake",
+      "ref-code-quality",
+      "ref-craft",
+      "skill-md"
+     ],
+     "reason": "integrations.md now uses the adapted lens for small or one-line tasks, intake.md's one-line path adds no step, and code-quality.md keeps the guard optional and adds no criteria or critic."
+    },
+    {
+     "id": "mechanism_fit",
+     "points": 1.5,
+     "evidence": [
+      "guard-src",
+      "ref-code-quality",
+      "gate-src",
+      "ref-protocol",
+      "verifier_suite",
+      "replay",
+      "verifier_suite-red"
+     ],
+     "reason": "Timestamped and quoted paths now match (rerun: '|| true' reported in all cases), and the known-bad receipt is bounded; a Go test file deleted in diff -urN form still yields count 0, exit 0."
+    },
+    {
+     "id": "self_improvement",
+     "points": 2,
+     "evidence": [
+      "ref-self-improvement",
+      "catalog",
+      "skill-md"
+     ],
+     "reason": "Step 3 edits a separate copy and leaves installed files untouched, step 1 falls back to the whole catalog when fewer than three scenarios match, and the cycle ends in a proposal."
+    }
+   ],
+   "findings": [
+    {
+     "severity": "minor",
+     "kind": "defect",
+     "location": "skills/hardpass/SKILL.md section 5, returning-critic and delegated-review paragraphs; file as a whole",
+     "problem": "Partly repaired from the last round: the entry file is 3,340 words against 2,968 at 2.2.0 (git show 0fb632b:skills/jp-proofcraft/SKILL.md | wc -w), about 12.5% growth, against the brief's assumption that it should not grow materially and that new guidance belongs in on-demand references.",
+     "criteria": [
+      "structure"
+     ],
+     "user_impact": "Every run, including small ones, loads delegated and repeat-review rules it may not need.",
+     "repair_check": "wc -w skills/hardpass/SKILL.md is close to 2,968, with returning-critic detail moved to protocol.md or rubric.md and a short pointer left.",
+     "evidence": [
+      "skill-md",
+      "ref-protocol",
+      "rubric"
+     ]
+    },
+    {
+     "severity": "minor",
+     "kind": "defect",
+     "location": "skills/hardpass/scripts/diffguard.py, scan(): deletion detected only when the '+++' path is /dev/null",
+     "problem": "diff -urN marks a deletion with the new path, an epoch timestamp and a '+0,0' hunk. A deleted tests/a_test.go using t.Fatal gives findings [] and exit 0, while git diff of the same change reports deleted_test_file. code-quality.md says the guard reads diff -u and reports deleted test files.",
+     "criteria": [
+      "mechanism_fit"
+     ],
+     "user_impact": "A required guard check passes a deleted test file when the diff was written with diff -urN.",
+     "repair_check": "Delete a test file with no assert/expect lines, run diffguard.py on diff -urN output: it reports deleted_test_file and exits 1; or code-quality.md states that deletions are detected only in git-style diffs.",
+     "evidence": [
+      "guard-src",
+      "ref-code-quality"
+     ]
+    }
+   ],
+   "contract_hash": "2e67754a1ad65a79cf04150156c8f56daf0182d974aa77b9e9e75130c955f879",
+   "round": 10,
+   "evidence_hash": "932aec14d827ea350964ed294cc532d6662ad16a50e06b6c1c70c4ef339aa374"
+  },
+  {
+   "role": "content",
+   "snapshot_id": "b5cd778c61680d1c1355e1649540ddd7b60b937602a581dc04c602260eba7eb0",
+   "review": "full",
+   "criteria": [
+    {
+     "id": "correctness",
+     "points": 1.5,
+     "evidence": [
+      "ref-protocol",
+      "gate-src",
+      "guard-src",
+      "ref-code-quality",
+      "skill-md",
+      "verifier_suite",
+      "replay",
+      "verifier_suite-red",
+      "no_silenced_checks"
+     ],
+     "reason": "The protocol.md gate statement now matches gate.py, the Markdown skip holds in a probe, and 179 tests plus the replay reproduce. The guard still reports nothing for a test file deleted in a 'diff -ruN' diff, although code-quality.md says it reports deleted test files and reads 'diff -u' headers."
+    },
+    {
+     "id": "completeness",
+     "points": 2,
+     "evidence": [
+      "changelog",
+      "skill-md",
+      "ref-intake",
+      "ref-craft",
+      "ref-code-quality",
+      "ref-self-improvement",
+      "ref-integrations",
+      "ref-engineering",
+      "ref-protocol",
+      "catalog",
+      "gate-src",
+      "guard-src"
+     ],
+     "reason": "Each 3.0.0 changelog item was located in the package; changed files were diffed against the round 9 copy and ref-craft and ref-engineering are byte-identical to what was read then. The one-line-improvement entry now includes the one-question exception found in intake.md."
+    },
+    {
+     "id": "claim_integrity",
+     "points": 2,
+     "evidence": [
+      "readme",
+      "changelog",
+      "ref-self-improvement",
+      "catalog",
+      "sources",
+      "replay",
+      "links"
+     ],
+     "reason": "README (unchanged) and the changelog still label scenarios 9-12 and instruction-level additions as unrun or untested, self-improvement.md says it has not been run end to end with a model, and no new benefit claim appears in this round's diffs."
+    },
+    {
+     "id": "attribution",
+     "points": 2,
+     "evidence": [
+      "sources",
+      "ref-code-quality",
+      "ref-engineering",
+      "ref-craft",
+      "ref-integrations",
+      "ref-self-improvement"
+     ],
+     "reason": "sources.md and the references still name adapted work with author or license and state nothing upstream is bundled or endorsing; this round's edits add no upstream material. Licenses were not checked online."
+    },
+    {
+     "id": "compatibility",
+     "points": 2,
+     "evidence": [
+      "ref-protocol",
+      "gate-src",
+      "skill-md",
+      "verifier_suite",
+      "verifier_suite-red"
+     ],
+     "reason": "Legacy and field-less contracts pass the 179-test run, and protocol.md section 6 now says verifiers older than 3.0.0 silently ignore defect_bound_scores and to use the bundled gate.py."
+    }
+   ],
+   "findings": [
+    {
+     "severity": "minor",
+     "kind": "defect",
+     "location": "skills/hardpass/scripts/diffguard.py scan(), deleted-file detection ('+++ /dev/null' only); references/code-quality.md 'Silenced checks'",
+     "problem": "'diff -ruN' marks a deleted file with the new path and an epoch timestamp, not /dev/null, so no deleted_test_file is reported; deleting tests/test_a.py with no assertion lines returns count 0 and exit 0. The document says deleted test files are reported and 'diff -u' headers are read.",
+     "criteria": [
+      "correctness"
+     ],
+     "evidence": [
+      "guard-src",
+      "ref-code-quality"
+     ],
+     "user_impact": "A required no_silenced_checks run fed a diff -ruN change can pass although a test file was removed.",
+     "repair_check": "mkdir -p old/tests new/tests; printf 'def test_a():\\n    run()\\n' > old/tests/test_a.py; diff -ruN old new > d; diffguard.py d reports deleted_test_file (or code-quality.md states deletions are detected only in git-style /dev/null diffs)."
+    },
+    {
+     "severity": "minor",
+     "kind": "preference",
+     "location": "CHANGELOG.md 3.0.0, 'Installed specialist skills are handed the stage they cover'",
+     "problem": "The entry omits the new limit in integrations.md that small or one-line tasks use the adapted lens instead.",
+     "criteria": [
+      "completeness"
+     ],
+     "evidence": [
+      "changelog",
+      "ref-integrations"
+     ],
+     "user_impact": "A reader of the release notes expects delegation on every task.",
+     "repair_check": "The entry mentions the size condition."
+    }
+   ],
+   "contract_hash": "2e67754a1ad65a79cf04150156c8f56daf0182d974aa77b9e9e75130c955f879",
+   "round": 10,
+   "evidence_hash": "932aec14d827ea350964ed294cc532d6662ad16a50e06b6c1c70c4ef339aa374"
+  },
+  {
+   "role": "language",
+   "snapshot_id": "b5cd778c61680d1c1355e1649540ddd7b60b937602a581dc04c602260eba7eb0",
+   "review": "full",
+   "criteria": [
+    {
+     "id": "clarity",
+     "points": 2,
+     "evidence": [
+      "ref-intake",
+      "ref-craft",
+      "ref-self-improvement",
+      "catalog",
+      "skill-md"
+     ],
+     "reason": "intake.md 'One-line improvement' now names evolve and preserve with a plain selection test, and self-improvement.md section 3 says to use the whole catalog when fewer than three scenarios match; both are actionable."
+    },
+    {
+     "id": "precision",
+     "points": 2,
+     "evidence": [
+      "ref-protocol",
+      "gate-src",
+      "ref-code-quality",
+      "guard-src",
+      "ref-engineering",
+      "skill-md"
+     ],
+     "reason": "protocol.md section 6 now limits gate failure to blocker/major or a role below threshold, matching gate.py; the guard exited 0 on deleted and assertion-removing Markdown under tests/, as code-quality.md says."
+    },
+    {
+     "id": "naming",
+     "points": 2,
+     "evidence": [
+      "skill-md",
+      "readme",
+      "changelog",
+      "ref-protocol",
+      "ref-integrations"
+     ],
+     "reason": "Active files use Hardpass, `hardpass` and `.hardpass/`; earlier names appear as history or checkpoint/verifier compatibility notes."
+    },
+    {
+     "id": "followability",
+     "points": 2,
+     "evidence": [
+      "ref-code-quality",
+      "ref-protocol",
+      "skill-md",
+      "ref-engineering",
+      "ref-craft"
+     ],
+     "reason": "code-quality.md puts the required/advisory decision before the JSON, labelled as the required form; protocol.md Contents lists section 6, which SKILL.md links by anchor."
+    },
+    {
+     "id": "fidelity",
+     "points": 1.5,
+     "evidence": [
+      "changelog",
+      "ref-integrations",
+      "ref-intake",
+      "readme",
+      "skill-md"
+     ],
+     "reason": "The 'Improve this' bullet now matches intake.md, but CHANGELOG 3.0.0 still says installed specialist skills are handed their stage, while integrations.md now reserves that for stages large enough to repay reading the skill."
+    }
+   ],
+   "findings": [
+    {
+     "kind": "defect",
+     "severity": "minor",
+     "location": "CHANGELOG.md, 3.0.0, 'Installed specialist skills' bullet",
+     "problem": "States without condition that installed specialist skills are handed the stage they cover; integrations.md says to do so only when the stage is large enough, and to use the adapted lens for a small or one-line task.",
+     "criteria": [
+      "fidelity"
+     ],
+     "user_impact": "Adopters expect specialist skills to run on small tasks where the agent is told not to load them.",
+     "repair_check": "The CHANGELOG bullet states the size condition carried by integrations.md, 'Installed skills'.",
+     "evidence": [
+      "changelog",
+      "ref-integrations"
+     ]
+    }
+   ],
+   "contract_hash": "2e67754a1ad65a79cf04150156c8f56daf0182d974aa77b9e9e75130c955f879",
+   "round": 10,
+   "evidence_hash": "932aec14d827ea350964ed294cc532d6662ad16a50e06b6c1c70c4ef339aa374"
+  },
+  {
+   "role": "visual_qa",
+   "snapshot_id": "b5cd778c61680d1c1355e1649540ddd7b60b937602a581dc04c602260eba7eb0",
+   "review": "full",
+   "criteria": [
+    {
+     "id": "tests",
+     "points": 1.5,
+     "evidence": [
+      "verifier_suite",
+      "guard-src",
+      "ref-code-quality",
+      "catalog",
+      "gate-src"
+     ],
+     "reason": "The receipt shows exit 0 with input hashes matching the current files, a rerun on a copy ran 179 tests OK, and last round's `diff -u` and quoted-path misses are now caught. One documented guard behavior still fails: a test file deleted in `diff -ruN` form is not reported."
+    },
+    {
+     "id": "sensitivity",
+     "points": 2,
+     "evidence": [
+      "verifier_suite-red",
+      "verifier_suite",
+      "gate-src"
+     ],
+     "reason": "The red receipt is the same command failing with exit 1, and only gate.py's hash differs from the current inputs. A copy with the gate change reverse-applied (hash 04149bab) reproduces the failure."
+    },
+    {
+     "id": "reproduction",
+     "points": 2,
+     "evidence": [
+      "replay",
+      "readme"
+     ],
+     "reason": "demo.py rerun on a copy exits 0 with weak: passed/passed/PASS/BLOCKED and strong: failed/passed/PASS/PASS, matching the published table."
+    },
+    {
+     "id": "integrity",
+     "points": 2,
+     "evidence": [
+      "links",
+      "discovery",
+      "skill-md",
+      "readme",
+      "ref-protocol",
+      "catalog"
+     ],
+     "reason": "My own check including fragments found 0 broken of 152 local links, and the new protocol.md#6-defect-bound-scores anchor exists. The captured CLI listing shows the single skill `hardpass` with the SKILL.md description; remote targets were not checked offline."
+    },
+    {
+     "id": "residue",
+     "points": 2,
+     "evidence": [
+      "no_silenced_checks",
+      "gate-src",
+      "guard-src"
+     ],
+     "reason": "The guard receipt passes with unchanged hashes and a rerun on the git-format gate change reports count 0; gate.py is byte-identical to the version I inspected last round, where I saw no debug or dead code."
+    }
+   ],
+   "findings": [
+    {
+     "kind": "defect",
+     "severity": "minor",
+     "location": "skills/hardpass/scripts/diffguard.py, scan(): deletion detected only when the '+++' path is /dev/null",
+     "problem": "`diff -ruN` marks a deleted file with an epoch timestamp, not /dev/null, and header_path drops the timestamp. Deleting test_x.py whose only check is `with pytest.raises(...)` returns count 0, exit 0, while `git diff` of the same trees reports deleted_test_file. code-quality.md says the guard reads `diff -u` and reports deleted test files.",
+     "criteria": [
+      "tests"
+     ],
+     "evidence": [
+      "guard-src",
+      "ref-code-quality"
+     ],
+     "user_impact": "In a project that builds change.diff with `diff -ruN`, deleting a test that has no assert-style line passes the guard.",
+     "repair_check": "A test feeding `diff -ruN` output for a deleted test_x.py containing only pytest.raises expects deleted_test_file, or code-quality.md states that deletion is detected only in git-style diffs."
+    }
+   ],
+   "contract_hash": "2e67754a1ad65a79cf04150156c8f56daf0182d974aa77b9e9e75130c955f879",
+   "round": 10,
+   "evidence_hash": "932aec14d827ea350964ed294cc532d6662ad16a50e06b6c1c70c4ef339aa374"
+  }
+ ],
+ "checks": [
+  {
+   "id": "verifier_suite",
+   "status": "pass",
+   "evidence": [
+    "verifier_suite"
+   ],
+   "command_receipt": "verifier_suite",
+   "red_receipt": "verifier_suite-red"
+  },
+  {
+   "id": "replay",
+   "status": "pass",
+   "evidence": [
+    "replay"
+   ],
+   "command_receipt": "replay"
+  },
+  {
+   "id": "no_silenced_checks",
+   "status": "pass",
+   "evidence": [
+    "no_silenced_checks"
+   ],
+   "command_receipt": "no_silenced_checks"
+  },
+  {
+   "id": "links",
+   "status": "pass",
+   "evidence": [
+    "links"
+   ]
+  },
+  {
+   "id": "discovery",
+   "status": "pass",
+   "evidence": [
+    "discovery"
+   ]
+  }
+ ],
+ "coverage": [
+  {
+   "id": "skill-md",
+   "evidence": [
+    "skill-md"
+   ]
+  },
+  {
+   "id": "ref-code-quality",
+   "evidence": [
+    "ref-code-quality"
+   ]
+  },
+  {
+   "id": "ref-self-improvement",
+   "evidence": [
+    "ref-self-improvement"
+   ]
+  },
+  {
+   "id": "ref-craft",
+   "evidence": [
+    "ref-craft"
+   ]
+  },
+  {
+   "id": "ref-intake",
+   "evidence": [
+    "ref-intake"
+   ]
+  },
+  {
+   "id": "ref-engineering",
+   "evidence": [
+    "ref-engineering"
+   ]
+  },
+  {
+   "id": "ref-integrations",
+   "evidence": [
+    "ref-integrations"
+   ]
+  },
+  {
+   "id": "ref-protocol",
+   "evidence": [
+    "ref-protocol"
+   ]
+  },
+  {
+   "id": "catalog",
+   "evidence": [
+    "catalog"
+   ]
+  },
+  {
+   "id": "readme",
+   "evidence": [
+    "readme"
+   ]
+  },
+  {
+   "id": "changelog",
+   "evidence": [
+    "changelog"
+   ]
+  },
+  {
+   "id": "verifier-behavior",
+   "evidence": [
+    "verifier_suite",
+    "verifier_suite-red",
+    "replay"
+   ]
+  },
+  {
+   "id": "guard-behavior",
+   "evidence": [
+    "verifier_suite",
+    "no_silenced_checks"
+   ]
+  }
+ ],
+ "elapsed_seconds": null,
+ "cost": null
+}

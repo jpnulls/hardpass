@@ -1,0 +1,87 @@
+{
+ "role": "language",
+ "snapshot_id": "c8cc2b0db7101cc481f92caaa119af8f0c21d2fc1b60c2ccde7fdd61870cacca",
+ "review": "full",
+ "criteria": [
+  {
+   "id": "clarity",
+   "points": 2,
+   "evidence": [
+    "page-src",
+    "wide",
+    "narrow",
+    "small",
+    "trace",
+    "readme"
+   ],
+   "reason": "The replay rows now stack with both Gate verdicts labelled and visible on phones (trace: scrollWidth equals clientWidth, BLOCKED visible), and the key under the ledger explains PASS, REVISE, BLOCKED, the dash and Visual QA; each section reads on first pass."
+  },
+  {
+   "id": "voice",
+   "points": 2,
+   "evidence": [
+    "page-src",
+    "wide",
+    "narrow",
+    "readme"
+   ],
+   "reason": "Hero, limits, method and help copy are plain declarative sentences with limits stated flatly and no hype, speed or popularity claim, in register with the README."
+  },
+  {
+   "id": "specificity",
+   "points": 1,
+   "evidence": [
+    "page-src",
+    "run-notes",
+    "gate-design",
+    "gate-writing",
+    "gate-skill",
+    "gate-site"
+   ],
+   "reason": "Latest scores match the gate files and the method and round 12 sentences are now concrete and consistent with the run notes, but #limits claims every PASS on the page was recorded under the defect-bound rule while the page itself shows a design PASS in round 6, before that rule."
+  },
+  {
+   "id": "action_labels",
+   "points": 2,
+   "evidence": [
+    "page-src",
+    "wide",
+    "narrow",
+    "trace"
+   ],
+   "reason": "Copy, Before/After, Release note/Aviso, 'Open the before page', 'the limits', 'Report a false pass' and the record links name their action or destination, and the trace shows copy and both switches working."
+  },
+  {
+   "id": "fidelity",
+   "points": 2,
+   "evidence": [
+    "page-src",
+    "run-notes",
+    "en-after",
+    "pt-after",
+    "gate-skill"
+   ],
+   "reason": "The finding summaries checkable against the run notes keep meaning and severity, the round 12 count of four minor findings about two things now matches the notes, and both After texts match their files."
+  }
+ ],
+ "findings": [
+  {
+   "kind": "defect",
+   "severity": "major",
+   "location": "docs/index.html #limits, 'The scoring rule changed' bullet ('Every PASS on this page was recorded under that rule'); also the status line under the ledger ('The passes came after the scoring rule changed')",
+   "problem": "Both are false for the design run's round 6 PASS, which the page's own ledger and design status show; the run notes say the rule applies to that run only from round 8 and rounds 1 to 7 used the earlier contract.",
+   "criteria": [
+    "specificity"
+   ],
+   "user_impact": "A skeptical reader who opens the round table finds the page's disclosure about its own passes contradicted.",
+   "repair_check": "Both sentences are limited to the latest-round passes, or say that the design round 6 PASS was recorded before the rule changed.",
+   "evidence": [
+    "page-src",
+    "run-notes"
+   ]
+  }
+ ],
+ "contract_hash": "705740835e9398d67433334dc312722b9b640b50fde75313fb5fadc9f59874b4",
+ "round": 4,
+ "evidence_hash": "cb12dfee9d89e06c732bfbda880a254c4aa6d35d0b49069c0abe99c3353f1409"
+}

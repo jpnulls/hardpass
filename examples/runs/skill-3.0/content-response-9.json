@@ -1,0 +1,146 @@
+{
+  "role": "content",
+  "snapshot_id": "6798448d268ff6870076b94b2a15ba56f5a898ecb53211b6c2441ed4c07f1864",
+  "review": "full",
+  "criteria": [
+    {
+      "id": "correctness",
+      "points": 1,
+      "evidence": [
+        "ref-protocol",
+        "gate-src",
+        "ref-code-quality",
+        "guard-src",
+        "changelog",
+        "verifier_suite",
+        "replay",
+        "verifier_suite-red",
+        "no_silenced_checks"
+      ],
+      "reason": "The suite (176 tests), replay and guard results reproduce in a /tmp copy, but protocol.md 'Defect-bound scores' says a reproduced defect still fails the gate, while a reproduced minor defect with scores at threshold returns PASS. code-quality.md says the guard skips Markdown, yet diffguard.py still reports deleted_test_file and removed_assertions for Markdown under tests/ or spec/."
+    },
+    {
+      "id": "completeness",
+      "points": 2,
+      "evidence": [
+        "changelog",
+        "skill-md",
+        "ref-intake",
+        "ref-craft",
+        "ref-code-quality",
+        "ref-self-improvement",
+        "ref-integrations",
+        "ref-engineering",
+        "ref-protocol",
+        "catalog",
+        "gate-src",
+        "guard-src"
+      ],
+      "reason": "Each 3.0.0 changelog item was located: defect-bound and sensitivity logic in gate.py, diffguard.py, one-line improvement in intake.md, writing direction and any-language text in craft.md, specialist and code-graph sections in integrations.md, diagnosis in engineering.md, self-improvement.md, and catalog scenarios 9 to 12."
+    },
+    {
+      "id": "claim_integrity",
+      "points": 2,
+      "evidence": [
+        "readme",
+        "changelog",
+        "ref-self-improvement",
+        "catalog",
+        "sources",
+        "replay"
+      ],
+      "reason": "README 'Status' and the changelog label scenarios 9-12 and instruction-level additions as unrun or untested, self-improvement.md says it has not been run end to end with a model, and the known-bad claim is limited to the replay, which reproduced. The historical 2.2.0 comparison figures were not re-run here."
+    },
+    {
+      "id": "attribution",
+      "points": 2,
+      "evidence": [
+        "sources",
+        "ref-code-quality",
+        "ref-engineering",
+        "ref-craft",
+        "ref-integrations",
+        "ref-self-improvement"
+      ],
+      "reason": "Adapted sources are named with author or license in sources.md and the references, Graphify is marked unadapted with an unverified license, and the text says no upstream is bundled or endorsing. The licenses themselves cannot be checked offline."
+    },
+    {
+      "id": "compatibility",
+      "points": 1.5,
+      "evidence": [
+        "ref-protocol",
+        "gate-src",
+        "verifier_suite",
+        "verifier_suite-red",
+        "skill-md"
+      ],
+      "reason": "Legacy and field-less contracts pass the suite and protocol.md warns that older verifiers ignore sensitivity_checks, but its 'Defect-bound scores' section gives no such warning for defect_bound_scores, which older verifiers also ignore silently."
+    }
+  ],
+  "findings": [
+    {
+      "severity": "major",
+      "kind": "defect",
+      "location": "skills/hardpass/references/protocol.md, 'Defect-bound scores', last paragraph ('A reproduced defect still fails the gate.')",
+      "problem": "The statement is false for minor defects: gate.py adds a failure only for blocker or major findings, so a reproduced minor defect with every role at or above the threshold returns PASS.",
+      "criteria": [
+        "correctness"
+      ],
+      "evidence": [
+        "ref-protocol",
+        "gate-src"
+      ],
+      "user_impact": "A controller or adopter believes any reproduced defect blocks acceptance and may ship with a reproduced defect while trusting the gate to stop it.",
+      "repair_check": "With defect_bound_scores on, one criterion at 1.5, a minor defect and a 'reproduced' finding_checks entry, gate.py check returns PASS today; the sentence must say that only blocker or major defects (or a score below threshold) fail the gate, or the code must be changed to match."
+    },
+    {
+      "severity": "minor",
+      "kind": "defect",
+      "location": "skills/hardpass/scripts/diffguard.py scan(): deleted-test-file branch and '-' line branch; described in references/code-quality.md 'Silenced checks' and CHANGELOG 3.0.0",
+      "problem": "The documented skip of Markdown files applies only to added lines. Editing 'We assert totals.' to 'We assert all totals.' in tests/README.md reports removed_assertions, and deleting that file reports deleted_test_file.",
+      "criteria": [
+        "correctness"
+      ],
+      "evidence": [
+        "guard-src",
+        "ref-code-quality",
+        "changelog"
+      ],
+      "user_impact": "A prose edit under tests/ or spec/ fails a required no_silenced_checks run although the docs say such files are skipped.",
+      "repair_check": "diffguard.py on diffs that edit and delete tests/README.md and docs/spec/api.md exits 0 with no findings, with a regression test."
+    },
+    {
+      "severity": "minor",
+      "kind": "defect",
+      "location": "skills/hardpass/references/protocol.md, 'Defect-bound scores'",
+      "problem": "No statement that a verifier older than Hardpass 3.0.0 ignores defect_bound_scores and finding_checks without warning, unlike the notes given for sensitivity_checks and bind_reviews.",
+      "criteria": [
+        "compatibility"
+      ],
+      "evidence": [
+        "ref-protocol",
+        "verifier_suite-red"
+      ],
+      "user_impact": "A contract run through an older installed verifier can accept unsupported deductions or unreproduced minor defects while the user believes the rule was enforced.",
+      "repair_check": "The section states the minimum verifier version and how to confirm it enforced the field."
+    },
+    {
+      "severity": "minor",
+      "kind": "preference",
+      "location": "skills/hardpass/references/self-improvement.md, section 3 step 1",
+      "problem": "'never fewer than three scenarios' gives no rule for choosing the extras when a profile has only one catalog scenario (data has only id 5).",
+      "criteria": [
+        "completeness"
+      ],
+      "evidence": [
+        "ref-self-improvement",
+        "catalog"
+      ],
+      "user_impact": "The editor picks the filler cases, which leaves some discretion over the held-out set.",
+      "repair_check": "Step 1 names how to fill the set to three."
+    }
+  ],
+  "contract_hash": "2e67754a1ad65a79cf04150156c8f56daf0182d974aa77b9e9e75130c955f879",
+  "round": 9,
+  "evidence_hash": "1243088793233460769140fe004555243f62bb9a65a501bf1c94a8093fcc6e93"
+}

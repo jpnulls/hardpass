@@ -1,0 +1,62 @@
+{
+  "role": "visual_qa",
+  "snapshot_id": "552e37d17fe86280f8ea772bdfb62b3079931fcd3473bafcfe895cda65a599bd",
+  "review": "full",
+  "criteria": [
+    {
+      "id": "tests",
+      "points": 2,
+      "evidence": [
+        "verifier_suite",
+        "gate-src"
+      ],
+      "reason": "verifier_suite-8.json passed with 176 tests OK, matching log hashes and current inputs covering every scripts/*.py file. My rerun in a /tmp copy also ran 176 tests OK."
+    },
+    {
+      "id": "sensitivity",
+      "points": 2,
+      "evidence": [
+        "verifier_suite-red",
+        "verifier_suite",
+        "gate-src"
+      ],
+      "reason": "The known-bad receipt differs from the candidate only in gate.py (04149bab, the 2.2.0 verifier). It exited 1 with 28 failures and 3 errors, all in test_sensitivity and test_defect_bound."
+    },
+    {
+      "id": "reproduction",
+      "points": 2,
+      "evidence": [
+        "replay",
+        "readme"
+      ],
+      "reason": "replay-8.json passed with current input hashes; my rerun of examples/check-sensitivity/demo.py exited 0 and printed the same table (weak: PASS/BLOCKED, strong: PASS/PASS)."
+    },
+    {
+      "id": "integrity",
+      "points": 2,
+      "evidence": [
+        "links",
+        "discovery",
+        "catalog",
+        "skill-md",
+        "changelog",
+        "rubric"
+      ],
+      "reason": "The method in links.txt gives 141 links on the current tree, matching the record, and my wider scan with srcset and anchors found nothing broken. discovery.txt lists 'hardpass', matching SKILL.md frontmatter; the CLI was not rerun offline."
+    },
+    {
+      "id": "residue",
+      "points": 2,
+      "evidence": [
+        "no_silenced_checks",
+        "gate-src",
+        "guard-src"
+      ],
+      "reason": "no_silenced_checks-8 reports zero findings on gate-change.diff, which reverse-applies to the 2.2.0 gate.py hash and so covers the whole change. The added lines contain no skips, suppressions or debug calls."
+    }
+  ],
+  "findings": [],
+  "contract_hash": "2e67754a1ad65a79cf04150156c8f56daf0182d974aa77b9e9e75130c955f879",
+  "round": 8,
+  "evidence_hash": "a611aaac0b5974cde0bc2dfc244eeab8a2708a675cb67039c6401930867d8de6"
+}

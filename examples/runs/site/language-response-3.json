@@ -1,0 +1,135 @@
+{
+ "role": "language",
+ "snapshot_id": "373135bb0be35730ef1a032876e8e1918810144782b262f83a77293f6a8e99f7",
+ "review": "full",
+ "criteria": [
+  {
+   "id": "clarity",
+   "points": 1,
+   "evidence": [
+    "page-src",
+    "narrow",
+    "small",
+    "wide"
+   ],
+   "reason": "At 390 and 320 px the replay table in #code is cut off after 'On the repair', hiding both Gate columns (PASS/BLOCKED) that the section explains. The ledger also leaves BLOCKED, REVISE and the latest-row dash unexplained and mixes 'Visual QA' with 'Verification'."
+  },
+  {
+   "id": "voice",
+   "points": 2,
+   "evidence": [
+    "page-src",
+    "wide",
+    "readme"
+   ],
+   "reason": "Hero, section copy, #limits and #help are declarative and concrete, with limits stated flatly and no superlative, speed or popularity claim; the page text agrees in register with the README."
+  },
+  {
+   "id": "specificity",
+   "points": 1,
+   "evidence": [
+    "page-src",
+    "run-notes",
+    "readme",
+    "gate-design",
+    "gate-writing",
+    "gate-skill",
+    "gate-site"
+   ],
+   "reason": "The latest ledger rows and status scores match the gate files and most claims name concrete events, but #how says that after a repair the page went back to the same critic, while the run notes record four new critics each round in the earlier rounds."
+  },
+  {
+   "id": "action_labels",
+   "points": 2,
+   "evidence": [
+    "page-src",
+    "wide",
+    "narrow",
+    "trace"
+   ],
+   "reason": "Copy, Before/After, Release note/Aviso, 'Open the before page', 'Report a false pass' (matching the false-pass template) and the record links each name their action or destination, and the trace shows copy and both switches doing what they say."
+  },
+  {
+   "id": "fidelity",
+   "points": 1.5,
+   "evidence": [
+    "page-src",
+    "run-notes",
+    "en-after",
+    "pt-after",
+    "gate-design",
+    "gate-writing",
+    "gate-skill"
+   ],
+   "reason": "The finding summaries checkable against the run notes keep meaning and severity, and both After texts match their files, but the self-review status reports 4 open minor findings in round 12 while the run notes say two."
+  }
+ ],
+ "findings": [
+  {
+   "kind": "defect",
+   "severity": "major",
+   "location": "docs/index.html #code table on phones (.scroll table; narrow and small screenshots)",
+   "problem": "At 390 and 320 px only Test, the broken-function and repair columns show; 'Gate without the field' and 'Gate with the field' are off-screen behind a horizontal scroll with no cue. The data-l labels in the markup have no CSS using them.",
+   "criteria": [
+    "clarity"
+   ],
+   "user_impact": "A phone reader never sees PASS versus BLOCKED, which is the point of the section.",
+   "repair_check": "At 320 and 390 px every verdict in both Gate columns is visible without horizontal scrolling.",
+   "evidence": [
+    "narrow",
+    "small",
+    "page-src"
+   ]
+  },
+  {
+   "kind": "defect",
+   "severity": "major",
+   "location": "docs/index.html #how intro: 'In these runs ... After a repair, the page went back to the critic who had raised the finding.'",
+   "problem": "This is false as a statement about the recorded runs: the run notes say each round used four new subagents, and returning critics were adopted only later (design round 5 on; writing and package round 5 on). 'The page' is also wrong for runs whose work was a package or two texts.",
+   "criteria": [
+    "specificity"
+   ],
+   "user_impact": "A skeptical reader who opens the run notes finds the method description contradicted and may think earlier failures were rechecked by the same critic.",
+   "repair_check": "The sentence says earlier rounds used new critics each time and limits the return-to-the-same-critic practice to the later rounds, using 'the work' instead of 'the page'.",
+   "evidence": [
+    "page-src",
+    "run-notes"
+   ]
+  },
+  {
+   "kind": "defect",
+   "severity": "minor",
+   "location": "docs/index.html #self p.status: '0 serious and 4 minor findings'",
+   "problem": "The linked run notes say round 12 passed with two minor findings open and name both.",
+   "criteria": [
+    "fidelity"
+   ],
+   "user_impact": "The reader cannot tell how many findings remain open in the release.",
+   "repair_check": "The page and examples/runs/README.md give the same count for round 12, or one of them explains the difference.",
+   "evidence": [
+    "page-src",
+    "run-notes",
+    "gate-skill"
+   ]
+  },
+  {
+   "kind": "defect",
+   "severity": "minor",
+   "location": "docs/index.html #runs ledger (caption, Gate column, 'This page' row); 'Visual QA' labels in #design list",
+   "problem": "BLOCKED and REVISE are never defined; the dash in the latest table is explained only inside the closed details; 'Visual QA' appears in the finding list although the four critics are named Design, Content, Language and Verification.",
+   "criteria": [
+    "clarity"
+   ],
+   "user_impact": "A first-time reader cannot say why this page is BLOCKED or who the fifth-sounding critic is.",
+   "repair_check": "With details closed, the ledger explains both verdict words and the dash, and Visual QA is either renamed to Verification or defined where the critics are listed.",
+   "evidence": [
+    "page-src",
+    "wide",
+    "narrow"
+   ]
+  }
+ ],
+ "contract_hash": "705740835e9398d67433334dc312722b9b640b50fde75313fb5fadc9f59874b4",
+ "round": 3,
+ "evidence_hash": "28b45ea2ac9f0907f5761d829ab5664acbedc815ce0490ea98757122516e9bac"
+}

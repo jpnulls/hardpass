@@ -1,0 +1,90 @@
+{
+ "role": "content",
+ "snapshot_id": "ee8cf4e1ef3536abd1225320c600546b31bf37a1bcecccbf15ae3db0b3c9e908",
+ "review": "full",
+ "criteria": [
+  {
+   "id": "task_support",
+   "points": 2,
+   "evidence": [
+    "page-src",
+    "readme",
+    "wide",
+    "narrow",
+    "small",
+    "trace"
+   ],
+   "reason": "The hero states what the skill does, the README's install command is in the first view at all three widths and copies exactly, and #help links to the false-pass template; switches, ledger and copy run with no errors."
+  },
+  {
+   "id": "completeness",
+   "points": 2,
+   "evidence": [
+    "page-src",
+    "wide",
+    "narrow",
+    "small",
+    "trace"
+   ],
+   "reason": "Install, the four runs, method, limits including the rule change, and the contribution path are present, and every replay verdict is visible at 390 and 320 px."
+  },
+  {
+   "id": "accuracy",
+   "points": 2,
+   "evidence": [
+    "page-src",
+    "run-notes",
+    "gate-design",
+    "gate-writing",
+    "gate-skill",
+    "gate-site",
+    "en-after",
+    "pt-after"
+   ],
+   "reason": "The four latest rows match the gate files, both text panes match the reviewed outputs, and the #limits rule-change bullet now agrees with the run notes, including the design round 6 exception."
+  },
+  {
+   "id": "information_order",
+   "points": 2,
+   "evidence": [
+    "page-src",
+    "wide",
+    "narrow",
+    "small"
+   ],
+   "reason": "Ledger, limits and failed rounds precede the help request at every captured width."
+  },
+  {
+   "id": "consistency",
+   "points": 1.5,
+   "evidence": [
+    "page-src",
+    "run-notes",
+    "readme",
+    "wide",
+    "trace"
+   ],
+   "reason": "Names, version, the 4 and 29 row counts and links agree, but the linked run notes still say under the table that the page's run is listed with its latest recorded round, while its row now lists none."
+  }
+ ],
+ "findings": [
+  {
+   "kind": "defect",
+   "severity": "minor",
+   "location": "examples/runs/README.md, sentence under the runs table: 'The page's own run is listed with its latest recorded round; its later rounds are in its folder.'",
+   "problem": "Leftover from the earlier table: the site row now says 'see folder' and states no round or decision, so the sentence is false.",
+   "criteria": [
+    "consistency"
+   ],
+   "evidence": [
+    "run-notes",
+    "page-src"
+   ],
+   "user_impact": "A reader following 'The run notes' from the limits list looks for a listed round that is not there.",
+   "repair_check": "The sentence is removed or says the page run is not listed with a round; the table and the text agree."
+  }
+ ],
+ "contract_hash": "705740835e9398d67433334dc312722b9b640b50fde75313fb5fadc9f59874b4",
+ "round": 5,
+ "evidence_hash": "6304a7201a9d3b133e76b1b82198771ea93d2af0bca1a3eaa4e7d22a67fce8e5"
+}

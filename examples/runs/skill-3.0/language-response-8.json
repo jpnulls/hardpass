@@ -1,0 +1,72 @@
+{
+ "role": "language",
+ "snapshot_id": "552e37d17fe86280f8ea772bdfb62b3079931fcd3473bafcfe895cda65a599bd",
+ "review": "full",
+ "criteria": [
+  {
+   "id": "clarity",
+   "points": 2,
+   "evidence": [
+    "skill-md",
+    "ref-intake",
+    "ref-engineering",
+    "ref-code-quality",
+    "ref-integrations",
+    "ref-craft",
+    "ref-self-improvement",
+    "rubric"
+   ],
+   "reason": "The guard trigger, mode choice, small-edit condition, diagnosis pointer and final-review rule each state what to do in the lines rechecked."
+  },
+  {
+   "id": "precision",
+   "points": 2,
+   "evidence": [
+    "ref-protocol",
+    "gate-src",
+    "guard-src",
+    "ref-code-quality",
+    "verifier_suite"
+   ],
+   "reason": "Known-bad, inputs under test and lead are used consistently, and the guard and finding_checks wording matched the code when rechecked in earlier rounds; the captured suite reports 176 passing tests."
+  },
+  {
+   "id": "naming",
+   "points": 2,
+   "evidence": [
+    "skill-md",
+    "ref-protocol",
+    "readme",
+    "changelog"
+   ],
+   "reason": "Active text uses Hardpass, hardpass and .hardpass, with earlier names confined to history, migration or attribution."
+  },
+  {
+   "id": "followability",
+   "points": 2,
+   "evidence": [
+    "skill-md",
+    "ref-protocol",
+    "rubric",
+    "ref-engineering"
+   ],
+   "reason": "SKILL.md line 106, protocol.md line 177 and rubric.md line 49 now give the same order: returning critics may finish, and a fresh set is added only on request or for a release."
+  },
+  {
+   "id": "fidelity",
+   "points": 2,
+   "evidence": [
+    "skill-md",
+    "rubric",
+    "changelog",
+    "ref-protocol",
+    "readme"
+   ],
+   "reason": "rubric.md line 49 and CHANGELOG.md line 6 now carry both cases for a fresh set, so the edited rules agree and renamed rules keep their meaning."
+  }
+ ],
+ "findings": [],
+ "contract_hash": "2e67754a1ad65a79cf04150156c8f56daf0182d974aa77b9e9e75130c955f879",
+ "round": 8,
+ "evidence_hash": "a611aaac0b5974cde0bc2dfc244eeab8a2708a675cb67039c6401930867d8de6"
+}

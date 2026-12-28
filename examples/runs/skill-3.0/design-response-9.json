@@ -1,0 +1,186 @@
+{
+  "role": "design",
+  "snapshot_id": "6798448d268ff6870076b94b2a15ba56f5a898ecb53211b6c2441ed4c07f1864",
+  "review": "full",
+  "criteria": [
+    {
+      "id": "structure",
+      "points": 1.5,
+      "evidence": [
+        "skill-md",
+        "ref-protocol",
+        "ref-code-quality"
+      ],
+      "reason": "SKILL.md is still one controller and new topics have their own references, but it grew from 2,968 words (git 0fb632b, 2.2.0) to 3,427, with returning-critic and defect-bound rules inlined in section 5 that protocol.md also covers. protocol.md's Contents list omits its 'Defect-bound scores' section."
+    },
+    {
+      "id": "coherence",
+      "points": 1,
+      "evidence": [
+        "skill-md",
+        "ref-protocol",
+        "catalog",
+        "ref-craft",
+        "ref-intake"
+      ],
+      "reason": "SKILL.md section 5 (returning critic scores all five again) conflicts with section 6 (re-review only changed criteria), and protocol.md 'Bound reviews' bars sharing previous verdicts although the returning critic must check its own finding. Catalog eval 4 allows skipping the known-bad case that SKILL.md section 2 orders; craft.md and intake.md agree on the preserve/evolve rule."
+    },
+    {
+      "id": "proportionality",
+      "points": 1.5,
+      "evidence": [
+        "ref-intake",
+        "ref-code-quality",
+        "ref-craft",
+        "ref-integrations",
+        "skill-md"
+      ],
+      "reason": "The one-line path (intake.md), the code-quality lens and the craft lenses add no new round or critic and the guard is optional, but integrations.md orders loading a listed specialist skill for the stage in hand, with no small-task exception."
+    },
+    {
+      "id": "mechanism_fit",
+      "points": 1,
+      "evidence": [
+        "guard-src",
+        "ref-code-quality",
+        "gate-src",
+        "ref-protocol"
+      ],
+      "reason": "Known-bad receipts are bounded (strict subset of inputs, same frozen spec, exit-code failure), but diffguard.py keeps diff -u timestamps and git's quoted non-ASCII names inside the path, so file-type rules silently stop matching: reproduced '|| true' in a .sh giving no finding in both cases."
+    },
+    {
+      "id": "self_improvement",
+      "points": 1,
+      "evidence": [
+        "ref-self-improvement",
+        "catalog",
+        "skill-md"
+      ],
+      "reason": "The procedure fixes the judge, forbids lowering thresholds and ends in a proposal, but step 3 never says to edit a copy while step 4 needs the frozen version, and the three-scenario floor has no selection rule when fewer than three scenarios match the lesson's profile."
+    }
+  ],
+  "findings": [
+    {
+      "severity": "major",
+      "location": "skills/hardpass/scripts/diffguard.py, scan(): '--- ' and '+++ ' header parsing",
+      "problem": "The path is taken as the rest of the header line. In diff -u output it includes a tab and timestamp; in git output a non-ASCII name is quoted. The $-anchored SHELL, TS, PROSE and TEST_FILE filters then miss: '|| true' added to ci.sh (diff -urN) is not reported, a .md file is not skipped, and git diff of 'publicação.sh' with '|| true' returns count 0, exit 0.",
+      "criteria": [
+        "mechanism_fit"
+      ],
+      "user_impact": "A required no_silenced_checks gate passes a weakened pipeline, or flags prose that the documents say is skipped.",
+      "repair_check": "Run diffguard.py on a diff -urN of a .sh gaining '|| true' and on a git diff (default core.quotePath) of publicação.sh with the same change: both report weakened_gate and exit 1; a .md change in diff -u form reports nothing.",
+      "kind": "defect",
+      "evidence": [
+        "guard-src",
+        "ref-code-quality"
+      ]
+    },
+    {
+      "severity": "minor",
+      "location": "SKILL.md section 5 'return the repaired candidate to the same critic... scores all five criteria again' vs section 6 'Keep the loop fast', third bullet",
+      "problem": "One rule requires all five criteria to be scored again on every repair round; the other says to re-review only changed criteria on intermediate candidates and label reused coverage.",
+      "criteria": [
+        "coherence"
+      ],
+      "user_impact": "An agent cannot tell whether a delta review is allowed in repair rounds.",
+      "repair_check": "Both passages state the same scope for intermediate repair rounds.",
+      "kind": "defect",
+      "evidence": [
+        "skill-md"
+      ]
+    },
+    {
+      "severity": "minor",
+      "location": "references/protocol.md 'Bound reviews' ('Keep previous verdicts and expected scores out of shared material') vs SKILL.md section 5",
+      "problem": "The returning critic is to check that its earlier finding is closed, but the protocol bars sharing previous verdicts and the packet carries no earlier findings; no path is given for a host that cannot resume the same critic.",
+      "criteria": [
+        "coherence"
+      ],
+      "user_impact": "A controller either breaks the protocol or sends a critic that cannot verify closure.",
+      "repair_check": "protocol.md states that a returning critic may receive its own earlier findings (and score), and what to do when the critic cannot be resumed.",
+      "kind": "defect",
+      "evidence": [
+        "ref-protocol",
+        "skill-md"
+      ]
+    },
+    {
+      "severity": "minor",
+      "location": "evals/evals.json eval 4, ninth assertion vs SKILL.md section 2",
+      "problem": "SKILL.md orders that a repair resting on a frozen command check be listed in sensitivity_checks; eval 4, such a repair, still accepts merely recording why existing negative checks suffice.",
+      "criteria": [
+        "coherence"
+      ],
+      "user_impact": "The regression catalog passes a run that ignores the new rule.",
+      "repair_check": "Eval 4 requires sensitivity_checks with a red receipt, or SKILL.md states when the listing may be skipped.",
+      "kind": "defect",
+      "evidence": [
+        "catalog",
+        "skill-md"
+      ]
+    },
+    {
+      "severity": "minor",
+      "location": "references/integrations.md 'Installed skills: use the specialist when the host has one'",
+      "problem": "'load that skill and let it do the stage' is unconditional, unlike 'Use installed trusted skills when useful' in SKILL.md section 3, and has no small-task or one-line exception.",
+      "criteria": [
+        "proportionality"
+      ],
+      "user_impact": "A one-line wording fix on a skill-rich host must load and record specialist skills.",
+      "repair_check": "The section makes the handoff conditional on expected benefit and exempts small or one-line tasks, matching SKILL.md section 3.",
+      "kind": "defect",
+      "evidence": [
+        "ref-integrations",
+        "skill-md"
+      ]
+    },
+    {
+      "severity": "minor",
+      "location": "references/self-improvement.md section 3, steps 1, 3 and 4",
+      "problem": "No step says to make the edit in a copy. 'Snapshot' elsewhere in the skill records only hashes, so editing in place loses the frozen controller and verifier that steps 4 and 6 and section 4 rely on.",
+      "criteria": [
+        "self_improvement"
+      ],
+      "user_impact": "An agent can rewrite the installed skill during a run and judge the change with the changed files.",
+      "repair_check": "Step 1 or 3 requires an untouched copy as judge and a separate working copy for the edit, leaving installed files unmodified.",
+      "kind": "defect",
+      "evidence": [
+        "ref-self-improvement",
+        "skill-md"
+      ]
+    },
+    {
+      "severity": "minor",
+      "location": "references/self-improvement.md section 3 step 1 ('never fewer than three scenarios')",
+      "problem": "When fewer than three catalog scenarios match the lesson's profile (data has one; documents has none), no rule says which others fill the held-out set, so the editor chooses its judge after reading the lesson.",
+      "criteria": [
+        "self_improvement"
+      ],
+      "user_impact": "The held-out set can be picked to avoid cases the edit would break.",
+      "repair_check": "Step 1 gives a deterministic fill rule, such as the whole catalog when fewer than three match.",
+      "kind": "defect",
+      "evidence": [
+        "ref-self-improvement",
+        "catalog"
+      ]
+    },
+    {
+      "severity": "minor",
+      "location": "SKILL.md (whole file) and section 5 last two paragraphs",
+      "problem": "The entry file grew about 15% over 2.2.0 (2,968 to 3,427 words) against the brief's assumption that it should not grow materially; delegated-review detail sits inline and repeats protocol.md, whose Contents list also omits 'Defect-bound scores'.",
+      "criteria": [
+        "structure"
+      ],
+      "user_impact": "Every run loads rules needed only for delegated or repeated review.",
+      "repair_check": "wc -w SKILL.md is near the 2.2.0 size with that detail moved to a reference, and protocol.md Contents lists Defect-bound scores.",
+      "kind": "defect",
+      "evidence": [
+        "skill-md",
+        "ref-protocol"
+      ]
+    }
+  ],
+  "contract_hash": "2e67754a1ad65a79cf04150156c8f56daf0182d974aa77b9e9e75130c955f879",
+  "round": 9,
+  "evidence_hash": "1243088793233460769140fe004555243f62bb9a65a501bf1c94a8093fcc6e93"
+}

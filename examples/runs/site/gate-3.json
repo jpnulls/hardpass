@@ -1,0 +1,29 @@
+{
+ "decision": "REVISE",
+ "round": 3,
+ "scores": {
+  "design": 8,
+  "content": 7.5,
+  "language": 7.5,
+  "visual_qa": 7.5
+ },
+ "underlying_decision": "REVISE",
+ "can_build_next": true,
+ "threshold": 9,
+ "reasons": [
+  "design below threshold",
+  "design: major: The table is 660 px wide inside a 342 px (390) or 272 px (320) scroll box, so 'Gate without' and 'Gate with' and all four PASS/BLOCKED verdicts are off-screen with no scroll cue (verdicts start at x=356 and x=532). The cells carry data-l and class 'full' but no CSS uses them.",
+  "content below threshold",
+  "content: major: Both 'Gate without the field' and 'Gate with the field' columns are cut off: at 390 px only the first letter of PASS/BLOCKED shows in one column and the other is absent; at 320 px both are fully off screen, with no scroll cue.",
+  "content: major: The run notes say each round used four new subagents and that returning to the same critic began only after the owner changed the rule (design rounds 1-4, package rounds 1-4 used new sets; design round 7 was four new critics again). The page states it as how these runs worked, and 'the page' is also ambiguous.",
+  "content: major: The page does not say that all three PASSes were recorded after the scoring rule was changed mid-run so that a score may drop only for a reproducible defect (design round 8, writing round 5, package rounds 5-12). The limits bullet on defect versus preference does not mention the change, and the design status credits round 8's pass to repairs alone.",
+  "language below threshold",
+  "language: major: At 390 and 320 px only Test, the broken-function and repair columns show; 'Gate without the field' and 'Gate with the field' are off-screen behind a horizontal scroll with no cue. The data-l labels in the markup have no CSS using them.",
+  "language: major: This is false as a statement about the recorded runs: the run notes say each round used four new subagents, and returning critics were adopted only later (design round 5 on; writing and package round 5 on). 'The page' is also wrong for runs whose work was a package or two texts.",
+  "visual_qa below threshold",
+  "visual_qa: major: The table stays 660 px wide inside a 342 px (390 wide) or 272 px (320 wide) scroller, so 'Gate without' and 'Gate with sensitivity_checks' are off screen and only a sliver of 'PA' or nothing shows."
+ ],
+ "snapshot_id": "373135bb0be35730ef1a032876e8e1918810144782b262f83a77293f6a8e99f7",
+ "contract_hash": "705740835e9398d67433334dc312722b9b640b50fde75313fb5fadc9f59874b4",
+ "warnings": []
+}

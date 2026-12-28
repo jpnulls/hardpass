@@ -1,0 +1,93 @@
+{
+  "role": "visual_qa",
+  "snapshot_id": "6798448d268ff6870076b94b2a15ba56f5a898ecb53211b6c2441ed4c07f1864",
+  "review": "full",
+  "criteria": [
+    {
+      "id": "tests",
+      "points": 1.5,
+      "evidence": [
+        "verifier_suite",
+        "guard-src",
+        "ref-code-quality",
+        "catalog",
+        "gate-src"
+      ],
+      "reason": "The receipt shows 176 tests exit 0 with input hashes equal to the snapshot files, and a rerun on a copy gave the same; catalog case 12's refund.diff also yields the expected skip, assertion and `as any` findings. The suite still passes while the guard misses weakenings in plain `diff -u` and quoted-path git diffs that its docs say it reads and filters."
+    },
+    {
+      "id": "sensitivity",
+      "points": 2,
+      "evidence": [
+        "verifier_suite-red",
+        "verifier_suite",
+        "gate-src"
+      ],
+      "reason": "The same frozen command exits 1 (176 run, 28 failures, 3 errors) and only gate.py's hash differs across the ten declared inputs. Reverse-applying the gate change to a copy reproduces the red hash 04149bab."
+    },
+    {
+      "id": "reproduction",
+      "points": 2,
+      "evidence": [
+        "replay",
+        "readme"
+      ],
+      "reason": "Rerunning examples/check-sensitivity/demo.py on a copy exits 0 and prints weak: passed/passed/PASS/BLOCKED and strong: failed/passed/PASS/PASS, identical to the table in examples/check-sensitivity/README.md that README links."
+    },
+    {
+      "id": "integrity",
+      "points": 2,
+      "evidence": [
+        "links",
+        "discovery",
+        "skill-md",
+        "readme",
+        "catalog",
+        "profiles"
+      ],
+      "reason": "An independent script including docs/guide.html and Markdown heading fragments found 0 broken of 151 local links, and every fixture listed in evals.json exists. The captured CLI listing shows one skill, `hardpass`, with the SKILL.md description; remote URLs and the jpnulls/hardpass install target could not be checked offline."
+    },
+    {
+      "id": "residue",
+      "points": 2,
+      "evidence": [
+        "no_silenced_checks",
+        "gate-src",
+        "guard-src"
+      ],
+      "reason": "The guard reports count 0 on the git-format gate change, reproduced on a copy; the removed lines are a docstring and signature/branch edits with no dropped requirement, and I saw no debug or dead code in gate.py."
+    }
+  ],
+  "findings": [
+    {
+      "kind": "defect",
+      "severity": "major",
+      "location": "skills/hardpass/scripts/diffguard.py, scan(): path parsing of the '--- ' and '+++ ' headers",
+      "problem": "Only an a/ or b/ prefix is stripped, so a tab timestamp (`diff -u`) or C-style quotes (git with a non-ASCII filename) stay in the path and end-anchored file filters fail. A `diff -u` adding `|| true` to ci.yml and `as any` to m.ts, and a git diff adding `as any` to médio.ts, each return count 0, exit 0; Markdown is also not skipped in `diff -u` input (`# noqa` in n.md is flagged). This contradicts 'Reads a diff file' and the file-type rules in the docstring and code-quality.md.",
+      "criteria": [
+        "tests"
+      ],
+      "evidence": [
+        "guard-src",
+        "ref-code-quality",
+        "verifier_suite"
+      ],
+      "user_impact": "A required no_silenced_checks command passes a disabled pipeline step or type escape, for example in a project that builds change.diff without git or has non-ASCII filenames.",
+      "repair_check": "Add tests: `diff -u` output (timestamped headers) and git-quoted non-ASCII paths for ci.yml `|| true` and .ts `as any` must exit 1, and `# noqa` added to a .md file in the same format must exit 0."
+    },
+    {
+      "kind": "preference",
+      "severity": "minor",
+      "location": "examples/runs/skill-3.0/links.txt, Scope line",
+      "problem": "The captured link check covers docs/index.html but not docs/guide.html, which README links as the usage guide, and skips fragments. My own check of both found nothing broken.",
+      "criteria": [
+        "integrity"
+      ],
+      "user_impact": "A later broken link in the guide would not show in this receipt.",
+      "repair_check": "The link receipt's scope includes docs/guide.html."
+    }
+  ],
+  "contract_hash": "2e67754a1ad65a79cf04150156c8f56daf0182d974aa77b9e9e75130c955f879",
+  "round": 9,
+  "evidence_hash": "1243088793233460769140fe004555243f62bb9a65a501bf1c94a8093fcc6e93"
+}

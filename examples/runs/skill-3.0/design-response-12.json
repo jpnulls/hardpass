@@ -1,0 +1,102 @@
+{
+  "role": "design",
+  "snapshot_id": "7d09938e64d3a9bcb21b68f69b43c920b2e620026ccc3166151f82080adf1055",
+  "review": "full",
+  "criteria": [
+    {
+      "id": "structure",
+      "points": 1.5,
+      "evidence": [
+        "skill-md",
+        "ref-protocol",
+        "rubric"
+      ],
+      "reason": "One controller and on-demand references hold, but SKILL.md is again unchanged at 3,340 words against 2,968 at 2.2.0 (git 0fb632b), with returning-critic guidance still inline in section 5."
+    },
+    {
+      "id": "coherence",
+      "points": 2,
+      "evidence": [
+        "skill-md",
+        "ref-protocol",
+        "rubric",
+        "ref-engineering",
+        "catalog",
+        "ref-craft",
+        "ref-intake"
+      ],
+      "reason": "Returning-critic, reuse, known-bad listing and preserve/evolve rules agree across SKILL.md, protocol.md, rubric.md, engineering.md, eval 4, intake.md and craft.md."
+    },
+    {
+      "id": "proportionality",
+      "points": 2,
+      "evidence": [
+        "ref-integrations",
+        "ref-intake",
+        "ref-code-quality",
+        "ref-craft",
+        "skill-md"
+      ],
+      "reason": "The one-line path adds no step, small tasks stay on the adapted lens, and the guard stays optional with no new criteria or critic."
+    },
+    {
+      "id": "mechanism_fit",
+      "points": 1.5,
+      "evidence": [
+        "guard-src",
+        "ref-code-quality",
+        "gate-src",
+        "verifier_suite",
+        "replay",
+        "verifier_suite-red"
+      ],
+      "reason": "Known-bad receipts stay bounded; diff -urN deletions are reported and the zero-context false alarm is gone (rerun), but the epoch-timestamp rule misreports a modified test file whose new copy has an epoch mtime, a narrow case."
+    },
+    {
+      "id": "self_improvement",
+      "points": 2,
+      "evidence": [
+        "ref-self-improvement",
+        "catalog",
+        "skill-md"
+      ],
+      "reason": "The edit is made in a separate copy with installed files untouched, the held-out set has a whole-catalog fallback, and the cycle ends in a proposal."
+    }
+  ],
+  "findings": [
+    {
+      "severity": "minor",
+      "kind": "defect",
+      "location": "skills/hardpass/SKILL.md section 5, returning-critic and delegated-review paragraphs; file as a whole",
+      "problem": "Not repaired since the last two rounds: the entry file is 3,340 words against 2,968 at 2.2.0 (git show 0fb632b:skills/jp-proofcraft/SKILL.md | wc -w), about 12.5% growth, against the brief's assumption that it should not grow materially and that new guidance belongs in on-demand references.",
+      "criteria": [
+        "structure"
+      ],
+      "user_impact": "Every run, including small ones, loads repeat-review rules it may not need.",
+      "repair_check": "wc -w skills/hardpass/SKILL.md is close to 2,968, with returning-critic detail moved to protocol.md or rubric.md and a short pointer left.",
+      "evidence": [
+        "skill-md",
+        "ref-protocol",
+        "rubric"
+      ]
+    },
+    {
+      "severity": "minor",
+      "kind": "defect",
+      "location": "skills/hardpass/scripts/diffguard.py, EPOCH and the 'deleted =' line in scan()",
+      "problem": "Any '+++' header stamped 1969-12-31 or 1970-01-01 is treated as a deletion, whatever the hunk says. After 'touch -d @1' on a modified tests/test_a.py (as in trees with zeroed mtimes), diff -urN with hunk '@@ -1,2 +1,5 @@' yields deleted_test_file and exit 1 although only a test was added.",
+      "criteria": [
+        "mechanism_fit"
+      ],
+      "user_impact": "In a tree with epoch mtimes a required guard check blocks a legitimate change and reports a deletion that did not happen.",
+      "repair_check": "Require both the epoch stamp and a following '+0,0' hunk: the case above gives no finding and exit 0, a real diff -urN deletion still reports deleted_test_file, and a -U0 removal of leading lines stays clean.",
+      "evidence": [
+        "guard-src",
+        "ref-code-quality"
+      ]
+    }
+  ],
+  "contract_hash": "2e67754a1ad65a79cf04150156c8f56daf0182d974aa77b9e9e75130c955f879",
+  "round": 12,
+  "evidence_hash": "7ea7269acf8608a71ddadeacd76b0aaa5c2e8ecbb18963c8d2d11fdec47d027c"
+}

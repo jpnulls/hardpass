@@ -1,0 +1,107 @@
+{
+ "role": "content",
+ "snapshot_id": "c8cc2b0db7101cc481f92caaa119af8f0c21d2fc1b60c2ccde7fdd61870cacca",
+ "review": "full",
+ "criteria": [
+  {
+   "id": "task_support",
+   "points": 2,
+   "evidence": [
+    "page-src",
+    "readme",
+    "wide",
+    "narrow",
+    "small",
+    "trace"
+   ],
+   "reason": "The hero states what the skill does, the README's install command is inside the first view at all three widths and copies exactly, and #help links to the false-pass template; both switches, the ledger and copy run with no errors."
+  },
+  {
+   "id": "completeness",
+   "points": 2,
+   "evidence": [
+    "page-src",
+    "wide",
+    "narrow",
+    "small",
+    "trace"
+   ],
+   "reason": "Install, the four runs, method, limits, the rule change and the contribution path are present, and all replay verdicts including BLOCKED are now visible at 390 and 320 px."
+  },
+  {
+   "id": "accuracy",
+   "points": 1,
+   "evidence": [
+    "page-src",
+    "run-notes",
+    "gate-design",
+    "gate-writing",
+    "gate-skill",
+    "gate-site",
+    "en-after",
+    "pt-after"
+   ],
+   "reason": "Latest-round rows match the four gate files and the text panes match the reviewed outputs, but the new statement that every PASS on the page was recorded under the changed rule is false for design round 6."
+  },
+  {
+   "id": "information_order",
+   "points": 2,
+   "evidence": [
+    "page-src",
+    "wide",
+    "narrow",
+    "small"
+   ],
+   "reason": "Ledger, limits and failed rounds precede the help request at every captured width."
+  },
+  {
+   "id": "consistency",
+   "points": 1.5,
+   "evidence": [
+    "page-src",
+    "run-notes",
+    "gate-site",
+    "readme",
+    "wide",
+    "trace"
+   ],
+   "reason": "Names, version, 4 and 28 row counts and the package's four open findings agree, but the linked run notes still give the page's run as 2 rounds, BLOCKED, while the page shows round 3, REVISE."
+  }
+ ],
+ "findings": [
+  {
+   "kind": "defect",
+   "severity": "major",
+   "location": "#limits bullet 'Every PASS on this page was recorded under that rule' and the .status line 'The passes came after the scoring rule changed mid-run'",
+   "problem": "The page's own ledger shows a design PASS in round 6, and the design section says 'It passed in round 6'. The run notes say design rounds 1 to 7 used the old contract, so that PASS was not recorded under the defect-bound rule.",
+   "criteria": [
+    "accuracy"
+   ],
+   "evidence": [
+    "page-src",
+    "run-notes"
+   ],
+   "user_impact": "A skeptical reader who opens the round list finds the disclosure about the rule change is itself false.",
+   "repair_check": "Both sentences limit the claim to the latest-round PASSes, or name the design round 6 PASS as recorded under the earlier rule, consistent with examples/runs/README.md."
+  },
+  {
+   "kind": "defect",
+   "severity": "minor",
+   "location": "Linked run notes (examples/runs/README.md table, row 'site') against the ledger row 'This page'",
+   "problem": "The table gives 2 rounds and BLOCKED as the latest recorded round; the page and gate-3.json give round 3, REVISE.",
+   "criteria": [
+    "consistency"
+   ],
+   "evidence": [
+    "run-notes",
+    "gate-site",
+    "page-src"
+   ],
+   "user_impact": "A reader following 'The run notes' from the limits list finds a different latest result.",
+   "repair_check": "The notes' site row shows the same round count and decision as the latest gate file, or says the ledger is newer."
+  }
+ ],
+ "contract_hash": "705740835e9398d67433334dc312722b9b640b50fde75313fb5fadc9f59874b4",
+ "round": 4,
+ "evidence_hash": "cb12dfee9d89e06c732bfbda880a254c4aa6d35d0b49069c0abe99c3353f1409"
+}

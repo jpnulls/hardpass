@@ -1,0 +1,126 @@
+{
+ "role": "language",
+ "snapshot_id": "1930aae3fa4f54143934dde8de84e1b5f80eec9b75a7e701cb83b998c0c83b80",
+ "review": "full",
+ "criteria": [
+  {
+   "id": "clarity",
+   "points": 2,
+   "evidence": [
+    "skill-md",
+    "ref-intake",
+    "ref-code-quality",
+    "ref-engineering",
+    "ref-integrations",
+    "ref-craft",
+    "ref-self-improvement",
+    "catalog"
+   ],
+   "reason": "The guard trigger (code-quality.md line 36), mode choice (intake.md line 17), unreproducible-defect end state (SKILL.md line 108) and diagnosis pointer (integrations.md line 29) now say what to do without guessing."
+  },
+  {
+   "id": "precision",
+   "points": 2,
+   "evidence": [
+    "ref-protocol",
+    "gate-src",
+    "ref-code-quality",
+    "guard-src",
+    "ref-self-improvement",
+    "verifier_suite"
+   ],
+   "reason": "protocol.md line 220 matches gate.py on which findings need a finding_checks entry and when not_reproduced blocks, and known-bad, inputs under test and lead are used consistently; the captured suite reports 176 passing tests."
+  },
+  {
+   "id": "naming",
+   "points": 2,
+   "evidence": [
+    "skill-md",
+    "ref-protocol",
+    "ref-intake",
+    "ref-integrations",
+    "readme",
+    "changelog"
+   ],
+   "reason": "The active text read uses Hardpass, hardpass and .hardpass, with earlier names in history, migration or attribution sentences."
+  },
+  {
+   "id": "followability",
+   "points": 1,
+   "evidence": [
+    "skill-md",
+    "ref-protocol",
+    "rubric",
+    "ref-engineering",
+    "changelog"
+   ],
+   "reason": "SKILL.md line 106 makes the returning critics' review final, while protocol.md line 177 and rubric.md lines 49 and 53 still call for fresh contexts, and engineering.md line 25 skips a sensitivity entry that SKILL.md line 52 requires."
+  },
+  {
+   "id": "fidelity",
+   "points": 1.5,
+   "evidence": [
+    "skill-md",
+    "ref-protocol",
+    "rubric",
+    "readme",
+    "changelog",
+    "ref-engineering"
+   ],
+   "reason": "Renamed rules keep their meaning, but the new final-review rule was not carried into the existing final-review sentences in protocol.md, rubric.md and CHANGELOG.md, which now say something different."
+  }
+ ],
+ "findings": [
+  {
+   "severity": "major",
+   "kind": "defect",
+   "location": "skills/hardpass/references/protocol.md line 177; references/rubric.md lines 49 and 53; CHANGELOG.md line 6",
+   "problem": "SKILL.md line 106 lets the returning critics' complete review end the run and adds fresh critics only on request or for a release; these lines still make the final review a fresh one.",
+   "criteria": [
+    "followability",
+    "fidelity"
+   ],
+   "user_impact": "An agent reading protocol or rubric discards a valid pass and resamples with new critics, or two agents end the same run differently.",
+   "repair_check": "grep -niE 'fresh' over SKILL.md, protocol.md, rubric.md and CHANGELOG.md shows no sentence requiring fresh critics outside the request-or-release case.",
+   "evidence": [
+    "skill-md",
+    "ref-protocol",
+    "rubric",
+    "changelog"
+   ]
+  },
+  {
+   "severity": "minor",
+   "kind": "defect",
+   "location": "skills/hardpass/references/engineering.md line 25; SKILL.md line 52",
+   "problem": "Engineering skips the sensitivity_checks entry for a small reversible edit, then asks for it when the command is a required check in a recorded run; SKILL.md line 52 requires it for any repair resting on a frozen command check, with no size exception.",
+   "criteria": [
+    "followability"
+   ],
+   "user_impact": "An agent cannot tell whether a small repair needs the known-bad receipt.",
+   "repair_check": "Both files state the same condition, including or excluding the small-edit exception.",
+   "evidence": [
+    "ref-engineering",
+    "skill-md"
+   ]
+  },
+  {
+   "severity": "minor",
+   "kind": "defect",
+   "location": "README.md line 15",
+   "problem": "The status says the last decision followed four review rounds, while the same run's packet and receipts are at round 6.",
+   "criteria": [
+    "precision"
+   ],
+   "user_impact": "Readers get an outdated account of how far the package's own review has gone.",
+   "repair_check": "The round count and scores in README.md match the latest recorded gate decision at publication.",
+   "evidence": [
+    "readme",
+    "verifier_suite"
+   ]
+  }
+ ],
+ "contract_hash": "2e67754a1ad65a79cf04150156c8f56daf0182d974aa77b9e9e75130c955f879",
+ "round": 6,
+ "evidence_hash": "311de20a2d760869e7b621034eff37917f2f33f8cef2acddca39c7066fdbb7ca"
+}

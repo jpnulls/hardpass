@@ -1,0 +1,70 @@
+{
+ "role": "language",
+ "snapshot_id": "ee8cf4e1ef3536abd1225320c600546b31bf37a1bcecccbf15ae3db0b3c9e908",
+ "review": "full",
+ "criteria": [
+  {
+   "id": "clarity",
+   "points": 2,
+   "evidence": [
+    "page-src",
+    "wide",
+    "narrow",
+    "small",
+    "trace"
+   ],
+   "reason": "At 1440, 390 and 320 px the ledger, its verdict key, the limits and the stacked replay rows read without cut-off or undefined verdict words, and the rule-change bullet states which passes it covers."
+  },
+  {
+   "id": "voice",
+   "points": 2,
+   "evidence": [
+    "page-src",
+    "wide",
+    "narrow",
+    "readme"
+   ],
+   "reason": "Hero, limits, method and help copy are plain declarative sentences with limits stated flatly and no hype, speed or popularity claim, in register with the README."
+  },
+  {
+   "id": "specificity",
+   "points": 2,
+   "evidence": [
+    "page-src",
+    "run-notes",
+    "gate-design",
+    "gate-writing",
+    "gate-skill",
+    "gate-site"
+   ],
+   "reason": "#limits now names design round 6 as the one earlier pass outside the defect-bound rule, matching the run notes, and the latest ledger rows (including this page at round 4, REVISE) match the gate files."
+  },
+  {
+   "id": "action_labels",
+   "points": 2,
+   "evidence": [
+    "page-src",
+    "wide",
+    "narrow",
+    "trace"
+   ],
+   "reason": "Copy, Before/After, Release note/Aviso, 'Open the before page', 'the limits', 'Report a false pass' and the record links name their action or destination, and the trace shows copy and both switches working."
+  },
+  {
+   "id": "fidelity",
+   "points": 2,
+   "evidence": [
+    "page-src",
+    "run-notes",
+    "en-after",
+    "pt-after",
+    "gate-skill"
+   ],
+   "reason": "The finding summaries checkable against the run notes keep meaning and severity, the round 12 count matches the notes, and both After texts match their files."
+  }
+ ],
+ "findings": [],
+ "contract_hash": "705740835e9398d67433334dc312722b9b640b50fde75313fb5fadc9f59874b4",
+ "round": 5,
+ "evidence_hash": "6304a7201a9d3b133e76b1b82198771ea93d2af0bca1a3eaa4e7d22a67fce8e5"
+}

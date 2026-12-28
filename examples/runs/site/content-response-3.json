@@ -1,0 +1,139 @@
+{
+ "role": "content",
+ "snapshot_id": "373135bb0be35730ef1a032876e8e1918810144782b262f83a77293f6a8e99f7",
+ "review": "full",
+ "criteria": [
+  {
+   "id": "task_support",
+   "points": 2,
+   "evidence": [
+    "page-src",
+    "readme",
+    "wide",
+    "narrow",
+    "small",
+    "trace"
+   ],
+   "reason": "The hero states what the skill does, the command matches the README and is inside the first view at 1440, 390 and 320 px, copy returns the exact string, and #help links to the false-pass template; both switches work with no errors."
+  },
+  {
+   "id": "completeness",
+   "points": 1,
+   "evidence": [
+    "page-src",
+    "run-notes",
+    "narrow",
+    "small",
+    "trace"
+   ],
+   "reason": "Install, method, limits, contribution path and the four runs are present, but on phones the replay table's gate results are cut off (#code) and the page never says its PASSes were reached under a scoring rule changed mid-run."
+  },
+  {
+   "id": "accuracy",
+   "points": 1,
+   "evidence": [
+    "page-src",
+    "run-notes",
+    "gate-design",
+    "gate-writing",
+    "gate-skill",
+    "gate-site",
+    "en-after",
+    "pt-after",
+    "wide"
+   ],
+   "reason": "The four latest-round rows match the gate files and both text panes match the reviewed outputs, but the Method paragraph says repairs went back to the same critic, which the run notes contradict for the early rounds, and the PASS results omit the rule change."
+  },
+  {
+   "id": "information_order",
+   "points": 2,
+   "evidence": [
+    "page-src",
+    "wide",
+    "narrow",
+    "small"
+   ],
+   "reason": "Ledger, limits and failed rounds precede the help request at all three widths."
+  },
+  {
+   "id": "consistency",
+   "points": 1.5,
+   "evidence": [
+    "page-src",
+    "run-notes",
+    "readme",
+    "wide",
+    "trace"
+   ],
+   "reason": "Names, version, row counts (4 latest, 27 total) and links agree, but the page reports 4 open minor findings for the package run where the run notes report two."
+  }
+ ],
+ "findings": [
+  {
+   "kind": "defect",
+   "severity": "major",
+   "location": "#code replay table at 390 and 320 px (docs/index.html mobile rules '.ledger th, .ledger td { white-space: nowrap }'; .scroll)",
+   "problem": "Both 'Gate without the field' and 'Gate with the field' columns are cut off: at 390 px only the first letter of PASS/BLOCKED shows in one column and the other is absent; at 320 px both are fully off screen, with no scroll cue.",
+   "criteria": [
+    "completeness"
+   ],
+   "evidence": [
+    "narrow",
+    "small",
+    "page-src"
+   ],
+   "user_impact": "Phone readers never see the section's result: the weak test being BLOCKED only with the field.",
+   "repair_check": "In fresh 390 and 320 px screenshots all five column values, including BLOCKED, are visible without horizontal scrolling."
+  },
+  {
+   "kind": "defect",
+   "severity": "major",
+   "location": "#how paragraph: 'After a repair, the page went back to the critic who had raised the finding.'",
+   "problem": "The run notes say each round used four new subagents and that returning to the same critic began only after the owner changed the rule (design rounds 1-4, package rounds 1-4 used new sets; design round 7 was four new critics again). The page states it as how these runs worked, and 'the page' is also ambiguous.",
+   "criteria": [
+    "accuracy"
+   ],
+   "evidence": [
+    "page-src",
+    "run-notes"
+   ],
+   "user_impact": "A skeptical reader is told the review procedure was stable when it was changed midway.",
+   "repair_check": "The sentence says that early rounds used new critics each time and later rounds returned to the same ones, matching examples/runs/README.md."
+  },
+  {
+   "kind": "defect",
+   "severity": "major",
+   "location": "Ledger caption and status, the three 'Shown ... Gate: PASS' lines, and #limits",
+   "problem": "The page does not say that all three PASSes were recorded after the scoring rule was changed mid-run so that a score may drop only for a reproducible defect (design round 8, writing round 5, package rounds 5-12). The limits bullet on defect versus preference does not mention the change, and the design status credits round 8's pass to repairs alone.",
+   "criteria": [
+    "accuracy",
+    "completeness"
+   ],
+   "evidence": [
+    "page-src",
+    "run-notes"
+   ],
+   "user_impact": "Readers cannot tell that the headline '3 of 4 ... PASS' depends on a rule adopted after earlier rounds failed: a material hidden caveat.",
+   "repair_check": "Next to the PASS count or in #limits the page states that the rule changed after earlier rounds failed and which PASSes were obtained under it."
+  },
+  {
+   "kind": "defect",
+   "severity": "minor",
+   "location": "#self status: 'Open in that round: 0 serious and 4 minor findings'",
+   "problem": "The run notes say round 12 passed with two minor findings open. The gate file records no finding count, and this line, unlike the other two, gives no preference split that could explain the difference.",
+   "criteria": [
+    "consistency"
+   ],
+   "evidence": [
+    "page-src",
+    "run-notes",
+    "gate-skill"
+   ],
+   "user_impact": "A reader who checks the notes finds a different number.",
+   "repair_check": "The page and examples/runs/README.md give the same count, or both state the split between defects and preferences."
+  }
+ ],
+ "contract_hash": "705740835e9398d67433334dc312722b9b640b50fde75313fb5fadc9f59874b4",
+ "round": 3,
+ "evidence_hash": "28b45ea2ac9f0907f5761d829ab5664acbedc815ce0490ea98757122516e9bac"
+}

@@ -1,0 +1,7 @@
+[
+ {"role": "design", "finding": 0, "status": "reproduced", "evidence": ["skill-md"], "note": "SKILL.md section 5 sends repairs to the same critic and asks for fresh contexts for the final review; section 6 calls only a fresh review final. Neither says whether a returning critics' pass ends the run."},
+ {"role": "content", "finding": 0, "status": "reproduced", "evidence": ["readme"], "note": "README Status says the 3.0.0 behaviors are covered by verifier tests and replays; the tests cover gate.py and diffguard.py only."},
+ {"role": "language", "finding": 0, "status": "reproduced", "evidence": ["ref-integrations"], "note": "The diagnosis row points to code-quality.md; grep for 'Diagnose before repairing' finds it only in engineering.md."},
+ {"role": "language", "finding": 1, "status": "reproduced", "evidence": ["ref-engineering"], "note": "engineering.md tells a small edit to skip the frozen contract; SKILL.md section 2 requires contract.json with no exception."},
+ {"role": "visual_qa", "finding": 0, "status": "reproduced", "evidence": ["verifier_suite"], "note": "inputs_before in verifier_suite-5.json lists no test_defect_bound.py although unittest discovery runs it."}
+]

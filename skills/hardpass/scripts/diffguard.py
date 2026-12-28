@@ -17,7 +17,7 @@ import json
 import re
 import sys
 
-SHELL = r"(?:\.(?:sh|bash|zsh|ya?ml|toml|cfg|ini|mk)|(?:^|/)(?:Makefile|Dockerfile|Jenkinsfile|Procfile|package\.json|tox\.ini)[^/]*)$"
+SHELL = r"(?:\.(?:sh|bash|zsh|ya?ml|toml|cfg|ini|mk)|(?:^|/)(?:Makefile|Dockerfile|Jenkinsfile|Procfile|package\.json|tox\.ini)[^/]*|(?:^|/)\.husky/[^/]+|(?:^|/)(?:bin|scripts|ci)/[^/.]+)$"
 TS = r"\.(?:ts|tsx|mts|cts)$"
 PROSE = re.compile(r"\.(?:md|mdx|rst|adoc)$", re.I)
 # kind -> [(pattern, file filter or None)]
@@ -42,9 +42,24 @@ RULES = {
 }
 COMPILED = {kind: [(re.compile(p), re.compile(f) if f else None) for p, f in rules]
             for kind, rules in RULES.items()}
-TEST_FILE = re.compile(r"(?:^|/)(?:tests?|spec|__tests__)/|(?:^|/)test_[^/]*$|[._-](?:test|spec)\.[^/.]+$|_test\.[^/.]+$")
+TEST_FILE = re.compile(r"(?:^|/)(?:tests?|spec|__tests__)/|(?:^|/)test_[^/]*$|[._-](?:test|spec)\.[^/.]+$|_test\.[^/.]+$"
+                       r"|(?:^|/)tests?\.[^/.]+$|(?:^|/)[A-Z]\w*Tests?\.[^/.]+$|(?:^|/)Test[A-Z]\w*\.[^/.]+$")
 ASSERTION = re.compile(r"\bassert\w*\b|\bexpect\s*\(|\.should\b|\brequire\.\w+\s*\(|\bverify\s*\(")
 HUNK = re.compile(r"^@@ -\d+(?:,(\d+))? \+(\d+)(?:,(\d+))? @@")
+EPOCH = re.compile(r"\t(?:1970-01-01|1969-12-31) ")
+
+
+def header_path(rest):
+    """Path from a '---' or '+++' header: drop a diff -u timestamp, undo git's C-style quoting."""
+    rest = rest.split("\t", 1)[0].strip()
+    if len(rest) >= 2 and rest[0] == rest[-1] == '"':
+        body = rest[1:-1]
+        try:
+            raw = re.sub(rb"\\([0-7]{3})", lambda m: bytes([int(m.group(1), 8)]), body.encode("utf-8"))
+            rest = re.sub(r'\\(["\\])', r"\1", raw.decode("utf-8"))
+        except (UnicodeDecodeError, ValueError):
+            rest = body
+    return rest
 
 
 def scan(text):
@@ -60,14 +75,16 @@ def scan(text):
             if match:
                 old_left = int(match.group(1) or 1)
                 line_number, new_left = int(match.group(2)), int(match.group(3) or 1)
+
             elif raw.startswith("--- "):
-                source = raw[4:].strip()
+                source = header_path(raw[4:])
                 old_path = None if source == "/dev/null" else re.sub(r"^[ab]/", "", source)
             elif raw.startswith("+++ "):
-                target = raw[4:].strip()
-                deleted = target == "/dev/null"
+                target = header_path(raw[4:])
+                # diff -N marks a deleted file with its path and an epoch timestamp, not /dev/null.
+                deleted = target == "/dev/null" or bool(EPOCH.search(raw))
                 path = old_path if deleted else re.sub(r"^[ab]/", "", target)
-                if deleted and path and TEST_FILE.search(path):
+                if deleted and path and TEST_FILE.search(path) and not PROSE.search(path):
                     findings.append({"file": path, "line": None, "kind": "deleted_test_file",
                                      "text": "test file deleted"})
             continue
@@ -86,7 +103,7 @@ def scan(text):
             line_number += 1
         elif raw.startswith("-"):
             old_left -= 1
-            if path and TEST_FILE.search(path) and ASSERTION.search(body):
+            if path and TEST_FILE.search(path) and not PROSE.search(path) and ASSERTION.search(body):
                 balance[path] = balance.get(path, 0) - 1
         else:
             old_left -= 1

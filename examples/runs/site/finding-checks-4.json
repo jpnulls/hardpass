@@ -1,0 +1,4 @@
+[
+ {"role": "content", "finding": 0, "status": "reproduced", "evidence": ["page-src", "run-notes"], "note": "The page says every PASS on it was recorded under the reproducible-defect rule; the run notes date that rule from design round 8, and the page's own ledger and status line show a design PASS in round 6."},
+ {"role": "language", "finding": 0, "status": "reproduced", "evidence": ["page-src", "run-notes"], "note": "Same sentence, same contradiction with the round 6 design PASS."}
+]

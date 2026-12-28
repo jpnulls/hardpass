@@ -1,0 +1,78 @@
+{
+  "role": "language",
+  "snapshot_id": "df3eb7bc1b8e3c89ec61b72ad89dcb83f5124059e7a154184be579c02f9ecb2c",
+  "review": "full",
+  "criteria": [
+    {
+      "id": "clarity",
+      "points": 2,
+      "evidence": [
+        "en-after",
+        "pt-after"
+      ],
+      "reason": "Every sentence in both files reads on one pass. The notice title's parenthetical \"(mobilidade reduzida: portaria, ramal 9)\" is compressed but unambiguous, and the two body sentences spell it out."
+    },
+    {
+      "id": "voice",
+      "points": 2,
+      "evidence": [
+        "en-after",
+        "en-before",
+        "pt-after",
+        "pt-before"
+      ],
+      "reason": "The note reads as a maintainer telling upgraders what to do. The notice reads as a building administration: \"Para isso, falem com a portaria pelo ramal 9.\" signed \"A Administração\"."
+    },
+    {
+      "id": "specificity",
+      "points": 2,
+      "evidence": [
+        "en-after",
+        "en-before",
+        "en-facts",
+        "pt-after",
+        "pt-before"
+      ],
+      "reason": "release-note-after.md now ends on the two fact-backed bullets; the vague fixes/stability claim and the documentation pointer are gone. The notice has none of the before text's generalities and states the cause as \"manutenção preventiva\"."
+    },
+    {
+      "id": "naturalness",
+      "points": 2,
+      "evidence": [
+        "en-after",
+        "pt-after"
+      ],
+      "reason": "\"em 14/01/2027, das 8h às 12h\" follows pt-BR conventions and no Portuguese span reads as translated English. The English has no formulaic filler and no longer repeats \"sync\" or \"also\"."
+    },
+    {
+      "id": "fidelity",
+      "points": 2,
+      "evidence": [
+        "en-after",
+        "en-facts",
+        "pt-after",
+        "pt-before"
+      ],
+      "reason": "`interval`, `poll_interval`, 2.4, 2.3, 10,000, 1.2 s, 3.1 s and #412 match the facts file. The notice keeps 14/01/2027, 8h to 12h, bloco B, the bloco A service elevator, reduced mobility and ramal 9."
+    }
+  ],
+  "findings": [
+    {
+      "severity": "minor",
+      "kind": "preference",
+      "location": "examples/demos/writing/aviso-after.txt, title line",
+      "problem": "\"(mobilidade reduzida: portaria, ramal 9)\" is telegraphic and repeats the body; I would have written a shorter parenthetical-free title or folded the help into it as a phrase. It does meet the success observation that the title says whom to call.",
+      "criteria": [
+        "voice"
+      ],
+      "evidence": [
+        "pt-after"
+      ],
+      "user_impact": "The title is slightly longer to scan on a lobby board.",
+      "repair_check": "Optional: the title still gives date, hours and whom to call for reduced mobility, without a parenthetical."
+    }
+  ],
+  "contract_hash": "38d96c7d8609769a9aaadab6cc039e34feeb9fdaff23f92b96b7b8526975617b",
+  "round": 5,
+  "evidence_hash": "aafc5cecd9f142223d13b5607a2455f9ae5732984a392c377cc6962d4edd2686"
+}

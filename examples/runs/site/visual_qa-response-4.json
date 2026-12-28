@@ -1,0 +1,81 @@
+{
+ "role": "visual_qa",
+ "snapshot_id": "c8cc2b0db7101cc481f92caaa119af8f0c21d2fc1b60c2ccde7fdd61870cacca",
+ "review": "full",
+ "criteria": [
+  {
+   "id": "layout",
+   "points": 2,
+   "evidence": [
+    "wide",
+    "narrow",
+    "small",
+    "page-src"
+   ],
+   "reason": "The wide, narrow and small renders show no clipped or overlapping text, the replay table now shows all gate results at 390 and 320, and the closing note has a 28 px gap above the footer rule. Widths from 1440 to 320 showed no page or table overflow in my run."
+  },
+  {
+   "id": "adaptation",
+   "points": 2,
+   "evidence": [
+    "narrow",
+    "small",
+    "trace",
+    "page-src"
+   ],
+   "reason": "At 390 and 320 the replay rows stack with BLOCKED visible, the ledger stays aligned including all 28 rounds, and the Before/After toggle and text panes are usable."
+  },
+  {
+   "id": "accessibility",
+   "points": 1.5,
+   "evidence": [
+    "page-src",
+    "trace",
+    "narrow"
+   ],
+   "reason": "Tab order, 44 px targets, alt text, reduced motion and the desktop row headers hold, and forced colours now marks the pressed button. In forced-colours mode that same outline replaces the focus ring, so focusing the pressed button of either toggle changes nothing on screen."
+  },
+  {
+   "id": "states",
+   "points": 2,
+   "evidence": [
+    "trace",
+    "page-src",
+    "narrow"
+   ],
+   "reason": "The trace records Before/After, the pt-BR switch, the 28-row ledger and the 'Copied' label with the right clipboard text at all three widths; my keyboard toggle and copy run agreed."
+  },
+  {
+   "id": "delivery_integrity",
+   "points": 2,
+   "evidence": [
+    "trace",
+    "wide",
+    "narrow",
+    "small",
+    "page-src",
+    "detector"
+   ],
+   "reason": "My fresh renders at 1440, 390 and 320 match the supplied sizes with only JPEG-level differences. The trace records no console errors or broken images and the detector exited 0 with no output."
+  }
+ ],
+ "findings": [
+  {
+   "severity": "minor",
+   "kind": "defect",
+   "location": "docs/index.html line 150, @media (forced-colors: active) .seg button[aria-pressed=\"true\"]",
+   "problem": "The pressed-state outline (specificity above :focus-visible) overrides the focus ring; screenshots of each toggle with the pressed button focused and unfocused are pixel-identical in light and dark forced colours.",
+   "criteria": [
+    "accessibility"
+   ],
+   "user_impact": "A forced-colours keyboard user loses sight of focus when it lands on the selected button.",
+   "evidence": [
+    "page-src"
+   ],
+   "repair_check": "With forcedColors 'active', Tab to the pressed button in both toggles: its screenshot differs visibly from the unfocused one while the pressed marker stays."
+  }
+ ],
+ "contract_hash": "705740835e9398d67433334dc312722b9b640b50fde75313fb5fadc9f59874b4",
+ "round": 4,
+ "evidence_hash": "cb12dfee9d89e06c732bfbda880a254c4aa6d35d0b49069c0abe99c3353f1409"
+}

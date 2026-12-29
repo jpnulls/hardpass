@@ -10,6 +10,19 @@ Hand it a draft, a page, a diff or a plan and say “improve this”. It reads t
 
 [See the demonstrations](https://jpnulls.github.io/hardpass/) · [Usage guide](https://jpnulls.github.io/hardpass/guide.html) · [Read the skill](skills/hardpass/SKILL.md) · [Release notes](CHANGELOG.md) · [Comparison and usage boundaries](docs/comparison.md)
 
+## Two passing tests that Hardpass rejected
+
+In two synthetic examples, an invoice showed the right total for the wrong order and an address book lost track of the shipping city. Saving twice hid the address error. Both original tests passed on broken code.
+
+| What the test checked | What it missed | Sensitivity off | Sensitivity on |
+| --- | --- | --- | --- |
+| Invoice total of $240 | 6 units at $40 reopened as 40 at $6 | PASS | BLOCKED |
+| Shipping and billing cities after two saves | The first save swapped the two cities | PASS | BLOCKED |
+
+With the same repairs and an extra assertion for each missing detail, **both tests failed on the broken code and passed on the repair**. Hardpass then accepted both. The verifier ran eight times with fixed synthetic reviewer scores. Only the requirement to show a failing run on the broken version changed within each pair.
+
+[See the two examples](https://jpnulls.github.io/hardpass/#first-reopen) · [Run the comparison](examples/first-reopen/) · [Inspect all eight decisions and input hashes](examples/first-reopen/results.json)
+
 ## Status
 
 In 3.0.2 each critic gets a blank finding template with the exact keys the verifier expects. A [command-line test](skills/hardpass/scripts/test_packets.py) submits a completed finding and checks that replacing `criteria` with `criteria_ids` still fails. This tests the format. We have no measured change in model accuracy or speed.

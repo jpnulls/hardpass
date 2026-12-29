@@ -103,6 +103,7 @@
   .pair .now h3 { color: var(--ink); }
   .pair p, .pair ul { margin: 0 0 12px; }
   .pair ul { padding-left: 20px; }
+  #first-reopen .mono { display: flex; flex-wrap: wrap; gap: 4px 20px; margin-bottom: 0; }
   .pair .t { font-weight: 700; font-size: 19px; line-height: 1.3; letter-spacing: -.01em; color: var(--ink); }
   .seg { display: inline-flex; gap: 1px; padding: 1px; background: var(--ink); border-radius: 8px; margin-bottom: 14px; }
   .seg button:first-child { border-radius: 7px 0 0 7px; } .seg button:last-child { border-radius: 0 7px 7px 0; }
@@ -175,6 +176,7 @@
       <p class="more">Hand it a draft, a page or a diff and say “improve this”. It writes down what done means before it starts, has four critics score the result separately, and repairs round by round. It says PASS only when all four and the evidence agree. Otherwise it reports what is still open.</p>
       <div class="cmd"><code id="cmd">npx skills add jpnulls/hardpass --skill hardpass</code><button type="button" id="copy">Copy</button></div><span class="sr" role="status" id="copied"></span>
       <p class="then">Then: <code>Use Hardpass. Improve this.</code></p>
+      <a href="#first-reopen">See two tests Hardpass blocked</a>
     </div>
   </header>
 
@@ -187,6 +189,48 @@
   <p class="status"><b>3 of 4</b> runs passed in the rounds shown. The site met the score threshold but failed review because the ledger showed three scores without a gate record. <a href="#check-order">See the verifier bug we fixed in 3.0.1</a>. These latest rounds were reviewed after the scoring rule changed mid-run (design from round 8, writing and the package from round 5); <a href="#limits">the limits</a> say how.</p>
 
   <p class="status"><b>3.0.2</b> gives each critic a blank finding template. The <a href="https://github.com/jpnulls/hardpass/blob/main/skills/hardpass/scripts/test_packets.py">regression test</a> checks that a completed finding passes and a misspelled field still fails. It measures format compatibility only.</p>
+  <section class="x" id="first-reopen" aria-labelledby="reopen-title">
+    <div class="x-head">
+      <div><p class="num">Two examples · Eight decisions</p><h2 id="reopen-title">Would your test catch the original bug?</h2></div>
+      <p>Both fixes passed their tests in these synthetic examples. So did the broken code. We ran the Hardpass verifier with and without a rule that asks for a failing test on the original bug. See which decisions changed.</p>
+    </div>
+    <div class="seg" role="group" aria-label="Choose a repair">
+      <button type="button" data-example="invoice" aria-pressed="true">Invoice</button><button type="button" data-example="addresses" aria-pressed="false">Address book</button>
+    </div>
+    <div aria-live="polite" aria-atomic="true">
+      <div class="pair" data-repair="invoice">
+        <div class="was">
+          <h3>Original test · Check the total</h3>
+          <p class="t">6 × $40 = 40 × $6 = $240</p>
+          <p>The customer ordered six units. The invoice reopened with forty. The total still matched.</p>
+          <p class="mono"><span>Rule off <span class="v yes">PASS</span></span><span>Rule on <span class="v no">BLOCKED</span></span></p>
+        </div>
+        <div class="now">
+          <h3>Stronger test · Check both fields</h3>
+          <p class="t">Quantity 6, unit price $40</p>
+          <p>Check each field as well as the total. The test now fails on the swap and passes on the repair.</p>
+          <p class="mono"><span>Rule off <span class="v yes">PASS</span></span><span>Rule on <span class="v yes">PASS</span></span></p>
+        </div>
+      </div>
+      <div class="pair" data-repair="addresses" hidden>
+        <div class="was">
+          <h3>Original test · Check after two saves</h3>
+          <p class="t">Ship to Lima, bill to Quito</p>
+          <p>The first save swapped the cities. The second swapped them back. The final record looked right.</p>
+          <p class="mono"><span>Rule off <span class="v yes">PASS</span></span><span>Rule on <span class="v no">BLOCKED</span></span></p>
+        </div>
+        <div class="now">
+          <h3>Stronger test · Check both saves</h3>
+          <p class="t">The first save shows Quito for shipping</p>
+          <p>Checking the first record catches the reversal. After the repair, both saves keep Lima as the shipping city.</p>
+          <p class="mono"><span>Rule off <span class="v yes">PASS</span></span><span>Rule on <span class="v yes">PASS</span></span></p>
+        </div>
+      </div>
+    </div>
+    <p class="status">The <code>sensitivity_checks</code> rule blocked two weak tests. Both stronger tests passed. Each pair used the same code, test and simulated scores. The Hardpass 3.0.2 verifier made the decisions offline.</p>
+    <div class="under"><a href="https://github.com/jpnulls/hardpass/tree/main/examples/first-reopen">Run both examples</a><a href="https://github.com/jpnulls/hardpass/blob/main/examples/first-reopen/results.json">Check all eight results and hashes</a></div>
+  </section>
+
   <section class="x" id="check-order" aria-labelledby="order-title">
     <div class="x-head">
       <div><p class="num">Replay · Hardpass 3.0.1</p><h2 id="order-title">Two checks disagreed. The last one won.</h2></div>
@@ -320,11 +364,18 @@
     </div>
   </section>
 
-  <p class="status end">The site row shows <a href="https://github.com/jpnulls/hardpass/blob/main/examples/runs/site/gate-9.json">round 9</a>. This edition removes the three unverified scores and clarifies which findings require a check. Its own review is in the <a href="https://github.com/jpnulls/hardpass/tree/main/examples/runs/site">site records</a>.</p>
+  <p class="status end">The site row shows <a href="https://github.com/jpnulls/hardpass/blob/main/examples/runs/site/gate-9.json">round 9</a>. The historical review of that edition is in the <a href="https://github.com/jpnulls/hardpass/tree/main/examples/runs/site">site records</a>.</p>
 
   <footer><span>Hardpass 3.0.2 by Jeferson Propheta. Instructions CC BY 4.0, code MIT. Successor of JP Proofcraft and Gauntlet Loop.</span><span class="links"><a href="guide.html">Usage guide</a><a href="https://github.com/jpnulls/hardpass/blob/main/CHANGELOG.md">Changelog</a><a href="https://github.com/jpnulls/hardpass/tree/main/examples/runs">All run records</a></span></footer>
 </div>
 <script>
+  const examples = document.querySelectorAll("#first-reopen [data-example]");
+  examples.forEach(button => button.addEventListener("click", () => {
+    examples.forEach(other => other.setAttribute("aria-pressed", String(other === button)));
+    document.querySelectorAll("#first-reopen [data-repair]").forEach(panel => {
+      panel.hidden = panel.dataset.repair !== button.dataset.example;
+    });
+  }));
   document.querySelectorAll(".orderseg button").forEach(b => b.addEventListener("click", () => {
     document.querySelectorAll(".orderseg button").forEach(o => o.setAttribute("aria-pressed", String(o === b)));
     document.querySelectorAll("#check-order [data-case]").forEach(p => p.hidden = p.dataset.case !== b.dataset.level);

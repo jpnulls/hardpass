@@ -1,0 +1,106 @@
+[
+  {
+    "case": "invoice",
+    "test": "summary",
+    "sensitivity": false,
+    "before": "passed",
+    "after": "passed",
+    "decision": "PASS",
+    "sha256": {
+      "broken": "9e8997b5fdc44b525cdd5a92bfbd3e386ff89b969ade89b6b0516d5bf7b5beb4",
+      "repair": "3da4ee6020fc5eaa9613dce2a37d0b295c19b308ebf4ea33c3b6dfbb30a0f0ea",
+      "test": "f47bf009f7cba74700d2ff656fd1cddbda1d4a591ffe2141a261a3524cbdfed6"
+    }
+  },
+  {
+    "case": "invoice",
+    "test": "summary",
+    "sensitivity": true,
+    "before": "passed",
+    "after": "passed",
+    "decision": "BLOCKED",
+    "sha256": {
+      "broken": "9e8997b5fdc44b525cdd5a92bfbd3e386ff89b969ade89b6b0516d5bf7b5beb4",
+      "repair": "3da4ee6020fc5eaa9613dce2a37d0b295c19b308ebf4ea33c3b6dfbb30a0f0ea",
+      "test": "f47bf009f7cba74700d2ff656fd1cddbda1d4a591ffe2141a261a3524cbdfed6"
+    }
+  },
+  {
+    "case": "invoice",
+    "test": "field",
+    "sensitivity": false,
+    "before": "failed",
+    "after": "passed",
+    "decision": "PASS",
+    "sha256": {
+      "broken": "9e8997b5fdc44b525cdd5a92bfbd3e386ff89b969ade89b6b0516d5bf7b5beb4",
+      "repair": "3da4ee6020fc5eaa9613dce2a37d0b295c19b308ebf4ea33c3b6dfbb30a0f0ea",
+      "test": "9fd843b91ea5bab1dd182ff7065c8a17788ae799a05d65b875aa033c07fc3a39"
+    }
+  },
+  {
+    "case": "invoice",
+    "test": "field",
+    "sensitivity": true,
+    "before": "failed",
+    "after": "passed",
+    "decision": "PASS",
+    "sha256": {
+      "broken": "9e8997b5fdc44b525cdd5a92bfbd3e386ff89b969ade89b6b0516d5bf7b5beb4",
+      "repair": "3da4ee6020fc5eaa9613dce2a37d0b295c19b308ebf4ea33c3b6dfbb30a0f0ea",
+      "test": "9fd843b91ea5bab1dd182ff7065c8a17788ae799a05d65b875aa033c07fc3a39"
+    }
+  },
+  {
+    "case": "addresses",
+    "test": "summary",
+    "sensitivity": false,
+    "before": "passed",
+    "after": "passed",
+    "decision": "PASS",
+    "sha256": {
+      "broken": "960c491b52e7aa57a0d74e4005612b41dae6b449b5a1e0f2cc631758c7be042c",
+      "repair": "e178cb5c63872f3d8a74c2560c269ea305c8715e230867f9700d5d287c7d5b6e",
+      "test": "836330eb9da6859400cec7a39478c8b6b4f5316b493966e09c5f90d4421e708c"
+    }
+  },
+  {
+    "case": "addresses",
+    "test": "summary",
+    "sensitivity": true,
+    "before": "passed",
+    "after": "passed",
+    "decision": "BLOCKED",
+    "sha256": {
+      "broken": "960c491b52e7aa57a0d74e4005612b41dae6b449b5a1e0f2cc631758c7be042c",
+      "repair": "e178cb5c63872f3d8a74c2560c269ea305c8715e230867f9700d5d287c7d5b6e",
+      "test": "836330eb9da6859400cec7a39478c8b6b4f5316b493966e09c5f90d4421e708c"
+    }
+  },
+  {
+    "case": "addresses",
+    "test": "field",
+    "sensitivity": false,
+    "before": "failed",
+    "after": "passed",
+    "decision": "PASS",
+    "sha256": {
+      "broken": "960c491b52e7aa57a0d74e4005612b41dae6b449b5a1e0f2cc631758c7be042c",
+      "repair": "e178cb5c63872f3d8a74c2560c269ea305c8715e230867f9700d5d287c7d5b6e",
+      "test": "128a35e3741e209253aa3ff7cecf7776655d599637cf60b5f94ec3b7818ea219"
+    }
+  },
+  {
+    "case": "addresses",
+    "test": "field",
+    "sensitivity": true,
+    "before": "failed",
+    "after": "passed",
+    "decision": "PASS",
+    "sha256": {
+      "broken": "960c491b52e7aa57a0d74e4005612b41dae6b449b5a1e0f2cc631758c7be042c",
+      "repair": "e178cb5c63872f3d8a74c2560c269ea305c8715e230867f9700d5d287c7d5b6e",
+      "test": "128a35e3741e209253aa3ff7cecf7776655d599637cf60b5f94ec3b7818ea219"
+    }
+  }
+]
